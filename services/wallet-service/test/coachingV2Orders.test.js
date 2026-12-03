@@ -55,14 +55,20 @@ before(async t => {
     $transaction: async fn => {
       if (Array.isArray(fn)) return Promise.all(fn);
       const release = [];
-      const tx = { ...db, $queryRaw: async (sql, id) => {
-        const isCoupon = sql.join('').includes('FOR UPDATE');
-        const key = isCoupon ? `coupon:${id}` : `user:${id}`;
+      const lock = async key => {
         const previous = locks.get(key);
         locks.set(key, new Promise(resolve => release.push(resolve)));
         await previous;
-        return isCoupon ? coupons.filter(row => row.code === id) : [];
-      } };
+      };
+      const tx = {
+        ...db,
+        $executeRaw: async (sql, id) => { await lock(`user:${id}`); return 0; },
+        $queryRaw: async (sql, id) => {
+          const isCoupon = sql.join('').includes('FOR UPDATE');
+          await lock(isCoupon ? `coupon:${id}` : `user:${id}`);
+          return isCoupon ? coupons.filter(row => row.code === id) : [];
+        },
+      };
       try { return await fn(tx); }
       finally { for (const unlock of release) unlock(); }
     },

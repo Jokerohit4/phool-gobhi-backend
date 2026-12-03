@@ -536,7 +536,7 @@ export async function addPhotoFromUrl(userId, sourceUrl) {
   });
   try {
     const added = await prisma.$transaction(async (tx) => {
-      await tx.$queryRaw`SELECT pg_advisory_xact_lock(913_001, ${userId})`;
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(913_001, ${userId})`;
 
       const profile = await tx.buddyProfile.findUnique({ where: { userId }, include: { photos: true } });
       if (!profile) throw { status: 400, error: 'Create your buddy profile first' };

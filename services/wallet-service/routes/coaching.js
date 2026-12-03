@@ -122,7 +122,7 @@ router.patch('/admin/requests/:id', requireRole('gobhi'), run(async req => {
   return prisma.$transaction(async tx => {
     const row = await tx.coachingFulfillment.findUnique({ where: { id: Number(req.params.id) } });
     if (!row || row.kind === GYM_ENTITLEMENT_SYNC) throw Object.assign(new Error('Request not found'), { status: 404 });
-    await tx.$queryRaw`SELECT pg_advisory_xact_lock(${row.userId}::bigint)`;
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(${row.userId}::bigint)`;
     const current = await tx.coachingFulfillment.findUnique({ where: { id: row.id } });
     if (current.status === 'CANCELLED' || current.status === 'COMPLETED') return current;
     if (current.kind === 'LAB' && req.body.status === 'CANCELLED') {

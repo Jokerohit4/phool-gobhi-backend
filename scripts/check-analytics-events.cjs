@@ -178,7 +178,7 @@ function scanBackend() {
   return results;
 }
 
-function scanDartConstants(appDir, appLabel) {
+function scanDartEvents(appDir, appLabel) {
   const file = path.join(SIBLINGS_ROOT, appDir, 'lib', 'core', 'analytics', 'analytics_events.dart');
   if (!fs.existsSync(file)) {
     console.warn(`  (skipping ${appLabel}: ${file} not found — sibling repo not checked out here)`);
@@ -186,15 +186,23 @@ function scanDartConstants(appDir, appLabel) {
   }
   const text = fs.readFileSync(file, 'utf8');
   const results = [];
-  // Skip property-key constants (propRole, propGymId, ...) — only interested
-  // in event-name constants, which this file's own convention never prefixes
-  // with "prop".
+  // Property keys and the notification status/source values are not events.
   const re = /static const String\s+(\w+)\s*=\s*'([a-z0-9_]+)'/g;
   let m;
   while ((m = re.exec(text))) {
-    if (/^prop[A-Z]/.test(m[1])) continue;
+    if (/^(?:prop|notificationStatus|source)[A-Z]/.test(m[1])) continue;
     const line = text.slice(0, m.index).split('\n').length;
     results.push({ name: m[2], file: `${appDir}/lib/core/analytics/analytics_events.dart`, line });
+  }
+  for (const dartFile of walk(path.join(SIBLINGS_ROOT, appDir, 'lib'), ['.dart'])) {
+    const source = stripComments(fs.readFileSync(dartFile, 'utf8'));
+    for (const match of source.matchAll(/\.track\(\s*['"]([a-z][a-z0-9_]*)['"]\s*[,)]/g)) {
+      results.push({
+        name: match[1],
+        file: path.relative(SIBLINGS_ROOT, dartFile),
+        line: source.slice(0, match.index).split('\n').length,
+      });
+    }
   }
   return results;
 }
@@ -213,12 +221,20 @@ function scanWebsite() {
   // other file only calls the named exports (track/trackScreen/trackCta/
   // identify), which take a caller-chosen event or property, not a literal
   // to check.
-  const websiteCallNames = ['track', 'ingest', 'trackEvent', 'sendEvent', 'post'];
+  const analyticsModule = path.join(dir, 'lib', 'analytics.ts');
   for (const file of walk(path.join(dir, 'app'), ['.ts', '.tsx']).concat(
     walk(path.join(dir, 'components'), ['.ts', '.tsx']),
     walk(path.join(dir, 'lib'), ['.ts', '.tsx'])
   )) {
     const text = fs.readFileSync(file, 'utf8');
+    const websiteCallNames = file === analyticsModule
+      ? ['track', 'ingest', 'trackEvent', 'sendEvent', 'post']
+      : [...stripComments(text).matchAll(/\bimport\s*\{([^}]+)\}\s*from\s*['"][^'"]*\/analytics['"]/g)]
+        .flatMap(([, imports]) => imports.split(',').map((name) => name.trim()))
+        .map((name) => name.split(/\s+as\s+/))
+        .filter(([name]) => ['track', 'ingest', 'trackEvent', 'sendEvent'].includes(name))
+        .map(([name, alias]) => alias || name);
+    if (!websiteCallNames.length) continue;
     for (const { name, line } of findEventCallsInText(text, websiteCallNames)) {
       results.push({ name, file: path.relative(dir, file).replace(/\\/g, '/'), line, repo: 'phool-gobhi-website' });
     }
@@ -232,8 +248,8 @@ function main() {
 
   const all = [
     ...scanBackend(),
-    ...scanDartConstants('phool-gobhi-customer-app', 'customer app'),
-    ...scanDartConstants('phool-gobhi-partner-app', 'partner app'),
+    ...scanDartEvents('phool-gobhi-customer-app', 'customer app'),
+    ...scanDartEvents('phool-gobhi-partner-app', 'partner app'),
     ...scanWebsite(),
   ];
 

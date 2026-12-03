@@ -1,4 +1,5 @@
 import { isoDayIST } from '../utils/sessionDay.js';
+import { track } from '../utils/analytics.js';
 import { routineSnapshot, recordRoutineWater } from './routineJourneyService.js';
 // The daily habits: water and supplements (B11).
 //
@@ -164,8 +165,11 @@ export async function logWater(prisma, { userId, ml, localDate, requestId } = {}
   }
   const replayed = !!row;
   if (!row) {
-    try { row = await prisma.waterLog.create({ data: { userId, localDate: day, ml: amount,
-      ...(key ? { clientRequestId: key } : {}) } }); }
+    try {
+      row = await prisma.waterLog.create({ data: { userId, localDate: day, ml: amount,
+        ...(key ? { clientRequestId: key } : {}) } });
+      track('water_log_saved', userId);
+    }
     catch (error) {
       if (error.code !== 'P2002' || !key) throw error;
       row = await prisma.waterLog.findUnique({ where: { clientRequestId: key } });
@@ -337,5 +341,6 @@ export async function markTaken(prisma, { userId, id, localDate } = {}) {
   const row = await prisma.supplementLog.create({
     data: { userId, scheduleId: schedule.id, name: schedule.name, localDate: day },
   });
+  track('supplement_log_saved', userId);
   return { id: row.id, scheduleId: row.scheduleId, name: row.name, localDate: row.localDate };
 }

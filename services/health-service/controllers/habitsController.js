@@ -5,6 +5,7 @@ import { payRoutineClaims, retryRoutineWorkouts, recordRoutineWater, recordRouti
 import prisma from '../db/prisma.js';
 import * as habitsService from '../services/habitsService.js';
 import * as moodCheckInService from '../services/wellnessMoodCheckInService.js';
+import { track } from '../utils/analytics.js';
 
 
 // Thin adapter over habitsService, same shape as the ledger and coach-consent
@@ -68,6 +69,7 @@ export const saveMoodCheckIn = async (req, res) => {
       support: req.body?.support,
       note: req.body?.note,
     });
+    track('mood_checkin_saved', req.userId);
     // The stored date: a night check-in after midnight belongs to its evening.
     const reward = await recordRoutineCheckIn(prisma, {
       userId: req.userId, kind: 'mood', localDate: data.localDate,

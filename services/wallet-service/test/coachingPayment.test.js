@@ -7,6 +7,7 @@ const update = (target, data) => { for (const [k, v] of Object.entries(data)) ta
 before(async t => {
   const db = {
     $queryRaw: async () => [],
+    $executeRaw: async () => 0,
     coachingOrder: { findUnique: async ({ where }) => where.orderId && where.orderId !== order.orderId ? null : { ...order }, update: async ({ data }) => update(order, data) },
     coachingMembership: { findUnique: async () => membership && { ...membership }, upsert: async ({ create, update: data }) => membership = membership ? update(membership, data) : { ...create } },
     coachingAddonGrant: { create: async ({ data }) => { grants.push(data); return data; } },
