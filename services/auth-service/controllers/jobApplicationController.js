@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import {
   submitJobApplication,
   listJobApplications,
@@ -14,6 +15,7 @@ export const submitApplication = async (req, res) => {
     });
     res.status(201).json({ data: application });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -23,6 +25,7 @@ export const listApplications = async (req, res) => {
     const applications = await listJobApplications();
     res.json({ data: applications });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -32,6 +35,7 @@ export const updateApplicationRead = async (req, res) => {
     const updated = await markJobApplicationRead(req.params.id, req.body?.isRead);
     res.json({ data: updated });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

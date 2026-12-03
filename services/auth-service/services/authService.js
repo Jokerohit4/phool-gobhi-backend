@@ -1,3 +1,4 @@
+import { warnFailure } from '../utils/logger.js';
 import { hash, compare } from 'bcrypt';
 import crypto from 'crypto';
 import { Prisma } from '@prisma/client';
@@ -301,18 +302,8 @@ export async function signupService({ name, email, password, role, type, gobhiTy
       },
     };
   } catch (err) {
-    // Log the full error for debugging
-    console.error('Signup error - Full details:', JSON.stringify({
-      code: err.code,
-      message: err.message,
-      meta: err.meta,
-      name: err.name,
-      stack: err.stack?.substring(0, 500),
-    }, null, 2));
-
     if (err.name === 'PrismaClientInitializationError') {
-      console.error('Database connection error:', err);
-      throw { status: 500, error: ERROR_MESSAGES.SERVER_ERROR.message, errorCode: ERROR_MESSAGES.SERVER_ERROR.code };
+      throw { status: 500, error: ERROR_MESSAGES.SERVER_ERROR.message, errorCode: ERROR_MESSAGES.SERVER_ERROR.code, cause: err };
     }
 
     // Prisma unique constraint violation error code is 'P2002'
@@ -333,14 +324,9 @@ export async function signupService({ name, email, password, role, type, gobhiTy
       throw { status: 400, error: ERROR_MESSAGES.EMAIL_EXISTS.message, errorCode: ERROR_MESSAGES.EMAIL_EXISTS.code };
     }
 
-    // For any other Prisma error, include original error for debugging
-    console.error('Signup error - Unhandled Prisma error:', {
-      code: err.code,
-      message: err.message,
-      name: err.name,
-    });
     throw {
       status: 400,
+      cause: err,
       error: ERROR_MESSAGES.USER_EXISTS_OR_INVALID.message,
       errorCode: ERROR_MESSAGES.USER_EXISTS_OR_INVALID.code,
       originalError: {
@@ -377,11 +363,10 @@ export async function loginService({ email, password }) {
     };
   } catch (err) {
     if (err.name === 'PrismaClientInitializationError') {
-      console.error('Database connection error:', err);
-      throw { status: 500, error: ERROR_MESSAGES.SERVER_ERROR.message, errorCode: ERROR_MESSAGES.SERVER_ERROR.code };
+      throw { status: 500, error: ERROR_MESSAGES.SERVER_ERROR.message, errorCode: ERROR_MESSAGES.SERVER_ERROR.code, cause: err };
     }
     if (err.status && err.errorCode) throw err;
-    throw { status: 500, error: ERROR_MESSAGES.SERVER_ERROR.message, errorCode: ERROR_MESSAGES.SERVER_ERROR.code };
+    throw { status: 500, error: ERROR_MESSAGES.SERVER_ERROR.message, errorCode: ERROR_MESSAGES.SERVER_ERROR.code, cause: err };
   }
 }
 
@@ -483,12 +468,9 @@ export async function deleteUserService(userId) {
   } catch (err) {
     if (err?.errorCode === 'ERASURE_INCOMPLETE' || err?.errorCode === 'ARCHIVE_INCOMPLETE' || err?.errorCode === 'USER_NOT_FOUND') throw err;
     if (err.name === 'PrismaClientInitializationError') {
-      console.error('Database connection error:', err);
-      throw { status: 500, error: ERROR_MESSAGES.SERVER_ERROR.message, errorCode: ERROR_MESSAGES.SERVER_ERROR.code };
+      throw { status: 500, error: ERROR_MESSAGES.SERVER_ERROR.message, errorCode: ERROR_MESSAGES.SERVER_ERROR.code, cause: err };
     }
-    // Log all other errors with full details
-    console.error('Error deleting user:', err);
-    throw { status: 500, error: ERROR_MESSAGES.ERROR_DELETING_USER.message, errorCode: ERROR_MESSAGES.ERROR_DELETING_USER.code };
+    throw { status: 500, error: ERROR_MESSAGES.ERROR_DELETING_USER.message, errorCode: ERROR_MESSAGES.ERROR_DELETING_USER.code, cause: err };
   }
 }
 
@@ -513,8 +495,7 @@ export async function refreshTokenService(token) {
     // A database/transaction failure is not evidence of an invalid session.
     // Mobile clients discard their saved credentials on a 401/403, so this
     // must remain retryable during a deployment or temporary DB outage.
-    console.error('Refresh token temporarily unavailable', { name: err.name, code: err.code });
-    throw { status: 503, error: 'Unable to refresh session right now. Please try again.', errorCode: 'REFRESH_UNAVAILABLE' };
+    throw { status: 503, error: 'Unable to refresh session right now. Please try again.', errorCode: 'REFRESH_UNAVAILABLE', cause: err };
   }
 }
 
@@ -527,7 +508,7 @@ export async function logoutService(token) {
     try {
       await revokeByToken(token);
     } catch (err) {
-      console.error('logoutService: revoke failed (ignored)', err);
+      warnFailure('logout_revocation_failed', err);
     }
   }
   return { ok: true };
@@ -576,10 +557,10 @@ async function sendWhatsAppOtp(phone, code) {
       }),
     });
     // log status only — the provider body can echo the recipient phone.
-    if (!res.ok) { console.error('WhatsApp OTP failed:', res.status); return false; }
+    if (!res.ok) { warnFailure('whatsapp_otp_delivery_failed', new Error('WhatsApp returned HTTP ' + res.status)); return false; }
     return true;
-  } catch (err) {
-    console.error('WhatsApp OTP error:', err.message);
+  } catch {
+    warnFailure('whatsapp_otp_delivery_failed', new Error('WhatsApp delivery request failed'));
     return false;
   }
 }
@@ -596,17 +577,17 @@ async function sendFast2SmsOtp(phone, code) {
       headers: { 'cache-control': 'no-cache' },
     });
     const body = await res.json().catch(() => null);
-// Fast2SMS sometimes returns HTTP 200 with {return:false} on logical failures
+    // Fast2SMS sometimes returns HTTP 200 with {return:false} on logical failures
     // (e.g. account gates) — res.ok alone isn't enough to detect that.
     // Log the status only: the response body can echo the recipient phone
     // number, which is PII we should not write to Cloud Logging.
     if (!res.ok || body?.return === false) {
-      console.error('Fast2SMS OTP failed:', res.status);
+      warnFailure('fast2sms_otp_delivery_failed', new Error('Fast2SMS returned HTTP ' + res.status));
       return false;
     }
     return true;
-  } catch (err) {
-    console.error('Fast2SMS OTP error:', err.message);
+  } catch {
+    warnFailure('fast2sms_otp_delivery_failed', new Error('Fast2SMS delivery request failed'));
     return false;
   }
 }
@@ -669,12 +650,7 @@ export async function sendOtpService(rawPhone) {
   await redis.setex(`otp_sent_at:${phone}`, 60, Date.now().toString());
   await redis.del(`otp_attempts:${phone}`);
   
-  const sent = await sendWhatsAppOtp(phone, code) || await sendFast2SmsOtp(phone, code);
-  // NEVER log the code (or the raw phone) if delivery fails — the code is a
-  // live login credential and this log is readable by anyone with Cloud
-  // Logging access. A generic error keeps the incident signal without the
-  // account-takeover payload.
-  if (!sent) console.error('OTP delivery failed for every configured provider');
+  if (!(await sendWhatsAppOtp(phone, code))) await sendFast2SmsOtp(phone, code);
   return { message: 'OTP sent successfully' };
 }
 
@@ -887,7 +863,7 @@ export async function verifyFirebaseTokenService({ idToken, name, email, role = 
   try {
     decoded = await verifyFirebaseIdToken(idToken);
   } catch (err) {
-    console.error('Firebase ID token verification failed:', err.message);
+    warnFailure('identity_provider_verification_failed', Object.assign(new Error('Identity provider rejected the token'), { code: err.code }));
     throw { status: 401, error: 'Invalid or expired Firebase token', errorCode: 'INVALID_FIREBASE_TOKEN' };
   }
   if (!decoded.phone_number) {
@@ -918,7 +894,7 @@ export async function googleSignInService({ idToken }) {
   try {
     decoded = await verifyStaffFirebaseIdToken(idToken);
   } catch (err) {
-    console.error('Google ID token verification failed:', err.message);
+    warnFailure('identity_provider_verification_failed', Object.assign(new Error('Identity provider rejected the token'), { code: err.code }));
     throw { status: 401, error: 'Invalid or expired Google sign-in token', errorCode: 'INVALID_FIREBASE_TOKEN' };
   }
   if (!decoded.email || !decoded.email_verified) {

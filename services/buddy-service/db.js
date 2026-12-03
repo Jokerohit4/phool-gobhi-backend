@@ -1,3 +1,4 @@
+import { logFailure } from './utils/logger.js';
 import pkg from 'pg';
 import dotenv from 'dotenv';
 dotenv.config();
@@ -10,7 +11,7 @@ const pool = new Pool({
 });
 
 pool.on('error', (err) => {
-  console.error('pg pool error (will reconnect):', err.message);
+  logFailure('database_pool_error', err);
 });
 
 const connectDB = async () => {
@@ -19,7 +20,7 @@ const connectDB = async () => {
     client.release();
     console.log('PostgreSQL connected (buddy-service)');
   } catch (err) {
-    console.error('PostgreSQL connection error:', err.message);
+    logFailure('database_connection_error', err);
     process.exit(1);
   }
 };

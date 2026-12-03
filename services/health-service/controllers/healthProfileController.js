@@ -1,9 +1,11 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as service from '../services/healthProfileService.js';
 import * as consentService from '../services/healthProfileConsentService.js';
 import { recordAudit } from '../services/auditService.js';
 import { grantBiometricConsentService } from '../services/biometricConsentService.js';
 
 function fail(res, err) {
+  recordRequestError(err);
   res.status(err.status || 500).json({
     error: err.error || err.message || 'Server error',
     ...(err.code ? { code: err.code } : {}),

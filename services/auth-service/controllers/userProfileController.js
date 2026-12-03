@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 import { VALID_GENDERS, VALID_FITNESS_GOALS, VALID_FREQUENCY_INTENTS, VALID_TRAINING_LOCATION_PREFS, VALID_FREE_TIME_WINDOWS, VALID_APP_MODES, VALID_EXPERIENCE_LEVELS, VALID_TRAINING_TENURES, VALID_WORKOUT_INTENTS, TRAINING_LOCATION_PREFS } from '../constants/userEnums.js';
 import { deriveAppMode } from '../services/appModeService.js';
@@ -213,6 +214,7 @@ export const getOrCreateProfile = async (req, res) => {
     if (!user) return res.status(404).json({ error: 'User not found' });
     res.status(201).json({ data: formatUser(user) });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -229,6 +231,7 @@ export const getProfile = async (req, res) => {
     if (!user) return res.status(404).json({ error: 'User not found' });
     res.json({ data: formatUser(user) });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -288,10 +291,10 @@ export const getLinkedGym = async (req, res) => {
       if (!resp.ok) throw new Error(`gym-service responded ${resp.status}`);
       payload = await resp.json();
     } catch (err) {
+      recordRequestError(err);
       // Not a 404: the client must be able to tell "you have no gym" from
       // "we couldn't reach the gym service", or a transient outage would read
       // as a permanently missing gym.
-      console.error('[linked-gym] gym-service lookup failed:', err.message);
       return res.status(502).json({ error: 'Could not load your gym' });
     }
 
@@ -299,6 +302,7 @@ export const getLinkedGym = async (req, res) => {
     if (!gym || gym.id == null) return res.status(404).json({ error: 'Gym not found' });
     res.json({ data: gym });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -337,6 +341,7 @@ export const uploadProfilePicture = async (req, res) => {
 
     res.status(201).json({ data: formatUser(user) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -427,6 +432,7 @@ function announce(result) {
 }
 
 function sendError(res, err) {
+  recordRequestError(err);
   res.status(err.status || 500).json({
     error: err.error || err.message || 'Server error',
     ...(err.errorCode ? { code: err.errorCode } : {}),
@@ -790,6 +796,7 @@ export const updateProfile = async (req, res) => {
 
     res.json({ data: formatUser(user) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

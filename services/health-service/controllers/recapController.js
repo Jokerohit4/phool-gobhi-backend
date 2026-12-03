@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as recapService from '../services/recapService.js';
 
 export const getWeeklyRecap = async (req, res) => {
@@ -9,6 +10,7 @@ export const getWeeklyRecap = async (req, res) => {
     const recap = await recapService.getWeeklyRecapService(req.userId, week);
     res.json({ data: recap });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

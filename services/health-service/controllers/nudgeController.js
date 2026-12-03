@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as nudgeService from '../services/nudgeService.js';
 import * as unloggedService from '../services/unloggedService.js';
 
@@ -7,6 +8,7 @@ export const getUnlogged = async (req, res) => {
     const entries = await unloggedService.getUnloggedAttendanceService(req.userId);
     res.json({ data: entries });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -16,6 +18,7 @@ export const getNudgeSettings = async (req, res) => {
     const optedOut = await nudgeService.getOptOutsService(req.userId);
     res.json({ data: { types: nudgeService.OPT_OUT_TYPES, optedOut } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -29,6 +32,7 @@ export const updateNudgeSettings = async (req, res) => {
     const result = await nudgeService.setOptOutService(req.userId, type, optedOut);
     res.json({ data: { types: nudgeService.OPT_OUT_TYPES, optedOut: result } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -40,6 +44,7 @@ export const runNudgeSweepInternal = async (req, res) => {
     const result = await nudgeService.runNudgeSweepService(new Date(), { personaNudges: req.body?.personaNudges === true });
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

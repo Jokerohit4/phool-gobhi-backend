@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as retentionService from '../services/retentionService.js';
 
 export const getRetentionPolicy = async (req, res) => {
@@ -5,6 +6,7 @@ export const getRetentionPolicy = async (req, res) => {
     const policy = await retentionService.loadRetentionPolicy();
     res.json({ data: policy });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -22,6 +24,7 @@ export const getMyRetentionPolicy = async (req, res) => {
     const policy = await retentionService.loadRetentionPolicy();
     res.json({ data: { suggestionFeedbackDays: policy.suggestionFeedbackDays } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -31,6 +34,7 @@ export const updateRetentionPolicy = async (req, res) => {
     const policy = await retentionService.updateRetentionPolicy(req.body || {}, req.userId);
     res.json({ data: policy });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -42,6 +46,7 @@ export const runRetentionSweepInternal = async (req, res) => {
     const result = await retentionService.runRetentionSweepService();
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

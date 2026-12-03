@@ -93,14 +93,15 @@ test('screen time carries forward to actions, ignores idle gaps, and adds no fin
   assert.equal(report.sessionLengths.find(row => row.label === '1–5 min').n, 1);
 });
 
-test('foreground opens and Home offers count as activity but only taps count as actions', () => {
+test('foreground opens and Home offers count as activity; taps and skips count as actions', () => {
   const report = fixtureReport([
     event('10:00', 'app_foregrounded', { user: 'reopened' }),
     event('10:01', 'home_log_action', { props: { outcome: 'offered' } }),
     event('10:02', 'home_log_action', { props: { outcome: 'tapped' } }),
+    event('10:03', 'home_log_action', { props: { outcome: 'skipped' } }),
   ], { product: 'customer', days: 1 });
   assert.equal(report.summary.users, 2);
-  assert.deepEqual(report.actions.map(({ label, n }) => [label, n]), [['home_log_action', 1]]);
+  assert.deepEqual(report.actions.map(({ label, n }) => [label, n]), [['home_log_action', 2]]);
 });
 
 test('IST calendar patterns cross UTC midnight and count return dates distinctly', () => {

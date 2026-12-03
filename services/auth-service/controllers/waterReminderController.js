@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import { runReminderService } from '../services/reminderService.js';
 
 // POST /internal/reminders/run          { dryRun?: boolean, slot?: 'all' | 'HH:MM' }
@@ -12,7 +13,7 @@ export const runRemindersInternal = async (req, res) => {
     const result = await runReminderService({ dryRun, slot });
     res.json({ data: result });
   } catch (err) {
-    console.error('[reminders] run failed:', err.message);
+    recordRequestError(err);
     res.status(500).json({ error: 'Server error' });
   }
 };

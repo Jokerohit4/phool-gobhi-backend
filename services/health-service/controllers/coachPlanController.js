@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 import * as todayService from '../services/plan/todayService.js';
 import { getPlanToday, setPlanToday } from '../utils/planResponseCache.js';
@@ -25,8 +26,8 @@ function handle(fn) {
     try {
       return await fn(req, res);
     } catch (err) {
+      recordRequestError(err);
       const status = err.status || 500;
-      if (status >= 500) console.error('[coachPlan]', err);
       return res.status(status).json({
         error: err.error || err.message || 'Server error',
         code: err.code,
@@ -178,12 +179,11 @@ export const putGoalPlan = handle(async (req, res) => {
   const saved = await saveGoalPlan(prisma, req.userId, { draft, revision: req.body?.revision });
   if (saved.plan.revision !== current?.revision) {
     if (!current) {
-      track('goal_plan_saved', req.userId);
+      track('goal_plan_saved', req.userId, {});
+    } else if (saved.plan.startDate === current.startDate) {
+      track('goal_plan_edited', req.userId, {});
     } else {
-      track(
-        saved.plan.startDate === current.startDate ? 'goal_plan_edited' : 'goal_plan_phase_started',
-        req.userId,
-      );
+      track('goal_plan_phase_started', req.userId, {});
     }
   }
   res.json(await withGoalActivity(req.userId, saved));

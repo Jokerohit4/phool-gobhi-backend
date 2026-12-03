@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import { hasLocationRoutesConsentService } from '../services/locationRoutesService.js';
 
 /// Gates the routes that read or write recorded GPS route data.
@@ -18,6 +19,7 @@ export async function requireLocationRoutesConsent(req, res, next) {
       code: 'ROUTE_CONSENT_REQUIRED',
     });
   } catch (err) {
+    recordRequestError(err, req);
     // Fails CLOSED. A route is a precise location history and most runs start
     // and end at home, so a lookup failure must not become an open door.
     return res.status(503).json({

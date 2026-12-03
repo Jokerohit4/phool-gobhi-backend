@@ -1,3 +1,4 @@
+import { logFailure } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 import cloudinary from '../config/cloudinary.js';
 import { track } from '../utils/analytics.js';
@@ -535,7 +536,7 @@ export async function addPhotoFromUrl(userId, sourceUrl) {
   });
   try {
     const added = await prisma.$transaction(async (tx) => {
-      await tx.$queryRaw`SELECT pg_advisory_xact_lock(913_001, ${userId})`;
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(913_001, ${userId})`;
 
       const profile = await tx.buddyProfile.findUnique({ where: { userId }, include: { photos: true } });
       if (!profile) throw { status: 400, error: 'Create your buddy profile first' };
@@ -554,7 +555,7 @@ export async function addPhotoFromUrl(userId, sourceUrl) {
     profileChanged(userId);
     return added;
   } catch (err) {
-    await cloudinary.uploader.destroy(uploaded.public_id).catch(() => {});
+    await cloudinary.uploader.destroy(uploaded.public_id).catch(error => logFailure('buddy_media_cleanup_failed', error));
     throw err;
   }
 }

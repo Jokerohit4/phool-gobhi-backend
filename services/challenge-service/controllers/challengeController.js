@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import { loadChallengeAudience, loadChallengeAudienceCached } from '../services/challengeAudience.js';
 import { errorBody } from '../utils/configConcurrency.js';
 import * as coinLedgerService from '../services/coinLedgerService.js';
@@ -34,6 +35,7 @@ export const getMyStreak = async (req, res) => {
     const streak = await streakService.getStreakService(req.userId);
     res.json({ data: streak });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -46,6 +48,7 @@ export const getMyCoinWallet = async (req, res) => {
     ]);
     res.json({ data: { ...balance, ledger } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -56,6 +59,7 @@ export const getUnrevealedRewards = async (req, res) => {
   try {
     res.json({ data: await coinLedgerService.getUnrevealedRewardsService(req.userId) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -69,6 +73,7 @@ export const revealRewards = async (req, res) => {
     }
     res.json({ data: await coinLedgerService.markRewardsRevealedService(req.userId, { ids }) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -81,6 +86,7 @@ export const getCoinCatalog = async (req, res) => {
     const items = await coinCatalogService.listActiveCatalogService(req.userId);
     res.json({ data: items });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -95,6 +101,7 @@ export const claimOnboardingReward = async (req, res) => {
     const result = await onboardingRewardService.claimOnboardingRewardService(req.userId, req.body?.step);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -113,6 +120,7 @@ export const redeemCoinCatalogItem = async (req, res) => {
     });
     res.json({ data: redemption });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error', code: err.code });
   }
 };
@@ -122,6 +130,7 @@ export const getChallenges = async (req, res) => {
     const challenges = await challengeCatalogService.listActiveChallengesService({ userId: req.userId, audience: loadChallengeAudienceCached(req.userId), ...parseLocation(req) });
     res.json({ data: challenges });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -131,6 +140,7 @@ export const getChallengeDetail = async (req, res) => {
     const detail = await challengeCatalogService.getChallengeDetailService(req.params.id, { userId: req.userId, audience: loadChallengeAudienceCached(req.userId), ...parseLocation(req) });
     res.json({ data: detail });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -140,6 +150,7 @@ export const enrollInChallenge = async (req, res) => {
     const enrollment = await challengeEnrollmentService.enrollService(req.userId, req.params.id, { ...parseLocation(req), audience: await loadChallengeAudience(req.userId) });
     res.status(201).json({ data: enrollment });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -149,6 +160,7 @@ export const leaveChallenge = async (req, res) => {
     const enrollment = await challengeEnrollmentService.leaveChallengeService(req.userId, req.params.id);
     res.json({ data: enrollment });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -160,6 +172,7 @@ export const optInPairedStreak = async (req, res) => {
     const pairedStreak = await pairedStreakService.optInService(req.userId, matchId);
     res.status(201).json({ data: pairedStreak });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -169,6 +182,7 @@ export const getMyPairedStreaks = async (req, res) => {
     const pairedStreaks = await pairedStreakService.getMyPairedStreaksService(req.userId);
     res.json({ data: pairedStreaks });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -182,6 +196,7 @@ export const visitCheckpoint = async (req, res) => {
     const enrollment = await challengeEnrollmentService.visitCheckpointService(req.userId, req.params.id, { code, lat, lng });
     res.json({ data: enrollment });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error', code: err.code });
   }
 };
@@ -200,6 +215,7 @@ export const getNearbySprouts = async (req, res) => {
     });
     res.json({ data: spawns });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -215,6 +231,7 @@ export const catchSprout = async (req, res) => {
     );
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error', code: err.code });
   }
 };
@@ -225,6 +242,7 @@ export const listChallengeDefinitionsAdmin = async (req, res) => {
   try {
     res.json({ data: await adminChallengeService.listChallengeDefinitionsAdminService() });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -233,6 +251,7 @@ export const createChallengeDefinitionAdmin = async (req, res) => {
   try {
     res.status(201).json({ data: await adminChallengeService.createChallengeDefinitionAdminService(req.body || {}) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -241,6 +260,7 @@ export const listChallengesAdmin = async (req, res) => {
   try {
     res.json({ data: await adminChallengeService.listChallengesAdminService() });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -249,6 +269,7 @@ export const createChallengeAdmin = async (req, res) => {
   try {
     res.status(201).json({ data: await adminChallengeService.createChallengeAdminService(req.body || {}) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -257,6 +278,7 @@ export const updateChallengeAdmin = async (req, res) => {
   try {
     res.json({ data: await adminChallengeService.updateChallengeAdminService(req.params.id, req.body || {}) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -265,6 +287,7 @@ export const listCheckpointSpotsAdmin = async (req, res) => {
   try {
     res.json({ data: await adminChallengeService.listCheckpointSpotsAdminService(req.params.id) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -273,6 +296,7 @@ export const createCheckpointSpotAdmin = async (req, res) => {
   try {
     res.status(201).json({ data: await adminChallengeService.createCheckpointSpotAdminService(req.params.id, req.body || {}) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -281,6 +305,7 @@ export const listEnrollmentsAdmin = async (req, res) => {
   try {
     res.json({ data: await adminChallengeService.listEnrollmentsAdminService(req.params.id) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -289,6 +314,7 @@ export const listSponsorsAdmin = async (req, res) => {
   try {
     res.json({ data: await adminChallengeService.listSponsorsAdminService() });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -297,6 +323,7 @@ export const createSponsorAdmin = async (req, res) => {
   try {
     res.status(201).json({ data: await adminChallengeService.createSponsorAdminService(req.body || {}) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -306,6 +333,7 @@ export const getCoinEconomyConfigAdmin = async (req, res) => {
     const config = await coinEconomyConfigService.loadEconomyConfig();
     res.json({ data: config });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -315,6 +343,7 @@ export const updateCoinEconomyConfigAdmin = async (req, res) => {
     const updated = await coinEconomyConfigService.updateEconomyConfig(req.body || {}, req.userId);
     res.json({ data: updated });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json(errorBody(err));
   }
 };
@@ -324,6 +353,7 @@ export const listCoinCatalogAdmin = async (req, res) => {
     const items = await coinCatalogService.listCatalogAdminService();
     res.json({ data: items });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -333,6 +363,7 @@ export const createCoinCatalogItemAdmin = async (req, res) => {
     const item = await coinCatalogService.createCatalogItemAdminService(req.body || {});
     res.status(201).json({ data: item });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -342,6 +373,7 @@ export const updateCoinCatalogItemAdmin = async (req, res) => {
     const item = await coinCatalogService.updateCatalogItemAdminService(req.params.id, req.body || {});
     res.json({ data: item });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -378,6 +410,7 @@ export const listAttendanceInternal = async (req, res) => {
     const events = await streakService.listAttendanceSinceService(from, { userId, gymId });
     res.json({ data: events });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -408,6 +441,7 @@ export const recordAttendanceEventInternal = async (req, res) => {
     }
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -425,6 +459,7 @@ export const closeWeekInternal = async (req, res) => {
     }
     res.json({ data: results });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -440,6 +475,7 @@ export const personaChangedInternal = async (req, res) => {
     await streakService.applyPersonaSwitchGrace(userId);
     res.status(204).end();
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -452,6 +488,7 @@ export const creditCoinsInternal = async (req, res) => {
     const balance = await coinLedgerService.creditCoinsService(userId, amount, description, idempotencyKey);
     res.json({ data: balance });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -464,6 +501,7 @@ export const debitCoinsInternal = async (req, res) => {
     const balance = await coinLedgerService.debitCoinsService(userId, amount, description, idempotencyKey);
     res.json({ data: balance });
   } catch (err) {
+    recordRequestError(err);
     const insufficient = err.message === 'Insufficient coins';
     res.status(insufficient ? 409 : (err.status || 500)).json({ error: err.error || err.message || 'Server error' });
   }
@@ -481,6 +519,7 @@ export const redeemCoinCatalogItemInternal = async (req, res) => {
     const redemption = await coinCatalogService.redeemCatalogItemService({ userId, catalogItemKey, idempotencyKey, metadata });
     res.json({ data: redemption });
   } catch (err) {
+    recordRequestError(err);
     const insufficient = err.message === 'Insufficient coins';
     res.status(insufficient ? 409 : (err.status || 500)).json({ error: err.error || err.message || 'Server error' });
   }
@@ -503,6 +542,7 @@ export const recordPresenceInternal = async (req, res) => {
     const { applyPresence } = await import('../services/gymPresenceService.js');
     res.json({ data: await applyPresence({ userId, gymId, state, method, at, date }) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -516,6 +556,7 @@ export const creditWorkoutInternal = async (req, res) => {
     const result = await workoutCreditService.verifyAndCreditWorkout({ userId, sessionId, description, idempotencyKey, routinePolicy });
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -531,6 +572,7 @@ export const refundCoinRedemptionInternal = async (req, res) => {
     const redemption = await coinCatalogService.refundRedemptionService(req.params.redemptionId, idempotencyKey);
     res.json({ data: redemption });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -547,6 +589,7 @@ export const eraseUserInternal = async (req, res) => {
     const result = await erasureService.eraseUserService(userId);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -566,6 +609,7 @@ export const exportUserInternal = async (req, res) => {
     const data = await exportService.buildExportService(userId);
     res.json({ data });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

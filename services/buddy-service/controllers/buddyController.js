@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as buddyService from '../services/buddyService.js';
 import * as erasureService from '../services/erasureService.js';
 import * as archiveService from '../services/archiveService.js';
@@ -8,6 +9,7 @@ import * as leagueService from '../services/leagueService.js';
 // forwarded from errors this service threw on purpose (they carry a numeric
 // `status`); a raw Prisma error's code (P2025 etc.) is never leaked.
 function sendError(res, err) {
+  recordRequestError(err);
   const body = { error: err.error || err.message || 'Server error' };
   if (err.status && err.code) body.code = err.code;
   res.status(err.status || 500).json(body);

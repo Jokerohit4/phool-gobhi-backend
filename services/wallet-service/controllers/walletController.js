@@ -1,4 +1,5 @@
-import { settleCoachingPayment } from '../services/coachingService.js';
+import { recordRequestError, warnFailure } from '../utils/logger.js';
+import { settleCoachingPayment, markCoachingPaymentFailed } from '../services/coachingService.js';
 import {
   createWalletService,
   getWalletService,
@@ -33,6 +34,7 @@ import {
   getSubscriptionsForGymService,
   assertPartnerOwnsGym,
   recordPendingBankSettlementService,
+  reverseNetworkBankSettlementService,
   getPendingBankSettlementsService,
   settleBankSettlementsService,
   getMyBankSettlementsService,
@@ -62,7 +64,7 @@ async function lazyReconcile(userId) {
     const out = await runReconcileThrottled(userId, () => reconcilePendingRazorpayOrdersService({ userId }));
     return out.skipped ? null : out.result;
   } catch (err) {
-    console.error('Lazy wallet reconcile error:', err.message);
+    warnFailure('wallet_reconciliation_deferred', err);
     return null;
   }
 }
@@ -185,11 +187,13 @@ export const creditWallet = async (req, res) => {
 export const debitWallet = async (req, res) => {
   try {
     const { userId } = req.params;
-    const { amount, description, idempotencyKey, gymId } = req.body;
+    const { amount, description, idempotencyKey, gymId, allowNegative } = req.body;
     if (!Number.isFinite(amount) || amount <= 0) {
       return res.status(400).json({ error: 'amount must be a positive finite number' });
     }
-    const result = await debitWalletService(Number(userId), amount, description, idempotencyKey, gymId ?? null);
+    const result = await debitWalletService(
+      Number(userId), amount, description, idempotencyKey, gymId ?? null, { allowNegative: allowNegative === true },
+    );
     res.json({ data: result });
   } catch (err) {
     res.status(400).json({ error: err.message });
@@ -205,6 +209,7 @@ export const getTransactionByKeyInternal = async (req, res) => {
     const transaction = await getTransactionByIdempotencyKeyService(req.params.key);
     res.json({ data: transaction });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -266,6 +271,7 @@ export const getSubscriptionsForGymForPartner = async (req, res) => {
     const subscriptions = await getSubscriptionsForGymService(gymId, { onlyAttendanceSaas: true });
     res.json({ data: subscriptions });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -303,14 +309,28 @@ export const payoutPartner = async (req, res) => {
 // crediting the wallet, for a subscription-linked, isAttendanceSaas booking.
 export const recordPendingBankSettlement = async (req, res) => {
   try {
-    const { partnerId, gymId, bookingId, subscriptionId, amount } = req.body;
+    const { partnerId, gymId, bookingId, subscriptionId, entitlementId, addonBalanceId, amount } = req.body;
     const settlement = await recordPendingBankSettlementService({
       partnerId: Number(partnerId), gymId: Number(gymId),
-      bookingId: Number(bookingId), subscriptionId: Number(subscriptionId),
+      bookingId: Number(bookingId),
+      subscriptionId: subscriptionId == null ? null : Number(subscriptionId),
+      entitlementId: entitlementId == null ? null : Number(entitlementId),
+      addonBalanceId: addonBalanceId == null ? null : Number(addonBalanceId),
       amount: Number(amount),
     });
     res.json({ data: settlement });
   } catch (err) {
+    recordRequestError(err);
+    res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
+  }
+};
+
+export const reverseNetworkBankSettlement = async (req, res) => {
+  try {
+    const result = await reverseNetworkBankSettlementService(Number(req.body?.bookingId));
+    res.json({ data: result });
+  } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -363,6 +383,7 @@ export const getAttendanceSaasBill = async (req, res) => {
     const bill = await computeAttendanceSaasBillService(gymId, String(month));
     res.json({ data: bill });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 400).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -379,6 +400,7 @@ export const getAttendanceSaasBills = async (req, res) => {
     const bills = await computeAttendanceSaasBillsService(gymIds, String(month));
     res.json({ data: bills });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 400).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -395,6 +417,7 @@ export const applyAttendanceSaasBill = async (req, res) => {
     const result = await applyAttendanceSaasBillService(gymId, String(month));
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 400).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -412,6 +435,7 @@ export const getMyAttendanceSaasBill = async (req, res) => {
     const bill = await computeAttendanceSaasBillService(gymId, String(month));
     res.json({ data: bill });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 400).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -480,6 +504,7 @@ export const createTopUpOrder = async (req, res) => {
       }
     });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.error?.description || err.message || 'Server error' });
   }
 };
@@ -569,7 +594,7 @@ export const verifyAndCreditWallet = async (req, res) => {
       }
     });
   } catch (err) {
-    console.error('verifyAndCreditWallet error:', err.message);
+    recordRequestError(err);
     res.status(500).json({ error: err.message });
   }
 };
@@ -604,6 +629,7 @@ export const purchaseSubscriptionWithWalletHandler = async (req, res) => {
     });
     res.status(201).json({ data: { subscription } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({
       error: err.error || err.message || 'Server error',
       code: err.code,
@@ -631,6 +657,7 @@ export const getActiveSubscriptionInternal = async (req, res) => {
     }
     res.json({ data: { active: !!subscription, subscription, viaGiftDay } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -642,6 +669,7 @@ export const redeemGiftDayInternal = async (req, res) => {
     await redeemGiftDayService(parseInt(req.params.id));
     res.json({ data: { ok: true } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -656,6 +684,7 @@ export const processLapsedSubscriptionsInternal = async (req, res) => {
     const result = await processLapsedSubscriptionsService();
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -670,6 +699,7 @@ export const reconcilePendingRazorpayOrdersInternal = async (req, res) => {
     const result = await reconcilePendingRazorpayOrdersService(userId ? { userId } : {});
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -686,6 +716,7 @@ export const creditReferral = async (req, res) => {
     const result = await creditReferralService({ referrerId, friendId, trigger });
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 400).json({ error: err.error || err.message || 'Referral credit failed' });
   }
 };
@@ -699,6 +730,7 @@ export const reconcileReferralsInternal = async (req, res) => {
     const result = await reconcileReferralPayoutsService();
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -711,6 +743,7 @@ export const getGiftBonusPayoutsAnalytics = async (req, res) => {
     const result = await getGiftBonusPayoutsAnalyticsService(days);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -724,6 +757,7 @@ export const getWalletTopupConfigHandler = async (req, res) => {
     const config = await getWalletTopupConfigCached({ fresh: req.userRole === 'gobhi' });
     res.json({ data: config });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -740,6 +774,7 @@ export const updateWalletTopupConfigHandler = async (req, res) => {
     });
     res.json({ data: config });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 400).json(errorBody(err));
   }
 };
@@ -750,6 +785,7 @@ export const getMySubscriptions = async (req, res) => {
     const subscriptions = await getMySubscriptionsService(req.userId, gymId);
     res.json({ data: subscriptions });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -759,6 +795,7 @@ export const ackGiftReveal = async (req, res) => {
     await ackGiftRevealService(parseInt(req.params.id), req.userId);
     res.json({ data: { ok: true } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -821,6 +858,7 @@ export const handleRazorpayWebhook = async (req, res) => {
     } else if (event === 'payment.failed') {
       const { order_id: orderId } = req.body.payload.payment.entity;
       const order = await getRazorpayOrderService(orderId);
+      if (!order || order.purpose === 'coaching') await markCoachingPaymentFailed(orderId);
 
       if (order) {
         const claimed = await claimRazorpayOrderService(orderId);
@@ -833,13 +871,13 @@ export const handleRazorpayWebhook = async (req, res) => {
 
     res.status(200).json({ received: true });
   } catch (err) {
+    recordRequestError(err);
     // A 200 here used to swallow every failure so Razorpay wouldn't retry.
     // That turned a transient DB/network error into money permanently in
     // limbo: Razorpay collected it, the customer never got credited, and no
     // redelivery would ever come. Return 500 instead and let Razorpay retry
     // — the per-order idempotent credit makes redelivery safe against
     // double-crediting.
-    console.error('Webhook error:', err.message);
     res.status(500).json({ received: false, error: 'Webhook processing failed' });
   }
 };
@@ -858,6 +896,7 @@ export const exportUserInternal = async (req, res) => {
     const data = await exportService.buildExportService(userId);
     res.json({ data });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

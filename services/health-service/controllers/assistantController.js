@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as assistantService from '../services/assistant/assistantService.js';
 import * as memoryService from '../services/assistant/memoryService.js';
 import { DISCLAIMER } from '../services/assistant/assistantPolicy.js';
@@ -15,6 +16,7 @@ export const getSuggestions = async (req, res) => {
 };
 
 function fail(res, err) {
+  recordRequestError(err);
   res.status(err.status || 500).json({
     error: err.error || err.message || 'Server error',
     code: err.code,

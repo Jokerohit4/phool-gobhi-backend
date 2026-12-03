@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as gymService from '../services/gymService.js';
 import * as exportService from '../services/exportService.js';
 import * as placesService from '../services/placesService.js';
@@ -36,6 +37,7 @@ export const listGyms = async (req, res) => {
     // public view (see utils/publicGym.js).
     res.json({ data: sanitizeApiResponse(toPublicGyms(gyms)) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -46,6 +48,7 @@ export const listGymsAdmin = async (req, res) => {
     const gyms = await gymService.listGymsAdmin({ status, partnerId });
     res.json({ data: sanitizeApiResponse(gyms) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -53,28 +56,11 @@ export const listGymsAdmin = async (req, res) => {
 // Admin (gobhi) single-gym lookup — unlike getGym above, this doesn't 404
 // on a pending/rejected gym, so staff can open the detail view before approving.
 export const getGymAdmin = async (req, res) => {
-  const startedAt = Date.now();
   try {
     const gym = await gymService.getGymByIdRaw(parseInt(req.params.id));
     res.json({ data: sanitizeApiResponse(gym) });
   } catch (err) {
-    if (!err.status || err.status >= 500) {
-      // Prisma messages can contain SQL, connection details and row values.
-      // Record diagnostic codes and call sites without logging those values.
-      console.error(JSON.stringify({
-        severity: 'ERROR',
-        message: 'Admin gym lookup failed',
-        route: 'GET /admin/:id',
-        gymId: req.params.id,
-        durationMs: Date.now() - startedAt,
-        errorType: err.name || 'Error',
-        errorCode: err.code || null,
-        clientVersion: err.clientVersion || null,
-        callSites: typeof err.stack === 'string'
-          ? err.stack.split('\n').filter(line => /^\s+at /.test(line)).slice(0, 8)
-          : [],
-      }));
-    }
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -90,6 +76,7 @@ export const getGym = async (req, res) => {
     );
     res.json({ data: sanitizeApiResponse(toPublicGym(gym)) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -108,6 +95,7 @@ export const getNearestGymDistance = async (req, res) => {
     const result = await gymService.getNearestGymDistance(userLat, userLng);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -118,6 +106,7 @@ export const getGymInternal = async (req, res) => {
     const gym = await gymService.getGymInternalWithSlotPrice(parseInt(req.params.id), startTime, date);
     res.json({ data: sanitizeApiResponse(gym) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -281,6 +270,7 @@ export const getGymSlots = async (req, res) => {
       }),
     });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -358,6 +348,7 @@ export const getGymAvailability = async (req, res) => {
 
     res.json({ data: sanitizeApiResponse({ dates: results }) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -367,6 +358,7 @@ export const getPartnerGyms = async (req, res) => {
     const gyms = await gymService.getPartnerGyms(req.userId);
     res.json({ data: sanitizeApiResponse(gyms) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -377,6 +369,7 @@ export const getPartnerGymSummaryInternal = async (req, res) => {
     const summary = await gymService.getPartnerGymSummary(parseInt(req.params.partnerId));
     res.json({ data: summary });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -390,6 +383,7 @@ export const createGym = async (req, res) => {
     });
     res.status(201).json({ data: gym });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -399,6 +393,7 @@ export const updateGym = async (req, res) => {
     const gym = await gymService.updateGym(parseInt(req.params.id), req.userId, req.body);
     res.json({ data: sanitizeApiResponse(gym) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -408,6 +403,7 @@ export const refreshGoogleRating = async (req, res) => {
     const gym = await gymService.refreshGoogleRating(parseInt(req.params.id), req.userId);
     res.json({ data: sanitizeApiResponse(gym) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -417,6 +413,7 @@ export const deleteGym = async (req, res) => {
     const gym = await gymService.softDeleteGym(parseInt(req.params.id), req.userId);
     res.json({ data: sanitizeApiResponse(gym) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -431,6 +428,7 @@ export const setGymActiveAdmin = async (req, res) => {
     const gym = await gymService.setGymActiveAdmin(parseInt(req.params.id), isActive);
     res.json({ data: gym });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -468,6 +466,7 @@ export const deleteGymAdmin = async (req, res) => {
     await gymService.deleteGymAdmin(gymId);
     res.json({ data: { message: 'Gym deleted' } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -525,6 +524,7 @@ export const addGymImage = async (req, res) => {
     );
     res.status(201).json({ data: image });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -543,6 +543,7 @@ export const uploadGenericImage = async (req, res) => {
     });
     res.json({ url: result.secure_url });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -559,6 +560,7 @@ export const deleteGymImage = async (req, res) => {
     // from an applied one.
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -600,6 +602,7 @@ export const addGymDoc = async (req, res) => {
     }
     res.status(201).json({ data: { url: docUrl, brandDocs: result } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -618,6 +621,7 @@ export const getDocUploadSignature = async (req, res) => {
     await gymService.assertGymOwnedBy(gymId, req.userId);
     res.json({ data: signDocUpload(gymId) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -643,6 +647,7 @@ export const registerGymDoc = async (req, res) => {
     try {
       asset = await fetchUploadedDoc(publicId);
     } catch (err) {
+      recordRequestError(err);
       const notFound = err?.http_code === 404 || err?.error?.http_code === 404;
       return res.status(notFound ? 400 : 502).json({
         error: notFound ? 'Uploaded document not found' : 'Could not verify the uploaded document',
@@ -667,6 +672,7 @@ export const registerGymDoc = async (req, res) => {
       data: { url: asset.secure_url, brandDocs: result.brandDocs, alreadyRegistered: result.alreadyRegistered === true },
     });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -687,6 +693,7 @@ export const deleteGymDoc = async (req, res) => {
     }
     res.json({ data: { brandDocs: result } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -730,6 +737,7 @@ export const addReview = async (req, res) => {
     );
     res.status(201).json({ data: review });
   } catch (err) {
+    recordRequestError(err);
     if (err.code === 'P2002') {
       return res.status(409).json({ error: 'You have already reviewed this gym' });
     }
@@ -742,6 +750,7 @@ export const getGymReviews = async (req, res) => {
     const reviews = await gymService.getGymReviews(parseInt(req.params.id));
     res.json({ data: sanitizeApiResponse(reviews) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -751,6 +760,7 @@ export const deleteReview = async (req, res) => {
     await gymService.deleteReview(parseInt(req.params.id), parseInt(req.params.reviewId));
     res.json({ data: { success: true } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -766,6 +776,7 @@ export const approveGym = async (req, res) => {
     track(gym.isApproved ? 'gym_approved' : 'gym_rejected', gym.partnerId, { gym_id: gym.id, city: gym.city });
     res.json({ data: gym });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -775,6 +786,7 @@ export const updateGymCommission = async (req, res) => {
     const gym = await gymService.updateGymCommission(parseInt(req.params.id), Number(req.body?.commissionPct));
     res.json({ data: gym });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -786,6 +798,7 @@ export const updateGymSubscriptionCommission = async (req, res) => {
     const gym = await gymService.updateGymSubscriptionCommission(parseInt(req.params.id), value);
     res.json({ data: gym });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -798,6 +811,7 @@ export const updateGymSubscriptionPricingMode = async (req, res) => {
     const gym = await gymService.updateGymSubscriptionPricingMode(parseInt(req.params.id), subscriptionPricingMode, flatFee);
     res.json({ data: gym });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -808,6 +822,7 @@ export const setGymAttendanceSaasOptedOut = async (req, res) => {
     const gym = await gymService.setAttendanceSaasOptedOut(parseInt(req.params.id), attendanceSaasOptedOut);
     res.json({ data: gym });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -817,6 +832,7 @@ export const getPartnerEditRequests = async (req, res) => {
     const requests = await gymService.getPartnerEditRequests(parseInt(req.params.id), req.userId);
     res.json({ data: requests });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -826,6 +842,7 @@ export const listEditRequestsAdmin = async (req, res) => {
     const requests = await gymService.listEditRequestsAdmin({ status: req.query.status });
     res.json({ data: requests });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -835,6 +852,7 @@ export const getEditRequestAdmin = async (req, res) => {
     const request = await gymService.getEditRequestAdmin(parseInt(req.params.id));
     res.json({ data: request });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -844,6 +862,7 @@ export const approveEditRequest = async (req, res) => {
     const request = await gymService.approveEditRequest(parseInt(req.params.id), req.userId);
     res.json({ data: request });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -853,6 +872,7 @@ export const rejectEditRequest = async (req, res) => {
     const request = await gymService.rejectEditRequest(parseInt(req.params.id), req.userId, req.body?.reason);
     res.json({ data: request });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -863,6 +883,7 @@ export const withdrawEditRequest = async (req, res) => {
     const request = await gymService.withdrawEditRequest(parseInt(req.params.id), req.userId);
     res.json({ data: request });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -872,6 +893,7 @@ export const getSlotPrices = async (req, res) => {
     const slots = await gymService.getSlotPrices(parseInt(req.params.id));
     res.json({ data: slots });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -881,6 +903,7 @@ export const updateSlotPrices = async (req, res) => {
     const slots = await gymService.upsertSlotPrices(parseInt(req.params.id), req.userId, req.body?.prices);
     res.json({ data: slots });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -890,6 +913,7 @@ export const getSubscriptionPlans = async (req, res) => {
     const plans = await gymService.getSubscriptionPlans(parseInt(req.params.id));
     res.json({ data: plans });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -903,6 +927,7 @@ export const getSlotBlocksInternal = async (req, res) => {
     const blocks = await gymService.getSlotBlocks(parseInt(req.params.gymId), date);
     res.json({ data: blocks });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message });
   }
 };
@@ -913,6 +938,7 @@ export const getSlotBlocks = async (req, res) => {
     const blocks = await gymService.getSlotBlocks(parseInt(req.params.id), date);
     res.json({ data: blocks });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message });
   }
 };
@@ -926,6 +952,7 @@ export const createSlotBlock = async (req, res) => {
     );
     res.status(201).json({ data: block });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message });
   }
 };
@@ -938,6 +965,7 @@ export const deleteSlotBlock = async (req, res) => {
     );
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message });
   }
 };
@@ -949,6 +977,7 @@ export const getOperatingHours = async (req, res) => {
     const hours = await gymService.getAllOperatingHours(parseInt(req.params.id));
     res.json({ data: hours });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -959,6 +988,7 @@ export const updateOperatingHours = async (req, res) => {
     const result = await gymService.upsertOperatingHours(parseInt(req.params.id), req.userId, req.body?.days);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -970,6 +1000,7 @@ export const getClasses = async (req, res) => {
     const classes = await gymService.getGymClasses(parseInt(req.params.id));
     res.json({ data: classes });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1042,6 +1073,7 @@ export const getClassOccurrences = async (req, res) => {
 
     res.json({ data: occurrences, leadTimeMinutes: MIN_LEAD_MINUTES });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1051,6 +1083,7 @@ export const createClass = async (req, res) => {
     const result = await gymService.createClass(parseInt(req.params.id), req.userId, req.body);
     res.status(201).json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1063,6 +1096,7 @@ export const updateClass = async (req, res) => {
     const result = await gymService.updateClass(parseInt(req.params.id), parseInt(req.params.classId), req.userId, req.body);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1072,6 +1106,7 @@ export const deleteClass = async (req, res) => {
     const result = await gymService.deleteClass(parseInt(req.params.id), parseInt(req.params.classId), req.userId);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1082,6 +1117,7 @@ export const getClassInternal = async (req, res) => {
     const cls = await gymService.getClassInternal(parseInt(req.params.classId));
     res.json({ data: cls });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1098,6 +1134,7 @@ export const placesAutocomplete = async (req, res) => {
     const predictions = await placesService.autocomplete(String(input), sessiontoken, location);
     res.json({ data: predictions });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1119,6 +1156,7 @@ export const placesGymSearch = async (req, res) => {
     const results = await placesService.searchGyms({ query, location });
     res.json({ data: results });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1132,6 +1170,7 @@ export const placesDetails = async (req, res) => {
     const details = await placesService.placeDetails(String(placeId), sessiontoken);
     res.json({ data: details });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1141,6 +1180,7 @@ export const placesCity = async (req, res) => {
   try {
     res.json({ data: await placesService.cityFromCoordinates(req.body?.lat, req.body?.lng) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 502).json({ error: err.error || 'Could not resolve your city. Please choose where you want support.' });
   }
 };
@@ -1160,6 +1200,7 @@ export const exportUserInternal = async (req, res) => {
     const data = await exportService.buildExportService(userId);
     res.json({ data });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1176,6 +1217,7 @@ export const listLeads = async (req, res) => {
     });
     res.json({ data: leads });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1189,6 +1231,7 @@ export const createLead = async (req, res) => {
     const lead = await gymService.createLead(gymId, req.userId, req.body);
     res.status(201).json({ data: lead });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1198,6 +1241,7 @@ export const updateLead = async (req, res) => {
     const lead = await gymService.updateLead(parseInt(req.params.id), req.userId, req.body);
     res.json({ data: lead });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1207,6 +1251,7 @@ export const deleteLead = async (req, res) => {
     const deleted = await gymService.deleteLead(parseInt(req.params.id), req.userId);
     res.json({ data: deleted });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

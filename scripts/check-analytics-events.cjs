@@ -186,13 +186,11 @@ function scanDartEvents(appDir, appLabel) {
   }
   const text = fs.readFileSync(file, 'utf8');
   const results = [];
-  // Skip property-key constants (propRole, propGymId, ...) — only interested
-  // in event-name constants, which this file's own convention never prefixes
-  // with "prop".
+  // Property keys and the notification status/source values are not events.
   const re = /static const String\s+(\w+)\s*=\s*'([a-z0-9_]+)'/g;
   let m;
   while ((m = re.exec(text))) {
-    if (/^prop[A-Z]/.test(m[1])) continue;
+    if (/^(?:prop|notificationStatus|source)[A-Z]/.test(m[1])) continue;
     const line = text.slice(0, m.index).split('\n').length;
     results.push({ name: m[2], file: `${appDir}/lib/core/analytics/analytics_events.dart`, line });
   }

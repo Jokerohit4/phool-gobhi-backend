@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 // HTTP layer for the partner's member profile. Thin: guard (partner role, owns
 // the gym), parse ids, delegate to services/gymMemberService.js, shape errors.
 // Owns the Prisma client so tests can inject an in-memory double.
@@ -12,6 +13,7 @@ import {
 } from '../services/gymMemberService.js';
 
 function fail(res, err) {
+  recordRequestError(err);
   res.status(err.status || 500).json({
     error: err.error || err.message || 'Server error',
     ...(err.errorCode ? { code: err.errorCode } : {}),

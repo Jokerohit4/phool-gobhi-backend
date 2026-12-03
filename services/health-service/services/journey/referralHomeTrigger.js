@@ -1,3 +1,4 @@
+import { warnFailure } from '../../utils/logger.js';
 import { fetchInternal } from '../../utils/fetchInternal.js';
 import prisma from '../../db/prisma.js';
 
@@ -91,9 +92,9 @@ export async function checkAndTriggerHomeDaysReferral(userId, showedUpDays, prog
       console.log('[referralHomeTrigger] Referral credit result:', result);
       // Wallet service handles idempotency via keys; no need to track here.
     } else {
-      console.warn('[referralHomeTrigger] Wallet service error:', res.status, await res.text());
+      warnFailure('referral_wallet_request_failed', new Error(`Wallet service returned HTTP ${res.status}`));
     }
   } catch (err) {
-    console.error('[referralHomeTrigger] Failed to call wallet service:', err.message);
+    warnFailure('referral_wallet_request_failed', err);
   }
 }

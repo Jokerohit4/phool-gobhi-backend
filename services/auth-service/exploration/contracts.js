@@ -18,7 +18,7 @@ const errors = {
 export class ExploreError extends Error {
   constructor(code) { super(code); this.code = code; [this.status, this.retryable] = errors[code]; }
 }
-export function errorResponse(res, code, requestId = randomUUID()) {
+export function errorResponse(res, code, requestId = res.get?.('x-request-id') || randomUUID()) {
   const [status,retryable] = errors[code];
   if (status === 429 || status === 503) res.set('Retry-After', '5');
   return res.status(status).json({error:{code,messageKey:'explore.error.'+code.toLowerCase(),retryable,requestId}});

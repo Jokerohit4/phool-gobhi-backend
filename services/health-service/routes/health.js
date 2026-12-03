@@ -3,8 +3,10 @@ import { Router } from 'express';
 import { requireAuth, requireRole, requireInternal } from '../middleware/requireAuth.js';
 import { requireFeatureFlag, requireAnyFeatureFlag } from '../middleware/requireFeatureFlag.js';
 import * as consentCtrl from '../controllers/consentController.js';
+import * as modelTrainingConsentCtrl from '../controllers/modelTrainingConsentController.js';
 import * as exerciseCtrl from '../controllers/exerciseController.js';
 import * as templateCtrl from '../controllers/templateController.js';
+import * as routineCatalogueCtrl from '../controllers/routineCatalogueController.js';
 import * as sessionCtrl from '../controllers/sessionController.js';
 import * as activityCtrl from '../controllers/activityController.js';
 import * as progressCtrl from '../controllers/progressController.js';
@@ -253,6 +255,10 @@ router.post('/consent', ...consentGated, requireAdult, consentCtrl.grantConsent)
 router.delete('/consent', ...consentGated, consentCtrl.revokeConsent);
 router.get('/consent/status', ...consentGated, consentCtrl.getConsentStatus);
 
+router.get('/model-training/consent', requireAuth, modelTrainingConsentCtrl.getConsent);
+router.post('/model-training/consent', requireAuth, requireAdult, modelTrainingConsentCtrl.grantConsent);
+router.delete('/model-training/consent', requireAuth, modelTrainingConsentCtrl.revokeConsent);
+
 // ---- Exercise library ------------------------------------------------
 router.get('/exercises', ...workoutGated, exerciseCtrl.searchExercises);
 router.post('/exercises', ...workoutGated, exerciseCtrl.createCustomExercise);
@@ -261,6 +267,9 @@ router.get('/exercises/:id/history', ...workoutGated, exerciseCtrl.getExerciseHi
 
 // ---- Routines (templates) ---------------------------------------------
 router.get('/templates', ...workoutGated, templateCtrl.listTemplates);
+// The routine catalogue (starters). Registered before any /templates/:id route.
+router.get('/templates/catalogue', ...workoutGated, routineCatalogueCtrl.listCatalogue);
+router.post('/templates/:id/clone', ...workoutGated, routineCatalogueCtrl.cloneTemplate);
 router.post('/templates', ...workoutGated, templateCtrl.createTemplate);
 router.put('/templates/:id', ...workoutGated, templateCtrl.updateTemplate);
 router.delete('/templates/:id', ...workoutGated, templateCtrl.deleteTemplate);
@@ -327,8 +336,8 @@ router.delete('/runs/:id', requireAuth, runCtrl.deleteRun);
 // ---- Progress -------------------------------------------------------------
 // Both endpoints are computed from logged sessions, so both belong to the
 // workout half — muscle readiness in particular is meaningless without them.
-router.get('/progress/morning-summary', requireAuth, progressCtrl.getMorningSummary);
-router.put('/progress/morning-energy', requireAuth, requireCoachConsent('basic'), progressCtrl.saveMorningEnergy);
+router.get('/progress/morning-summary', ...workoutGated, progressCtrl.getMorningSummary);
+router.put('/progress/morning-energy', ...workoutGated, requireCoachConsent('basic'), progressCtrl.saveMorningEnergy);
 router.get('/internal/morning-summary/:userId', requireInternal, progressCtrl.getTrainingMorningSummary);
 router.get('/progress/summary', ...workoutGated, progressCtrl.getProgressSummary);
 router.get('/progress/muscle-readiness', ...workoutGated, progressCtrl.getMuscleReadiness);
@@ -455,6 +464,7 @@ router.post('/internal/erase/:userId', requireInternal, consentCtrl.eraseUserInt
 // by auth-service's platform-wide export fan-out; internal only, never
 // reachable through the gateway.
 router.get('/internal/export/:userId', requireInternal, exportCtrl.exportUserInternal);
+router.get('/internal/model-training/consent/:userId', requireInternal, modelTrainingConsentCtrl.getConsentInternal);
 // Multi-user daily-activity feed for booking-service's leaderboard score
 // (ids + from/to). Internal only — the public /daily-activity read stays
 // strictly per-user.
@@ -474,6 +484,11 @@ router.delete('/me', requireAuth, consentCtrl.deleteAllMyData);
 // ---- Admin (gobhi) — aggregate only, no per-user drill-down, per the
 // customer-only visibility decision in the implementation plan -----------
 router.get('/admin/adoption-summary', requireRole('gobhi'), adminCtrl.getAdoptionSummary);
+// Staff-managed routine catalogue (system templates).
+router.get('/admin/templates', requireRole('gobhi'), routineCatalogueCtrl.adminList);
+router.post('/admin/templates', requireRole('gobhi'), routineCatalogueCtrl.adminCreate);
+router.get('/admin/templates/:id', requireRole('gobhi'), routineCatalogueCtrl.adminGet);
+router.put('/admin/templates/:id', requireRole('gobhi'), routineCatalogueCtrl.adminUpdate);
 // Whether the readiness suggestions are landing at all (GS-5) — aggregate
 // counts only, no per-user rows.
 router.get('/admin/suggestion-feedback', requireRole('gobhi'), suggestionFeedbackCtrl.getFeedbackStats);

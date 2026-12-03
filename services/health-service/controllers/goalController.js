@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as goalService from '../services/goalService.js';
 
 export const getGoal = async (req, res) => {
@@ -5,6 +6,7 @@ export const getGoal = async (req, res) => {
     const state = await goalService.getGoalStateService(req.userId);
     res.json({ data: state });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -18,6 +20,7 @@ export const updateGoal = async (req, res) => {
     const state = await goalService.getGoalStateService(req.userId);
     res.json({ data: state });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

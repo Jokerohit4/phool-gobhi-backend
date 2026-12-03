@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import { getBiometricConsentService } from '../services/biometricConsentService.js';
 import { getConsentStatusService } from '../services/consentService.js';
 
@@ -67,9 +68,9 @@ export async function requireBiometricWriteConsent(req, res, next) {
     }
     return next();
   } catch (err) {
+    recordRequestError(err);
     // Fails CLOSED, like every other consent gate in this service: "we could
     // not check" must not become "go ahead and store it".
-    console.error('requireBiometricWriteConsent: consent check failed:', err.message);
     return res.status(503).json({
       error: 'Could not verify your consent. Please try again.',
       code: 'BIOMETRIC_CONSENT_CHECK_FAILED',
@@ -92,7 +93,7 @@ export async function requireBiometricConsentForIntakeWeight(req, res, next) {
     if (refused) return refused;
     return next();
   } catch (err) {
-    console.error('requireBiometricConsentForIntakeWeight: consent check failed:', err.message);
+    recordRequestError(err);
     return res.status(503).json({
       error: 'Could not verify your consent. Please try again.',
       code: 'BIOMETRIC_CONSENT_CHECK_FAILED',

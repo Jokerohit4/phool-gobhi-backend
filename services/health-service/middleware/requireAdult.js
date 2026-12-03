@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import { fetchUserProfileInternal } from '../utils/fetchUserProfile.js';
 
 // Health+ is adults-only. Put on every route that GRANTS a consent in this
@@ -36,10 +37,14 @@ export function ageInYears(dateOfBirth, now = new Date()) {
 }
 
 export async function requireAdult(req, res, next) {
-  const profile = await fetchUserProfileInternal(req.userId);
+  let profile;
+  try {
+    profile = await fetchUserProfileInternal(req.userId, { required: true });
+  } catch (error) {
+    recordRequestError(error, req);
+  }
   if (!profile) {
-    // Fails CLOSED. fetchUserProfileInternal swallows errors into null, and
-    // "we couldn't check" must not become "old enough".
+    // Missing profiles and failed lookups both fail closed.
     return res.status(503).json({
       error: 'Could not verify your age right now. Please try again.',
       code: 'AGE_CHECK_FAILED',

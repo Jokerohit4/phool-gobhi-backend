@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as ledgerConsent from '../services/ledger/ledgerConsentService.js';
 import { track } from '../utils/analytics.js';
 
@@ -15,8 +16,8 @@ function handle(fn) {
     try {
       return res.json({ data: await fn(req) });
     } catch (err) {
+      recordRequestError(err);
       const status = err.status || 500;
-      if (status >= 500) console.error('[ledger-consent]', err);
       return res.status(status).json({
         error: err.error || err.message || 'Server error',
         code: err.code,
