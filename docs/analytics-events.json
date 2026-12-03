@@ -530,7 +530,7 @@
   "app_foregrounded": {
     "source": "client",
     "app": "phool_gobhi",
-    "notes": "The customer app entered the foreground after launch or from the background. Props source (cold_start or resume). Count distinct users for app opens, including users who resume without navigating."
+    "notes": "The customer app entered the foreground after launch or from the background. Props source (cold_start or resume). Count distinct users for app opens, including users who resume without navigating. Older builds only recorded cold launches through session_started."
   },
   "loading_wait_ended": {
     "source": "client",
