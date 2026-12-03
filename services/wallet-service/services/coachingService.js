@@ -285,7 +285,6 @@ function v2CheckoutTerm(member, offer, now) {
   }
   if (member?.scheduledOrderId) fail('You already have a scheduled renewal', 409);
   if (hasGuidance(member, now)) {
-    if (+member.planEndsAt - +now > 7 * DAY) fail('You can renew in the last 7 days of your current plan', 409);
     return { isRenewal: true, termStartsAt: member.planEndsAt };
   }
   return { isRenewal: !!member?.activeOrderId && member.planStatus === 'EXPIRED', termStartsAt: null };

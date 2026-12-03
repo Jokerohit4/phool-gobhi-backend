@@ -436,16 +436,14 @@ test('legacy keys still purchase and remain visible with v2 available', async ()
   assert.equal(view.addon_trainer_sessions_remaining, 4);
 });
 
-test('renewal starts at the old end and never restarts an active plan early', async t => {
+test('a plan can be queued at any point in the term, starts at the old end and never restarts an active plan early', async t => {
   const start = new Date('2026-11-26T09:00:00Z');
   t.mock.timers.enable({ apis: ['Date'], now: start });
   await buy('WELL_TRAINER_WEEKLY');
   const end = member.planEndsAt;
   const oldOrder = member.activeOrderId;
   await api.consumeSession(userId, 'TRAINER_SESSION', 91, 'trainer-0001');
-  t.mock.timers.setTime(+end - 7 * day - 1);
-  await assert.rejects(checkout('WELL_TRAINER_BIWEEKLY'), { status: 409 });
-  t.mock.timers.setTime(+end - 7 * day);
+  t.mock.timers.setTime(+end - 20 * day);
   const renewal = await checkout('WELL_TRAINER_BIWEEKLY');
   assert.equal(renewal.isRenewal, true);
   assert.deepEqual(renewal.termStartsAt, end);
@@ -491,6 +489,19 @@ test('the medical guarantee ends 72 hours after payment, including on scheduled 
   t.mock.timers.setTime(Date.now() + 3 * day + 1);
   await assert.rejects(api.requestCoachingRefund(userId, renewal.orderId), { status: 400, message: /72-hour/ });
   assert.equal(refunds.length, 0);
+});
+
+test('a wellness owner can buy a medical plan on day one and it starts when the wellness term ends', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-11-26T09:00:00Z') });
+  await buy('WELL_GYM');
+  const end = member.planEndsAt;
+  const oldOrder = member.activeOrderId;
+  t.mock.timers.setTime(Date.now() + day);
+  const queued = await buy('MED_30', { statedCondition: 'diabetes' });
+  assert.deepEqual(queued.termStartsAt, end);
+  assert.equal(member.activeOrderId, oldOrder);
+  assert.equal(member.planType, 'WELL_GYM');
+  assert.equal((await api.membershipView(userId)).scheduled_renewal.orderId, queued.orderId);
 });
 
 test('delayed capture of an add-on for an expired term refunds the payment and leaves new balances alone', async t => {
