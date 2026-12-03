@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as exportService from '../services/exportService.js';
 import { recordAudit } from '../services/auditService.js';
 import { isFeatureEnabled } from '../middleware/requireFeatureFlag.js';
@@ -32,6 +33,7 @@ export const exportMyData = async (req, res) => {
     }
     res.json({ data: series });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -99,6 +101,7 @@ export const exportUserInternal = async (req, res) => {
     const data = await exportService.buildFullExportService(userId);
     res.json({ data });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

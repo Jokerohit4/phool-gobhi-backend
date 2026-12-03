@@ -1,3 +1,4 @@
+import { logFailure, warnFailure } from '../utils/logger.js';
 import { randomUUID } from 'node:crypto';
 import prisma from '../db/prisma.js';
 import { track } from '../utils/analytics.js';
@@ -123,11 +124,10 @@ export async function createReportService({ userId, storagePath, fileName, sizeB
     // No path, no filename and no size in the event. The fact that a report was
     // uploaded is the only thing worth a funnel; a lab report's filename and
     // byte count are nobody's business.
-    void Promise.resolve().then(() => track('health_report_uploaded', userId, { status: 'PENDING' })).catch(() => {});
+    void Promise.resolve().then(() => track('health_report_uploaded', userId, { status: 'PENDING' })).catch(error => warnFailure('report_telemetry_failed', error));
     return report;
   } catch (err) {
-    console.error('createReportService error:', err);
-    throw { status: 500, error: 'Failed to record report upload' };
+    throw { status: 500, error: 'Failed to record report upload', cause: err };
   }
 }
 
@@ -158,7 +158,7 @@ export async function processReportService(reportId) {
     // A printed date is separate from, and cannot overwrite, the user's date.
     if (detectedDate?.date && !report.reportDate) {
       await write({ detectedReportDate: detectedDate.date }).catch((err) => {
-        console.error('[report] detected date write failed:', err?.message);
+        warnFailure('report_detected_date_write_failed', err);
       });
     }
     const completed = await prisma.$transaction(async tx => {
@@ -173,9 +173,8 @@ export async function processReportService(reportId) {
     });
     return { status: completed ? 'COMPLETED' : 'SUPERSEDED', extractionsCount: extractions?.length || 0 };
   } catch (err) {
-    console.error('[report] processing failed for report', reportId);
-    await write({ status: 'FAILED', failureCode: classifyFailure(err) }).catch(() => {});
-    throw { status: 500, error: 'Report processing failed' };
+    await write({ status: 'FAILED', failureCode: classifyFailure(err) }).catch(error => logFailure('report_failure_state_write_failed', error));
+    throw { status: 500, error: 'Report processing failed', cause: err };
   }
 }
 
@@ -203,8 +202,7 @@ export async function getPendingExtractionsService(userId) {
       }))
     );
   } catch (err) {
-    console.error('getPendingExtractionsService error:', err);
-    throw { status: 500, error: 'Failed to fetch pending extractions' };
+    throw { status: 500, error: 'Failed to fetch pending extractions', cause: err };
   }
 }
 
@@ -301,7 +299,6 @@ export async function verifyExtractionService({ extractionId, userId, confirmedV
 
     return { message: 'Biomarker verified and saved to health history' };
   } catch (err) {
-    console.error('verifyExtractionService error:', err);
     throw err;
   }
 }
@@ -329,7 +326,7 @@ export async function listReportsService(userId) {
       updatedAt: { lt: new Date(Date.now() - 2 * STALL_MS) },
     },
     data: { status: 'FAILED', failureCode: 'STALLED', processingToken: null },
-  }).catch((err) => console.error('[report] stalled sweep failed:', err?.message));
+  }).catch((err) => logFailure('report_stall_sweep_failed', err));
 
   const reports = await prisma.healthReport.findMany({
     where: { userId },
@@ -413,7 +410,7 @@ export async function deleteReportService({ reportId, userId }) {
 
   const { deleteObjects } = await import('./ledger/medicalDocumentStorage.js');
   const { failed } = await deleteObjects([report.storagePath]).catch((err) => {
-    console.error('[report] object delete failed:', err?.message);
+    logFailure('report_object_cleanup_failed', err);
     // Best-effort, same trade-off as medicalDocumentStorage.deleteObjects: the
     // row is gone so the object cannot be reached from the app, and the
     // `medical/{userId}/` prefix sweep on account deletion is the backstop.

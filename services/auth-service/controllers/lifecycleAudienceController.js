@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 
 const MAX_PAGE = 250;
@@ -70,6 +71,7 @@ export async function getLifecycleCandidates(req, res) {
       })),
     });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 }

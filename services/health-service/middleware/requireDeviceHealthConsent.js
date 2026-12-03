@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import { getConsentStatusService } from '../services/consentService.js';
 
 /// Gates the route that pushes device-read numbers (HealthKit / Health Connect)
@@ -26,6 +27,7 @@ export async function requireDeviceHealthConsent(req, res, next) {
       code: 'HEALTH_CONSENT_REQUIRED',
     });
   } catch (err) {
+    recordRequestError(err, req);
     // Fails CLOSED, same as the cycle and route gates: a lookup failure must
     // not become a window in which a withdrawn consent is ignored. The app's
     // sync is fire-and-forget and re-converges per (user, day), so a refused

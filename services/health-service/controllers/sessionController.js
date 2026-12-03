@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as workoutSessionService from '../services/workoutSessionService.js';
 import { serializeDecimals } from '../utils/serializeDecimals.js';
 import { isAnyFeatureEnabled } from '../middleware/requireFeatureFlag.js';
@@ -24,6 +25,7 @@ export const startSession = async (req, res) => {
     );
     res.status(201).json({ data: serializeDecimals(session) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -35,6 +37,7 @@ export const listSessions = async (req, res) => {
     const { items, meta } = await workoutSessionService.listSessionsPageService(req.userId, { limit, cursor });
     res.json({ data: serializeDecimals(items), meta });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -44,6 +47,7 @@ export const getTodaySession = async (req, res) => {
     const session = await workoutSessionService.getTodaySessionService(req.userId);
     res.json({ data: session ? serializeDecimals(session) : null });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -54,6 +58,7 @@ export const getSessionDetail = async (req, res) => {
     const session = await workoutSessionService.getSessionDetailService(sessionId, req.userId);
     res.json({ data: serializeDecimals(session) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -65,6 +70,7 @@ export const updateSet = async (req, res) => {
     const set = await workoutSessionService.updateSetService(sessionId, setId, req.userId, req.body);
     res.json({ data: serializeDecimals(set) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -78,6 +84,7 @@ export const discardSession = async (req, res) => {
     await workoutSessionService.discardSessionService(sessionId, req.userId);
     return res.status(204).send();
   } catch (err) {
+    recordRequestError(err);
     return res.status(err.status || 500).json({ error: err.message || 'Server error' });
   }
 };
@@ -90,6 +97,7 @@ export const addExerciseToSession = async (req, res) => {
     const sessionExercise = await workoutSessionService.addExerciseToSessionService(sessionId, req.userId, parseInt(exerciseId));
     res.status(201).json({ data: serializeDecimals(sessionExercise) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -101,6 +109,7 @@ export const addSetToExercise = async (req, res) => {
     const set = await workoutSessionService.addSetToExerciseService(sessionId, sessionExerciseId, req.userId);
     res.status(201).json({ data: serializeDecimals(set) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -117,6 +126,7 @@ export const uploadSessionPhoto = async (req, res) => {
     );
     res.json({ data: serializeDecimals(data), reward });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error', ...(err.code ? { code: err.code } : {}) });
   }
 };
@@ -143,6 +153,7 @@ export const finishSession = async (req, res) => {
     const session = await workoutSessionService.finishSessionService(sessionId, req.userId, { type, rpe: parsedRpe, activeSeconds, pausedSeconds });
     res.json({ data: serializeDecimals(session) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -173,6 +184,7 @@ export const recordAttendanceForWorkoutInternal = async (req, res) => {
     const session = await workoutSessionService.getOrCreateDraftForAttendanceService({ userId, bookingId, gymId, attendedAt, attendanceMethod });
     res.json({ data: { attached: true, sessionId: session.id } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

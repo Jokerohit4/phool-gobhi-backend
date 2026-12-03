@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as unclaimedGymService from '../services/unclaimedGymService.js';
 
 // POST /unclaimed — "I train here". Resolves a Google Places id into either an
@@ -13,6 +14,7 @@ export const resolvePlace = async (req, res) => {
     );
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error', ...(err.code ? { code: err.code } : {}) });
   }
 };
@@ -29,6 +31,7 @@ export const addManualGym = async (req, res) => {
     );
     res.status(201).json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error', ...(err.code ? { code: err.code } : {}) });
   }
 };
@@ -39,6 +42,7 @@ export const getUnclaimedGymInternal = async (req, res) => {
     const gym = await unclaimedGymService.getUnclaimedGymService(parseInt(req.params.id));
     res.json({ data: gym });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error', ...(err.code ? { code: err.code } : {}) });
   }
 };
@@ -52,6 +56,7 @@ export const getUnclaimedGymMine = async (req, res) => {
     const gym = await unclaimedGymService.getMyUnclaimedGymService(id, req.userId);
     res.json({ data: gym });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error', ...(err.code ? { code: err.code } : {}) });
   }
 };
@@ -66,6 +71,7 @@ export const listUnclaimedGymsAdmin = async (req, res) => {
     });
     res.json({ data: gyms });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error', ...(err.code ? { code: err.code } : {}) });
   }
 };
@@ -79,6 +85,7 @@ export const updateClaimStatusAdmin = async (req, res) => {
     );
     res.json({ data: gym });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error', ...(err.code ? { code: err.code } : {}) });
   }
 };

@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 import { upsertDevice, listUserIdsForInstall, listInstallIdsForUser } from '../services/deviceService.js';
 
@@ -24,6 +25,7 @@ export async function registerDevice(req, res) {
 
     res.status(204).end();
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 }
@@ -34,6 +36,7 @@ export async function getUsersForInstall(req, res) {
     const userIds = await listUserIdsForInstall(prisma, String(req.params.installId));
     res.json({ userIds });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 }
@@ -48,6 +51,7 @@ export async function getDevicesForUser(req, res) {
     const installIds = await listInstallIdsForUser(prisma, userId);
     res.json({ installIds });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 }

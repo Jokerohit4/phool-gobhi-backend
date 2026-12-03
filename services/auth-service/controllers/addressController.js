@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 
 
@@ -24,6 +25,7 @@ export const listAddresses = async (req, res) => {
     });
     res.json({ data: addresses.map(formatAddress) });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -53,6 +55,7 @@ export const createAddress = async (req, res) => {
     });
     res.status(201).json({ data: formatAddress(address) });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -74,6 +77,7 @@ export const deleteAddress = async (req, res) => {
     await prisma.savedAddress.delete({ where: { id: address.id } });
     res.json({ message: 'Address deleted' });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };

@@ -1,9 +1,10 @@
+import { logFailure } from './utils/logger.js';
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 import { isUserId, nextSlot } from './config.js';
 
 export const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 8, connectionTimeoutMillis: 5000 });
-pool.on('error', error => console.error('Notification database connection failed', error.code || error.message));
+pool.on('error', error => logFailure('database_pool_error', error));
 const queryTimeout = 10000;
 
 export async function transaction(database, work) {

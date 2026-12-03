@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import { Router } from 'express';
 import prisma from '../db/prisma.js';
 import { createExploreService } from './service.js';
@@ -9,7 +10,7 @@ export function createExploreRouter(service=createExploreService({db:prisma})) {
   const handle=fn=>async(req,res)=>{
     try { res.json({data:await fn(req)}); }
     catch (err) {
-      // Never log the request, error object or raw Prisma diagnostics: proofs are transient.
+      recordRequestError(err);
       const code=err instanceof ExploreError?err.code:(typeof err?.code === 'string' && err.code.startsWith('P'))?'WORLD_UNAVAILABLE':'INTERNAL_ERROR';
       errorResponse(res,code);
     }

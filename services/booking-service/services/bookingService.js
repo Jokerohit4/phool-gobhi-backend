@@ -1,3 +1,4 @@
+import { logFailure, warnFailure } from '../utils/logger.js';
 import { Prisma } from '@prisma/client';
 import prisma from '../db/prisma.js';
 import axios from 'axios';
@@ -489,7 +490,8 @@ export async function membershipClearanceRequired(customerId) {
       { ...(await internalHeadersFor(WALLET_SERVICE_URL)), timeout: SIBLING_CALL_TIMEOUT_MS },
     );
     return response.data?.data?.clearanceRequired !== false;
-  } catch {
+  } catch (error) {
+    warnFailure('booking_clearance_lookup_failed', error);
     return true;
   }
 }
@@ -649,7 +651,7 @@ async function notifyOnConfirmation(booking, { customerId, gymId, date, startTim
     via: subscriptionId || booking.coverage ? 'subscription' : 'wallet', city,
   });
 
-  notifyPartner(gymId, booking).catch(() => {});
+  notifyPartner(gymId, booking).catch(error => warnFailure('booking_notification_failed', error));
   notifyCustomer(customerId, {
     title: 'Booking confirmed',
     // A plan-covered session charges nothing; "₹299 debited" there was false.
@@ -657,7 +659,7 @@ async function notifyOnConfirmation(booking, { customerId, gymId, date, startTim
       ? `Your session on ${booking.date} at ${formatSlotTime(booking.startTime)} is confirmed. Covered by your plan.`
       : `Your session on ${booking.date} at ${formatSlotTime(booking.startTime)} is confirmed. ₹${booking.amount} paid from your wallet.`,
     data: { type: 'booking_confirmed', bookingId: booking.id, date: booking.date },
-  }).catch(() => {});
+  }).catch(error => warnFailure('booking_notification_failed', error));
 }
 
 export async function createBooking(customerId, { gymId, date, startTime, endTime, classId }) {
@@ -896,7 +898,7 @@ export async function createBooking(customerId, { gymId, date, startTime, endTim
     // amount=0 and nothing sensible to charge. Reject clearly instead of
     // silently attempting a phantom ₹0 wallet debit below.
     if (classId && cls.price == null && !subscriptionId) {
-      await prisma.booking.delete({ where: { id: reservation.id } }).catch(() => {});
+      await prisma.booking.delete({ where: { id: reservation.id } }).catch(error => logFailure('booking_reservation_cleanup_failed', error));
       throw { status: 409, error: "You've already used your subscription visit at this gym today" };
     }
 
@@ -911,7 +913,7 @@ export async function createBooking(customerId, { gymId, date, startTime, endTim
         `${WALLET_SERVICE_URL}/internal/subscriptions/${subscriptionId}/redeem-gift-day`,
         {},
         await internalHeadersFor(WALLET_SERVICE_URL)
-      ).catch(() => {});
+      ).catch(error => logFailure('booking_gift_day_redemption_failed', error));
     }
 
     // Debit the customer only for an uncovered booking. Reserve the slot
@@ -971,7 +973,7 @@ export async function createBooking(customerId, { gymId, date, startTime, endTim
         if (!actuallyCharged) {
           // Genuinely not charged — release the reservation so the slot goes
           // back to looking untouched.
-          await prisma.booking.delete({ where: { id: reservation.id } }).catch(() => {});
+          await prisma.booking.delete({ where: { id: reservation.id } }).catch(error => logFailure('booking_reservation_cleanup_failed', error));
           track('booking_failed', customerId, { gym_id: gymId, class_id: classId || undefined, reason: 'insufficient_balance', amount, city: gym.city });
           throw {
             status: 400,
@@ -1009,10 +1011,9 @@ export async function createBooking(customerId, { gymId, date, startTime, endTim
     return { ...confirmed, qrToken: signQrToken(confirmed.id, confirmed.gymId) };
   } catch (err) {
     if (err.error) throw err;
-    console.error('createBooking error:', err);
     throw {
       status: 500,
-      error: err.message || 'Server error'
+      error: err.message || 'Server error', cause: err
     };
   }
 }
@@ -1222,7 +1223,7 @@ export async function cancelBooking(bookingId, customerId, feedback = {}) {
     if (cachedCity && cachedCity.expiresAt > Date.now()) {
       emitCancelled(cachedCity.city);
     } else {
-      getGymCity(booking.gymId).then(emitCancelled).catch(() => {});
+      getGymCity(booking.gymId).then(emitCancelled).catch(error => warnFailure('booking_telemetry_failed', error));
     }
 
     notifyCustomer(customerId, {
@@ -1233,16 +1234,15 @@ export async function cancelBooking(bookingId, customerId, feedback = {}) {
           ? `Your session on ${booking.date} was cancelled. Your ₹${refundAmount} refund is on its way to your wallet.`
           : `Your session on ${booking.date} was cancelled. ₹${refundAmount} (${Math.round(refundRate * 100)}%) refunded to your wallet.`,
       data: { type: 'booking_cancelled', bookingId: booking.id, date: booking.date },
-    }).catch(() => {});
+    }).catch(error => warnFailure('booking_notification_failed', error));
 
     // 6. Return updated booking
     return updatedBooking;
   } catch (err) {
     if (err.error) throw err;
-    console.error('cancelBooking error:', err);
     throw {
       status: 500,
-      error: err.message || 'Server error'
+      error: err.message || 'Server error', cause: err
     };
   }
 }
@@ -1317,13 +1317,12 @@ export async function cancelBookingByGym(bookingId, gymId, partnerId, { reason }
           : null,
       ].filter(Boolean).join(' '),
       data: { type: 'booking_cancelled', bookingId: booking.id, date: booking.date },
-    }).catch(() => {});
+    }).catch(error => warnFailure('booking_notification_failed', error));
 
     return { ...booking, status: 'cancelled', refundAmount, refundPending, gymCancelReason: note || null };
   } catch (err) {
     if (err.error) throw err;
-    console.error('cancelBookingByGym error:', err);
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -1653,7 +1652,7 @@ async function settleCompletedBooking({ booking, updatedBooking, gym, gymId, com
     title: 'Session completed',
     body: `Your session on ${booking.date} is marked complete. See you next time!`,
     data: { type: 'booking_completed', bookingId: booking.id, date: booking.date },
-  }).catch(() => {});
+  }).catch(error => warnFailure('booking_notification_failed', error));
 }
 
 export async function completeBooking(bookingId, gymId, partnerId, { override = false, overrideReason } = {}) {
@@ -1777,10 +1776,9 @@ export async function completeBooking(bookingId, gymId, partnerId, { override = 
     return { ...updatedBooking, locationVerified: booking.locationVerified ?? false };
   } catch (err) {
     if (err.error) throw err;
-    console.error('completeBooking error:', err);
     throw {
       status: 500,
-      error: err.message || 'Server error'
+      error: err.message || 'Server error', cause: err
     };
   }
 }
@@ -2106,8 +2104,7 @@ export async function verifyAttendance(bookingId, gymId, partnerId, { qrToken, c
     };
   } catch (err) {
     if (err.error) throw err;
-    console.error('verifyAttendance error:', err);
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -2320,8 +2317,7 @@ export async function selfCheckIn(gymId, customerId, lat, lng, confirmEarly = fa
     };
   } catch (err) {
     if (err.error) throw err;
-    console.error('selfCheckIn error:', err);
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -2359,7 +2355,7 @@ export async function requestCheckIn(bookingId, customerId, lat, lng) {
     return { bookingId, locationVerified };
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -2434,10 +2430,9 @@ export async function getCustomerBookingsPage(customerId, { limit = 50, cursor =
     });
     return { items, meta };
   } catch (err) {
-    console.error('getCustomerBookings error:', err);
     throw {
       status: 500,
-      error: err.message || 'Server error'
+      error: err.message || 'Server error', cause: err
     };
   }
 }
@@ -2626,10 +2621,9 @@ export async function getGymBookings(gymId, partnerId) {
     return enrichBookingsWithCustomerInfo(bookings, { withFirstVisit: true });
   } catch (err) {
     if (err.error) throw err;
-    console.error('getGymBookings error:', err);
     throw {
       status: 500,
-      error: err.message || 'Server error'
+      error: err.message || 'Server error', cause: err
     };
   }
 }
@@ -2649,8 +2643,7 @@ export async function getGymBookingsAdmin(gymId) {
     return enrichBookingsWithCustomerInfo(bookings);
   } catch (err) {
     if (err.error) throw err;
-    console.error('getGymBookingsAdmin error:', err);
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -2680,7 +2673,7 @@ export async function getGymLiveOccupancy(gymId, partnerId) {
     return { count: sessions.length, sessions };
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -2703,7 +2696,7 @@ export async function getAdminLiveOccupancy(gymId) {
     };
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -2735,7 +2728,7 @@ export async function getGymLivePresence(gymId, partnerId) {
     return await liveSnapshot(gymId, { nameOf: firstNamesOf });
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -2795,7 +2788,7 @@ export async function getGymAttendanceHeatmap(gymId, partnerId, days) {
     return computeAttendanceHeatmap({ gymId }, days);
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -2805,7 +2798,7 @@ export async function getAdminAttendanceHeatmap(gymId, days) {
     return computeAttendanceHeatmap(gymId ? { gymId } : {}, days);
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -2931,7 +2924,7 @@ export async function getMemberActivityForGym(gymId, partnerId, days) {
     return computeMemberActivity(gymId, days);
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -2963,7 +2956,7 @@ export async function getMemberVisitPatterns(gymId, customerId, partnerId, days)
     return summarizeVisitPatterns(visits, { today: todayString, windowDays });
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -2973,7 +2966,7 @@ export async function getMemberActivityAdmin(gymId, days) {
     return computeMemberActivity(gymId, days);
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3035,7 +3028,7 @@ export async function trainerCheckIn(trainerId, gymId, lat, lng) {
     return attendance;
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3055,7 +3048,7 @@ export async function getMyTrainerAttendance(trainerId, gymId, days) {
     return { windowDays: n, daysAppeared: rows.length, checkIns: rows };
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3083,7 +3076,7 @@ export async function getTodaysTrainableBookings(gymId) {
     return enriched.map((b) => ({ ...b, loggedTrainerId: trainerByBooking.get(b.id) ?? null }));
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3106,7 +3099,7 @@ export async function logTrainingSession(trainerId, gymId, bookingId) {
     return session;
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3147,7 +3140,7 @@ export async function getMyTrainingSessions(trainerId, gymId, days) {
     return computeTrainerSessions(trainerId, gymId, days);
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3160,7 +3153,7 @@ export async function getTrainerSessionsForPartner(trainerId, gymId, partnerId, 
     return computeTrainerSessions(trainerId, gymId, days);
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3170,7 +3163,7 @@ export async function getTrainerSessionsAdmin(trainerId, gymId, days) {
     return computeTrainerSessions(trainerId, gymId, days);
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3225,7 +3218,7 @@ export async function getTrainersOverviewForGym(gymId, partnerId, days) {
     return computeTrainersOverview(gymId, days);
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3234,7 +3227,7 @@ export async function getTrainersOverviewAdmin(gymId, days) {
     return computeTrainersOverview(gymId, days);
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3282,7 +3275,7 @@ export async function getTopPerformingGyms(days, limit) {
     return { days: n, gyms: rows };
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3354,10 +3347,9 @@ export async function confirmBooking(bookingId, gymId, partnerId) {
     return confirmedBooking;
   } catch (err) {
     if (err.error) throw err;
-    console.error('confirmBooking error:', err);
     throw {
       status: 500,
-      error: err.message || 'Server error'
+      error: err.message || 'Server error', cause: err
     };
   }
 }
@@ -3451,10 +3443,9 @@ export async function getGymSalesSummary(gymId, partnerId) {
     };
   } catch (err) {
     if (err.error) throw err;
-    console.error('getGymSalesSummary error:', err);
     throw {
       status: 500,
-      error: err.message || 'Server error'
+      error: err.message || 'Server error', cause: err
     };
   }
 }
@@ -3510,8 +3501,7 @@ export async function getGymAttendanceSummary(gymId, partnerId) {
     return { today, weekly, monthly, yearly };
   } catch (err) {
     if (err.error) throw err;
-    console.error('getGymAttendanceSummary error:', err);
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3531,8 +3521,7 @@ export async function getAdminAttendanceSummary(gymId) {
     return { today, weekly, monthly, yearly };
   } catch (err) {
     if (err.error) throw err;
-    console.error('getAdminAttendanceSummary error:', err);
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3580,8 +3569,7 @@ export async function getAdminAttendanceByGym(period = 'monthly') {
     rows.sort((a, b) => b.noShow - a.noShow);
     return rows;
   } catch (err) {
-    console.error('getAdminAttendanceByGym error:', err);
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3612,8 +3600,7 @@ export async function getCustomerAttendanceSummary(customerId) {
       attendedDates: days.slice(-90).reverse(),
     };
   } catch (err) {
-    console.error('getCustomerAttendanceSummary error:', err);
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3694,8 +3681,7 @@ export async function getVisitedGyms(customerId, { version = 1 } = {}) {
       };
     }));
   } catch (err) {
-    console.error('getVisitedGyms error:', err);
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3731,8 +3717,7 @@ export async function getMyAttendanceWarnings(customerId) {
       })),
     };
   } catch (err) {
-    console.error('getMyAttendanceWarnings error:', err);
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -3747,8 +3732,7 @@ export async function getPublicAttendanceStats() {
     });
     return { sessionsAttendedThisMonth, month: todayString.slice(0, 7) };
   } catch (err) {
-    console.error('getPublicAttendanceStats error:', err);
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 
@@ -4238,7 +4222,7 @@ export async function independentCheckIn(customerId, unclaimedGymId, lat, lng) {
     return { checkIn, alreadyCheckedIn: false };
   } catch (err) {
     if (err.error) throw err;
-    throw { status: 500, error: err.message || 'Server error' };
+    throw { status: 500, error: err.message || 'Server error', cause: err };
   }
 }
 

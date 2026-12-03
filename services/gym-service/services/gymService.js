@@ -1,3 +1,4 @@
+import { logFailure } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 import cloudinary from '../config/cloudinary.js';
 import { generateTimeSlots, generateWindowedSlots } from '../utils/slots.js';
@@ -1293,7 +1294,7 @@ export async function approveEditRequest(id, gobhiId) {
     await prisma.gymEditRequest.updateMany({
       where: { id, status: 'approved' },
       data: { status: 'pending', reviewedBy: null, reviewedAt: null },
-    }).catch(() => {});
+    }).catch(error => logFailure('gym_review_rollback_failed', error));
     throw err;
   }
 

@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import multer from 'multer';
 import {
   MAX_UPLOAD_BYTES,
@@ -44,7 +45,7 @@ function handleUpload(req, res, next) {
     }
     if (err.status) return res.status(err.status).json({ error: err.message, code: 'FILE_REJECTED' });
 
-    console.error('[ledger] upload failed:', err.message);
+    recordRequestError(err, req);
     return res.status(500).json({ error: 'Upload failed', code: 'UPLOAD_FAILED' });
   });
 }
@@ -92,7 +93,7 @@ function handleReportUpload(req, res, next) {
       return res.status(err.status).json({ error: err.message, code: err.code || 'FILE_REJECTED' });
     }
 
-    console.error('[reports] upload failed:', err.message);
+    recordRequestError(err, req);
     return res.status(500).json({ error: 'Upload failed', code: 'UPLOAD_FAILED' });
   });
 }

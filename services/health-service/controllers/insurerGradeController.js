@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 import { buildInsurerGradeService } from '../services/share/insurerGradeService.js';
 import { validateRange } from '../services/share/insurerGrade.js';
@@ -27,6 +28,7 @@ export const getMyInsurerGrade = async (req, res) => {
     const data = await buildInsurerGradeService(prisma, { userId: req.userId, from, to, ledgerAllowed });
     res.json({ data });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error', code: err.code });
   }
 };

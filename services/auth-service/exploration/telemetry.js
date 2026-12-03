@@ -1,3 +1,4 @@
+import { warnFailure } from '../utils/logger.js';
 import { randomUUID } from 'node:crypto';
 import { parseOccurrence } from './contracts.js';
 
@@ -32,7 +33,8 @@ export async function deliverPickupBatch({db,send,limit=25,now=()=>new Date()}) 
       try {
         await send(row);
       } catch {
-        // No error text or payload is persisted/logged. Bound backoff to one hour.
+        warnFailure('explore_receipt_publish_deferred', new Error('Explore receipt delivery failed'));
+        // Bound backoff to one hour.
         await tx.exploreReceiptEvent.update({where:{eventId:row.eventId},data:{attempts:row.attempts+1,nextAttemptAt:new Date(now().getTime()+Math.min(3600000,1000*2**Math.min(row.attempts,12)))}});
         return 'retry';
       }
@@ -61,7 +63,7 @@ export function startPickupDelivery({db,send,intervalMs=15000}) {
     if(running) return;
     running=true;
     try { await deliverPickupBatch({db,send}); }
-    catch { console.error('[explore telemetry] delivery deferred'); }
+    catch (error) { warnFailure('explore_receipt_retry_failed', error); }
     finally { running=false; }
   };
   const timer=setInterval(tick,intervalMs);

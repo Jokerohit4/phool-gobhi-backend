@@ -1,6 +1,8 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as cycleService from '../services/cycleTrackingService.js';
 
 function fail(res, err) {
+  recordRequestError(err);
   res.status(err.status || 500).json({
     error: err.error || err.message || 'Server error',
     code: err.code,

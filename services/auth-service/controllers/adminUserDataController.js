@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import { ROLES } from '../constants/userEnums.js';
 import prisma from '../db/prisma.js';
 import { eraseAccount, eraseExploreData } from '../services/authService.js';
@@ -48,7 +49,7 @@ export async function deleteAdminUserData(req, res) {
     console.info('Admin user data deletion completed', audit);
     return res.json({ message: scope === 'all' ? 'Customer account deleted' : `${category.label} deleted` });
   } catch (err) {
-    console.error('Admin user data deletion failed', audit, err);
+    recordRequestError(err);
     return res.status(err.status === 502 ? 502 : 500).json({ error: 'Could not confirm deletion' });
   }
 }

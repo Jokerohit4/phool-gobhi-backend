@@ -60,10 +60,10 @@ async function loadNonDefaultIds() {
     if (!data || typeof data !== 'object') throw new Error('bad payload');
     cache = { at: Date.now(), data };
     return data;
-  } catch {
+  } catch (error) {
     // Never fall back to unfiltered numbers: a "filtered" report that is
     // really the whole population is worse than an error.
-    throw fail(503, 'Cohort filter is unavailable right now');
+    throw Object.assign(fail(503, 'Cohort filter is unavailable right now'), { cause: error });
   }
 }
 

@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 import { bindPushToken, unbindPushToken } from '../services/pushTokenService.js';
 
@@ -14,7 +15,7 @@ export function pushTokenHandler(database, remove = false) {
       else await bindPushToken(database, userId, token);
       return res.json({ ok: true });
     } catch (error) {
-      console.error('Push token update failed:', error.message);
+      recordRequestError(error);
       return res.status(500).json({ error: 'Could not update notification registration' });
     }
   };

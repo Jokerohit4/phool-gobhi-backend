@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as consentService from '../services/consentService.js';
 import { recordAudit } from '../services/auditService.js';
 import { track } from '../utils/analytics.js';
@@ -17,6 +18,7 @@ export const grantConsent = async (req, res) => {
     });
     res.status(201).json({ data: consent });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -30,6 +32,7 @@ export const revokeConsent = async (req, res) => {
     track('health_consent_revoked', req.userId, {});
     res.json({ data: consent });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -39,6 +42,7 @@ export const getConsentStatus = async (req, res) => {
     const status = await consentService.getConsentStatusService(req.userId);
     res.json({ data: status });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -59,6 +63,7 @@ export const eraseUserInternal = async (req, res) => {
     recordAudit({ userId, actorId: null, action: 'delete', dataType: 'all' });
     res.json({ data: { erased: true } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -71,6 +76,7 @@ export const deleteAllMyData = async (req, res) => {
     recordAudit({ userId: req.userId, actorId: req.userId, action: 'delete', dataType: 'all' });
     res.json({ data: { deleted: true } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

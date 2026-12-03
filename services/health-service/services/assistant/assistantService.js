@@ -1,3 +1,4 @@
+import { warnFailure } from '../../utils/logger.js';
 import prisma from '../../db/prisma.js';
 import { getProvider, isProviderConfigured, ProviderError } from './providers/index.js';
 import { buildUserContextService } from './contextService.js';
@@ -279,8 +280,8 @@ export async function sendMessageService(userId, { conversationId, message }) {
   // next turn, and a failed extraction a slightly less personal answer. Neither
   // is worth failing a reply the user already has, and neither should add
   // latency to it.
-  maybeSummariseConversation(convo.id).catch(() => {});
-  extractMemoriesService(userId, text).catch(() => {});
+  maybeSummariseConversation(convo.id).catch(error => warnFailure('assistant_summary_failed', error));
+  extractMemoriesService(userId, text).catch(error => warnFailure('assistant_memory_extraction_failed', error));
 
   return { conversationId: convo.id, message: assistantMessage };
 }

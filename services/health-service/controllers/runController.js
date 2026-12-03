@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as runService from '../services/runService.js';
 import { serializeDecimals } from '../utils/serializeDecimals.js';
 
@@ -14,6 +15,7 @@ export const createRun = async (req, res) => {
     const { record } = await runService.createRunService(req.userId, req.body);
     res.status(201).json({ data: serializeDecimals(record) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -23,6 +25,7 @@ export const listRuns = async (req, res) => {
     const { runs, nextCursor } = await runService.listRunsService(req.userId, req.query);
     res.json({ data: serializeDecimals(runs), nextCursor });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -32,6 +35,7 @@ export const getRunSummary = async (req, res) => {
     const summary = await runService.getRunSummaryService(req.userId, req.query);
     res.json({ data: serializeDecimals(summary) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -41,6 +45,7 @@ export const getRunDetail = async (req, res) => {
     const record = await runService.getRunDetailService(req.userId, req.params.id);
     res.json({ data: serializeDecimals(record) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -50,6 +55,7 @@ export const deleteRun = async (req, res) => {
     await runService.deleteRunService(req.userId, req.params.id);
     res.json({ data: { deleted: true } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as biometricService from '../services/biometricService.js';
 import { serializeDecimals } from '../utils/serializeDecimals.js';
 import prisma from '../db/prisma.js';
@@ -62,6 +63,7 @@ export const upsertEntries = async (req, res) => {
       : { coinsAwarded: 0, pending: false };
     res.status(201).json({ data: serializeDecimals(saved), reward });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -78,6 +80,7 @@ export const listEntries = async (req, res) => {
     const entries = await biometricService.listEntriesService(req.userId, { metric, from, to });
     res.json({ data: serializeDecimals(entries) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -87,6 +90,7 @@ export const getLatest = async (req, res) => {
     const latest = await biometricService.latestByMetricService(req.userId);
     res.json({ data: serializeDecimals(latest) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -101,6 +105,7 @@ export const deleteEntry = async (req, res) => {
     await biometricService.deleteEntryService(req.userId, metric, localDate);
     res.json({ data: { deleted: true } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

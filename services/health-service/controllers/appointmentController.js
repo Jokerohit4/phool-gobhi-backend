@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 import * as appointmentService from '../services/ledger/appointmentService.js';
 
@@ -17,8 +18,8 @@ function handle(fn) {
       const data = await fn(req);
       return res.json({ data });
     } catch (err) {
+      recordRequestError(err);
       const status = err.status || 500;
-      if (status >= 500) console.error('[appointments]', err);
       return res.status(status).json({
         error: err.error || err.message || 'Server error',
         code: err.code,
