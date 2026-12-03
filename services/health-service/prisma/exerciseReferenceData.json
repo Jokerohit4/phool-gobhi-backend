@@ -148,83 +148,6 @@
     "instructionAttribution": "free-exercise-db (Public Domain / Unlicense)",
     "instructionSourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Dumbbell_Incline_Row.json"
   },
-  "Close-Grip Lat Pulldown": {
-    "equipment": "cable",
-    "reason": "Close-grip cable pulldown in front of the torso.",
-    "images": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Close-Grip_Front_Lat_Pulldown/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Close-Grip_Front_Lat_Pulldown/1.jpg"
-    ],
-    "instructions": [
-      "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
-      "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
-      "As you have both arms extended in front of you - while holding the bar at the chosen grip width - bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
-      "As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary (only the arms should move). The forearms should do no other work except for holding the bar; therefore do not try to pull the bar down using the forearms.",
-      "After a second in the contracted position, while squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.",
-      "6. Repeat this motion for the prescribed amount of repetitions."
-    ],
-    "secondaryMuscles": [
-      "biceps",
-      "middle back",
-      "shoulders"
-    ],
-    "providers": [
-      {
-        "provider": "free-exercise-db",
-        "sourceId": "Close-Grip_Front_Lat_Pulldown",
-        "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Close-Grip_Front_Lat_Pulldown.json",
-        "license": "Unlicense"
-      }
-    ],
-    "demoVideos": [],
-    "classification": {
-      "difficulty": "beginner",
-      "force": "pull",
-      "mechanic": "compound",
-      "category": "strength",
-      "equipment": "cable"
-    },
-    "imageAttribution": "free-exercise-db (Public Domain / Unlicense)",
-    "instructionAttribution": "free-exercise-db (Public Domain / Unlicense)",
-    "instructionSourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Close-Grip_Front_Lat_Pulldown.json"
-  },
-  "Dumbbell Wrist Curl": {
-    "equipment": "dumbbell",
-    "reason": "Palms-up dumbbell wrist flexion with forearm support.",
-    "images": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench/1.jpg"
-    ],
-    "instructions": [
-      "Start out by placing two dumbbells on one side of a flat bench.",
-      "Kneel down on both of your knees so that your body is facing the flat bench.",
-      "Use your arms to grab both of the dumbbells with a supinated grip (palms up) and bring them up so that your forearms are resting against the flat bench. Your wrists should be hanging over the edge.",
-      "Start out by curling your wrist upwards and exhaling.",
-      "Slowly lower your wrists back down to the starting position while inhaling. Make sure to inhale during this part of the exercise.",
-      "Your forearms should be stationary as your wrist is the only movement needed to perform this exercise.",
-      "Repeat for the recommended amount of repetitions."
-    ],
-    "secondaryMuscles": [],
-    "providers": [
-      {
-        "provider": "free-exercise-db",
-        "sourceId": "Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench",
-        "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench.json",
-        "license": "Unlicense"
-      }
-    ],
-    "demoVideos": [],
-    "classification": {
-      "difficulty": "beginner",
-      "force": "pull",
-      "mechanic": "isolation",
-      "category": "strength",
-      "equipment": "dumbbell"
-    },
-    "imageAttribution": "free-exercise-db (Public Domain / Unlicense)",
-    "instructionAttribution": "free-exercise-db (Public Domain / Unlicense)",
-    "instructionSourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench.json"
-  },
   "Hip Flexor Stretch": {
     "equipment": "bodyweight",
     "reason": "Half-kneeling hip-flexor stretch.",
@@ -539,46 +462,6 @@
     },
     "imageAttribution": "free-exercise-db (Public Domain / Unlicense)"
   },
-  "Side Plank": {
-    "equipment": "bodyweight",
-    "reason": "Use the visually reviewed raised-hip forearm-plank still, not the lowered-hip starting frame.",
-    "images": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Side_Bridge/1.jpg"
-    ],
-    "instructions": [
-      "Works your obliques and helps stabilize your spine. Lie on your side and support your body between your forearm and knee to your feet."
-    ],
-    "secondaryMuscles": [
-      "shoulders"
-    ],
-    "providers": [
-      {
-        "provider": "free-exercise-db",
-        "sourceId": "Side_Bridge",
-        "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Side_Bridge.json",
-        "license": "Unlicense"
-      },
-      {
-        "provider": "wger",
-        "sourceId": 580,
-        "sourceUrl": "https://wger.de/api/v2/exerciseinfo/580/",
-        "license": "CC-BY-SA 4",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
-        "author": "http://www.bodybuilding.com/"
-      }
-    ],
-    "demoVideos": [],
-    "classification": {
-      "difficulty": "beginner",
-      "force": "static",
-      "mechanic": null,
-      "category": "strength",
-      "equipment": "body only"
-    },
-    "imageAttribution": "free-exercise-db (Public Domain / Unlicense)",
-    "instructionAttribution": "wger · http://www.bodybuilding.com/ · CC-BY-SA 4 · https://creativecommons.org/licenses/by-sa/4.0/deed.en",
-    "instructionSourceUrl": "https://wger.de/api/v2/exerciseinfo/580/"
-  },
   "Forearm Side Plank": {
     "equipment": "bodyweight",
     "reason": "Use the visually reviewed raised-hip forearm-plank still, not the lowered-hip starting frame.",
@@ -732,46 +615,6 @@
     },
     "instructionAttribution": "wger · hpmbala@gmail.com · CC-BY-SA 4 · https://creativecommons.org/licenses/by-sa/4.0/deed.en",
     "instructionSourceUrl": "https://wger.de/api/v2/exerciseinfo/1412/"
-  },
-  "Cable Woodchopper": {
-    "equipment": "cable",
-    "reason": "Standing high-to-low diagonal cable wood chop, both hands on a single handle, matching the canonical cable exercise.",
-    "images": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Standing_Cable_Wood_Chop/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Standing_Cable_Wood_Chop/1.jpg"
-    ],
-    "instructions": [
-      "Connect a standard handle to a tower, and move the cable to the highest pulley position.",
-      "With your side to the cable, grab the handle with one hand and step away from the tower. You should be approximately arm's length away from the pulley, with the tension of the weight on the cable. Your outstretched arm should be aligned with the cable.",
-      "With your feet positioned shoulder width apart, reach upward with your other hand and grab the handle with both hands. Your arms should still be fully extended.",
-      "In one motion, pull the handle down and across your body to your front knee while rotating your torso.",
-      "Keep your back and arms straight and core tight while you pivot your back foot and bend your knees to get a full range of motion.",
-      "Maintain your stance and straight arms. Return to the neutral position in a slow and controlled manner.",
-      "Repeat to failure.",
-      "Then, reposition and repeat the same series of movements on the opposite side."
-    ],
-    "secondaryMuscles": [
-      "shoulders"
-    ],
-    "providers": [
-      {
-        "provider": "free-exercise-db",
-        "sourceId": "Standing_Cable_Wood_Chop",
-        "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Standing_Cable_Wood_Chop.json",
-        "license": "Unlicense"
-      }
-    ],
-    "demoVideos": [],
-    "classification": {
-      "difficulty": "beginner",
-      "force": "pull",
-      "mechanic": "compound",
-      "category": "strength",
-      "equipment": "cable"
-    },
-    "imageAttribution": "free-exercise-db (Public Domain / Unlicense)",
-    "instructionAttribution": "free-exercise-db (Public Domain / Unlicense)",
-    "instructionSourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Standing_Cable_Wood_Chop.json"
   },
   "Cat-Cow": {
     "equipment": "bodyweight",
@@ -1698,5 +1541,122 @@
     "imageAttribution": "free-exercise-db (Public Domain / Unlicense)",
     "instructionAttribution": "free-exercise-db (Public Domain / Unlicense)",
     "instructionSourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Dumbbell_One-Arm_Triceps_Extension.json"
+  },
+  "Standing Cable Wood Chop": {
+    "equipment": "cable",
+    "reason": "Standing high-to-low diagonal cable wood chop, both hands on a single handle, matching the canonical cable exercise.",
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Standing_Cable_Wood_Chop/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Standing_Cable_Wood_Chop/1.jpg"
+    ],
+    "instructions": [
+      "Connect a standard handle to a tower, and move the cable to the highest pulley position.",
+      "With your side to the cable, grab the handle with one hand and step away from the tower. You should be approximately arm's length away from the pulley, with the tension of the weight on the cable. Your outstretched arm should be aligned with the cable.",
+      "With your feet positioned shoulder width apart, reach upward with your other hand and grab the handle with both hands. Your arms should still be fully extended.",
+      "In one motion, pull the handle down and across your body to your front knee while rotating your torso.",
+      "Keep your back and arms straight and core tight while you pivot your back foot and bend your knees to get a full range of motion.",
+      "Maintain your stance and straight arms. Return to the neutral position in a slow and controlled manner.",
+      "Repeat to failure.",
+      "Then, reposition and repeat the same series of movements on the opposite side."
+    ],
+    "secondaryMuscles": [
+      "shoulders"
+    ],
+    "providers": [
+      {
+        "provider": "free-exercise-db",
+        "sourceId": "Standing_Cable_Wood_Chop",
+        "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Standing_Cable_Wood_Chop.json",
+        "license": "Unlicense"
+      }
+    ],
+    "demoVideos": [],
+    "classification": {
+      "difficulty": "beginner",
+      "force": "pull",
+      "mechanic": "compound",
+      "category": "strength",
+      "equipment": "cable"
+    },
+    "imageAttribution": "free-exercise-db (Public Domain / Unlicense)",
+    "instructionAttribution": "free-exercise-db (Public Domain / Unlicense)",
+    "instructionSourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Standing_Cable_Wood_Chop.json"
+  },
+  "Close-Grip Front Lat Pulldown": {
+    "equipment": "cable",
+    "reason": "Close-grip cable pulldown in front of the torso.",
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Close-Grip_Front_Lat_Pulldown/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Close-Grip_Front_Lat_Pulldown/1.jpg"
+    ],
+    "instructions": [
+      "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+      "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+      "As you have both arms extended in front of you - while holding the bar at the chosen grip width - bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+      "As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary (only the arms should move). The forearms should do no other work except for holding the bar; therefore do not try to pull the bar down using the forearms.",
+      "After a second in the contracted position, while squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.",
+      "6. Repeat this motion for the prescribed amount of repetitions."
+    ],
+    "secondaryMuscles": [
+      "biceps",
+      "middle back",
+      "shoulders"
+    ],
+    "providers": [
+      {
+        "provider": "free-exercise-db",
+        "sourceId": "Close-Grip_Front_Lat_Pulldown",
+        "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Close-Grip_Front_Lat_Pulldown.json",
+        "license": "Unlicense"
+      }
+    ],
+    "demoVideos": [],
+    "classification": {
+      "difficulty": "beginner",
+      "force": "pull",
+      "mechanic": "compound",
+      "category": "strength",
+      "equipment": "cable"
+    },
+    "imageAttribution": "free-exercise-db (Public Domain / Unlicense)",
+    "instructionAttribution": "free-exercise-db (Public Domain / Unlicense)",
+    "instructionSourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Close-Grip_Front_Lat_Pulldown.json"
+  },
+  "Palms-Up Dumbbell Wrist Curl Over A Bench": {
+    "equipment": "dumbbell",
+    "reason": "Palms-up dumbbell wrist flexion with forearm support.",
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench/1.jpg"
+    ],
+    "instructions": [
+      "Start out by placing two dumbbells on one side of a flat bench.",
+      "Kneel down on both of your knees so that your body is facing the flat bench.",
+      "Use your arms to grab both of the dumbbells with a supinated grip (palms up) and bring them up so that your forearms are resting against the flat bench. Your wrists should be hanging over the edge.",
+      "Start out by curling your wrist upwards and exhaling.",
+      "Slowly lower your wrists back down to the starting position while inhaling. Make sure to inhale during this part of the exercise.",
+      "Your forearms should be stationary as your wrist is the only movement needed to perform this exercise.",
+      "Repeat for the recommended amount of repetitions."
+    ],
+    "secondaryMuscles": [],
+    "providers": [
+      {
+        "provider": "free-exercise-db",
+        "sourceId": "Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench",
+        "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench.json",
+        "license": "Unlicense"
+      }
+    ],
+    "demoVideos": [],
+    "classification": {
+      "difficulty": "beginner",
+      "force": "pull",
+      "mechanic": "isolation",
+      "category": "strength",
+      "equipment": "dumbbell"
+    },
+    "imageAttribution": "free-exercise-db (Public Domain / Unlicense)",
+    "instructionAttribution": "free-exercise-db (Public Domain / Unlicense)",
+    "instructionSourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench.json"
   }
 }

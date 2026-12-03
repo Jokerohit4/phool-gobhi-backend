@@ -19,9 +19,9 @@ test('catalogue seed adds new exercises and a second run preserves all existing 
   const log = mock.method(console, 'log', () => {});
   try {
     await import('../prisma/seed.js?first');
-    assert.equal(inserted.length, 795);
+    assert.equal(inserted.length, 761);
     assert.ok(inserted.every((e) => !Object.hasOwn(e, 'aliases')));
     await import('../prisma/seed.js?second');
-    assert.equal(inserted.length, 795, 'no new rows on rerun');
+    assert.equal(inserted.length, 761, 'no new rows on rerun');
   } finally { log.mock.restore(); }
 });

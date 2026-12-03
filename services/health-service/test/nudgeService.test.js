@@ -66,6 +66,13 @@ test('setup: mock prisma, FCM and the unlogged feed once', async (t) => {
     exports: {
       PrismaClient: class {
         constructor() {
+          let tail = Promise.resolve();
+          this.$queryRaw = async () => [];
+          this.$transaction = (work) => {
+            const result = tail.then(() => work(this));
+            tail = result.catch(() => {});
+            return result;
+          };
           this.nudgeOptOut = {
             findUnique: async ({ where }) =>
               optOuts.find(
@@ -310,7 +317,7 @@ test('the payload carries routing keys only, never session detail', async () => 
   assert.ok(!/\bkg\b/.test(serialised), 'no measurements in an FCM payload');
 });
 
-test('a nudge that failed to send is not logged against the weekly budget', async () => {
+test('an uncertain delivery keeps its reservation to prevent retries', async () => {
   reset();
   sendResult = false; // e.g. the user has no FCM token
   unloggedUsers = [{ userId: 7, localDate: '2026-09-10' }];
@@ -319,7 +326,7 @@ test('a nudge that failed to send is not logged against the weekly budget', asyn
 
   assert.equal(result.sent, 0);
   assert.equal(result.suppressed, 1);
-  assert.equal(created.length, 0, 'an unseen notification must not cost a slot');
+  assert.equal(created.length, 1, 'an uncertain delivery keeps its slot');
 });
 
 test('the comeback nudge targets people who logged before and went quiet', async () => {
@@ -864,4 +871,22 @@ test('one lifecycle opt-out row is accepted by settings and listed', async () =>
   assert.ok(nudge.OPT_OUT_TYPES.includes('lifecycle'));
   // The three sendable types are unchanged.
   assert.deepEqual(nudge.NUDGE_TYPES, ['log', 'comeback', 'target']);
+});
+
+test('overlapping sweeps reserve no more than one notification per user', async () => {
+  reset();
+  unloggedUsers = [{ userId: 7, localDate: '2026-09-10' }];
+  await Promise.all([nudge.runNudgeSweepService(middayIST), nudge.runNudgeSweepService(middayIST)]);
+  assert.equal(created.length, 1);
+  assert.equal(sent.length, 1);
+});
+
+test('persona nudges use gym check-in or a private wellness prompt', () => {
+  const now = new Date('2026-11-25T04:00:00Z');
+  const lastGymActivity = new Date('2026-11-21T04:00:00Z');
+  const input = { now, lastGymActivity, gymId: 9, morningDone: false };
+  assert.equal(nudge.personaNudge({ ...input, persona: 'training' }).copy.route, '/selfCheckIn');
+  assert.equal(nudge.personaNudge({ ...input, persona: 'wellness' }).copy.route, '/main');
+  assert.equal(nudge.personaNudge({ ...input, persona: 'wellness', morningDone: true }), null);
+  assert.equal(nudge.personaNudge({ ...input, persona: 'explorer' }), null);
 });

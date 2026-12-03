@@ -1,4 +1,5 @@
 import { isoDayIST } from '../utils/sessionDay.js';
+import { track } from '../utils/analytics.js';
 import { routineSnapshot, recordRoutineWater } from './routineJourneyService.js';
 // The daily habits: water and supplements (B11).
 //
@@ -23,6 +24,7 @@ import { routineSnapshot, recordRoutineWater } from './routineJourneyService.js'
 // score and the tick state stay one fact.
 import { isIsoDay } from './ledger/isoDay.js';
 import { currentNutritionTarget } from './ledger/currentTarget.js';
+import { savedGoalSchedule } from './plan/goalPlanTargets.js';
 
 // The coach journey's default water, before any body data exists. Imported from
 // journeyConfig to keep the two in sync.
@@ -86,9 +88,14 @@ function resolveDay(localDate) {
  * Mirrors prescriptionService.buildPlan exactly: same source function, same
  * fallback, so /habits/today and /ledger/prescription answer with one number.
  */
-export async function waterTargetMl(prisma, userId) {
-  const target = await currentNutritionTarget(prisma, userId);
-  return target ? Number(target.waterMl) : JOURNEY_DEFAULT_WATER_ML;
+export async function waterTargetMl(prisma, userId, day = todayLocalDate()) {
+  const [target, schedule] = await Promise.all([
+    currentNutritionTarget(prisma, userId, day),
+    savedGoalSchedule(prisma, userId),
+  ]);
+  const own = schedule.find(entry => entry.date === day)?.tasks.find(task => task.key === 'water');
+  if (!target?.doctorPlan?.targetFields?.includes('waterMl') && own) return own.amount;
+  return Number(target?.waterMl ?? JOURNEY_DEFAULT_WATER_ML);
 }
 
 /**
@@ -109,7 +116,7 @@ export async function getToday(prisma, { userId, localDate } = {}) {
     return null;
   });
   const [targetMl, waterLogs, schedules, dayLogs, routine] = await Promise.all([
-    waterTargetMl(prisma, userId),
+    waterTargetMl(prisma, userId, day),
     prisma.waterLog.findMany({
       where: { userId, localDate: day },
       orderBy: { id: 'asc' },
@@ -158,8 +165,11 @@ export async function logWater(prisma, { userId, ml, localDate, requestId } = {}
   }
   const replayed = !!row;
   if (!row) {
-    try { row = await prisma.waterLog.create({ data: { userId, localDate: day, ml: amount,
-      ...(key ? { clientRequestId: key } : {}) } }); }
+    try {
+      row = await prisma.waterLog.create({ data: { userId, localDate: day, ml: amount,
+        ...(key ? { clientRequestId: key } : {}) } });
+      track('water_log_saved', userId);
+    }
     catch (error) {
       if (error.code !== 'P2002' || !key) throw error;
       row = await prisma.waterLog.findUnique({ where: { clientRequestId: key } });
@@ -170,7 +180,7 @@ export async function logWater(prisma, { userId, ml, localDate, requestId } = {}
   // The prescription target and the day total are independent reads; start the
   // target before awaiting the aggregate so the two round trips overlap instead
   // of running in series on every drink.
-  const targetP = waterTargetMl(prisma, userId);
+  const targetP = waterTargetMl(prisma, userId, day);
   // A rejection is surfaced by the await below; swallow the interim rejection so
   // it is not reported as unhandled while the aggregate is still in flight.
   targetP.catch(() => {});
@@ -331,5 +341,6 @@ export async function markTaken(prisma, { userId, id, localDate } = {}) {
   const row = await prisma.supplementLog.create({
     data: { userId, scheduleId: schedule.id, name: schedule.name, localDate: day },
   });
+  track('supplement_log_saved', userId);
   return { id: row.id, scheduleId: row.scheduleId, name: row.name, localDate: row.localDate };
 }

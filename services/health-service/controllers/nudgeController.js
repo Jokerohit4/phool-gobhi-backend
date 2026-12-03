@@ -37,7 +37,7 @@ export const updateNudgeSettings = async (req, res) => {
 // re-run: the frequency guards make a second run within 24h a no-op.
 export const runNudgeSweepInternal = async (req, res) => {
   try {
-    const result = await nudgeService.runNudgeSweepService();
+    const result = await nudgeService.runNudgeSweepService(new Date(), { personaNudges: req.body?.personaNudges === true });
     res.json({ data: result });
   } catch (err) {
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });

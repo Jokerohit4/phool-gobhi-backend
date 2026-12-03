@@ -53,6 +53,7 @@ import contentRouter from './content.js';
 // The one-plan router (UA1). Carries its own planGated/planSoftGated gates
 // (auth + journey + coach basic consent), so it mounts, not spreads.
 import planRouter from './plan.js';
+import goalPlanRouter from './goalPlan.js';
 import weekSummaryRouter from './weekSummary.js';
 import guidanceRouter from './guidance.js';
 
@@ -63,6 +64,7 @@ const router = Router();
 router.use(ledgerRouter);
 router.use(journeyRouter);
 router.use(planRouter);
+router.use(goalPlanRouter);
 router.use(weekSummaryRouter);
 router.use(guidanceRouter);
 router.use(habitsRouter);
@@ -325,6 +327,9 @@ router.delete('/runs/:id', requireAuth, runCtrl.deleteRun);
 // ---- Progress -------------------------------------------------------------
 // Both endpoints are computed from logged sessions, so both belong to the
 // workout half — muscle readiness in particular is meaningless without them.
+router.get('/progress/morning-summary', requireAuth, progressCtrl.getMorningSummary);
+router.put('/progress/morning-energy', requireAuth, requireCoachConsent('basic'), progressCtrl.saveMorningEnergy);
+router.get('/internal/morning-summary/:userId', requireInternal, progressCtrl.getTrainingMorningSummary);
 router.get('/progress/summary', ...workoutGated, progressCtrl.getProgressSummary);
 router.get('/progress/muscle-readiness', ...workoutGated, progressCtrl.getMuscleReadiness);
 

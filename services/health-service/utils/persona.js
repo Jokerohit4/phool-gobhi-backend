@@ -10,3 +10,15 @@ export function isWellnessProfile(profile) {
   if (typeof profile.persona === 'string' && profile.persona) return profile.persona === 'wellness';
   return profile.workoutIntent === 'wellness_only' || profile.appMode === 'wellness';
 }
+
+export function morningPersona(profile, guidance) {
+  const persona = profile?.persona?.toLowerCase();
+  if (persona === 'wellness' || (!persona &&
+        (profile?.workoutIntent === 'wellness_only' || profile?.appMode === 'wellness')) ||
+      ['GREEN', 'AMBER', 'RED'].includes(guidance?.riskBucket) ||
+      profile?.idrsFlag === true) return 'wellness';
+  if (['linked_gym', 'own_gym', 'unclaimed_gym', 'home_training'].includes(persona) ||
+      (!persona && (profile?.linkedGymId != null || profile?.homeUnclaimedGymId != null ||
+        profile?.appMode === 'home_track'))) return 'training';
+  return 'explorer';
+}

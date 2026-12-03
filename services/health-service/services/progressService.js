@@ -5,6 +5,14 @@ import {
   startOfIsoWeek, dayString, dayToDate, COUNTED_WORKOUT_WHERE,
 } from '../utils/sessionDay.js';
 
+import { isoDayIST, shiftDay, hourIST, minuteIST } from '../utils/sessionDay.js';
+import { dayStartHour } from '../utils/loggingDayContext.js';
+import { morningPersona } from '../utils/persona.js';
+import { fetchUserProfileInternal } from '../utils/fetchUserProfile.js';
+import { getConsentStatusService } from './consentService.js';
+import { emitJourneyInvalidate } from '../utils/journeyCacheBus.js';
+import { getGoalStateService } from './goalService.js';
+
 const RANGE_DAYS = { '4w': 28, '3m': 90, '1y': 365 };
 
 function startOfRange(range) {
@@ -187,7 +195,7 @@ function loadLastTrainedByGroup(userId) {
   `;
 }
 
-export async function getMuscleReadinessService(userId) {
+export async function getMuscleReadinessService(userId, { includeTargetMuscles = false } = {}) {
   const [lastTrainedRows, profile, templates] = await Promise.all([
     loadLastTrainedByGroup(userId),
     prisma.personalisationProfile.findUnique({ where: { userId } }),
@@ -225,6 +233,10 @@ export async function getMuscleReadinessService(userId) {
   });
 
   const suggestedTemplate = pickSuggestedTemplate(templates, readiness, mode, profile);
+  if (includeTargetMuscles && suggestedTemplate) {
+    const target = templates.find((template) => template.id === suggestedTemplate.id);
+    suggestedTemplate.muscleGroups = [...new Set(target.exercises.map(({ exercise }) => exercise.muscleGroup))];
+  }
   return {
     readiness,
     suggestedTemplate,
@@ -283,4 +295,199 @@ function pickSuggestedTemplate(all, readiness, mode = 'neutral', profile = null)
     }
   }
   return best ? { id: best.id, name: best.name, exerciseCount: best.exercises.length } : null;
+}
+
+const ENERGY_MOODS = { fresh: 'Good', normal: 'Okay', tired: 'Tired', sore: 'Tired' };
+const ENERGY_POINTS = { fresh: 85, normal: 65, tired: 35, sore: 20 };
+const MOOD_ENERGY = { Good: 'fresh', Calm: 'normal', Okay: 'normal', Tired: 'tired' };
+const RECOVERY_POINTS = { ready: 85, recovering: 45, limited: 15 };
+const DAY_MS = 86400000;
+
+export function morningWindowOpen(now) {
+  const minutes = hourIST(now) * 60 + minuteIST(now);
+  return minutes >= dayStartHour() * 60 && minutes < 930;
+}
+
+export async function saveMorningEnergy(userId, energy, now = new Date()) {
+  if (typeof energy !== 'string' || !Object.hasOwn(ENERGY_MOODS, energy)) {
+    throw Object.assign(new Error('Choose Fresh, Normal, Tired or Sore.'), { status: 400 });
+  }
+  if (!morningWindowOpen(now)) {
+    throw Object.assign(new Error('The morning check-in is closed for today.'), { status: 409 });
+  }
+  const localDate = isoDayIST(now);
+  const slot = 'morning';
+  const where = { userId_localDate_slot: { userId, localDate, slot } };
+  try {
+    await prisma.wellnessMoodCheckIn.upsert({
+      where,
+      create: { userId, localDate, slot, energy, mood: ENERGY_MOODS[energy], energyOnly: true },
+      update: { energy },
+    });
+  } catch (err) {
+    // If a detailed submission created the row at the same time, keep its mood and note.
+    if (err.code !== 'P2002') throw err;
+    await prisma.wellnessMoodCheckIn.update({ where, data: { energy } });
+  }
+  await prisma.wellnessMoodCheckIn.updateMany({
+    where: { userId, localDate, slot, energy, energyOnly: true },
+    data: { mood: ENERGY_MOODS[energy] },
+  });
+  emitJourneyInvalidate(userId);
+}
+
+function zScore(value, history) {
+  if (value == null || history.length < 7) return null;
+  const mean = history.reduce((sum, entry) => sum + entry, 0) / history.length;
+  const spread = Math.sqrt(history.reduce((sum, entry) => sum + (entry - mean) ** 2, 0) / history.length);
+  return spread > 0 ? (value - mean) / spread : null;
+}
+
+function metricZScore(rows, date) {
+  const current = rows.find((row) => row.date === date);
+  if (!current) return null;
+  const first = shiftDay(date, -30);
+  return zScore(current.value, rows
+    .filter((row) => row.date >= first && row.date < date && row.source === current.source)
+    .map((row) => row.value));
+}
+
+function bounded(value) {
+  return Math.max(0, Math.min(100, Math.round(value)));
+}
+
+function weightedScore(signals) {
+  const available = signals.filter(([value]) => value != null);
+  if (!available.length) return null;
+  return bounded(available.reduce((total, [value, weight]) => total + value * weight, 0) /
+    available.reduce((total, [, weight]) => total + weight, 0));
+}
+
+function labTrend(labs) {
+  if (labs.length < 2) return null;
+  const [latest, previous] = labs;
+  const days = (Date.parse(latest.localDate) - Date.parse(previous.localDate)) / DAY_MS;
+  const delta = Number(latest.value) - Number(previous.value);
+  if (days < 30 || !Number.isFinite(delta)) return null;
+  return { marker: 'hba1c', changePer90Days: Math.round(delta * 9000 / days) / 100 };
+}
+
+export function buildMorningSummary({
+  persona, date, canCheckIn, moodRows, activity, sleep, hrv, habitDays, readiness, labs, weekly,
+}) {
+  const latest = moodRows[0];
+  const energy = latest?.localDate === date ? (latest.energy ?? MOOD_ENERGY[latest.mood] ?? null) : null;
+  const latestEnergy = latest?.energy ?? MOOD_ENERGY[latest?.mood] ?? null;
+  const activeDays = new Set([
+    ...habitDays,
+    ...moodRows.filter((row) => row.localDate >= shiftDay(date, -6)).map((row) => row.localDate),
+    ...activity.filter((row) => row.date >= shiftDay(date, -6) && row.value > 0).map((row) => row.date),
+  ]).size;
+  const base = { persona, canCheckIn, energy, latestEnergy, activeDays, weekly };
+  if (persona === 'explorer') {
+    const readings = moodRows.map((row) => ENERGY_POINTS[row.energy ?? MOOD_ENERGY[row.mood]])
+      .filter((value) => value != null).slice(0, 7);
+    const days = readings.length;
+    return {
+      ...base, baselineDays: days,
+      baselineScore: days === 7
+        ? weightedScore(readings.map((value) => [value, 1]))
+        : null,
+    };
+  }
+
+  const forRecentNight = (rows) => rows.some((row) => row.date === date) ? date : shiftDay(date, -1);
+  const sleepZ = metricZScore(sleep, forRecentNight(sleep));
+  const hrvZ = metricZScore(hrv, forRecentNight(hrv));
+  const sleepSignal = sleepZ == null ? null : bounded(70 + Math.min(0, sleepZ) * 15);
+  const hrvSignal = hrvZ == null ? null : bounded(70 + hrvZ * 15);
+
+  if (persona === 'training') {
+    const groups = readiness?.readiness ?? [];
+    const target = readiness?.suggestedTemplate?.muscleGroups ?? [];
+    const targetMuscles = groups.filter((group) => target.includes(group.muscleGroup));
+    const relevant = targetMuscles.length ? targetMuscles : groups.filter((group) => group.daysSinceTrained != null);
+    const muscle = weightedScore(relevant.map((group) => [RECOVERY_POINTS[group.status], 1]));
+    const recovery = weightedScore([[sleepSignal, 1], [hrvSignal, 1]]) ?? ENERGY_POINTS[energy];
+    const score = recovery == null ? null : weightedScore([[muscle, 1], [recovery, 2]]);
+    return {
+      ...base, score, targetMuscles: targetMuscles.length ? targetMuscles : relevant.slice(0, 3),
+      verdict: score == null ? null : score >= 70 ? 'ready' : score >= 45 ? 'steady' : 'recovery',
+      source: sleepSignal != null || hrvSignal != null ? 'personal_baseline' : energy ? 'check_in' : null,
+    };
+  }
+
+  // Use the previous full day's steps so a morning reading does not treat a
+  // partially elapsed day as a drop in activity.
+  const stepsZ = metricZScore(activity, shiftDay(date, -1));
+  const stepsSignal = stepsZ == null ? null : bounded(65 + stepsZ * 15);
+  const trend = labTrend(labs);
+  const deviceScore = weightedScore([[sleepSignal, 2], [stepsSignal, 1]]);
+  const habitSignal = activeDays ? 45 + activeDays * 7 : null;
+  const selfReported = energy ? weightedScore([[ENERGY_POINTS[energy], 3], [habitSignal, 1]]) : null;
+  // A lab trend is shown as separate context. Daily energy is not a lab
+  // assessment and does not change when a user uploads a historical result.
+  const score = deviceScore ?? selfReported;
+  return {
+    ...base, score, labTrend: trend,
+    source: deviceScore != null ? 'personal_baseline' : energy ? 'check_in' : null,
+    tip: energy === 'tired' || energy === 'sore' ? 'recovery' : 'post_meal_walk',
+  };
+}
+
+export async function getMorningSummary(userId, { now = new Date(), trainingOnly = false } = {}) {
+  const date = isoDayIST(now);
+  const from = shiftDay(date, -31);
+  const [profile, guidance, consent] = await Promise.all([
+    fetchUserProfileInternal(userId),
+    prisma.guidanceProfile.findUnique({ where: { userId }, select: { riskBucket: true, confirmedAt: true } }),
+    getConsentStatusService(userId),
+  ]);
+  const persona = morningPersona(profile, guidance);
+  if (trainingOnly && persona !== 'training') return null;
+  const weekAgo = shiftDay(date, -6);
+  const [moodRows, daily, biometrics, water, food, workouts, readiness, labs, weekly] = await Promise.all([
+    prisma.wellnessMoodCheckIn.findMany({
+      where: { userId, slot: 'morning', localDate: { lte: date },
+        ...(persona === 'explorer' ? { OR: [{ energy: { not: null } }, { mood: { in: Object.keys(MOOD_ENERGY) } }] } : {}) },
+      orderBy: { localDate: 'desc' }, take: 7,
+      select: { localDate: true, energy: true, mood: true },
+    }),
+    consent.granted && !trainingOnly ? prisma.dailyActivityMetric.findMany({
+      where: { userId, date: { gte: from, lte: date }, steps: { not: null } },
+      select: { date: true, steps: true, source: true },
+    }) : [],
+    consent.granted && persona !== 'explorer' ? prisma.biometricEntry.findMany({
+      where: { userId, localDate: { gte: from, lte: date }, metric: { in: ['sleep_minutes', 'hrv'] },
+        source: { in: ['healthkit', 'health_connect'] } },
+      select: { metric: true, localDate: true, value: true, source: true },
+    }) : [],
+    trainingOnly ? [] : prisma.waterLog.findMany({
+      where: { userId, localDate: { gte: weekAgo, lte: date } }, distinct: ['localDate'], select: { localDate: true },
+    }),
+    trainingOnly ? [] : prisma.foodLog.findMany({
+      where: { userId, localDate: { gte: weekAgo, lte: date } }, distinct: ['localDate'], select: { localDate: true },
+    }),
+    trainingOnly ? [] : prisma.workoutSession.findMany({
+      where: { userId, localDate: { gte: weekAgo, lte: date }, OR: [COUNTED_WORKOUT_WHERE, { attendedAt: { not: null } }] },
+      distinct: ['localDate'], select: { localDate: true },
+    }),
+    persona === 'training' ? getMuscleReadinessService(userId, { includeTargetMuscles: true }) : null,
+    persona === 'wellness' && guidance?.confirmedAt ? prisma.biometricEntry.findMany({
+      where: { userId, metric: 'hba1c', localDate: { gte: shiftDay(date, -180), lte: date } },
+      orderBy: { localDate: 'desc' }, take: 2, select: { localDate: true, value: true },
+    }) : [],
+    persona === 'training' && !trainingOnly ? getGoalStateService(userId, { persist: false }) : null,
+  ]);
+  const series = (metric) => biometrics.filter((row) => row.metric === metric)
+    .map((row) => ({ date: row.localDate, value: Number(row.value), source: row.source }));
+  return buildMorningSummary({
+    persona, date, canCheckIn: morningWindowOpen(now), moodRows,
+    activity: daily.map((row) => ({ date: row.date, value: row.steps, source: row.source })),
+    sleep: series('sleep_minutes'), hrv: series('hrv'),
+    habitDays: [...water, ...food, ...workouts].map((row) => row.localDate),
+    readiness, labs, weekly: weekly && {
+      completed: weekly.completedThisWeek, target: weekly.sessionsPerWeek, weekStart: weekly.weekStart,
+    },
+  });
 }

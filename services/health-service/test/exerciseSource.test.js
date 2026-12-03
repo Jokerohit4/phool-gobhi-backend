@@ -8,12 +8,19 @@ const base = read('sources/catalogue-base.json');
 const source = read('sources/free-exercise-db.json');
 const mappings = read('exerciseSources.json');
 const report = read('sources/import-report.json');
+const merges = read('exerciseCatalogueMerges.json');
 const find = (name) => catalogue.find((e) => e.name === name);
 
-test('import preserves every original definition and adds distinct source movements', () => {
-  assert.equal(catalogue.length, 1103);
-  assert.equal(catalogue.length - base.length, 795);
+test('import retains distinct source movements and redirects reviewed aliases', () => {
+  assert.equal(catalogue.length, 1041);
+  assert.equal(report.totalExercises, catalogue.length);
   for (const original of base) {
+    if (Object.hasOwn(merges, original.name)) {
+      const canonical = find(merges[original.name]);
+      const names = [canonical.name, ...canonical.aliases].map((name) => name.toLowerCase());
+      assert.ok([original.name, ...original.aliases].every((alias) => names.includes(alias.toLowerCase())), original.name);
+      continue;
+    }
     const { aliases: _, ...expected } = original;
     const { aliases: __, ...actual } = find(original.name);
     assert.deepEqual(actual, expected);

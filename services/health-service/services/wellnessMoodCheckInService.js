@@ -92,6 +92,17 @@ export async function createMoodCheckIn(prisma, { userId, ...input } = {}) {
     });
   } catch (error) {
     if (error?.code === 'P2002') {
+      if (data.slot === 'morning') {
+        const upgraded = await prisma.wellnessMoodCheckIn.updateMany({
+          where: { userId: Number(userId), localDate: slotDate, slot: 'morning', energyOnly: true },
+          data: { ...data, energyOnly: false, note: data.note.trim() },
+        });
+        if (upgraded.count) {
+          return prisma.wellnessMoodCheckIn.findUnique({
+            where: { userId_localDate_slot: { userId: Number(userId), localDate: slotDate, slot: 'morning' } },
+          });
+        }
+      }
       throw problem(409, 'This check-in has already been logged.', 'CHECKIN_ALREADY_LOGGED');
     }
     throw error;

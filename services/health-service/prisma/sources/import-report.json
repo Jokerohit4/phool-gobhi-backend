@@ -1,10 +1,10 @@
 {
   "sourceExercises": 876,
   "originalExercises": 308,
-  "totalExercises": 1103,
-  "added": 795,
-  "mapped": 81,
-  "imageSequences": 873,
+  "totalExercises": 1041,
+  "added": 761,
+  "mapped": 115,
+  "imageSequences": 866,
   "decisions": [
     {
       "source": "3/4 Sit-Up",
@@ -58,8 +58,8 @@
     },
     {
       "source": "Alternate Heel Touchers",
-      "exercise": "Alternate Heel Touchers",
-      "action": "added"
+      "exercise": "Heel Touch",
+      "action": "mapped"
     },
     {
       "source": "Alternate Incline Dumbbell Curl",
@@ -323,7 +323,7 @@
     },
     {
       "source": "Barbell Squat",
-      "exercise": "Barbell Squat",
+      "exercise": "Barbell Full Squat",
       "action": "mapped"
     },
     {
@@ -548,8 +548,8 @@
     },
     {
       "source": "Butterfly",
-      "exercise": "Butterfly",
-      "action": "added"
+      "exercise": "Pec Deck Fly",
+      "action": "mapped"
     },
     {
       "source": "Cable Chest Press",
@@ -563,7 +563,7 @@
     },
     {
       "source": "Cable Crunch",
-      "exercise": "Cable Crunch",
+      "exercise": "Kneeling Cable Crunch",
       "action": "mapped"
     },
     {
@@ -573,8 +573,8 @@
     },
     {
       "source": "Cable Hammer Curls - Rope Attachment",
-      "exercise": "Cable Hammer Curls - Rope Attachment",
-      "action": "added"
+      "exercise": "Rope Hammer Curl",
+      "action": "mapped"
     },
     {
       "source": "Cable Hip Adduction",
@@ -798,8 +798,8 @@
     },
     {
       "source": "Child's Pose",
-      "exercise": "Child's Pose",
-      "action": "added"
+      "exercise": "Child Pose",
+      "action": "mapped"
     },
     {
       "source": "Chin-Up",
@@ -948,8 +948,8 @@
     },
     {
       "source": "Crunches",
-      "exercise": "Crunches",
-      "action": "added"
+      "exercise": "Crunch",
+      "action": "mapped"
     },
     {
       "source": "Cuban Press",
@@ -1028,8 +1028,8 @@
     },
     {
       "source": "Decline Smith Press",
-      "exercise": "Decline Smith Press",
-      "action": "added"
+      "exercise": "Smith Machine Decline Press",
+      "action": "mapped"
     },
     {
       "source": "Deficit Deadlift",
@@ -1048,8 +1048,8 @@
     },
     {
       "source": "Dips - Chest Version",
-      "exercise": "Dips - Chest Version",
-      "action": "added"
+      "exercise": "Chest Dip",
+      "action": "mapped"
     },
     {
       "source": "Dips - Triceps Version",
@@ -1108,8 +1108,8 @@
     },
     {
       "source": "Dumbbell Alternate Bicep Curl",
-      "exercise": "Dumbbell Alternate Bicep Curl",
-      "action": "added"
+      "exercise": "Alternating Dumbbell Curl",
+      "action": "mapped"
     },
     {
       "source": "Dumbbell Bench Press",
@@ -1138,13 +1138,13 @@
     },
     {
       "source": "Dumbbell Flyes",
-      "exercise": "Dumbbell Flyes",
-      "action": "added"
+      "exercise": "Dumbbell Fly",
+      "action": "mapped"
     },
     {
       "source": "Dumbbell Incline Row",
-      "exercise": "Dumbbell Incline Row",
-      "action": "added"
+      "exercise": "Incline Dumbbell Row",
+      "action": "mapped"
     },
     {
       "source": "Dumbbell Incline Shoulder Raise",
@@ -1203,8 +1203,8 @@
     },
     {
       "source": "Dumbbell Rear Lunge",
-      "exercise": "Dumbbell Rear Lunge",
-      "action": "added"
+      "exercise": "Dumbbell Reverse Lunge",
+      "action": "mapped"
     },
     {
       "source": "Dumbbell Scaption",
@@ -1223,8 +1223,8 @@
     },
     {
       "source": "Dumbbell Shoulder Press",
-      "exercise": "Dumbbell Shoulder Press",
-      "action": "added"
+      "exercise": "Seated Dumbbell Shoulder Press",
+      "action": "mapped"
     },
     {
       "source": "Dumbbell Shrug",
@@ -1248,8 +1248,8 @@
     },
     {
       "source": "Dumbbell Step Ups",
-      "exercise": "Dumbbell Step Ups",
-      "action": "added"
+      "exercise": "Dumbbell Step-up",
+      "action": "mapped"
     },
     {
       "source": "Dumbbell Tricep Extension -Pronated Grip",
@@ -1333,8 +1333,8 @@
     },
     {
       "source": "External Rotation with Cable",
-      "exercise": "External Rotation with Cable",
-      "action": "added"
+      "exercise": "Cable External Rotation",
+      "action": "mapped"
     },
     {
       "source": "Face Pull",
@@ -1383,8 +1383,8 @@
     },
     {
       "source": "Floor Press",
-      "exercise": "Floor Press",
-      "action": "added"
+      "exercise": "Barbell Floor Press",
+      "action": "mapped"
     },
     {
       "source": "Floor Press with Chains",
@@ -1443,8 +1443,8 @@
     },
     {
       "source": "Front Cable Raise",
-      "exercise": "Front Cable Raise",
-      "action": "added"
+      "exercise": "Cable Front Raise",
+      "action": "mapped"
     },
     {
       "source": "Front Cone Hops (or hurdle hops)",
@@ -1453,8 +1453,8 @@
     },
     {
       "source": "Front Dumbbell Raise",
-      "exercise": "Front Dumbbell Raise",
-      "action": "added"
+      "exercise": "Front Two-Dumbbell Raise",
+      "action": "mapped"
     },
     {
       "source": "Front Incline Dumbbell Raise",
@@ -1518,8 +1518,8 @@
     },
     {
       "source": "Good Morning",
-      "exercise": "Good Morning",
-      "action": "added"
+      "exercise": "Barbell Good Morning",
+      "action": "mapped"
     },
     {
       "source": "Good Morning off Pins",
@@ -1713,8 +1713,8 @@
     },
     {
       "source": "Incline Dumbbell Flyes",
-      "exercise": "Incline Dumbbell Flyes",
-      "action": "added"
+      "exercise": "Incline Dumbbell Fly",
+      "action": "mapped"
     },
     {
       "source": "Incline Dumbbell Flyes - With A Twist",
@@ -2068,8 +2068,8 @@
     },
     {
       "source": "Leg Extensions",
-      "exercise": "Leg Extensions",
-      "action": "added"
+      "exercise": "Leg Extension",
+      "action": "mapped"
     },
     {
       "source": "Leg Lift",
@@ -2608,8 +2608,8 @@
     },
     {
       "source": "Open Palm Kettlebell Clean",
-      "exercise": "Open Palm Kettlebell Clean",
-      "action": "added"
+      "exercise": "One-Arm Open Palm Kettlebell Clean",
+      "action": "mapped"
     },
     {
       "source": "Otis-Up",
@@ -2813,8 +2813,8 @@
     },
     {
       "source": "Pull Through",
-      "exercise": "Pull Through",
-      "action": "added"
+      "exercise": "Cable Pull-Through",
+      "action": "mapped"
     },
     {
       "source": "Pullups",
@@ -2823,8 +2823,8 @@
     },
     {
       "source": "Push-Up Wide",
-      "exercise": "Push-Up Wide",
-      "action": "added"
+      "exercise": "Wide Push-up",
+      "action": "mapped"
     },
     {
       "source": "Push-Ups - Close Triceps Position",
@@ -2898,8 +2898,8 @@
     },
     {
       "source": "Rack Pulls",
-      "exercise": "Rack Pulls",
-      "action": "added"
+      "exercise": "Rack Pull",
+      "action": "mapped"
     },
     {
       "source": "Rear Leg Raises",
@@ -2953,8 +2953,8 @@
     },
     {
       "source": "Reverse Cable Curl",
-      "exercise": "Reverse Cable Curl",
-      "action": "added"
+      "exercise": "Cable Reverse Curl",
+      "action": "mapped"
     },
     {
       "source": "Reverse Crunch",
@@ -2973,8 +2973,8 @@
     },
     {
       "source": "Reverse Grip Bent-Over Rows",
-      "exercise": "Reverse Grip Bent-Over Rows",
-      "action": "added"
+      "exercise": "Underhand Barbell Row",
+      "action": "mapped"
     },
     {
       "source": "Reverse Grip Triceps Pushdown",
@@ -3193,8 +3193,8 @@
     },
     {
       "source": "Seated Dumbbell Press",
-      "exercise": "Seated Dumbbell Press",
-      "action": "added"
+      "exercise": "Seated Dumbbell Shoulder Press",
+      "action": "mapped"
     },
     {
       "source": "Seated Flat Bench Leg Pull-In",
@@ -3363,8 +3363,8 @@
     },
     {
       "source": "Side Neck Stretch",
-      "exercise": "Side Neck Stretch",
-      "action": "added"
+      "exercise": "Neck Side Stretch",
+      "action": "mapped"
     },
     {
       "source": "Side Standing Long Jump",
@@ -3683,8 +3683,8 @@
     },
     {
       "source": "Split Squat with Dumbbells",
-      "exercise": "Split Squat with Dumbbells",
-      "action": "added"
+      "exercise": "Bulgarian Split Squat",
+      "action": "mapped"
     },
     {
       "source": "Split Squats",
@@ -4138,8 +4138,8 @@
     },
     {
       "source": "Triceps Overhead Extension with Rope",
-      "exercise": "Triceps Overhead Extension with Rope",
-      "action": "added"
+      "exercise": "Cable Rope Overhead Triceps Extension",
+      "action": "mapped"
     },
     {
       "source": "Triceps Pushdown",
@@ -4148,8 +4148,8 @@
     },
     {
       "source": "Triceps Pushdown - Rope Attachment",
-      "exercise": "Triceps Pushdown - Rope Attachment",
-      "action": "added"
+      "exercise": "Rope Triceps Pushdown",
+      "action": "mapped"
     },
     {
       "source": "Triceps Pushdown - V-Bar Attachment",
@@ -4178,8 +4178,8 @@
     },
     {
       "source": "Two-Arm Kettlebell Jerk",
-      "exercise": "Two-Arm Kettlebell Jerk",
-      "action": "added"
+      "exercise": "Double Kettlebell Jerk",
+      "action": "mapped"
     },
     {
       "source": "Two-Arm Kettlebell Military Press",
@@ -4208,13 +4208,13 @@
     },
     {
       "source": "Upright Barbell Row",
-      "exercise": "Upright Barbell Row",
-      "action": "added"
+      "exercise": "Barbell Upright Row",
+      "action": "mapped"
     },
     {
       "source": "Upright Cable Row",
-      "exercise": "Upright Cable Row",
-      "action": "added"
+      "exercise": "Cable Upright Row",
+      "action": "mapped"
     },
     {
       "source": "Upright Row - With Bands",

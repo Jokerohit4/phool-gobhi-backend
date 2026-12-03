@@ -12,6 +12,7 @@ import * as photoStorage from './ledger/foodPhotoStorage.js';
 import { loadSuggestedRest } from './restSuggestionService.js';
 import { latestBiometricRows } from './biometricLatest.js';
 import { assertWorkoutExercisesVisible } from './workoutExerciseAccess.js';
+import { track } from '../utils/analytics.js';
 
 const MAX_SECONDS = 86400;
 
@@ -363,6 +364,13 @@ export async function discardSessionService(sessionId, userId) {
     if (session.endedAt) {
       throw Object.assign(new Error('Session already finished'), { status: 409 });
     }
+    const completedSet = await tx.workoutSet.findFirst({
+      where: { completed: true, sessionExercise: { sessionId } },
+      select: { id: true },
+    });
+    if (completedSet) {
+      throw Object.assign(new Error('A workout with logged sets cannot be cancelled'), { status: 409 });
+    }
     if (session.bookingId != null || session.gymId != null) {
       const reset = await tx.workoutSession.updateMany({
         where,
@@ -404,20 +412,30 @@ export async function updateSetService(sessionId, setId, userId, body) {
   }
   const { weightKg, reps, durationSeconds, distanceMeters, completed } = body || {};
   const restSeconds = sanitizeSeconds(body?.restSeconds);
-  return prisma.workoutSet.update({
-    where: { id: setId },
-    data: {
-      ...(weightKg !== undefined ? { weightKg } : {}),
-      ...(reps !== undefined ? { reps } : {}),
-      ...(durationSeconds !== undefined ? { durationSeconds } : {}),
-      ...(distanceMeters !== undefined ? { distanceMeters } : {}),
-      ...(completed !== undefined ? { completed } : {}),
-      ...(restSeconds !== undefined ? { restSeconds } : {}),
-      // Stamped when the checkmark flips on, cleared when it flips off.
-      ...(completed === true && !set.completed ? { completedAt: new Date() } : {}),
-      ...(completed === false ? { completedAt: null } : {}),
-    },
-  });
+  const data = {
+    ...(weightKg !== undefined ? { weightKg } : {}),
+    ...(reps !== undefined ? { reps } : {}),
+    ...(durationSeconds !== undefined ? { durationSeconds } : {}),
+    ...(distanceMeters !== undefined ? { distanceMeters } : {}),
+    ...(completed !== undefined && completed !== true ? { completed } : {}),
+    ...(restSeconds !== undefined ? { restSeconds } : {}),
+    ...(completed === false ? { completedAt: null } : {}),
+  };
+  if (completed === true) {
+    // Only the write that flips the checkmark can record a completion.
+    const saved = await prisma.workoutSet.update({
+      where: { id: setId, completed: false },
+      data: { ...data, completed: true, completedAt: new Date() },
+    }).catch((error) => {
+      if (error.code !== 'P2025') throw error;
+      return null;
+    });
+    if (saved) {
+      track('workout_set_saved', userId);
+      return saved;
+    }
+  }
+  return prisma.workoutSet.update({ where: { id: setId }, data });
 }
 
 // Adds an exercise mid-workout (from the picker) that wasn't in the
@@ -519,6 +537,11 @@ export async function finishSessionService(sessionId, userId, { type, rpe, activ
     await assertOwnsSession(sessionId, userId);
     return withPhotoUrl(await prisma.workoutSession.findUnique({ where: { id: sessionId }, include: includeFull }));
   }
+  const completedSets = updated.exercises.reduce(
+    (total, ex) => total + ex.sets.filter((s) => s.completed).length,
+    0,
+  );
+  track('workout_session_saved', userId, { completed_sets: completedSets });
   // A finished session can add a showed-up day: drop the cached journey so the
   // next Home read reflects it instead of waiting out the TTL.
   emitJourneyInvalidate(userId);
@@ -533,10 +556,6 @@ export async function finishSessionService(sessionId, userId, { type, rpe, activ
   // challenge-service's per-day key it would only cost the user that day's
   // coins, but it would still record a "verified workout" they never did, so
   // the gate belongs here where the sets live.
-  const completedSets = updated.exercises.reduce(
-    (total, ex) => total + ex.sets.filter((s) => s.completed).length,
-    0,
-  );
   // Legacy credits require a completed set. Routine credits also allow a
   // qualifying timed session of at least ten minutes, checked server-side.
   if ((completedSets > 0 || (routinePolicy?.verifiedAmount ?? 0) > 0) && (!session.coinsAwarded || routinePolicy)) {

@@ -14,7 +14,7 @@
     "durationSeconds": 298
   },
   {
-    "exercise": "Barbell Row",
+    "exercise": "Bent Over Barbell Row",
     "youtubeVideoId": "T3N-TO4reLQ",
     "title": "How to do Barbell Rows PROPERLY for a Big Back (AVOID MISTAKES!)",
     "channelName": "ATHLEAN-X™",
@@ -42,7 +42,7 @@
     "durationSeconds": 253
   },
   {
-    "exercise": "Barbell Squat",
+    "exercise": "Barbell Full Squat",
     "youtubeVideoId": "nEQQle9-0NA",
     "title": "How to Squat Properly (MAJOR FORM FIX!)",
     "channelName": "ATHLEAN-X™",
@@ -70,7 +70,7 @@
     "durationSeconds": 228
   },
   {
-    "exercise": "Lateral Raise",
+    "exercise": "Side Lateral Raise",
     "youtubeVideoId": "PzsMitRdI_8",
     "title": "How to do the DUMBBELL LATERAL RAISE! | 2 Minute Tutorial",
     "channelName": "Max Euceda",
@@ -126,7 +126,7 @@
     "durationSeconds": 483
   },
   {
-    "exercise": "Cycling",
+    "exercise": "Outdoor Cycling",
     "youtubeVideoId": "PiVcDIRF3V4",
     "title": "How To Improve Your Position On The Bike",
     "channelName": "Global Cycling Network",
@@ -168,7 +168,7 @@
     "durationSeconds": 123
   },
   {
-    "exercise": "Cable Crunch",
+    "exercise": "Kneeling Cable Crunch",
     "youtubeVideoId": "3qjoXDTuyOE",
     "title": "Cable Crunch - Abs / Core Exercise - Bodybuilding.com",
     "channelName": "Bodybuilding.com",
@@ -217,7 +217,7 @@
     "durationSeconds": 62
   },
   {
-    "exercise": "Side Plank",
+    "exercise": "Forearm Side Plank",
     "youtubeVideoId": "XeN4pEZZJNI",
     "title": "How To Do A Side Plank | The Right Way | Well+Good",
     "channelName": "Well+Good",
@@ -231,7 +231,7 @@
     "durationSeconds": 98
   },
   {
-    "exercise": "Step-Back Lunge",
+    "exercise": "Reverse Lunge",
     "youtubeVideoId": "C_P3Q-PssvY",
     "title": "How To Do A Reverse Lunge | The Right Way | Well+Good",
     "channelName": "Well+Good",
@@ -329,7 +329,7 @@
     "durationSeconds": 94
   },
   {
-    "exercise": "Dumbbell Calf Raise",
+    "exercise": "Standing Dumbbell Calf Raise",
     "youtubeVideoId": "_iYwv4QVFjM",
     "title": "Dumbbell Calf Raise",
     "channelName": "LivestrongWoman",
@@ -644,14 +644,14 @@
     "durationSeconds": 132
   },
   {
-    "exercise": "Dumbbell Front Raise",
+    "exercise": "Front Two-Dumbbell Raise",
     "youtubeVideoId": "CH9JzDStL3U",
     "title": "How to Do Dumbbell Front Raises | Proper Form & Tips",
     "channelName": "Colossus Fitness",
     "durationSeconds": 140
   },
   {
-    "exercise": "Dumbbell Upright Row",
+    "exercise": "Standing Dumbbell Upright Row",
     "youtubeVideoId": "IhZLB48kluc",
     "title": "How To: Dumbbell Upright-Row",
     "channelName": "ScottHermanFitness",
@@ -693,14 +693,14 @@
     "durationSeconds": 103
   },
   {
-    "exercise": "Dumbbell Wrist Curl",
+    "exercise": "Palms-Up Dumbbell Wrist Curl Over A Bench",
     "youtubeVideoId": "7ac_qmBjkFI",
     "title": "How to Do Dumbbell Wrist Curls",
     "channelName": "LIVESTRONG",
     "durationSeconds": 89
   },
   {
-    "exercise": "Dumbbell Reverse Wrist Curl",
+    "exercise": "Seated Dumbbell Palms-Down Wrist Curl",
     "youtubeVideoId": "krZ6pWGZ8xo",
     "title": "How to Do Dumbbell Reverse Wrist Curls",
     "channelName": "LIVESTRONG",
@@ -714,7 +714,7 @@
     "durationSeconds": 159
   },
   {
-    "exercise": "Dumbbell Skull Crusher",
+    "exercise": "Lying Dumbbell Tricep Extension",
     "youtubeVideoId": "ir5PsbniVSc",
     "title": "How To: Dumbbell Skull Crusher",
     "channelName": "ScottHermanFitness",
@@ -833,7 +833,7 @@
     "durationSeconds": 120
   },
   {
-    "exercise": "Cable Hammer Curls - Rope Attachment",
+    "exercise": "Rope Hammer Curl",
     "youtubeVideoId": "vsarApmqJmo",
     "title": "How To: Cable Hammer Curl | Shaun Stafford",
     "channelName": "Bodybuilding.com",
@@ -854,7 +854,7 @@
     "durationSeconds": 83
   },
   {
-    "exercise": "Crunches",
+    "exercise": "Crunch",
     "youtubeVideoId": "0t4t3IpiEao",
     "title": "How To Do Crunches | The Right Way | Well+Good",
     "channelName": "Well+Good",
@@ -868,7 +868,7 @@
     "durationSeconds": 82
   },
   {
-    "exercise": "Dumbbell Shoulder Press",
+    "exercise": "Seated Dumbbell Shoulder Press",
     "youtubeVideoId": "0JfYxMRsUCQ",
     "title": "Dumbbell Shoulder Press | Exercise Guide",
     "channelName": "Bodybuilding.com",
@@ -980,7 +980,7 @@
     "durationSeconds": 101
   },
   {
-    "exercise": "Upright Barbell Row",
+    "exercise": "Barbell Upright Row",
     "youtubeVideoId": "nIJGvsdNtFE",
     "title": "How to Do Upright Barbell Rows",
     "channelName": "LIVESTRONG",
@@ -1148,13 +1148,6 @@
     "durationSeconds": 103
   },
   {
-    "exercise": "Dumbbell Flyes",
-    "youtubeVideoId": "QENKPHhQVi4",
-    "title": "How to Properly Do a DUMBBELL FLY | Mind Pump",
-    "channelName": "Mind Pump TV",
-    "durationSeconds": 343
-  },
-  {
     "exercise": "Finger Curls",
     "youtubeVideoId": "gnDRXH2J5Yc",
     "title": "How To Perform Finger Curls Tutorial",
@@ -1197,7 +1190,7 @@
     "durationSeconds": 141
   },
   {
-    "exercise": "Rack Pulls",
+    "exercise": "Rack Pull",
     "youtubeVideoId": "aAjN8zS7Idg",
     "title": "Rack Pulls | Lower Back | How-To Exercise Tutorial",
     "channelName": "Buff Dudes Workouts",
@@ -1330,7 +1323,7 @@
     "durationSeconds": 43
   },
   {
-    "exercise": "Close-Grip Bench Press",
+    "exercise": "Close-Grip Barbell Bench Press",
     "youtubeVideoId": "vEUyEOVn3yM",
     "title": "Close-Grip Bench Press Guide | 3 Mistakes to AVOID",
     "channelName": "BarBend",
@@ -1414,7 +1407,7 @@
     "durationSeconds": 269
   },
   {
-    "exercise": "Arnold Press",
+    "exercise": "Arnold Dumbbell Press",
     "youtubeVideoId": "TUHL8dXFvTg",
     "title": "How to do an Arnold Press | The Right Way | Well+Good",
     "channelName": "Well+Good",
@@ -1435,13 +1428,6 @@
     "durationSeconds": 47
   },
   {
-    "exercise": "Barbell Upright Row",
-    "youtubeVideoId": "nIJGvsdNtFE",
-    "title": "How to Do Upright Barbell Rows",
-    "channelName": "LIVESTRONG",
-    "durationSeconds": 95
-  },
-  {
     "exercise": "Barbell Shrug",
     "youtubeVideoId": "9xGqgGFAtiM",
     "title": "Barbell Shrug - Shoulder Exercise - Bodybuilding.com",
@@ -1449,14 +1435,14 @@
     "durationSeconds": 39
   },
   {
-    "exercise": "Reverse Dumbbell Curl",
+    "exercise": "Standing Dumbbell Reverse Curl",
     "youtubeVideoId": "EoYWMB856cA",
     "title": "Dumbbell Reverse Curl",
     "channelName": "LivestrongWoman",
     "durationSeconds": 54
   },
   {
-    "exercise": "Lying Leg Raise",
+    "exercise": "Flat Bench Lying Leg Raise",
     "youtubeVideoId": "SuIxXbKnwx4",
     "title": "How To Do A LYING LEG RAISE | Exercise Demonstration Video and Guide",
     "channelName": "Live Lean TV Daily Exercises",
@@ -1610,7 +1596,7 @@
     "durationSeconds": 42
   },
   {
-    "exercise": "Butterfly",
+    "exercise": "Pec Deck Fly",
     "youtubeVideoId": "oGxc2ph8Fnw",
     "title": "Butterfly - Chest Exercise - Bodybuilding.com",
     "channelName": "Bodybuilding.com",
@@ -1708,7 +1694,7 @@
     "durationSeconds": 49
   },
   {
-    "exercise": "Dips - Chest Version",
+    "exercise": "Chest Dip",
     "youtubeVideoId": "4la6BkUBLgo",
     "title": "Dips   Chest Version - Chest Exercise - Bodybuilding.com",
     "channelName": "Bodybuilding.com",
@@ -1729,14 +1715,14 @@
     "durationSeconds": 37
   },
   {
-    "exercise": "Dumbbell Incline Row",
+    "exercise": "Incline Dumbbell Row",
     "youtubeVideoId": "2LxN3_3atps",
     "title": "How to PROPERLY Incline Dumbbell Row | Prone Row Tutorial For A Huge Back",
     "channelName": "Colossus Fitness",
     "durationSeconds": 216
   },
   {
-    "exercise": "Dumbbell Step Ups",
+    "exercise": "Dumbbell Step-up",
     "youtubeVideoId": "7AtIjR-QqVA",
     "title": "Dumbbell Step Ups - Leg Exercise - Bodybuilding.com",
     "channelName": "Bodybuilding.com",
@@ -1769,13 +1755,6 @@
     "title": "Freehand Jump Squat - Leg Exercise - Bodybuilding.com",
     "channelName": "Bodybuilding.com",
     "durationSeconds": 51
-  },
-  {
-    "exercise": "Front Dumbbell Raise",
-    "youtubeVideoId": "CH9JzDStL3U",
-    "title": "How to Do Dumbbell Front Raises | Proper Form & Tips",
-    "channelName": "Colossus Fitness",
-    "durationSeconds": 140
   },
   {
     "exercise": "Glute Ham Raise",
@@ -1841,13 +1820,6 @@
     "durationSeconds": 48
   },
   {
-    "exercise": "Incline Dumbbell Flyes",
-    "youtubeVideoId": "idAvu2HvqSQ",
-    "title": "HOW TO: Incline Dumbbell Fly || PERFECT FORM (GROWTH & STRENGTH)",
-    "channelName": "ScottHermanFitness",
-    "durationSeconds": 141
-  },
-  {
     "exercise": "Jerk Balance",
     "youtubeVideoId": "VWU_0OwXoPQ",
     "title": "Jerk Balance | Olympic Weightlifting Exercise Library",
@@ -1876,7 +1848,7 @@
     "durationSeconds": 28
   },
   {
-    "exercise": "Leg Extensions",
+    "exercise": "Leg Extension",
     "youtubeVideoId": "yR_LqZYSIgM",
     "title": "Leg Extensions - Leg Exercise - Bodybuilding.com",
     "channelName": "Bodybuilding.com",
@@ -2163,18 +2135,11 @@
     "durationSeconds": 119
   },
   {
-    "exercise": "Cable Woodchopper",
+    "exercise": "Standing Cable Wood Chop",
     "youtubeVideoId": "GwxbI7hnnwI",
     "title": "How to PROPERLY Oblique Woodchopper (DO THIS NOW!)",
     "channelName": "Colossus Fitness",
     "durationSeconds": 155
-  },
-  {
-    "exercise": "Decline Dumbbell Press",
-    "youtubeVideoId": "Pf1nDoqx_1A",
-    "title": "Decline Dumbbell Bench Press  - Chest Exercise - Bodybuilding.com",
-    "channelName": "Bodybuilding.com",
-    "durationSeconds": 44
   },
   {
     "exercise": "Dumbbell Pullover",
@@ -2191,7 +2156,7 @@
     "durationSeconds": 359
   },
   {
-    "exercise": "Incline Machine Chest Press",
+    "exercise": "Leverage Incline Chest Press",
     "youtubeVideoId": "VesHgJR14E8",
     "title": "INCLINE CHEST PRESS | Exercise Form Guide",
     "channelName": "Max Euceda",
@@ -2203,13 +2168,6 @@
     "title": "How to PERFECT The Pec Deck | (CHEST FLY MISTAKES & TIPS)",
     "channelName": "Colossus Fitness",
     "durationSeconds": 183
-  },
-  {
-    "exercise": "Smith Machine Incline Press",
-    "youtubeVideoId": "b8DqTO6ak0k",
-    "title": "How To: Smith Machine- Incline Bench Press",
-    "channelName": "ScottHermanFitness",
-    "durationSeconds": 85
   },
   {
     "exercise": "Wide Push-up",
@@ -2233,14 +2191,7 @@
     "durationSeconds": 59
   },
   {
-    "exercise": "Rack Pull",
-    "youtubeVideoId": "aAjN8zS7Idg",
-    "title": "Rack Pulls | Lower Back | How-To Exercise Tutorial",
-    "channelName": "Buff Dudes Workouts",
-    "durationSeconds": 314
-  },
-  {
-    "exercise": "Close-Grip Lat Pulldown",
+    "exercise": "Close-Grip Front Lat Pulldown",
     "youtubeVideoId": "OTkdHxxAjt8",
     "title": "How to Properly Close-Grip Lat Pulldown (START DOING THIS)",
     "channelName": "Colossus Fitness",
@@ -2308,13 +2259,6 @@
     "title": "How To PROPERLY Perform A Box Squat (TRY THESE!)",
     "channelName": "Colossus Fitness",
     "durationSeconds": 237
-  },
-  {
-    "exercise": "Dumbbell Step-up",
-    "youtubeVideoId": "7AtIjR-QqVA",
-    "title": "Dumbbell Step Ups - Leg Exercise - Bodybuilding.com",
-    "channelName": "Bodybuilding.com",
-    "durationSeconds": 47
   },
   {
     "exercise": "Single-Leg Romanian Deadlift",
@@ -2394,7 +2338,7 @@
     "durationSeconds": 155
   },
   {
-    "exercise": "Smith Machine Shoulder Press",
+    "exercise": "Smith Machine Overhead Shoulder Press",
     "youtubeVideoId": "aKWQrB8afy0",
     "title": "How To Do A SMITH MACHINE SEATED SHOULDER PRESS | Exercise Demonstration Video and Guide",
     "channelName": "Live Lean TV Daily Exercises",
@@ -2406,13 +2350,6 @@
     "title": "Wall Slides",
     "channelName": "Baptist Health",
     "durationSeconds": 46
-  },
-  {
-    "exercise": "Triceps Kickback",
-    "youtubeVideoId": "6SS6K3lAwZ8",
-    "title": "How To: Tricep Kickback (Dumbbell)",
-    "channelName": "ScottHermanFitness",
-    "durationSeconds": 89
   },
   {
     "exercise": "Single-Arm Overhead Triceps Extension",
@@ -2455,13 +2392,6 @@
     "title": "How to PROPERLY DO Machine Bicep Curls (Machine Preacher Curls)",
     "channelName": "Colossus Fitness",
     "durationSeconds": 125
-  },
-  {
-    "exercise": "Crunch",
-    "youtubeVideoId": "0t4t3IpiEao",
-    "title": "How To Do Crunches | The Right Way | Well+Good",
-    "channelName": "Well+Good",
-    "durationSeconds": 67
   },
   {
     "exercise": "Flutter Kick",
@@ -2688,25 +2618,11 @@
     "durationSeconds": 46
   },
   {
-    "exercise": "Child's Pose",
-    "youtubeVideoId": "kH12QrSGedM",
-    "title": "Child Pose",
-    "channelName": "Baptist Health",
-    "durationSeconds": 49
-  },
-  {
     "exercise": "Clean from Blocks",
     "youtubeVideoId": "T4EAdzwVEg4",
     "title": "Block Clean | Olympic Weightlifting Exercise Library",
     "channelName": "Catalyst Athletics",
     "durationSeconds": 94
-  },
-  {
-    "exercise": "Close-Grip Barbell Bench Press",
-    "youtubeVideoId": "vEUyEOVn3yM",
-    "title": "Close-Grip Bench Press Guide | 3 Mistakes to AVOID",
-    "channelName": "BarBend",
-    "durationSeconds": 222
   },
   {
     "exercise": "Depth Jump Leap",
@@ -2730,13 +2646,6 @@
     "durationSeconds": 41
   },
   {
-    "exercise": "Dumbbell Alternate Bicep Curl",
-    "youtubeVideoId": "sAq_ocpRh_I",
-    "title": "How To: Alternating Dumbbell Curl",
-    "channelName": "ScottHermanFitness",
-    "durationSeconds": 80
-  },
-  {
     "exercise": "Dumbbell One-Arm Shoulder Press",
     "youtubeVideoId": "4mzFocnr5mU",
     "title": "How To Single Arm Standing Dumbbell Shoulder Press PROPERLY",
@@ -2756,13 +2665,6 @@
     "title": "How To: Prone Incline Curl With Dumbbells (Spider Curl)",
     "channelName": "ScottHermanFitness",
     "durationSeconds": 110
-  },
-  {
-    "exercise": "Dumbbell Rear Lunge",
-    "youtubeVideoId": "sjlsISvHyZs",
-    "title": "How To: Dumbbell Reverse Lunge",
-    "channelName": "ScottHermanFitness",
-    "durationSeconds": 187
   },
   {
     "exercise": "Dumbbell Scaption",
@@ -2793,7 +2695,7 @@
     "durationSeconds": 163
   },
   {
-    "exercise": "Good Morning",
+    "exercise": "Barbell Good Morning",
     "youtubeVideoId": "5Xj6XUa77qc",
     "title": "How To: Good Mornings",
     "channelName": "ScottHermanFitness",
@@ -3052,20 +2954,6 @@
     "durationSeconds": 91
   },
   {
-    "exercise": "Pull Through",
-    "youtubeVideoId": "DbSF7ipBh5Y",
-    "title": "How to PROPERLY Perform a Glute Pull Through | Fix Your Cable Pull Through Form NOW!",
-    "channelName": "Colossus Fitness",
-    "durationSeconds": 267
-  },
-  {
-    "exercise": "Push-Up Wide",
-    "youtubeVideoId": "rr6eFNNDQdU",
-    "title": "How to Do a Wide Grip Push-Up | Chest Workout",
-    "channelName": "Howcast",
-    "durationSeconds": 152
-  },
-  {
     "exercise": "Push-Ups With Feet On An Exercise Ball",
     "youtubeVideoId": "mef57OKETPw",
     "title": "How To: Modified (Feet Up) Exercise Ball Push-Up",
@@ -3129,13 +3017,6 @@
     "durationSeconds": 33
   },
   {
-    "exercise": "Seated Dumbbell Press",
-    "youtubeVideoId": "rO_iEImwHyo",
-    "title": "How to do the SEATED DUMBBELL SHOULDER PRESS! | 2 Minute Tutorial",
-    "channelName": "Max Euceda",
-    "durationSeconds": 119
-  },
-  {
     "exercise": "Seated Good Mornings",
     "youtubeVideoId": "XKXmApXuVUw",
     "title": "Seated Good Morning | Olympic Weightlifting Exercise Library",
@@ -3178,13 +3059,6 @@
     "durationSeconds": 107
   },
   {
-    "exercise": "Side Neck Stretch",
-    "youtubeVideoId": "54y0JAT46vE",
-    "title": "Neck Side-Bend Stretch",
-    "channelName": "Coury & Buehler Physical Therapy",
-    "durationSeconds": 35
-  },
-  {
     "exercise": "Single-Arm Cable Crossover",
     "youtubeVideoId": "xXy-q7enfxk",
     "title": "How To: One-Arm Crossover (LF Cable)",
@@ -3204,13 +3078,6 @@
     "title": "How To: Seated Single-Leg Extension (Cybex)",
     "channelName": "ScottHermanFitness",
     "durationSeconds": 139
-  },
-  {
-    "exercise": "Smith Machine Overhead Shoulder Press",
-    "youtubeVideoId": "aKWQrB8afy0",
-    "title": "How To Do A SMITH MACHINE SEATED SHOULDER PRESS | Exercise Demonstration Video and Guide",
-    "channelName": "Live Lean TV Daily Exercises",
-    "durationSeconds": 58
   },
   {
     "exercise": "Smith Single-Leg Split Squat",
@@ -3267,13 +3134,6 @@
     "title": "How To Do A STANDING DUMBBELL SHOULDER PRESS | Exercise Demonstration Video and Guide",
     "channelName": "Live Lean TV Daily Exercises",
     "durationSeconds": 37
-  },
-  {
-    "exercise": "Standing Dumbbell Reverse Curl",
-    "youtubeVideoId": "EoYWMB856cA",
-    "title": "Dumbbell Reverse Curl",
-    "channelName": "LivestrongWoman",
-    "durationSeconds": 54
   },
   {
     "exercise": "Standing Dumbbell Triceps Extension",
@@ -3353,14 +3213,7 @@
     "durationSeconds": 335
   },
   {
-    "exercise": "Triceps Overhead Extension with Rope",
-    "youtubeVideoId": "mRozZKkGIfg",
-    "title": "Cable Rope Overhead Tricep Extension - Tricep Exercise - Bodybuilding.com",
-    "channelName": "Bodybuilding.com",
-    "durationSeconds": 52
-  },
-  {
-    "exercise": "Triceps Pushdown - Rope Attachment",
+    "exercise": "Rope Triceps Pushdown",
     "youtubeVideoId": "kiuVA0gs3EI",
     "title": "How to Do Triceps Rope Pulldowns",
     "channelName": "LIVESTRONG",
@@ -3500,7 +3353,7 @@
     "durationSeconds": 36
   },
   {
-    "exercise": "Kettlebell Snatch",
+    "exercise": "One-Arm Kettlebell Snatch",
     "youtubeVideoId": "AR6E01ABoHk",
     "title": "Proper Path of the Kettlebell Snatch | StrongFirst",
     "channelName": "StrongFirst",
@@ -3696,67 +3549,11 @@
     "durationSeconds": 51
   },
   {
-    "exercise": "Outdoor Cycling",
-    "youtubeVideoId": "PiVcDIRF3V4",
-    "title": "How To Improve Your Position On The Bike",
-    "channelName": "Global Cycling Network",
-    "durationSeconds": 274
-  },
-  {
-    "exercise": "Floor Press",
-    "youtubeVideoId": "vAFw7EPL4eM",
-    "title": "Floor Press Exercise Tutorial | Old School Chest Workout",
-    "channelName": "Buff Dudes Workouts",
-    "durationSeconds": 100
-  },
-  {
-    "exercise": "Front Two-Dumbbell Raise",
-    "youtubeVideoId": "CH9JzDStL3U",
-    "title": "How to Do Dumbbell Front Raises | Proper Form & Tips",
-    "channelName": "Colossus Fitness",
-    "durationSeconds": 140
-  },
-  {
-    "exercise": "Palms-Up Dumbbell Wrist Curl Over A Bench",
-    "youtubeVideoId": "7ac_qmBjkFI",
-    "title": "How to Do Dumbbell Wrist Curls",
-    "channelName": "LIVESTRONG",
-    "durationSeconds": 89
-  },
-  {
     "exercise": "Seated Flat Bench Leg Pull-In",
     "youtubeVideoId": "d_up4yEZhFI",
     "title": "How To: Seated Knee Tucks",
     "channelName": "Live Lean TV Daily Exercises",
     "durationSeconds": 42
-  },
-  {
-    "exercise": "Split Squat with Dumbbells",
-    "youtubeVideoId": "SkNsa3eBwLA",
-    "title": "How to do the BULGARIAN SPLIT SQUAT! | 2 Minute Tutorial",
-    "channelName": "Max Euceda",
-    "durationSeconds": 119
-  },
-  {
-    "exercise": "Leg Extension",
-    "youtubeVideoId": "yR_LqZYSIgM",
-    "title": "Leg Extensions - Leg Exercise - Bodybuilding.com",
-    "channelName": "Bodybuilding.com",
-    "durationSeconds": 51
-  },
-  {
-    "exercise": "Upright Cable Row",
-    "youtubeVideoId": "FfyheD6NZvU",
-    "title": "How To Do A STANDING CABLE UPRIGHT ROW WITH CURL BAR | Exercise Demonstration Video and Guide",
-    "channelName": "Live Lean TV Daily Exercises",
-    "durationSeconds": 49
-  },
-  {
-    "exercise": "Single-Arm Dumbbell Press",
-    "youtubeVideoId": "4mzFocnr5mU",
-    "title": "How To Single Arm Standing Dumbbell Shoulder Press PROPERLY",
-    "channelName": "Colossus Fitness",
-    "durationSeconds": 158
   },
   {
     "exercise": "Dumbbell Triceps Extension",
@@ -3850,7 +3647,7 @@
     "durationSeconds": 55
   },
   {
-    "exercise": "Dumbbell Preacher Curl",
+    "exercise": "Two-Arm Dumbbell Preacher Curl",
     "youtubeVideoId": "U77nfbV43uo",
     "title": "The Most Efficient Way to Perform a Dumbbell Preacher Curl & Avoid Injury",
     "channelName": "Physique Development",
@@ -4361,7 +4158,7 @@
     "durationSeconds": 45
   },
   {
-    "exercise": "Alternate Heel Touchers",
+    "exercise": "Heel Touch",
     "youtubeVideoId": "Jt-kDUrvgCY",
     "title": "How To Do Alternate Heel Touchers | Exercise Demo",
     "channelName": "OriGym",
@@ -4585,13 +4382,6 @@
     "durationSeconds": 44
   },
   {
-    "exercise": "External Rotation with Cable",
-    "youtubeVideoId": "Qnp0VOXMpXk",
-    "title": "How To Do External Rotation With Cable | Exercise Demo",
-    "channelName": "OriGym",
-    "durationSeconds": 38
-  },
-  {
     "exercise": "Flat Bench Leg Pull-In",
     "youtubeVideoId": "xwA5ZwZ5eOk",
     "title": "How To Do Flat Bench Leg Pull In | Exercise Demo",
@@ -4618,13 +4408,6 @@
     "title": "How To Do Floor Press with Chains | Exercise Demo",
     "channelName": "OriGym",
     "durationSeconds": 40
-  },
-  {
-    "exercise": "Front Cable Raise",
-    "youtubeVideoId": "ywJygbcu2fU",
-    "title": "How To Do Front Cable Raise | Exercise Demo",
-    "channelName": "OriGym",
-    "durationSeconds": 53
   },
   {
     "exercise": "Front Incline Dumbbell Raise",
@@ -4795,7 +4578,7 @@
     "durationSeconds": 41
   },
   {
-    "exercise": "Reverse Grip Bent-Over Rows",
+    "exercise": "Underhand Barbell Row",
     "youtubeVideoId": "vNYVw27sBwo",
     "title": "How To Do Reverse Grip Bent Over Row | Exercise Demo",
     "channelName": "OriGym",
@@ -4956,27 +4739,6 @@
     "durationSeconds": 53
   },
   {
-    "exercise": "Single-Arm Cable Curl",
-    "youtubeVideoId": "s7LteJ2Nnus",
-    "title": "How To Do Standing One Arm Cable Curl | Exercise Demo",
-    "channelName": "OriGym",
-    "durationSeconds": 53
-  },
-  {
-    "exercise": "Heel Touch",
-    "youtubeVideoId": "Jt-kDUrvgCY",
-    "title": "How To Do Alternate Heel Touchers | Exercise Demo",
-    "channelName": "OriGym",
-    "durationSeconds": 44
-  },
-  {
-    "exercise": "Underhand Barbell Row",
-    "youtubeVideoId": "vNYVw27sBwo",
-    "title": "How To Do Reverse Grip Bent Over Row | Exercise Demo",
-    "channelName": "OriGym",
-    "durationSeconds": 48
-  },
-  {
     "exercise": "Neutral-Grip Pull-up",
     "youtubeVideoId": "tSRo8ksP27I",
     "title": "How to perform a Neutral Grip Pull Up",
@@ -5111,13 +4873,6 @@
   },
   {
     "exercise": "Cable Reverse Curl",
-    "youtubeVideoId": "HwB-DevuJjU",
-    "title": "Reverse Cable Curl",
-    "channelName": "ChadMollickDotCom",
-    "durationSeconds": 57
-  },
-  {
-    "exercise": "Reverse Cable Curl",
     "youtubeVideoId": "HwB-DevuJjU",
     "title": "Reverse Cable Curl",
     "channelName": "ChadMollickDotCom",
@@ -5320,13 +5075,6 @@
     "durationSeconds": 63
   },
   {
-    "exercise": "Decline Smith Press",
-    "youtubeVideoId": "74TpXRT3zj8",
-    "title": "Decline Bench Press (Smith Machine)",
-    "channelName": "Team Royal Training",
-    "durationSeconds": 63
-  },
-  {
     "exercise": "Leverage Shoulder Press",
     "youtubeVideoId": "X0SteQbRbCo",
     "title": "Hammer Strength Plate-Loaded Shoulder Press Instructions",
@@ -5488,7 +5236,7 @@
     "durationSeconds": 128
   },
   {
-    "exercise": "Two-Arm Kettlebell Jerk",
+    "exercise": "Double Kettlebell Jerk",
     "youtubeVideoId": "hGWjeTBnJ-A",
     "title": "Double Kettlebell Clean & Jerk | Kettlebell Kings | Kettlebell Workout Series",
     "channelName": "Kettlebell Kings",

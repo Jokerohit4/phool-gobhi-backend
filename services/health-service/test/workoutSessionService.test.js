@@ -43,6 +43,13 @@ test('setup: mock dependencies once, import workoutSessionService once', async (
               workoutSessions.find((session) => session.id === where.sessionId).exercises = [];
             },
           };
+          this.workoutSet = {
+            findFirst: async ({ where }) => {
+              const session = workoutSessions.find((row) => row.id === where.sessionExercise.sessionId);
+              return session?.exercises.flatMap((exercise) => exercise.sets ?? [])
+                .find((set) => set.completed === where.completed) ?? null;
+            },
+          };
           this.workoutSession = {
             // Generic partial-match on whatever keys the real query passes —
             // both getOrCreateDraftForAttendanceService's narrower where
@@ -106,7 +113,7 @@ test('setup: mock dependencies once, import workoutSessionService once', async (
   assert.equal(typeof finishSessionService, 'function');
 });
 
-test('discard removes open logs and retains a verified attendance draft', async () => {
+test('discard removes an unlogged workout and retains a verified attendance draft', async () => {
   resetFakes();
   const open = await startSessionService(1);
   workoutSessions[0].endedAt = null;
@@ -121,7 +128,9 @@ test('discard removes open logs and retains a verified attendance draft', async 
     attendedAt: new Date().toISOString(), attendanceMethod: 'qr_scan',
   });
   const row = workoutSessions[0];
-  Object.assign(row, { endedAt: null, exercises: [{}], templateId: 7, clientRef: 'old-ref' });
+  Object.assign(row, {
+    endedAt: null, exercises: [{ sets: [{ id: 1, completed: false }] }], templateId: 7, clientRef: 'old-ref',
+  });
   await discardSessionService(draft.id, 1);
   assert.equal(row.bookingId, 100);
   assert.equal(row.gymId, 9);
@@ -133,6 +142,17 @@ test('discard removes open logs and retains a verified attendance draft', async 
 
   row.endedAt = new Date();
   await assert.rejects(() => discardSessionService(draft.id, 1), { status: 409 });
+});
+
+test('discard refuses a workout with a completed set', async () => {
+  resetFakes();
+  const { id } = await startSessionService(1);
+  const row = workoutSessions[0];
+  Object.assign(row, { endedAt: null, exercises: [{ sets: [{ id: 1, completed: true }] }] });
+
+  await assert.rejects(() => discardSessionService(id, 1), { status: 409 });
+  assert.equal(workoutSessions.length, 1);
+  assert.equal(row.exercises[0].sets[0].completed, true);
 });
 
 test('adding an exercise accepts public or owned catalogue entries only', async () => {

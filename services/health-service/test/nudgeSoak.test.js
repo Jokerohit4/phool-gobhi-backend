@@ -68,6 +68,8 @@ test('setup: mock prisma and FCM once', async (t) => {
     exports: {
       PrismaClient: class {
         constructor() {
+          this.$queryRaw = async () => [];
+          this.$transaction = async (work) => work(this);
           this.nudgeOptOut = {
             findUnique: async ({ where }) =>
               optOuts.find(
@@ -109,9 +111,8 @@ test('setup: mock prisma and FCM once', async (t) => {
   t.mock.module('../utils/notifyUser.js', {
     exports: {
       notifyUser: async (userId, payload) => {
-        // `ok` distinguishes "pushed to a device" from "the send failed": a
-        // failed send must not have been logged, or it silently eats the
-        // user's weekly budget for a notification they never saw.
+        // Every attempted send already has a reservation. The delivery
+        // result is still tracked separately for scheduler reporting.
         const entry = { userId, payload, at: clock, ok: sendResult };
         attempts.push(entry);
         attemptsAll.push(entry);
@@ -340,18 +341,17 @@ test('two weeks of random sweeps never break the guarantees', { timeout: 180000 
     const label = `seed ${seed}`;
     const pushed = delivered();
 
-    // 1. A nudge is logged if and only if it actually left. Both directions
-    //    matter: a phantom log burns the weekly budget, and a missing log
-    //    re-sends the same nudge on every run.
+    // 1. Every FCM attempt consumes exactly one reservation, including an
+    //    ambiguous failure that might already have delivered a notification.
     assert.equal(
       created.length,
-      pushed.length,
-      `${label}: ${created.length} rows logged but ${pushed.length} pushes delivered`,
+      attempts.length,
+      `${label}: ${created.length} reservations for ${attempts.length} push attempts`,
     );
     for (const row of created) {
       assert.ok(
-        pushed.some((a) => a.userId === row.userId && a.payload.data.nudge === row.type && a.ok),
-        `${label}: logged ${row.type} for user ${row.userId} with no matching delivery`,
+        attempts.some((a) => a.userId === row.userId && a.payload.data.nudge === row.type && +a.at === +row.sentAt),
+        `${label}: reserved ${row.type} for user ${row.userId} with no matching attempt`,
       );
     }
 

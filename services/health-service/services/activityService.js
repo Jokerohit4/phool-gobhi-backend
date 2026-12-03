@@ -116,8 +116,12 @@ export async function syncDailyActivityService(userId, rows) {
       create: { userId, date: row.date, ...data },
     })];
   });
-  const biometricWrites = rows.filter(validSleep)
-    .flatMap((row) => writeDeviceBiometric(userId, row, 'sleep_minutes', row.sleepMinutes));
+  const biometricWrites = rows.flatMap((row) => [
+    ...(validSleep(row) ? writeDeviceBiometric(userId, row, 'sleep_minutes', row.sleepMinutes) : []),
+    ...(typeof row.hrvMs === 'number' && row.hrvMs > 0 &&
+        !validateMetricValue('hrv', row.hrvMs) && !validateLocalDate(row.date)
+      ? writeDeviceBiometric(userId, row, 'hrv', row.hrvMs) : []),
+  ]);
   if (activityWrites.length + biometricWrites.length === 0) return [];
   const results = await prisma.$transaction([...activityWrites, ...biometricWrites]);
   const changes = results.slice(activityWrites.length);

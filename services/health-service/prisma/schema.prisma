@@ -859,6 +859,18 @@ model Prescription {
   @@schema("health")
 }
 
+model GoalPlan {
+  userId      Int      @id
+  revision    Int      @default(1)
+  startDate   String
+  draft       Json
+  schedule    Json
+  completions Json
+  updatedAt   DateTime @updatedAt
+
+  @@schema("health")
+}
+
 // FR-08. Which nudge types a user has switched off. A row means "stop
 // sending me this one" — absence means allowed, so the default is opt-in
 // without needing a row per user per type.
@@ -888,7 +900,7 @@ model NudgeOptOut {
   @@schema("health")
 }
 
-// Every nudge actually sent. This is not analytics — it is what the
+// Every reserved nudge attempt, including unknown delivery outcomes. This is not analytics — it is what the
 // frequency guards read: max 3 a week, never two within 24 hours. Without a
 // record of what went out there is no way to enforce either, and the
 // failure mode of getting it wrong is push-spamming someone.
@@ -2305,6 +2317,8 @@ model WellnessMoodCheckIn {
   localDate String
   slot      WellnessMoodSlot
   mood      String
+  energy    String?
+  energyOnly Boolean         @default(false)
   factors   String[]         @default([])
   support   String?
   note      String           @default("")

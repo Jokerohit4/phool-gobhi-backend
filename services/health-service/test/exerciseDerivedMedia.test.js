@@ -33,7 +33,7 @@ test('derived media preserves ownership, equipment, existing media and independe
 });
 
 test('priority motion GIFs resolve independently of tutorial availability', () => {
-  for (const [name, equipment] of [['Bodyweight Squat', 'bodyweight'], ['Plank', 'bodyweight'], ['Side Plank', 'bodyweight'], ['Face Pull', 'cable'], ['Barbell Hip Thrust', 'barbell'], ['Barbell Walking Lunge', 'barbell']]) {
+  for (const [name, equipment] of [['Bodyweight Squat', 'bodyweight'], ['Plank', 'bodyweight'], ['Forearm Side Plank', 'bodyweight'], ['Face Pull', 'cable'], ['Barbell Hip Thrust', 'barbell'], ['Barbell Walking Lunge', 'barbell']]) {
     const result = withExerciseSource({ id: 10, name, equipment, createdByUserId: null, formVideos: [] });
     assert.equal(result.demoGifUrl, media[name].gifUrl, name);
     assert.deepEqual(result.formVideos, [], 'motion media does not invent tutorial coverage');

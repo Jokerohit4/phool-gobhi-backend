@@ -1,3 +1,4 @@
+import { googleIdTokenHeader } from './googleIdToken.js';
 import admin from 'firebase-admin';
 import { sendWithTelemetry } from './pushTelemetry.js';
 
@@ -34,6 +35,21 @@ function initAdmin() {
 // only record what left the building.
 export async function notifyUser(userId, { title, body, data = {} }) {
   try {
+    const notificationUrl = process.env.NOTIFICATION_SERVICE_URL?.replace(/\/$/, '');
+    if (notificationUrl && data.type === 'health_nudge') {
+      const response = await fetch(notificationUrl + '/internal/health-nudges/send', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-internal-key': (process.env.INTERNAL_API_KEY || '').trim(),
+          ...(await googleIdTokenHeader(notificationUrl)),
+        },
+        body: JSON.stringify({ userId, title, body, nudge: data.nudge, route: data.route }),
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!response.ok) throw new Error('Notification delivery returned ' + response.status);
+      return (await response.json()).sent === true;
+    }
     if (!initAdmin()) return false;
 
     const profile = await fetchUserProfileInternal(userId);

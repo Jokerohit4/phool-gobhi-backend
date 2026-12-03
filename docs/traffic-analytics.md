@@ -10,7 +10,7 @@ The admin Analytics → Traffic view uses this endpoint. Deploy booking-service 
 
 ## Definitions
 
-The report reads client events only, with recognised product tags (`phool_gobhi`/`customer`, `phool_gobhi_partner`/`partner`, `website`) and a nonempty distinct identity. The literal `anonymous`, `identify`, `loading_wait_ended` and `explore_queue_*` diagnostics are excluded. Server jobs and server business events cannot inflate activity counts.
+The report reads client events only, with recognised product tags (`phool_gobhi`/`customer`, `phool_gobhi_partner`/`partner`, `website`) and a nonempty distinct identity. The literal `anonymous`, `identify`, `loading_wait_ended`, `startup_di_ready` and `explore_queue_*` diagnostics are excluded. Server jobs and server business events cannot inflate activity counts.
 
 An active identity has at least one qualifying event. DAU/WAU/MAU are distinct identities over rolling 24-hour, 7-day and 30-day windows ending at `asOf`, regardless of `days`. `asOf` is rounded down to the current minute so the warehouse's existing one-minute cache can be reused. Each query scans `max(30, days)` days. Calendar charts, return frequency and weekday/hour patterns use Asia/Kolkata. Partial boundary dates are labelled in the UI.
 
@@ -32,7 +32,7 @@ For precise future foreground time, instrument lifecycle/visibility intervals or
 
 ## Patterns
 
-The response includes daily active identities/views, per-product/platform counts, screens ranked by observed seconds then views, actions ranked by identity reach then count, active IST dates per identity, engagement-duration buckets, and an IST weekday/hour grid. The grid deduplicates identities within each recurring slot across weeks; it is not an average daily attendance chart.
+The response includes daily active identities/views, per-product/platform counts, screens ranked by observed seconds then views, actions ranked by identity reach then count, active IST dates per identity, engagement-duration buckets, and an IST weekday/hour grid. Foreground opens and Home logging offers count toward activity. The action rankings count user actions such as tapping or skipping a logging control. The grid deduplicates identities within each recurring slot across weeks; it is not an average daily attendance chart.
 
 ## Validation
 

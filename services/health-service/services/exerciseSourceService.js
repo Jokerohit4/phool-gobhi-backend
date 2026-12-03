@@ -42,6 +42,8 @@ export function withExerciseSource(exercise, lang = 'en') {
     : source?.instructions.length ? source.instructions : supplement?.instructionsByLanguage.en ?? [];
   const sourceInstructionLanguage = useFreeInstructions || !translated?.length ? 'en' : requestedLanguage;
   const usesSupplementInstructions = supplement && !useFreeInstructions && (translated?.length || !source?.instructions.length);
+  const hasSourceImages = exercise.sourceImageUrls?.length > 0;
+  const hasSourceInstructions = exercise.sourceInstructions?.some((step) => typeof step === 'string' && step.trim());
   const existingGif = isExerciseMediaUrl(exercise.demoGifUrl) && !isExercisePoseGifUrl(exercise.demoGifUrl);
   const primaryMuscles = exercise.primaryMuscles?.length ? exercise.primaryMuscles
     : supplement ? [supplement.target] : [];
@@ -54,12 +56,15 @@ export function withExerciseSource(exercise, lang = 'en') {
     demoGifUrl: existingGif ? exercise.demoGifUrl : supplement?.gifUrl ?? null,
     demoImageUrl: isExerciseMediaUrl(exercise.demoImageUrl) ? exercise.demoImageUrl : supplement?.imageUrl ?? sourceImageUrls[0] ?? null,
     mediaAttribution: existingGif ? exercise.mediaAttribution : supplement?.mediaAttribution ?? exercise.mediaAttribution,
-    sourceImageUrls,
-    sourceInstructions, sourceInstructionLanguage,
-    sourceInstructionAttribution: usesSupplementInstructions ? supplement.instructionAttribution : EXERCISE_SOURCE_ATTRIBUTION,
-    sourceInstructionUrl: usesSupplementInstructions ? supplement.sourceUrl
+    sourceImageUrls: hasSourceImages ? exercise.sourceImageUrls : sourceImageUrls,
+    sourceInstructions: hasSourceInstructions ? exercise.sourceInstructions : sourceInstructions,
+    sourceInstructionLanguage: hasSourceInstructions ? exercise.sourceInstructionLanguage : sourceInstructionLanguage,
+    sourceInstructionAttribution: hasSourceInstructions ? exercise.sourceInstructionAttribution
+      : usesSupplementInstructions ? supplement.instructionAttribution : EXERCISE_SOURCE_ATTRIBUTION,
+    sourceInstructionUrl: hasSourceInstructions ? exercise.sourceInstructionUrl : usesSupplementInstructions ? supplement.sourceUrl
       : source ? `https://github.com/yuhonas/free-exercise-db/blob/${revision}/exercises/${encodeURIComponent(source.sourceId)}.json` : null,
-    sourceAttribution: freePhotos.length ? EXERCISE_SOURCE_ATTRIBUTION : supplement?.mediaAttribution ?? EXERCISE_SOURCE_ATTRIBUTION,
+    sourceAttribution: hasSourceImages ? exercise.sourceAttribution
+      : freePhotos.length ? EXERCISE_SOURCE_ATTRIBUTION : supplement?.mediaAttribution ?? EXERCISE_SOURCE_ATTRIBUTION,
     sourceUrl: supplement?.sourceUrl ?? `https://github.com/yuhonas/free-exercise-db/blob/${revision}/exercises/${encodeURIComponent(source.sourceId)}.json`,
     sourceMetadata: {
       freeExerciseDb: original ? { difficulty: original.level, force: original.force, mechanic: original.mechanic,

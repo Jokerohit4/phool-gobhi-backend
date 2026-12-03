@@ -299,3 +299,24 @@ test('a presence lookup that fails never blocks a check-in', async () => {
   });
   assert.equal(result.bookingId, 6);
 });
+
+test('a verified arrival includes training readiness when the health service supplies it', async () => {
+  const trainingReadiness = { score: 78, verdict: 'ready', targetMuscles: [] };
+  const result = await run({ gymId: 5, customerId: 14, lat: 12, lng: 77 }, {
+    selfCheckIn: async () => ({ bookingId: 4 }),
+    getTrainingMorningSummary: async (userId) => {
+      assert.equal(userId, 14);
+      return trainingReadiness;
+    },
+  });
+  assert.deepEqual(result.trainingReadiness, trainingReadiness);
+});
+
+test('health service unavailability preserves QR attendance success', async () => {
+  const result = await run({ gymId: 5, customerId: 14, lat: 12, lng: 77 }, {
+    selfCheckIn: async () => ({ bookingId: 4 }),
+    getTrainingMorningSummary: async () => { throw new Error('timeout'); },
+  });
+  assert.equal(result.presence.inside, true);
+  assert.equal(result.trainingReadiness, undefined);
+});

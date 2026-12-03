@@ -7,6 +7,7 @@ const read = (name) => JSON.parse(readFileSync(new URL(`../prisma/${name}`, impo
 test('published trainer references retain primary metadata and explicit instructional review evidence', () => {
   const catalogue = read('exerciseCatalogue.json');
   const videos = read('exerciseVideos.json');
+  const merges = read('exerciseCatalogueMerges.json');
   const primary = read('sources/reviewed-tutorial-metadata.json');
   const review = read('sources/trainer-tutorial-review-20261106.json');
   const annotated = read('sources/reviewed-annotated-trainer-tutorials-20261106.json');
@@ -20,8 +21,11 @@ test('published trainer references retain primary metadata and explicit instruct
     }
   }
   for (const [name, decision] of Object.entries(review.selected)) {
-    assert.equal(decision.equipment, catalogue.find((row) => row.name === name)?.equipment, name);
-    const video = videos.find((row) => row.exercise === name);
+    const canonical = Object.hasOwn(merges, name) ? merges[name] : name;
+    const exercise = catalogue.find((row) => row.name === canonical);
+    assert.ok(exercise, name);
+    if (canonical === name) assert.equal(decision.equipment, exercise.equipment, name);
+    const video = videos.find((row) => row.exercise === canonical && row.youtubeVideoId === decision.youtubeVideoId);
     assert.equal(video?.youtubeVideoId, decision.youtubeVideoId, name);
     assert.match(video.youtubeVideoId, /^[A-Za-z0-9_-]{11}$/);
     const source = primary[video.youtubeVideoId];

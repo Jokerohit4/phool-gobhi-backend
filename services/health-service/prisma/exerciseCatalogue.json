@@ -89,19 +89,6 @@
     ]
   },
   {
-    "name": "Barbell Row",
-    "muscleGroup": "back",
-    "equipment": "barbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Back"
-    ],
-    "secondaryMuscles": [
-      "Biceps"
-    ],
-    "aliases": []
-  },
-  {
     "name": "Lat Pulldown",
     "muscleGroup": "back",
     "equipment": "cable",
@@ -176,23 +163,6 @@
     "aliases": []
   },
   {
-    "name": "Barbell Squat",
-    "muscleGroup": "legs",
-    "equipment": "barbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Quadriceps",
-      "Glutes"
-    ],
-    "secondaryMuscles": [
-      "Core"
-    ],
-    "aliases": [
-      "back squat",
-      "bb squat"
-    ]
-  },
-  {
     "name": "Deadlift",
     "muscleGroup": "legs",
     "equipment": "barbell",
@@ -247,7 +217,9 @@
     "secondaryMuscles": [
       "Core"
     ],
-    "aliases": []
+    "aliases": [
+      "Pull Through"
+    ]
   },
   {
     "name": "Cable Kickback",
@@ -277,17 +249,6 @@
       "shoulder press",
       "Standing Military Press"
     ]
-  },
-  {
-    "name": "Lateral Raise",
-    "muscleGroup": "shoulders",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Shoulders"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
   },
   {
     "name": "Face Pull",
@@ -324,7 +285,9 @@
     "secondaryMuscles": [
       "Back"
     ],
-    "aliases": []
+    "aliases": [
+      "Upright Cable Row"
+    ]
   },
   {
     "name": "Barbell Curl",
@@ -411,43 +374,7 @@
     "aliases": []
   },
   {
-    "name": "Cable Crunch",
-    "muscleGroup": "core",
-    "equipment": "cable",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Core"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
-    "name": "Cable Woodchopper",
-    "muscleGroup": "core",
-    "equipment": "cable",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Core"
-    ],
-    "secondaryMuscles": [
-      "Back"
-    ],
-    "aliases": []
-  },
-  {
     "name": "Running",
-    "muscleGroup": "cardio",
-    "equipment": "other",
-    "loggingType": "duration_distance",
-    "primaryMuscles": [
-      "Legs",
-      "Cardiovascular"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
-    "name": "Cycling",
     "muscleGroup": "cardio",
     "equipment": "other",
     "loggingType": "duration_distance",
@@ -608,17 +535,6 @@
     "aliases": []
   },
   {
-    "name": "Side Plank",
-    "muscleGroup": "core",
-    "equipment": "bodyweight",
-    "loggingType": "duration",
-    "primaryMuscles": [
-      "Core"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
     "name": "Hollow Hold",
     "muscleGroup": "core",
     "equipment": "bodyweight",
@@ -637,18 +553,6 @@
     "primaryMuscles": [
       "Legs",
       "Cardiovascular"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
-    "name": "Step-Back Lunge",
-    "muscleGroup": "legs",
-    "equipment": "bodyweight",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Quadriceps",
-      "Glutes"
     ],
     "secondaryMuscles": [],
     "aliases": []
@@ -694,20 +598,6 @@
     "aliases": []
   },
   {
-    "name": "Close-Grip Bench Press",
-    "muscleGroup": "chest",
-    "equipment": "barbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Chest"
-    ],
-    "secondaryMuscles": [
-      "Triceps",
-      "Shoulders"
-    ],
-    "aliases": []
-  },
-  {
     "name": "Paused Bench Press",
     "muscleGroup": "chest",
     "equipment": "barbell",
@@ -733,7 +623,9 @@
       "Triceps",
       "Shoulders"
     ],
-    "aliases": []
+    "aliases": [
+      "Floor Press"
+    ]
   },
   {
     "name": "Dumbbell Bench Press",
@@ -764,7 +656,9 @@
       "Triceps",
       "Shoulders"
     ],
-    "aliases": []
+    "aliases": [
+      "Dumbbell Flyes"
+    ]
   },
   {
     "name": "Incline Dumbbell Fly",
@@ -778,24 +672,12 @@
       "Triceps",
       "Shoulders"
     ],
-    "aliases": []
+    "aliases": [
+      "Incline Dumbbell Flyes"
+    ]
   },
   {
     "name": "Dumbbell Floor Press",
-    "muscleGroup": "chest",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Chest"
-    ],
-    "secondaryMuscles": [
-      "Triceps",
-      "Shoulders"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Decline Dumbbell Press",
     "muscleGroup": "chest",
     "equipment": "dumbbell",
     "loggingType": "sets_reps_weight",
@@ -850,19 +732,6 @@
     "aliases": []
   },
   {
-    "name": "Incline Machine Chest Press",
-    "muscleGroup": "chest",
-    "equipment": "machine",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Chest"
-    ],
-    "secondaryMuscles": [
-      "Triceps"
-    ],
-    "aliases": []
-  },
-  {
     "name": "Pec Deck Fly",
     "muscleGroup": "chest",
     "equipment": "machine",
@@ -873,23 +742,12 @@
     "secondaryMuscles": [
       "Triceps"
     ],
-    "aliases": []
+    "aliases": [
+      "Butterfly"
+    ]
   },
   {
     "name": "Smith Machine Bench Press",
-    "muscleGroup": "chest",
-    "equipment": "machine",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Chest"
-    ],
-    "secondaryMuscles": [
-      "Triceps"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Smith Machine Incline Press",
     "muscleGroup": "chest",
     "equipment": "machine",
     "loggingType": "sets_reps_weight",
@@ -943,7 +801,9 @@
       "Triceps",
       "Core"
     ],
-    "aliases": []
+    "aliases": [
+      "Push-Up Wide"
+    ]
   },
   {
     "name": "Knee Push-up",
@@ -985,7 +845,9 @@
       "Triceps",
       "Core"
     ],
-    "aliases": []
+    "aliases": [
+      "Dips - Chest Version"
+    ]
   },
   {
     "name": "Archer Push-up",
@@ -1052,7 +914,9 @@
     "secondaryMuscles": [
       "Biceps"
     ],
-    "aliases": []
+    "aliases": [
+      "Reverse Grip Bent-Over Rows"
+    ]
   },
   {
     "name": "Rack Pull",
@@ -1065,7 +929,9 @@
     "secondaryMuscles": [
       "Biceps"
     ],
-    "aliases": []
+    "aliases": [
+      "Rack Pulls"
+    ]
   },
   {
     "name": "Meadows Row",
@@ -1134,7 +1000,9 @@
     "secondaryMuscles": [
       "Biceps"
     ],
-    "aliases": []
+    "aliases": [
+      "Dumbbell Incline Row"
+    ]
   },
   {
     "name": "Dumbbell Shrug",
@@ -1166,19 +1034,6 @@
     "name": "Renegade Row",
     "muscleGroup": "back",
     "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Back"
-    ],
-    "secondaryMuscles": [
-      "Biceps"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Close-Grip Lat Pulldown",
-    "muscleGroup": "back",
-    "equipment": "cable",
     "loggingType": "sets_reps_weight",
     "primaryMuscles": [
       "Back"
@@ -1523,7 +1378,9 @@
       "Quadriceps",
       "Core"
     ],
-    "aliases": []
+    "aliases": [
+      "Good Morning"
+    ]
   },
   {
     "name": "Zercher Squat",
@@ -1630,7 +1487,8 @@
       "Hamstrings"
     ],
     "aliases": [
-      "rear foot elevated split squat"
+      "rear foot elevated split squat",
+      "Split Squat with Dumbbells"
     ]
   },
   {
@@ -1645,7 +1503,9 @@
     "secondaryMuscles": [
       "Hamstrings"
     ],
-    "aliases": []
+    "aliases": [
+      "Dumbbell Rear Lunge"
+    ]
   },
   {
     "name": "Dumbbell Step-up",
@@ -1659,7 +1519,9 @@
     "secondaryMuscles": [
       "Hamstrings"
     ],
-    "aliases": []
+    "aliases": [
+      "Dumbbell Step Ups"
+    ]
   },
   {
     "name": "Dumbbell Sumo Squat",
@@ -1756,7 +1618,9 @@
     "secondaryMuscles": [
       "Hamstrings"
     ],
-    "aliases": []
+    "aliases": [
+      "Leg Extensions"
+    ]
   },
   {
     "name": "Seated Leg Curl",
@@ -1870,7 +1734,9 @@
       "Hamstrings",
       "Core"
     ],
-    "aliases": []
+    "aliases": [
+      "Step-Back Lunge"
+    ]
   },
   {
     "name": "Forward Lunge",
@@ -2074,17 +1940,6 @@
     "aliases": []
   },
   {
-    "name": "Dumbbell Calf Raise",
-    "muscleGroup": "legs",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Calves"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
     "name": "Single-Leg Calf Raise",
     "muscleGroup": "legs",
     "equipment": "bodyweight",
@@ -2175,62 +2030,13 @@
     "secondaryMuscles": [
       "Triceps"
     ],
-    "aliases": []
-  },
-  {
-    "name": "Arnold Press",
-    "muscleGroup": "shoulders",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Shoulders"
-    ],
-    "secondaryMuscles": [
-      "Triceps"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Dumbbell Front Raise",
-    "muscleGroup": "shoulders",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Shoulders"
-    ],
-    "secondaryMuscles": [
-      "Triceps"
-    ],
-    "aliases": []
+    "aliases": [
+      "Dumbbell Shoulder Press",
+      "Seated Dumbbell Press"
+    ]
   },
   {
     "name": "Bent-Over Lateral Raise",
-    "muscleGroup": "shoulders",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Shoulders"
-    ],
-    "secondaryMuscles": [
-      "Triceps"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Dumbbell Upright Row",
-    "muscleGroup": "shoulders",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Shoulders"
-    ],
-    "secondaryMuscles": [
-      "Triceps"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Single-Arm Dumbbell Press",
     "muscleGroup": "shoulders",
     "equipment": "dumbbell",
     "loggingType": "sets_reps_weight",
@@ -2320,7 +2126,9 @@
     "secondaryMuscles": [
       "Triceps"
     ],
-    "aliases": []
+    "aliases": [
+      "Upright Barbell Row"
+    ]
   },
   {
     "name": "Barbell Shrug",
@@ -2344,7 +2152,9 @@
       "Shoulders"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Front Cable Raise"
+    ]
   },
   {
     "name": "Cable Reverse Fly",
@@ -2366,7 +2176,9 @@
       "Shoulders"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "External Rotation with Cable"
+    ]
   },
   {
     "name": "Single-Arm Cable Shoulder Press",
@@ -2394,19 +2206,6 @@
   },
   {
     "name": "Machine Lateral Raise",
-    "muscleGroup": "shoulders",
-    "equipment": "machine",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Shoulders"
-    ],
-    "secondaryMuscles": [
-      "Triceps"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Smith Machine Shoulder Press",
     "muscleGroup": "shoulders",
     "equipment": "machine",
     "loggingType": "sets_reps_weight",
@@ -2537,7 +2336,9 @@
     "secondaryMuscles": [
       "Forearms"
     ],
-    "aliases": []
+    "aliases": [
+      "Dumbbell Alternate Bicep Curl"
+    ]
   },
   {
     "name": "Cross-Body Hammer Curl",
@@ -2561,58 +2362,6 @@
     "loggingType": "sets_reps_weight",
     "primaryMuscles": [
       "Biceps"
-    ],
-    "secondaryMuscles": [
-      "Forearms"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Dumbbell Preacher Curl",
-    "muscleGroup": "arms",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Biceps"
-    ],
-    "secondaryMuscles": [
-      "Forearms"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Reverse Dumbbell Curl",
-    "muscleGroup": "arms",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Biceps"
-    ],
-    "secondaryMuscles": [
-      "Forearms"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Dumbbell Wrist Curl",
-    "muscleGroup": "arms",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Forearms"
-    ],
-    "secondaryMuscles": [
-      "Forearms"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Dumbbell Reverse Wrist Curl",
-    "muscleGroup": "arms",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Forearms"
     ],
     "secondaryMuscles": [
       "Forearms"
@@ -2683,28 +2432,6 @@
     "aliases": []
   },
   {
-    "name": "Dumbbell Skull Crusher",
-    "muscleGroup": "arms",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Triceps"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
-    "name": "Triceps Kickback",
-    "muscleGroup": "arms",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Triceps"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
     "name": "Single-Arm Overhead Triceps Extension",
     "muscleGroup": "arms",
     "equipment": "dumbbell",
@@ -2748,7 +2475,9 @@
       "Triceps"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Triceps Pushdown - Rope Attachment"
+    ]
   },
   {
     "name": "Reverse-Grip Triceps Pushdown",
@@ -2796,20 +2525,9 @@
     "secondaryMuscles": [
       "Forearms"
     ],
-    "aliases": []
-  },
-  {
-    "name": "Single-Arm Cable Curl",
-    "muscleGroup": "arms",
-    "equipment": "cable",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Biceps"
-    ],
-    "secondaryMuscles": [
-      "Forearms"
-    ],
-    "aliases": []
+    "aliases": [
+      "Cable Hammer Curls - Rope Attachment"
+    ]
   },
   {
     "name": "Bayesian Cable Curl",
@@ -2850,7 +2568,9 @@
     "secondaryMuscles": [
       "Forearms"
     ],
-    "aliases": []
+    "aliases": [
+      "Reverse Cable Curl"
+    ]
   },
   {
     "name": "Machine Preacher Curl",
@@ -2897,7 +2617,9 @@
       "Core"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Crunches"
+    ]
   },
   {
     "name": "Reverse Crunch",
@@ -2946,17 +2668,6 @@
     "aliases": []
   },
   {
-    "name": "Lying Leg Raise",
-    "muscleGroup": "core",
-    "equipment": "bodyweight",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Core"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
     "name": "Flutter Kick",
     "muscleGroup": "core",
     "equipment": "bodyweight",
@@ -2976,7 +2687,9 @@
       "Core"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Alternate Heel Touchers"
+    ]
   },
   {
     "name": "V-up",
@@ -3042,7 +2755,9 @@
       "Core"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Side Plank"
+    ]
   },
   {
     "name": "High Plank",
@@ -3119,7 +2834,9 @@
       "Core"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Cable Crunch"
+    ]
   },
   {
     "name": "Ab Wheel Rollout",
@@ -3508,7 +3225,9 @@
     "secondaryMuscles": [
       "Legs"
     ],
-    "aliases": []
+    "aliases": [
+      "Cycling"
+    ]
   },
   {
     "name": "Jump Rope",
@@ -3667,17 +3386,6 @@
     "aliases": []
   },
   {
-    "name": "Kettlebell Snatch",
-    "muscleGroup": "fullBody",
-    "equipment": "kettlebell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Full Body"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
     "name": "Kettlebell Clean and Press",
     "muscleGroup": "fullBody",
     "equipment": "kettlebell",
@@ -3796,7 +3504,9 @@
       "Full Body"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Child's Pose"
+    ]
   },
   {
     "name": "Downward Dog",
@@ -3953,7 +3663,9 @@
       "Full Body"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Side Neck Stretch"
+    ]
   },
   {
     "name": "Wrist Flexor Stretch",
@@ -4121,17 +3833,6 @@
     "secondaryMuscles": [
       "Forearms"
     ],
-    "aliases": []
-  },
-  {
-    "name": "Alternate Heel Touchers",
-    "muscleGroup": "core",
-    "equipment": "bodyweight",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Core"
-    ],
-    "secondaryMuscles": [],
     "aliases": []
   },
   {
@@ -4337,7 +4038,9 @@
     "secondaryMuscles": [
       "Triceps"
     ],
-    "aliases": []
+    "aliases": [
+      "Arnold Press"
+    ]
   },
   {
     "name": "Around The Worlds",
@@ -4611,7 +4314,11 @@
       "Hamstrings",
       "Lower back"
     ],
-    "aliases": []
+    "aliases": [
+      "Barbell Squat",
+      "back squat",
+      "bb squat"
+    ]
   },
   {
     "name": "Barbell Guillotine Bench Press",
@@ -5015,7 +4722,9 @@
       "Lats",
       "Shoulders"
     ],
-    "aliases": []
+    "aliases": [
+      "Barbell Row"
+    ]
   },
   {
     "name": "Bent Over Dumbbell Rear Delt Raise With Head On Bench",
@@ -5375,17 +5084,6 @@
     "aliases": []
   },
   {
-    "name": "Butterfly",
-    "muscleGroup": "chest",
-    "equipment": "machine",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Chest"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
     "name": "Cable Chest Press",
     "muscleGroup": "chest",
     "equipment": "cable",
@@ -5413,17 +5111,6 @@
       "Hamstrings",
       "Lower back"
     ],
-    "aliases": []
-  },
-  {
-    "name": "Cable Hammer Curls - Rope Attachment",
-    "muscleGroup": "arms",
-    "equipment": "cable",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Biceps"
-    ],
-    "secondaryMuscles": [],
     "aliases": []
   },
   {
@@ -5558,7 +5245,9 @@
       "Triceps"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Triceps Overhead Extension with Rope"
+    ]
   },
   {
     "name": "Cable Rope Rear-Delt Rows",
@@ -5975,20 +5664,6 @@
     "aliases": []
   },
   {
-    "name": "Child's Pose",
-    "muscleGroup": "back",
-    "equipment": "other",
-    "loggingType": "duration",
-    "primaryMuscles": [
-      "Lower back"
-    ],
-    "secondaryMuscles": [
-      "Glutes",
-      "Middle back"
-    ],
-    "aliases": []
-  },
-  {
     "name": "Chin To Chest Stretch",
     "muscleGroup": "shoulders",
     "equipment": "other",
@@ -6171,7 +5846,9 @@
       "Chest",
       "Shoulders"
     ],
-    "aliases": []
+    "aliases": [
+      "Close-Grip Bench Press"
+    ]
   },
   {
     "name": "Close-Grip Dumbbell Press",
@@ -6240,7 +5917,9 @@
       "Middle back",
       "Shoulders"
     ],
-    "aliases": []
+    "aliases": [
+      "Close-Grip Lat Pulldown"
+    ]
   },
   {
     "name": "Close-Grip Push-Up off of a Dumbbell",
@@ -6378,17 +6057,6 @@
     "aliases": []
   },
   {
-    "name": "Crunches",
-    "muscleGroup": "core",
-    "equipment": "bodyweight",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Core"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
     "name": "Cuban Press",
     "muscleGroup": "shoulders",
     "equipment": "dumbbell",
@@ -6488,7 +6156,9 @@
       "Shoulders",
       "Triceps"
     ],
-    "aliases": []
+    "aliases": [
+      "Decline Dumbbell Press"
+    ]
   },
   {
     "name": "Decline Dumbbell Flyes",
@@ -6546,20 +6216,6 @@
     "aliases": []
   },
   {
-    "name": "Decline Smith Press",
-    "muscleGroup": "chest",
-    "equipment": "machine",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Chest"
-    ],
-    "secondaryMuscles": [
-      "Shoulders",
-      "Triceps"
-    ],
-    "aliases": []
-  },
-  {
     "name": "Deficit Deadlift",
     "muscleGroup": "back",
     "equipment": "barbell",
@@ -6605,20 +6261,6 @@
     "secondaryMuscles": [
       "Chest",
       "Shoulders"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Dips - Chest Version",
-    "muscleGroup": "chest",
-    "equipment": "other",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Chest"
-    ],
-    "secondaryMuscles": [
-      "Shoulders",
-      "Triceps"
     ],
     "aliases": []
   },
@@ -6679,7 +6321,9 @@
       "Quadriceps",
       "Triceps"
     ],
-    "aliases": []
+    "aliases": [
+      "Two-Arm Kettlebell Jerk"
+    ]
   },
   {
     "name": "Double Kettlebell Push Press",
@@ -6786,19 +6430,6 @@
     "aliases": []
   },
   {
-    "name": "Dumbbell Alternate Bicep Curl",
-    "muscleGroup": "arms",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Biceps"
-    ],
-    "secondaryMuscles": [
-      "Forearms"
-    ],
-    "aliases": []
-  },
-  {
     "name": "Dumbbell Bench Press with Neutral Grip",
     "muscleGroup": "chest",
     "equipment": "dumbbell",
@@ -6828,33 +6459,6 @@
       "Quadriceps",
       "Shoulders",
       "Traps"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Dumbbell Flyes",
-    "muscleGroup": "chest",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Chest"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
-    "name": "Dumbbell Incline Row",
-    "muscleGroup": "back",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Middle back"
-    ],
-    "secondaryMuscles": [
-      "Biceps",
-      "Forearms",
-      "Lats",
-      "Shoulders"
     ],
     "aliases": []
   },
@@ -6943,7 +6547,9 @@
     "secondaryMuscles": [
       "Triceps"
     ],
-    "aliases": []
+    "aliases": [
+      "Single-Arm Dumbbell Press"
+    ]
   },
   {
     "name": "Dumbbell One-Arm Triceps Extension",
@@ -6995,21 +6601,6 @@
     "aliases": []
   },
   {
-    "name": "Dumbbell Rear Lunge",
-    "muscleGroup": "legs",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Quadriceps"
-    ],
-    "secondaryMuscles": [
-      "Calves",
-      "Glutes",
-      "Hamstrings"
-    ],
-    "aliases": []
-  },
-  {
     "name": "Dumbbell Scaption",
     "muscleGroup": "shoulders",
     "equipment": "dumbbell",
@@ -7049,19 +6640,6 @@
     "aliases": []
   },
   {
-    "name": "Dumbbell Shoulder Press",
-    "muscleGroup": "shoulders",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Shoulders"
-    ],
-    "secondaryMuscles": [
-      "Triceps"
-    ],
-    "aliases": []
-  },
-  {
     "name": "Dumbbell Squat To A Bench",
     "muscleGroup": "legs",
     "equipment": "dumbbell",
@@ -7074,21 +6652,6 @@
       "Glutes",
       "Hamstrings",
       "Lower back"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Dumbbell Step Ups",
-    "muscleGroup": "legs",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Quadriceps"
-    ],
-    "secondaryMuscles": [
-      "Calves",
-      "Glutes",
-      "Hamstrings"
     ],
     "aliases": []
   },
@@ -7251,17 +6814,6 @@
     "aliases": []
   },
   {
-    "name": "External Rotation with Cable",
-    "muscleGroup": "shoulders",
-    "equipment": "cable",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Shoulders"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
     "name": "Farmer's Walk",
     "muscleGroup": "arms",
     "equipment": "other",
@@ -7338,7 +6890,9 @@
       "Core"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Lying Leg Raise"
+    ]
   },
   {
     "name": "Flexor Incline Dumbbell Curls",
@@ -7362,20 +6916,6 @@
     "secondaryMuscles": [
       "Calves",
       "Glutes"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Floor Press",
-    "muscleGroup": "arms",
-    "equipment": "barbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Triceps"
-    ],
-    "secondaryMuscles": [
-      "Chest",
-      "Shoulders"
     ],
     "aliases": []
   },
@@ -7525,17 +7065,6 @@
     "aliases": []
   },
   {
-    "name": "Front Cable Raise",
-    "muscleGroup": "shoulders",
-    "equipment": "cable",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Shoulders"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
     "name": "Front Cone Hops (or hurdle hops)",
     "muscleGroup": "legs",
     "equipment": "other",
@@ -7550,17 +7079,6 @@
       "Glutes",
       "Hamstrings"
     ],
-    "aliases": []
-  },
-  {
-    "name": "Front Dumbbell Raise",
-    "muscleGroup": "shoulders",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Shoulders"
-    ],
-    "secondaryMuscles": [],
     "aliases": []
   },
   {
@@ -7649,7 +7167,10 @@
       "Shoulders"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Dumbbell Front Raise",
+      "Front Dumbbell Raise"
+    ]
   },
   {
     "name": "Full Range-Of-Motion Lat Pulldown",
@@ -7704,21 +7225,6 @@
     ],
     "secondaryMuscles": [
       "Hamstrings"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Good Morning",
-    "muscleGroup": "legs",
-    "equipment": "barbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Hamstrings"
-    ],
-    "secondaryMuscles": [
-      "Core",
-      "Glutes",
-      "Lower back"
     ],
     "aliases": []
   },
@@ -8169,19 +7675,6 @@
     "secondaryMuscles": [
       "Shoulders",
       "Triceps"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Incline Dumbbell Flyes",
-    "muscleGroup": "chest",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Chest"
-    ],
-    "secondaryMuscles": [
-      "Shoulders"
     ],
     "aliases": []
   },
@@ -9104,17 +8597,6 @@
     "aliases": []
   },
   {
-    "name": "Leg Extensions",
-    "muscleGroup": "legs",
-    "equipment": "machine",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Quadriceps"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
     "name": "Leg Lift",
     "muscleGroup": "legs",
     "equipment": "bodyweight",
@@ -9205,7 +8687,9 @@
       "Shoulders",
       "Triceps"
     ],
-    "aliases": []
+    "aliases": [
+      "Incline Machine Chest Press"
+    ]
   },
   {
     "name": "Leverage Iso Row",
@@ -9522,7 +9006,9 @@
       "Chest",
       "Shoulders"
     ],
-    "aliases": []
+    "aliases": [
+      "Dumbbell Skull Crusher"
+    ]
   },
   {
     "name": "Lying Face Down Plate Neck Resistance",
@@ -10182,7 +9668,9 @@
       "Traps",
       "Triceps"
     ],
-    "aliases": []
+    "aliases": [
+      "Kettlebell Snatch"
+    ]
   },
   {
     "name": "One-Arm Kettlebell Split Jerk",
@@ -10273,7 +9761,9 @@
       "Quadriceps",
       "Shoulders"
     ],
-    "aliases": []
+    "aliases": [
+      "Open Palm Kettlebell Clean"
+    ]
   },
   {
     "name": "One-Arm Overhead Kettlebell Squats",
@@ -10492,22 +9982,6 @@
     "aliases": []
   },
   {
-    "name": "Open Palm Kettlebell Clean",
-    "muscleGroup": "legs",
-    "equipment": "kettlebell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Hamstrings"
-    ],
-    "secondaryMuscles": [
-      "Glutes",
-      "Lower back",
-      "Quadriceps",
-      "Shoulders"
-    ],
-    "aliases": []
-  },
-  {
     "name": "Otis-Up",
     "muscleGroup": "core",
     "equipment": "other",
@@ -10662,7 +10136,9 @@
       "Forearms"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Dumbbell Wrist Curl"
+    ]
   },
   {
     "name": "Parallel Bar Dip",
@@ -11031,35 +10507,6 @@
     "aliases": []
   },
   {
-    "name": "Pull Through",
-    "muscleGroup": "legs",
-    "equipment": "cable",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Glutes"
-    ],
-    "secondaryMuscles": [
-      "Hamstrings",
-      "Lower back"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Push-Up Wide",
-    "muscleGroup": "chest",
-    "equipment": "bodyweight",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Chest"
-    ],
-    "secondaryMuscles": [
-      "Core",
-      "Shoulders",
-      "Triceps"
-    ],
-    "aliases": []
-  },
-  {
     "name": "Push-Ups - Close Triceps Position",
     "muscleGroup": "arms",
     "equipment": "bodyweight",
@@ -11226,22 +10673,6 @@
     "aliases": []
   },
   {
-    "name": "Rack Pulls",
-    "muscleGroup": "back",
-    "equipment": "barbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Lower back"
-    ],
-    "secondaryMuscles": [
-      "Forearms",
-      "Glutes",
-      "Hamstrings",
-      "Traps"
-    ],
-    "aliases": []
-  },
-  {
     "name": "Rear Leg Raises",
     "muscleGroup": "legs",
     "equipment": "bodyweight",
@@ -11371,19 +10802,6 @@
     "aliases": []
   },
   {
-    "name": "Reverse Cable Curl",
-    "muscleGroup": "arms",
-    "equipment": "cable",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Biceps"
-    ],
-    "secondaryMuscles": [
-      "Forearms"
-    ],
-    "aliases": []
-  },
-  {
     "name": "Reverse Flyes",
     "muscleGroup": "shoulders",
     "equipment": "dumbbell",
@@ -11403,21 +10821,6 @@
       "Shoulders"
     ],
     "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
-    "name": "Reverse Grip Bent-Over Rows",
-    "muscleGroup": "back",
-    "equipment": "barbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Middle back"
-    ],
-    "secondaryMuscles": [
-      "Biceps",
-      "Lats",
-      "Shoulders"
-    ],
     "aliases": []
   },
   {
@@ -11841,7 +11244,9 @@
       "Forearms"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Dumbbell Reverse Wrist Curl"
+    ]
   },
   {
     "name": "Seated Dumbbell Palms-Up Wrist Curl",
@@ -11852,19 +11257,6 @@
       "Forearms"
     ],
     "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
-    "name": "Seated Dumbbell Press",
-    "muscleGroup": "shoulders",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Shoulders"
-    ],
-    "secondaryMuscles": [
-      "Triceps"
-    ],
     "aliases": []
   },
   {
@@ -12219,7 +11611,9 @@
       "Shoulders"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Lateral Raise"
+    ]
   },
   {
     "name": "Side Laterals to Front Raise",
@@ -12256,17 +11650,6 @@
     "secondaryMuscles": [
       "Hamstrings"
     ],
-    "aliases": []
-  },
-  {
-    "name": "Side Neck Stretch",
-    "muscleGroup": "shoulders",
-    "equipment": "other",
-    "loggingType": "duration",
-    "primaryMuscles": [
-      "Neck"
-    ],
-    "secondaryMuscles": [],
     "aliases": []
   },
   {
@@ -12709,7 +12092,9 @@
       "Shoulders",
       "Triceps"
     ],
-    "aliases": []
+    "aliases": [
+      "Decline Smith Press"
+    ]
   },
   {
     "name": "Smith Machine Hang Power Clean",
@@ -12751,7 +12136,9 @@
       "Shoulders",
       "Triceps"
     ],
-    "aliases": []
+    "aliases": [
+      "Smith Machine Incline Press"
+    ]
   },
   {
     "name": "Smith Machine Leg Press",
@@ -12793,7 +12180,9 @@
     "secondaryMuscles": [
       "Triceps"
     ],
-    "aliases": []
+    "aliases": [
+      "Smith Machine Shoulder Press"
+    ]
   },
   {
     "name": "Smith Machine Pistol Squat",
@@ -13140,20 +12529,6 @@
     "aliases": []
   },
   {
-    "name": "Split Squat with Dumbbells",
-    "muscleGroup": "legs",
-    "equipment": "dumbbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Quadriceps"
-    ],
-    "secondaryMuscles": [
-      "Glutes",
-      "Hamstrings"
-    ],
-    "aliases": []
-  },
-  {
     "name": "Split Squat Stretch",
     "muscleGroup": "legs",
     "equipment": "other",
@@ -13394,7 +12769,9 @@
     "secondaryMuscles": [
       "Shoulders"
     ],
-    "aliases": []
+    "aliases": [
+      "Cable Woodchopper"
+    ]
   },
   {
     "name": "Standing Concentration Curl",
@@ -13418,7 +12795,9 @@
       "Calves"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Dumbbell Calf Raise"
+    ]
   },
   {
     "name": "Standing Dumbbell Press",
@@ -13444,7 +12823,9 @@
     "secondaryMuscles": [
       "Forearms"
     ],
-    "aliases": []
+    "aliases": [
+      "Reverse Dumbbell Curl"
+    ]
   },
   {
     "name": "Standing Dumbbell Straight-Arm Front Delt Raise Above Head",
@@ -13480,7 +12861,9 @@
       "Biceps",
       "Shoulders"
     ],
-    "aliases": []
+    "aliases": [
+      "Dumbbell Upright Row"
+    ]
   },
   {
     "name": "Standing Elevated Quad Stretch",
@@ -13649,7 +13032,9 @@
       "Biceps"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Single-Arm Cable Curl"
+    ]
   },
   {
     "name": "Standing One-Arm Dumbbell Curl Over Incline Bench",
@@ -14260,7 +13645,9 @@
       "Triceps"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Triceps Kickback"
+    ]
   },
   {
     "name": "Tricep Side Stretch",
@@ -14273,28 +13660,6 @@
     "secondaryMuscles": [
       "Shoulders"
     ],
-    "aliases": []
-  },
-  {
-    "name": "Triceps Overhead Extension with Rope",
-    "muscleGroup": "arms",
-    "equipment": "cable",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Triceps"
-    ],
-    "secondaryMuscles": [],
-    "aliases": []
-  },
-  {
-    "name": "Triceps Pushdown - Rope Attachment",
-    "muscleGroup": "arms",
-    "equipment": "cable",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Triceps"
-    ],
-    "secondaryMuscles": [],
     "aliases": []
   },
   {
@@ -14341,7 +13706,9 @@
       "Biceps"
     ],
     "secondaryMuscles": [],
-    "aliases": []
+    "aliases": [
+      "Dumbbell Preacher Curl"
+    ]
   },
   {
     "name": "Two-Arm Kettlebell Clean",
@@ -14357,21 +13724,6 @@
       "Hamstrings",
       "Lower back",
       "Traps"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Two-Arm Kettlebell Jerk",
-    "muscleGroup": "shoulders",
-    "equipment": "kettlebell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Shoulders"
-    ],
-    "secondaryMuscles": [
-      "Calves",
-      "Quadriceps",
-      "Triceps"
     ],
     "aliases": []
   },
@@ -14441,32 +13793,6 @@
     ],
     "secondaryMuscles": [
       "Middle back"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Upright Barbell Row",
-    "muscleGroup": "shoulders",
-    "equipment": "barbell",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Shoulders"
-    ],
-    "secondaryMuscles": [
-      "Traps"
-    ],
-    "aliases": []
-  },
-  {
-    "name": "Upright Cable Row",
-    "muscleGroup": "back",
-    "equipment": "cable",
-    "loggingType": "sets_reps_weight",
-    "primaryMuscles": [
-      "Traps"
-    ],
-    "secondaryMuscles": [
-      "Shoulders"
     ],
     "aliases": []
   },

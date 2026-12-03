@@ -10,6 +10,7 @@ const write = (path, data) => {
 };
 const source = read('prisma/sources/free-exercise-db.json');
 const base = read('prisma/sources/catalogue-base.json');
+const retiredNames = read('prisma/exerciseCatalogueMerges.json');
 const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const equipmentMap = { 'body only': 'bodyweight', kettlebells: 'kettlebell', 'e-z curl bar': 'barbell',
   barbell: 'barbell', dumbbell: 'dumbbell', cable: 'cable', machine: 'machine' };
@@ -75,11 +76,35 @@ for (const entry of source) {
   };
   decisions.push({ source: entry.name, exercise: name, action: existing ? 'mapped' : 'added' });
 }
-write('prisma/exerciseCatalogue.json', catalogue);
+const canonicalByName = new Map(catalogue.map((exercise) => [exercise.name, exercise]));
+for (const [name, canonicalName] of Object.entries(retiredNames)) {
+  const retired = canonicalByName.get(name);
+  const canonical = canonicalByName.get(canonicalName);
+  if (!canonical) throw new Error(`Unknown canonical exercise: ${canonicalName}`);
+  const aliases = new Set(canonical.aliases.map((alias) => alias.toLowerCase()));
+  for (const alias of [name, ...(retired?.aliases ?? [])]) {
+    if (alias.toLowerCase() === canonical.name.toLowerCase() || aliases.has(alias.toLowerCase())) continue;
+    canonical.aliases.push(alias);
+    aliases.add(alias.toLowerCase());
+  }
+  if (sources[name] && !sources[canonicalName]) {
+    sources[canonicalName] = { ...sources[name], equipment: canonical.equipment };
+  }
+  delete sources[name];
+}
+for (const decision of decisions) {
+  if (!Object.hasOwn(retiredNames, decision.exercise)) continue;
+  decision.exercise = retiredNames[decision.exercise];
+  decision.action = 'mapped';
+}
+const uniqueCatalogue = catalogue.filter(({ name }) => !Object.hasOwn(retiredNames, name));
+const baseNames = new Set(base.map(({ name }) => name));
+const added = uniqueCatalogue.filter(({ name }) => !baseNames.has(name)).length;
+write('prisma/exerciseCatalogue.json', uniqueCatalogue);
 write('prisma/exerciseSources.json', sources);
 write('prisma/sources/import-report.json', {
-  sourceExercises: source.length, originalExercises: base.length, totalExercises: catalogue.length,
-  added: catalogue.length - base.length, mapped: decisions.filter((d) => d.action === 'mapped').length,
+  sourceExercises: source.length, originalExercises: base.length, totalExercises: uniqueCatalogue.length,
+  added, mapped: decisions.filter((d) => d.action === 'mapped').length,
   imageSequences: Object.values(sources).filter((s) => s.images.length).length, decisions,
 });
 const quote = (s) => "'" + s.replaceAll("'", "''") + "'";
@@ -98,4 +123,4 @@ WHERE NOT EXISTS (
   WHERE lower(e."name") = lower(c."name") AND e."createdByUserId" IS NULL
 );
 `);
-console.log(`Catalogue: ${base.length} -> ${catalogue.length}; ${catalogue.length - base.length} added; ${source.length} source records mapped.`);
+console.log(`Catalogue: ${base.length} -> ${uniqueCatalogue.length}; ${added} added; ${source.length} source records mapped.`);
