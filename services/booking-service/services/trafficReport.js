@@ -62,11 +62,12 @@ export function buildTrafficQuery(input = {}, { bigQuery = false, asOf = new Dat
       LOWER(COALESCE(${prop('platform')}, 'unknown')) AS platform,
       NULLIF(${prop('session_id')}, '') AS session_id,
       NULLIF(${prop('anon_distinct_id')}, '') AS anon_id,
+      CASE WHEN event = 'home_log_action' AND ${prop('outcome')} = 'offered' THEN 1 ELSE 0 END AS home_offer,
       CASE WHEN event = 'screen_viewed' THEN COALESCE(NULLIF(${prop('screen_name')}, ''), '(unnamed screen)') END AS screen
     FROM ${table}
     WHERE ts >= ${timestamp(1)} AND ts < ${timestamp(2)} AND source = 'client'
       AND distinct_id IS NOT NULL AND distinct_id NOT IN ('', 'anonymous')
-      AND event != 'loading_wait_ended' AND event NOT LIKE 'explore_queue_%'
+      AND event NOT IN ('loading_wait_ended', 'startup_di_ready') AND event NOT LIKE 'explore_queue_%'
   ), identity_links AS (
     SELECT app, anon_id, distinct_id AS identified_id,
       ROW_NUMBER() OVER (PARTITION BY app, anon_id ORDER BY ts DESC, distinct_id) AS alias_rank
@@ -112,7 +113,7 @@ export function buildTrafficQuery(input = {}, { bigQuery = false, asOf = new Dat
   ), frequency AS (
     SELECT actor, COUNT(DISTINCT ${date('ts')}) AS active_days FROM current_events GROUP BY actor
   ), stamped AS (
-    SELECT actor, event, COALESCE(screen, event) AS what, ${text(weekday)} AS wd, ${text(hour)} AS hr FROM current_events
+    SELECT actor, event, home_offer, COALESCE(screen, event) AS what, ${text(weekday)} AS wd, ${text(hour)} AS hr FROM current_events
   ), cell_users AS (
     SELECT wd, hr, actor, COUNT(*) AS n,
       ROW_NUMBER() OVER (PARTITION BY wd, hr ORDER BY COUNT(*) DESC, actor) AS rk
@@ -120,7 +121,8 @@ export function buildTrafficQuery(input = {}, { bigQuery = false, asOf = new Dat
   ), cell_what AS (
     SELECT wd, hr, actor, what, COUNT(*) AS n,
       ROW_NUMBER() OVER (PARTITION BY wd, hr, actor ORDER BY COUNT(*) DESC, what) AS rk
-    FROM stamped WHERE event != 'session_started' GROUP BY wd, hr, actor, what
+    FROM stamped WHERE event NOT IN ('session_started', 'app_foregrounded') AND home_offer = 0
+    GROUP BY wd, hr, actor, what
   ), results AS (
     SELECT 'summary' AS kind, '' AS label, '' AS app, '' AS platform,
       COUNT(*) AS n, COUNT(DISTINCT actor) AS users,
@@ -144,7 +146,8 @@ export function buildTrafficQuery(input = {}, { bigQuery = false, asOf = new Dat
     FROM screens s LEFT JOIN screen_time t ON s.app = t.app AND s.platform = t.platform AND s.screen = t.screen
     UNION ALL
     SELECT 'action', event, app, platform, COUNT(*), COUNT(DISTINCT actor), 0, 0, 0, 0
-    FROM current_events WHERE event NOT IN ('screen_viewed', 'session_started') GROUP BY event, app, platform
+    FROM current_events WHERE event NOT IN ('screen_viewed', 'session_started', 'app_foregrounded') AND home_offer = 0
+    GROUP BY event, app, platform
     UNION ALL
     SELECT 'hour', ${text(weekday)}, '', ${text(hour)}, COUNT(*), COUNT(DISTINCT actor), 0, 0, 0, 0
     FROM current_events GROUP BY 2, 4

@@ -47,6 +47,7 @@ const events = [
   event('11:00', 'booking_confirmed', { user: 'server-only', source: 'server' }),
   event('11:00', 'identify', { user: 'identify-only' }),
   event('11:00', 'loading_wait_ended', { user: 'diagnostic-only' }),
+  event('11:00', 'startup_di_ready', { user: 'startup-diagnostic-only' }),
   event('11:00', 'explore_queue_depth_sampled', { user: 'queue-only' }),
   { ts: AS_OF, event: 'plan_tapped', user: 'upper-bound' },
 ];
@@ -90,6 +91,16 @@ test('screen time carries forward to actions, ignores idle gaps, and adds no fin
   assert.equal(report.actions.find(row => row.label === 'plan_tapped').users, 2);
   assert.equal(report.sessionLengths.find(row => row.label === 'No observed time').n, 1);
   assert.equal(report.sessionLengths.find(row => row.label === '1–5 min').n, 1);
+});
+
+test('foreground opens and Home offers count as activity but only taps count as actions', () => {
+  const report = fixtureReport([
+    event('10:00', 'app_foregrounded', { user: 'reopened' }),
+    event('10:01', 'home_log_action', { props: { outcome: 'offered' } }),
+    event('10:02', 'home_log_action', { props: { outcome: 'tapped' } }),
+  ], { product: 'customer', days: 1 });
+  assert.equal(report.summary.users, 2);
+  assert.deepEqual(report.actions.map(({ label, n }) => [label, n]), [['home_log_action', 1]]);
 });
 
 test('IST calendar patterns cross UTC midnight and count return dates distinctly', () => {

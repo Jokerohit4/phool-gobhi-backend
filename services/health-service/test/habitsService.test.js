@@ -28,8 +28,12 @@ import assert from 'node:assert/strict';
 const TODAY = isoDayIST();
 
 let svc;
+const tracked = [];
 
 test('setup: import habitsService (pure imports - no prisma mock needed)', async (t) => {
+  t.mock.module('../utils/analytics.js', {
+    exports: { track: (...args) => tracked.push(args) },
+  });
   t.mock.module('../services/routineJourneyService.js', { exports: { routineSnapshot: async () => null, recordRoutineWater: async () => ({ coinsAwarded: 0, pending: false }) } });
   t.mock.module('../services/plan/rebuildPlan.js', {
     exports: {
@@ -381,6 +385,7 @@ test('markTaken: writes a tick carrying the schedule\'s own name', async () => {
 });
 
 test('markTaken: a second tap on the same day returns the first tick, not a second row', async () => {
+  tracked.length = 0;
   const prisma = fakePrisma();
   const row = await addSchedule(prisma, 7, 'Vitamin D', ['08:00']);
   const first = await svc.markTaken(prisma, { userId: 7, id: row.id, localDate: '2026-10-10' });
@@ -392,6 +397,7 @@ test('markTaken: a second tap on the same day returns the first tick, not a seco
   // A different day ticks again.
   await svc.markTaken(prisma, { userId: 7, id: row.id, localDate: '2026-10-11' });
   assert.equal(prisma.state.logs.length, 2);
+  assert.deepEqual(tracked, [['supplement_log_saved', 7], ['supplement_log_saved', 7]]);
 });
 
 test('markTaken: a missing or foreign schedule is 404; a bad day is 400', async () => {
@@ -414,6 +420,7 @@ test('markTaken: a missing or foreign schedule is 404; a bad day is 400', async 
 });
 
 test('water request retries reuse the saved drink; changed payloads conflict', async () => {
+  tracked.length = 0;
   const prisma = fakePrisma();
   const request = { userId: 7, ml: 250, localDate: TODAY, requestId: 'aaaaaaaaaaaaaaaaaaaaaaaa' };
   const first = await svc.logWater(prisma, request);
@@ -422,4 +429,5 @@ test('water request retries reuse the saved drink; changed payloads conflict', a
   assert.equal(retry.loggedMl, 250);
   assert.equal(prisma.state.waterLogs.length, 1);
   await assert.rejects(() => svc.logWater(prisma, { ...request, ml: 500 }), error => error.status === 409);
+  assert.deepEqual(tracked, [['water_log_saved', 7]]);
 });

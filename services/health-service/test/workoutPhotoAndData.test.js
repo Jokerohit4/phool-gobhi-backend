@@ -11,12 +11,16 @@ let biometricRows = [];
 let creditCalls = [];
 let savedPhotos = [];
 let deletedPhotos = [];
+let analyticsEvents = [];
 
 let svc;
 let suggestionRows = [];
 
 test('setup', async (t) => {
   t.mock.module('../services/routineJourneyService.js', { exports: { recordRoutineWorkout: async () => null } });
+  t.mock.module('../utils/analytics.js', {
+    exports: { track: (...args) => analyticsEvents.push(args) },
+  });
   t.mock.module('@prisma/client', {
     exports: {
       PrismaClient: class {
@@ -41,6 +45,9 @@ test('setup', async (t) => {
             },
             update: async ({ where, data }) => {
               const s = sets.find((x) => x.id === where.id);
+              if (!s || (where.completed !== undefined && s.completed !== where.completed)) {
+                throw Object.assign(new Error('Set not found'), { code: 'P2025' });
+              }
               Object.assign(s, data);
               return s;
             },
@@ -94,6 +101,7 @@ function reset() {
   creditCalls = [];
   savedPhotos = [];
   deletedPhotos = [];
+  analyticsEvents = [];
   globalThis.__creditOk = true;
 }
 const seed = (over = {}) => {
@@ -116,6 +124,8 @@ test('finish stores activeSeconds, pausedSeconds and the latest weight as bodyWe
   assert.equal(out.bodyWeightKg, 71.4);
   assert.equal(out.photoUrl, null);
   assert.equal('photoStoragePath' in out, false);
+  await svc.finishSessionService(s.id, 1);
+  assert.deepEqual(analyticsEvents, [['workout_session_saved', 1, { completed_sets: 0 }]]);
 });
 
 test('finish ignores invalid durations and leaves bodyWeightKg null with no weight', async () => {
@@ -147,6 +157,7 @@ test('updateSet: restSeconds + completed sets completedAt; unchecking clears it'
   const undone = await svc.updateSetService(s.id, 10, 1, { completed: false });
   assert.equal(undone.completedAt, null);
   assert.equal(undone.restSeconds, 90, 'restSeconds untouched when omitted');
+  assert.deepEqual(analyticsEvents, [['workout_set_saved', 1]]);
 });
 
 test('updateSet: invalid restSeconds ignored; restSeconds-only works', async () => {
@@ -158,6 +169,7 @@ test('updateSet: invalid restSeconds ignored; restSeconds-only works', async () 
   assert.equal(bad.completedAt.getTime(), 0, 'already-completed set keeps its original completedAt');
   const ok = await svc.updateSetService(s.id, 11, 1, { restSeconds: 45 });
   assert.equal(ok.restSeconds, 45);
+  assert.deepEqual(analyticsEvents, []);
 });
 
 test('photo upload: unfinished session -> 409 SESSION_NOT_FINISHED, nothing stored or paid', async () => {

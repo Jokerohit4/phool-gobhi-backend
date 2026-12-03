@@ -192,6 +192,16 @@
     "source": "server",
     "service": "buddy-service"
   },
+  "buddy_tab_opened": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "notes": "Buddy became the selected tab, including a return to the retained tab. Count distinct users for reach."
+  },
+  "buddy_discovery_result": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "notes": "Initial or refreshed discovery outcome, excluding pagination. Props outcome: available, empty, profile_required, error, or a known Buddy gate code. No candidate details."
+  },
   "buddy_swiped": {
     "source": "server",
     "service": "buddy-service"
@@ -272,7 +282,8 @@
       "phool_gobhi",
       "phool_gobhi_partner",
       "website"
-    ]
+    ],
+    "notes": "Customer app route pushes and replacements include from_screen when the preceding route is named. Route arguments are excluded."
   },
   "search_performed": {
     "source": "client",
@@ -319,6 +330,11 @@
     ],
     "since": "2026-10-12",
     "notes": "names the section the person reached for (the shared action rows; the health cards and rails keep their own richer events). Registered in the backend's docs/analytics-events.json alongside `home_viewed`."
+  },
+  "home_log_action": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "notes": "A logging action on Home was offered, tapped or explicitly skipped. Props action, surface (first_steps, quick_actions, today_plan or goal_plan) and outcome. Offered means rendered on the active tab and can include controls below the fold."
   },
   "persona_switched": {
     "source": "server",
@@ -505,6 +521,21 @@
     ],
     "since": "2026-07-23",
     "notes": "as of 2026-08-15, the website's copy also carries properties.channel ('direct'|'organic_search'|'social'|'referral'|'campaign:<utm_source>'), referrer_host, utm_source/medium/campaign/term/content, and landing_path \u2014 captured once at the very first paint of the session, before any client-side navigation \u2014 backing the admin's traffic-source breakdown"
+  },
+  "startup_di_ready": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "notes": "Customer app dependency setup completed. Props startup_ms and flavor. Diagnostic excluded from traffic counts."
+  },
+  "app_foregrounded": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "notes": "The customer app entered the foreground after launch or from the background. Props source (cold_start or resume). Count distinct users for app opens, including users who resume without navigating."
+  },
+  "loading_wait_ended": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "notes": "A placeholder or refresh ended after at least 180 ms. Props kind, surface and duration_ms. Diagnostic excluded from traffic counts."
   },
   "session_ended": {
     "source": "client",
@@ -961,6 +992,41 @@
     "since": "2026-11-23",
     "notes": "activation milestone, fired once per user the first time any food is written to the health ledger (search, custom, repeat-day, saved-meal or photo-confirmed). Props source (same values as health_food_logged) and logged_count. No food names or meal content. Count distinct users"
   },
+  "health_food_log_search_result": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "notes": "Food search result displayed in the picker. Props day (today or past) and outcome (available, empty or error). No search terms or food details."
+  },
+  "health_food_log_portion_result": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "notes": "A food selection's portion dialog closed. Props day (today or past) and outcome (confirmed or dismissed). The server's health_food_logged indicates persistence. No food or portion details."
+  },
+  "health_food_log_gate": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "notes": "The food screen displayed a nutrition consent gate. Props day and outcome (consent_required, consent_stale, consent_load_failed or version_mismatch), once per outcome per visit."
+  },
+  "mood_checkin_opened": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "notes": "The guided mood check-in opened. Props surface (first_steps, today_plan, mood_overview or direct). No mood, answers or notes."
+  },
+  "mood_checkin_submitted": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "notes": "The guided mood check-in was submitted. Props surface, as in mood_checkin_opened. Use mood_checkin_saved for persistence. No mood, answers or notes."
+  },
+  "mood_checkin_failed": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "notes": "A mood submission failed. Props surface and outcome (already_logged, window_closed or error). No mood, answers or notes."
+  },
+  "mood_checkin_saved": {
+    "source": "server",
+    "service": "health-service",
+    "notes": "A mood check-in was saved, including when a morning energy-only entry was upgraded to a mood check-in. No mood, answers or notes."
+  },
   "first_water_logged": {
     "source": "server",
     "service": "health-service",
@@ -1044,6 +1110,16 @@
     "service": "health-service",
     "since": "2026-10-15",
     "notes": "the user tapped a plan item done on the Today card. props row_kind (PlanItemKind), layer (layerKey). MANUAL ticks only \u2014 auto-satisfied completions (how='auto') were deleted in the one-plan migration (UB5) and the generator no longer writes them, so this is the honest count of things the user chose to do. Server-side, because the tick goes through the plan API, not a client-only log"
+  },
+  "goal_plan_reviewed": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "notes": "The goal-plan review step opened. Props existing_plan."
+  },
+  "goal_plan_first_credit_visible": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "notes": "The first credited goal-plan action became visible in the current phase."
   },
   "plan_edited": {
     "source": "server",
@@ -1269,6 +1345,21 @@
     "since": "2026-10-09",
     "notes": "the session was saved on the server \u2014 props type, rpe, sets_completed, duration_s. The other half of the funnel: workout_started without workout_finished is the abandonment signal"
   },
+  "workout_set_saved": {
+    "source": "server",
+    "service": "health-service",
+    "notes": "A workout set changed to completed on the server. Replayed writes to an already completed set and undos do not emit this event. No exercise details."
+  },
+  "workout_session_saved": {
+    "source": "server",
+    "service": "health-service",
+    "notes": "A session finish was persisted by the server. Props completed_sets, including zero for a session closed without logging any sets. Replayed finishes do not emit this event."
+  },
+  "workout_log_attempt": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "notes": "A set completion or workout finish was requested or hit a blocker. Props action (set or finish) and outcome (requested, retry_needed, no_completed_sets or pending_set_saves). Use the server's workout_set_saved and workout_session_saved for persistence."
+  },
   "coach_onboarding_step_viewed": {
     "source": "client",
     "service": "auth-service",
@@ -1337,10 +1428,20 @@
     "service": "auth-service",
     "experiment_variant": ""
   },
+  "water_log_saved": {
+    "source": "server",
+    "service": "health-service",
+    "notes": "A new water log was saved. Replayed requests do not emit this event. No amounts or log details."
+  },
   "supplement_logged": {
     "source": "client",
     "service": "auth-service",
     "experiment_variant": ""
+  },
+  "supplement_log_saved": {
+    "source": "server",
+    "service": "health-service",
+    "notes": "A new supplement check-off was saved. No supplement names or details."
   },
   "gym_self_linked": {
     "source": "client",
