@@ -97,7 +97,7 @@ const TEMPLATES = [
     level: 'beginner',
     exercises: [
       { name: 'Plank', sets: 2, seconds: 30 },
-      { name: 'Side Plank', sets: 2, seconds: 20 },
+      { name: 'Forearm Side Plank', sets: 2, seconds: 20 },
       { name: 'Dead Bug', sets: 2, reps: 10 },
       { name: 'Hollow Hold', sets: 2, seconds: 20 },
     ],
@@ -110,7 +110,7 @@ const TEMPLATES = [
     level: 'beginner',
     exercises: [
       { name: 'March in Place', sets: 3, seconds: 60 },
-      { name: 'Step-Back Lunge', sets: 3, reps: 12 },
+      { name: 'Reverse Lunge', sets: 3, reps: 12 },
       { name: 'Shadow Boxing', sets: 3, seconds: 60 },
     ],
   },

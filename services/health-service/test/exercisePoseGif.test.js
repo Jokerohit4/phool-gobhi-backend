@@ -21,7 +21,7 @@ test('approved pose references fill GIFs with honest type, source images and cre
 test('every public catalogue exercise resolves a GIF and photo while reference types stay honest', () => {
   const catalogue = JSON.parse(readFileSync(new URL('../prisma/exerciseCatalogue.json', import.meta.url), 'utf8'));
   const seed = JSON.parse(readFileSync(new URL('../prisma/exerciseMedia.json', import.meta.url), 'utf8'));
-  assert.equal(catalogue.length, 1103);
+  assert.equal(catalogue.length, 1041);
   for (const row of catalogue) {
     const result = withExerciseSource({ ...row, demoGifUrl: seed[row.name]?.gifUrl, demoImageUrl: seed[row.name]?.imageUrl });
     assert.ok(isExerciseMediaUrl(result.demoGifUrl), `${row.name} is missing its GIF`);

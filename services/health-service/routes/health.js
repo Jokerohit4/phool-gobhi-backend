@@ -336,6 +336,9 @@ router.delete('/runs/:id', requireAuth, runCtrl.deleteRun);
 // ---- Progress -------------------------------------------------------------
 // Both endpoints are computed from logged sessions, so both belong to the
 // workout half — muscle readiness in particular is meaningless without them.
+router.get('/progress/morning-summary', ...workoutGated, progressCtrl.getMorningSummary);
+router.put('/progress/morning-energy', ...workoutGated, requireCoachConsent('basic'), progressCtrl.saveMorningEnergy);
+router.get('/internal/morning-summary/:userId', requireInternal, progressCtrl.getTrainingMorningSummary);
 router.get('/progress/summary', ...workoutGated, progressCtrl.getProgressSummary);
 router.get('/progress/muscle-readiness', ...workoutGated, progressCtrl.getMuscleReadiness);
 

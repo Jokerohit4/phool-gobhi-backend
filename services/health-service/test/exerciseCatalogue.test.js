@@ -5,6 +5,7 @@ import { rankExercises, foldPlural, normalizeExerciseQuery } from '../services/e
 import { MUSCLE_GROUPS, EQUIPMENT, LOGGING_TYPES } from '../constants/healthEnums.js';
 
 const exercises = JSON.parse(readFileSync(new URL('../prisma/exerciseCatalogue.json', import.meta.url), 'utf8'));
+const merges = JSON.parse(readFileSync(new URL('../prisma/exerciseCatalogueMerges.json', import.meta.url), 'utf8'));
 
 test('catalogue covers every muscle group and equipment type with unique names', () => {
   assert.ok(exercises.length >= 300);
@@ -41,6 +42,20 @@ for (const [query, expected] of [
 
 test('a precise routine name is always the first match', () => {
   for (const e of exercises) assert.equal(rankExercises(exercises, e.name)[0]?.name, e.name);
+});
+
+test('retired names still find their canonical exercise without a duplicate row', () => {
+  const sql = readFileSync(new URL('../prisma/migrations/20261128000000_merge_duplicate_exercises/migration.sql', import.meta.url), 'utf8');
+  const quote = (name) => "'" + name.replaceAll("'", "''") + "'";
+  for (const [retired, canonical] of Object.entries(merges)) {
+    assert.ok(!exercises.some(({ name }) => name === retired), retired);
+    const row = exercises.find(({ name }) => name === canonical);
+    assert.ok(row?.aliases.some((alias) => alias.toLowerCase() === retired.toLowerCase()), retired);
+    assert.equal(rankExercises(exercises, retired)[0]?.name, canonical, retired);
+    assert.ok(sql.includes(`(${quote(retired)}, ${quote(canonical)})`), retired);
+  }
+  assert.equal(rankExercises(exercises, 'Arnold dumbell press')[0]?.name, 'Arnold Dumbbell Press');
+  assert.equal(rankExercises(exercises, 'Kettlebell Arnold Press')[0]?.name, 'Kettlebell Arnold Press');
 });
 
 test('nonsense has no fabricated matches and ranking cannot add unauthorized rows', () => {
@@ -93,7 +108,7 @@ test('plural queries match singular names', () => {
   assert.equal(foldPlural('press'), 'press');
   assert.equal(foldPlural('abs'), 'abs');
   assert.ok(top('bench presses', 3).includes('Barbell Bench Press'));
-  assert.ok(top('crunches', 3).includes('Crunches'));
+  assert.ok(top('crunches', 3).includes('Crunch'));
   assert.ok(top('deadlifts', 10).some((n) => /deadlift/i.test(n)));
   assert.ok(top('dips', 5).some((n) => /dip/i.test(n)));
 });

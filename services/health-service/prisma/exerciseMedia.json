@@ -132,31 +132,6 @@
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560814/phool-gobhi/exercises/I4hDWkc-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560814/phool-gobhi/exercises/I4hDWkc-thumb.jpg"
  },
- "Barbell Row": {
-  "mediaId": "eZyBC3j",
-  "gifFile": "0027-eZyBC3j.gif",
-  "imageFile": "0027-eZyBC3j.jpg",
-  "steps": {
-   "en": [
-    "Stand with your feet shoulder-width apart and knees slightly bent.",
-    "Bend forward at the hips while keeping your back straight and chest up.",
-    "Grasp the barbell with an overhand grip, hands slightly wider than shoulder-width apart.",
-    "Pull the barbell towards your lower chest by retracting your shoulder blades and squeezing your back muscles.",
-    "Pause for a moment at the top, then slowly lower the barbell back to the starting position.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर और घुटनों को थोड़ा मोड़कर खड़े हो जाएं।",
-    "अपनी पीठ सीधी और छाती ऊपर रखते हुए कूल्हों के बल आगे की ओर झुकें।",
-    "बारबेल को ओवरहैंड ग्रिप से पकड़ें, हाथों को कंधे की चौड़ाई से थोड़ा चौड़ा रखें।",
-    "अपने कंधे के ब्लेड को पीछे खींचकर और अपनी पीठ की मांसपेशियों को निचोड़कर बारबेल को अपनी निचली छाती की ओर खींचें।",
-    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे बारबेल को वापस प्रारंभिक स्थिति में ले आएं।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560815/phool-gobhi/exercises/eZyBC3j-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560816/phool-gobhi/exercises/eZyBC3j-thumb.jpg"
- },
  "Lat Pulldown": {
   "mediaId": "RVwzP10",
   "gifFile": "0198-RVwzP10.gif",
@@ -254,35 +229,6 @@
   },
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560822/phool-gobhi/exercises/x69MAlq-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560823/phool-gobhi/exercises/x69MAlq-thumb.jpg"
- },
- "Barbell Squat": {
-  "mediaId": "qXTaZnJ",
-  "gifFile": "0043-qXTaZnJ.gif",
-  "imageFile": "0043-qXTaZnJ.jpg",
-  "steps": {
-   "en": [
-    "Stand with your feet shoulder-width apart, toes slightly turned out.",
-    "Hold the barbell across your upper back, resting it on your traps or rear delts.",
-    "Engage your core and keep your chest up as you begin to lower your body down.",
-    "Bend at the knees and hips, pushing your hips back and down as if sitting into a chair.",
-    "Lower yourself until your thighs are parallel to the ground or slightly below.",
-    "Keep your knees in line with your toes and your weight in your heels.",
-    "Drive through your heels to stand back up, extending your hips and knees.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर खड़े हो जाएं, पैर की उंगलियां थोड़ी बाहर निकली हुई हों।",
-    "बारबेल को अपनी ऊपरी पीठ पर पकड़ें, इसे अपने जाल या पीछे के डेल्टा पर टिकाएं।",
-    "जब आप अपने शरीर को नीचे करना शुरू करें तो अपने कोर को संलग्न करें और अपनी छाती को ऊपर रखें।",
-    "घुटनों और कूल्हों पर झुकें, अपने कूल्हों को पीछे और नीचे धकेलें जैसे कि कुर्सी पर बैठे हों।",
-    "अपने आप को तब तक नीचे रखें जब तक आपकी जांघें ज़मीन के समानांतर या थोड़ा नीचे न हो जाएं।",
-    "अपने घुटनों को अपने पंजों की सीध में रखें और अपना वजन अपनी एड़ियों पर रखें।",
-    "अपने कूल्हों और घुटनों को फैलाते हुए वापस खड़े होने के लिए अपनी एड़ी से ड्राइव करें।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560824/phool-gobhi/exercises/qXTaZnJ-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560825/phool-gobhi/exercises/qXTaZnJ-thumb.jpg"
  },
  "Deadlift": {
   "mediaId": "ila4NZS",
@@ -410,29 +356,6 @@
   },
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560832/phool-gobhi/exercises/HEJ6DIX-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560833/phool-gobhi/exercises/HEJ6DIX-thumb.jpg"
- },
- "Lateral Raise": {
-  "mediaId": "DsgkuIt",
-  "gifFile": "0334-DsgkuIt.gif",
-  "imageFile": "0334-DsgkuIt.jpg",
-  "steps": {
-   "en": [
-    "Stand with your feet shoulder-width apart and hold a dumbbell in each hand, palms facing your body.",
-    "Keep your back straight and engage your core.",
-    "Raise your arms out to the sides until they are parallel to the floor, keeping a slight bend in your elbows.",
-    "Pause for a moment at the top, then slowly lower your arms back down to the starting position.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "अपने पैरों को कंधे की चौड़ाई की दूरी पर फैलाकर खड़े हो जाएं और प्रत्येक हाथ में डंबल पकड़ें, हथेलियां आपके शरीर की ओर हों।",
-    "अपनी पीठ सीधी रखें और अपने कोर को संलग्न रखें।",
-    "अपनी कोहनियों को हल्का सा मोड़ते हुए अपनी भुजाओं को बगल की ओर तब तक उठाएं जब तक कि वे फर्श के समानांतर न हो जाएं।",
-    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे अपनी भुजाओं को वापस प्रारंभिक स्थिति में ले आएं।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560834/phool-gobhi/exercises/DsgkuIt-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560834/phool-gobhi/exercises/DsgkuIt-thumb.jpg"
  },
  "Cable Lateral Raise": {
   "mediaId": "goJ6ezq",
@@ -640,29 +563,6 @@
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560847/phool-gobhi/exercises/I3tsCnC-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560848/phool-gobhi/exercises/I3tsCnC-thumb.jpg"
  },
- "Cable Crunch": {
-  "mediaId": "WW95auq",
-  "gifFile": "0175-WW95auq.gif",
-  "imageFile": "0175-WW95auq.jpg",
-  "steps": {
-   "en": [
-    "Attach a rope handle to a high pulley and kneel down facing away from the machine.",
-    "Hold the rope handle with both hands and place it behind your head, keeping your elbows out to the sides.",
-    "Keeping your hips stationary, flex your waist and crunch your torso down towards your thighs.",
-    "Pause for a moment at the bottom, then slowly return to the starting position.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "एक ऊंची चरखी में रस्सी का हैंडल जोड़ें और मशीन से दूर की ओर मुंह करके घुटने टेकें।",
-    "रस्सी के हैंडल को दोनों हाथों से पकड़ें और इसे अपने सिर के पीछे रखें, अपनी कोहनियों को बगल की ओर रखें।",
-    "अपने कूल्हों को स्थिर रखते हुए, अपनी कमर को मोड़ें और अपने धड़ को अपनी जांघों की ओर झुकाएँ।",
-    "नीचे एक पल के लिए रुकें, फिर धीरे-धीरे प्रारंभिक स्थिति में लौट आएं।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560849/phool-gobhi/exercises/WW95auq-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560849/phool-gobhi/exercises/WW95auq-thumb.jpg"
- },
  "Incline Push-up": {
   "mediaId": "B1EVP9F",
   "gifFile": "0493-B1EVP9F.gif",
@@ -857,31 +757,6 @@
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560861/phool-gobhi/exercises/GrO65fd-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560862/phool-gobhi/exercises/GrO65fd-thumb.jpg"
  },
- "Close-Grip Bench Press": {
-  "mediaId": "J6Dx1Mu",
-  "gifFile": "0030-J6Dx1Mu.gif",
-  "imageFile": "0030-J6Dx1Mu.jpg",
-  "steps": {
-   "en": [
-    "Lie flat on a bench with your feet flat on the ground and your back pressed against the bench.",
-    "Grasp the barbell with a close grip, slightly narrower than shoulder-width apart.",
-    "Unrack the barbell and lower it slowly towards your chest, keeping your elbows close to your body.",
-    "Pause for a moment when the barbell touches your chest.",
-    "Push the barbell back up to the starting position, fully extending your arms.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "एक बेंच पर सीधे लेट जाएं और आपके पैर जमीन पर सपाट हों और आपकी पीठ बेंच से सटी हुई हो।",
-    "बारबेल को कंधे की चौड़ाई से थोड़ा अधिक संकीर्ण पकड़ के साथ पकड़ें।",
-    "बारबेल को खोलें और अपनी कोहनियों को अपने शरीर के करीब रखते हुए इसे धीरे-धीरे अपनी छाती की ओर नीचे करें।",
-    "जब बारबेल आपकी छाती को छूए तो एक पल के लिए रुकें।",
-    "अपनी भुजाओं को पूरी तरह फैलाते हुए बारबेल को वापस प्रारंभिक स्थिति में धकेलें।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560862/phool-gobhi/exercises/J6Dx1Mu-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560863/phool-gobhi/exercises/J6Dx1Mu-thumb.jpg"
- },
  "Dumbbell Bench Press": {
   "mediaId": "SpYC0Kp",
   "gifFile": "0289-SpYC0Kp.gif",
@@ -953,29 +828,6 @@
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560867/phool-gobhi/exercises/ESOd5Pl-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560868/phool-gobhi/exercises/ESOd5Pl-thumb.jpg"
  },
- "Decline Dumbbell Press": {
-  "mediaId": "DwhEmmE",
-  "gifFile": "0301-DwhEmmE.gif",
-  "imageFile": "0301-DwhEmmE.jpg",
-  "steps": {
-   "en": [
-    "Lie down on a decline bench with your feet secured and your head lower than your hips.",
-    "Hold a dumbbell in each hand and extend your arms straight up above your chest, palms facing forward.",
-    "Lower the dumbbells slowly to the sides of your chest, keeping your elbows at a 90-degree angle.",
-    "Push the dumbbells back up to the starting position, fully extending your arms.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "अपने पैरों को सुरक्षित रखते हुए और अपने सिर को अपने कूल्हों से नीचे करके एक डिक्लाइन बेंच पर लेट जाएँ।",
-    "प्रत्येक हाथ में एक डम्बल पकड़ें और अपनी बाहों को सीधे अपनी छाती के ऊपर फैलाएँ, हथेलियाँ आगे की ओर हों।",
-    "अपनी कोहनियों को 90 डिग्री के कोण पर रखते हुए, डम्बल को धीरे-धीरे अपनी छाती के किनारों तक नीचे लाएँ।",
-    "अपनी भुजाओं को पूरी तरह फैलाते हुए, डम्बल को वापस प्रारंभिक स्थिति में धकेलें।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560869/phool-gobhi/exercises/DwhEmmE-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560869/phool-gobhi/exercises/DwhEmmE-thumb.jpg"
- },
  "Dumbbell Pullover": {
   "mediaId": "9XjtHvS",
   "gifFile": "0375-9XjtHvS.gif",
@@ -1022,31 +874,6 @@
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560872/phool-gobhi/exercises/T0yTjgW-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560872/phool-gobhi/exercises/T0yTjgW-thumb.jpg"
  },
- "Incline Machine Chest Press": {
-  "mediaId": "jHAnWmT",
-  "gifFile": "1299-jHAnWmT.gif",
-  "imageFile": "1299-jHAnWmT.jpg",
-  "steps": {
-   "en": [
-    "Adjust the seat and backrest of the leverage machine to a comfortable position.",
-    "Sit on the machine with your back against the backrest and your feet flat on the floor.",
-    "Grasp the handles with an overhand grip and position your hands slightly wider than shoulder-width apart.",
-    "Push the handles forward and away from your body until your arms are fully extended.",
-    "Pause for a moment, then slowly bend your elbows and lower the handles back towards your chest.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "लीवरेज मशीन की सीट और बैकरेस्ट को आरामदायक स्थिति में समायोजित करें।",
-    "मशीन पर अपनी पीठ को पीछे की ओर टिकाकर बैठें और आपके पैर फर्श पर सपाट हों।",
-    "हैंडल को ओवरहैंड ग्रिप से पकड़ें और अपने हाथों को कंधे की चौड़ाई से थोड़ा चौड़ा रखें।",
-    "जब तक आपकी बाहें पूरी तरह विस्तारित न हो जाएं तब तक हैंडल को अपने शरीर से आगे और दूर धकेलें।",
-    "एक पल के लिए रुकें, फिर धीरे-धीरे अपनी कोहनियों को मोड़ें और हैंडल को वापस अपनी छाती की ओर नीचे करें।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560873/phool-gobhi/exercises/jHAnWmT-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560874/phool-gobhi/exercises/jHAnWmT-thumb.jpg"
- },
  "Smith Machine Bench Press": {
   "mediaId": "trqKQv2",
   "gifFile": "0748-trqKQv2.gif",
@@ -1073,31 +900,6 @@
   },
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560875/phool-gobhi/exercises/trqKQv2-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560875/phool-gobhi/exercises/trqKQv2-thumb.jpg"
- },
- "Smith Machine Incline Press": {
-  "mediaId": "5v7KYld",
-  "gifFile": "0757-5v7KYld.gif",
-  "imageFile": "0757-5v7KYld.jpg",
-  "steps": {
-   "en": [
-    "Adjust the bench to a 30-45 degree incline.",
-    "Sit on the bench with your back flat against the pad and feet firmly on the ground.",
-    "Grasp the barbell with an overhand grip slightly wider than shoulder-width apart.",
-    "Unrack the barbell and lower it slowly towards your upper chest, keeping your elbows slightly tucked in.",
-    "Pause for a moment at the bottom, then push the barbell back up to the starting position, fully extending your arms.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "बेंच को 30-45 डिग्री के झुकाव पर समायोजित करें।",
-    "अपनी पीठ को पैड से सटाकर और पैरों को ज़मीन पर मजबूती से टिकाकर बेंच पर बैठें।",
-    "बारबेल को कंधे की चौड़ाई से थोड़ी अधिक चौड़ी पकड़ के साथ पकड़ें।",
-    "बारबेल को खोलें और अपनी कोहनियों को थोड़ा अंदर की ओर रखते हुए इसे धीरे-धीरे अपनी ऊपरी छाती की ओर नीचे करें।",
-    "नीचे एक पल के लिए रुकें, फिर अपनी बाहों को पूरी तरह फैलाते हुए बारबेल को वापस प्रारंभिक स्थिति में धकेलें।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560876/phool-gobhi/exercises/5v7KYld-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560877/phool-gobhi/exercises/5v7KYld-thumb.jpg"
  },
  "Decline Push-up": {
   "mediaId": "i5cEhka",
@@ -2332,27 +2134,6 @@
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560953/phool-gobhi/exercises/IeDEXTe-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560954/phool-gobhi/exercises/IeDEXTe-thumb.jpg"
  },
- "Dumbbell Calf Raise": {
-  "mediaId": "dPmaUaU",
-  "gifFile": "0417-dPmaUaU.gif",
-  "imageFile": "0417-dPmaUaU.jpg",
-  "steps": {
-   "en": [
-    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand.",
-    "Raise your heels off the ground as high as possible, using your calves.",
-    "Pause for a moment at the top, then slowly lower your heels back down to the starting position.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर खड़े हो जाएं, प्रत्येक हाथ में डम्बल पकड़ें।",
-    "अपनी पिंडलियों का उपयोग करते हुए अपनी एड़ियों को जमीन से जितना संभव हो उतना ऊपर उठाएं।",
-    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे अपनी एड़ियों को वापस प्रारंभिक स्थिति में ले आएं।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560955/phool-gobhi/exercises/dPmaUaU-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560955/phool-gobhi/exercises/dPmaUaU-thumb.jpg"
- },
  "Kettlebell Goblet Squat": {
   "mediaId": "ZA8b5hc",
   "gifFile": "0534-ZA8b5hc.gif",
@@ -2399,50 +2180,6 @@
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560958/phool-gobhi/exercises/znQUdHY-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560959/phool-gobhi/exercises/znQUdHY-thumb.jpg"
  },
- "Arnold Press": {
-  "mediaId": "Xy4jlWA",
-  "gifFile": "2137-Xy4jlWA.gif",
-  "imageFile": "2137-Xy4jlWA.jpg",
-  "steps": {
-   "en": [
-    "Sit on a bench with back support and hold a dumbbell in each hand at shoulder level, palms facing your body and elbows bent.",
-    "Press the dumbbells upward until your arms are fully extended and your palms are facing forward.",
-    "Rotate your wrists as you lift, so that your palms are facing forward at the top of the movement.",
-    "Pause for a moment at the top, then slowly lower the dumbbells back to the starting position.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "पीठ के सहारे एक बेंच पर बैठें और प्रत्येक हाथ में कंधे के स्तर पर डम्बल पकड़ें, हथेलियाँ आपके शरीर की ओर हों और कोहनियाँ मुड़ी हुई हों।",
-    "डम्बल को ऊपर की ओर तब तक दबाएँ जब तक आपकी भुजाएँ पूरी तरह विस्तारित न हो जाएँ और आपकी हथेलियाँ आगे की ओर न आ जाएँ।",
-    "उठाते समय अपनी कलाइयों को घुमाएँ, ताकि आपकी हथेलियाँ गति के शीर्ष पर आगे की ओर हों।",
-    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में ले आएं।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560959/phool-gobhi/exercises/Xy4jlWA-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560960/phool-gobhi/exercises/Xy4jlWA-thumb.jpg"
- },
- "Dumbbell Front Raise": {
-  "mediaId": "3eGE2JC",
-  "gifFile": "0310-3eGE2JC.gif",
-  "imageFile": "0310-3eGE2JC.jpg",
-  "steps": {
-   "en": [
-    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand with your palms facing your thighs.",
-    "Keeping your arms straight, exhale and lift the dumbbells in front of you until they are at shoulder level.",
-    "Pause for a moment at the top, then inhale and slowly lower the dumbbells back down to the starting position.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर खड़े हो जाएं, प्रत्येक हाथ में डंबल पकड़ें और अपनी हथेलियों को अपनी जांघों की ओर रखें।",
-    "अपनी बाहों को सीधा रखते हुए, सांस छोड़ें और डम्बल को अपने सामने तब तक उठाएं जब तक वे कंधे के स्तर पर न आ जाएं।",
-    "शीर्ष पर एक पल के लिए रुकें, फिर सांस लें और धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में ले आएं।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560961/phool-gobhi/exercises/3eGE2JC-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560962/phool-gobhi/exercises/3eGE2JC-thumb.jpg"
- },
  "Bent-Over Lateral Raise": {
   "mediaId": "v1qBec9",
   "gifFile": "0380-v1qBec9.gif",
@@ -2465,50 +2202,6 @@
   },
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560963/phool-gobhi/exercises/v1qBec9-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560963/phool-gobhi/exercises/v1qBec9-thumb.jpg"
- },
- "Dumbbell Upright Row": {
-  "mediaId": "ainizkb",
-  "gifFile": "0437-ainizkb.gif",
-  "imageFile": "0437-ainizkb.jpg",
-  "steps": {
-   "en": [
-    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand with an overhand grip.",
-    "Let the dumbbells hang in front of your thighs, with your arms fully extended.",
-    "Keeping your back straight and your core engaged, exhale and lift the dumbbells straight up towards your chin, leading with your elbows.",
-    "Pause for a moment at the top, then inhale and slowly lower the dumbbells back down to the starting position.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर खड़े हो जाएं, प्रत्येक हाथ में डंबल को ओवरहैंड पकड़ के साथ पकड़ें।",
-    "अपनी बाहों को पूरी तरह फैलाकर डम्बल को अपनी जांघों के सामने लटका रहने दें।",
-    "अपनी पीठ को सीधा रखते हुए और अपने कोर को व्यस्त रखते हुए, सांस छोड़ें और डम्बल को अपनी कोहनियों की ओर ले जाते हुए सीधे अपनी ठुड्डी की ओर उठाएं।",
-    "शीर्ष पर एक पल के लिए रुकें, फिर सांस लें और धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में ले आएं।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560964/phool-gobhi/exercises/ainizkb-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560965/phool-gobhi/exercises/ainizkb-thumb.jpg"
- },
- "Single-Arm Dumbbell Press": {
-  "mediaId": "84RyJf8",
-  "gifFile": "0361-84RyJf8.gif",
-  "imageFile": "0361-84RyJf8.jpg",
-  "steps": {
-   "en": [
-    "Stand with your feet shoulder-width apart and hold a dumbbell in one hand at shoulder level, palm facing forward.",
-    "Press the dumbbell upward until your arm is fully extended overhead.",
-    "Pause for a moment at the top, then slowly lower the dumbbell back to the starting position.",
-    "Repeat for the desired number of repetitions, then switch to the other arm."
-   ],
-   "hi": [
-    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर खड़े हो जाएं और एक हाथ में कंधे के स्तर पर डंबल पकड़ें, हथेली आगे की ओर हो।",
-    "डम्बल को तब तक ऊपर की ओर दबाएँ जब तक कि आपका हाथ पूरी तरह से ऊपर की ओर न फैल जाए।",
-    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में ले आएं।",
-    "दोहराव की वांछित संख्या के लिए दोहराएं, फिर दूसरे हाथ पर स्विच करें।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560965/phool-gobhi/exercises/84RyJf8-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560966/phool-gobhi/exercises/84RyJf8-thumb.jpg"
  },
  "Seated Barbell Press": {
   "mediaId": "kTbSH9h",
@@ -2721,31 +2414,6 @@
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560981/phool-gobhi/exercises/dRTfGZT-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560982/phool-gobhi/exercises/dRTfGZT-thumb.jpg"
  },
- "Smith Machine Shoulder Press": {
-  "mediaId": "903mzG8",
-  "gifFile": "0766-903mzG8.gif",
-  "imageFile": "0766-903mzG8.jpg",
-  "steps": {
-   "en": [
-    "Adjust the seat height and position yourself on the smith machine with your feet shoulder-width apart.",
-    "Grasp the bar with an overhand grip, slightly wider than shoulder-width apart.",
-    "Lift the bar off the rack and position it at shoulder level, with your elbows bent and palms facing forward.",
-    "Press the bar upward until your arms are fully extended overhead.",
-    "Pause for a moment at the top, then slowly lower the bar back down to shoulder level.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "सीट की ऊंचाई को समायोजित करें और अपने पैरों को कंधे की चौड़ाई से अलग रखते हुए अपने आप को स्मिथ मशीन पर रखें।",
-    "बार को ओवरहैंड पकड़ से पकड़ें, कंधे की चौड़ाई से थोड़ा अधिक चौड़ा।",
-    "बार को रैक से उठाएं और इसे कंधे के स्तर पर रखें, अपनी कोहनी मुड़ी हुई और हथेलियाँ आगे की ओर रखें।",
-    "बार को तब तक ऊपर की ओर दबाएं जब तक कि आपकी भुजाएं पूरी तरह से ऊपर की ओर न फैल जाएं।",
-    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे बार को वापस कंधे के स्तर तक नीचे लाएँ।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560983/phool-gobhi/exercises/903mzG8-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560984/phool-gobhi/exercises/903mzG8-thumb.jpg"
- },
  "Dumbbell Curl": {
   "mediaId": "NbVPDMW",
   "gifFile": "0294-NbVPDMW.gif",
@@ -2877,83 +2545,6 @@
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560990/phool-gobhi/exercises/kXaIn5A-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560991/phool-gobhi/exercises/kXaIn5A-thumb.jpg"
  },
- "Dumbbell Preacher Curl": {
-  "mediaId": "jivWf8n",
-  "gifFile": "0372-jivWf8n.gif",
-  "imageFile": "0372-jivWf8n.jpg",
-  "steps": {
-   "en": [
-    "Sit on a preacher curl bench with your upper arms resting on the pad and your chest against it.",
-    "Hold a dumbbell in each hand with your palms facing up and your arms fully extended.",
-    "Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps.",
-    "Continue to raise the dumbbells until your biceps are fully contracted and the dumbbells are at shoulder level.",
-    "Hold the contracted position for a brief pause as you squeeze your biceps.",
-    "Inhale and slowly begin to lower the dumbbells back to the starting position.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "अपनी ऊपरी बांहों को पैड पर और अपनी छाती को पैड पर टिकाकर प्रीचर कर्ल बेंच पर बैठें।",
-    "अपनी हथेलियों को ऊपर की ओर रखते हुए और अपनी बाहों को पूरी तरह फैलाकर प्रत्येक हाथ में एक डम्बल पकड़ें।",
-    "अपनी ऊपरी बांहों को स्थिर रखते हुए, सांस छोड़ें और अपने बाइसेप्स को सिकोड़ते हुए वजन को मोड़ें।",
-    "डम्बल को तब तक उठाना जारी रखें जब तक कि आपके बाइसेप्स पूरी तरह से सिकुड़ न जाएं और डम्बल कंधे के स्तर पर न आ जाएं।",
-    "जब आप अपने बाइसेप्स को निचोड़ते हैं तो थोड़ी देर के लिए अनुबंधित स्थिति में रहें।",
-    "श्वास लें और धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में लाना शुरू करें।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560991/phool-gobhi/exercises/jivWf8n-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560992/phool-gobhi/exercises/jivWf8n-thumb.jpg"
- },
- "Reverse Dumbbell Curl": {
-  "mediaId": "nFc4FyV",
-  "gifFile": "1654-nFc4FyV.gif",
-  "imageFile": "1654-nFc4FyV.jpg",
-  "steps": {
-   "en": [
-    "Stand up straight with a dumbbell in each hand, palms facing down and arms fully extended.",
-    "Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps.",
-    "Continue to raise the dumbbells until your biceps are fully contracted and the dumbbells are at shoulder level.",
-    "Hold the contracted position for a brief pause as you squeeze your biceps.",
-    "Inhale and slowly begin to lower the dumbbells back to the starting position.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "प्रत्येक हाथ में डम्बल लेकर सीधे खड़े हो जाएं, हथेलियाँ नीचे की ओर हों और बाहें पूरी तरह फैली हुई हों।",
-    "अपनी ऊपरी बांहों को स्थिर रखते हुए, सांस छोड़ें और अपने बाइसेप्स को सिकोड़ते हुए वजन को मोड़ें।",
-    "डम्बल को तब तक उठाना जारी रखें जब तक कि आपके बाइसेप्स पूरी तरह से सिकुड़ न जाएं और डम्बल कंधे के स्तर पर न आ जाएं।",
-    "जब आप अपने बाइसेप्स को निचोड़ते हैं तो थोड़ी देर के लिए अनुबंधित स्थिति में रहें।",
-    "श्वास लें और धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में लाना शुरू करें।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560993/phool-gobhi/exercises/nFc4FyV-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560994/phool-gobhi/exercises/nFc4FyV-thumb.jpg"
- },
- "Dumbbell Reverse Wrist Curl": {
-  "mediaId": "BLCvwr2",
-  "gifFile": "0385-BLCvwr2.gif",
-  "imageFile": "0385-BLCvwr2.jpg",
-  "steps": {
-   "en": [
-    "Sit on a bench or chair with your feet flat on the ground.",
-    "Hold a dumbbell in each hand with an overhand grip, palms facing down.",
-    "Rest your forearms on your thighs, allowing your wrists to hang off the edge.",
-    "Slowly curl your wrists upward, bringing the dumbbells towards your body.",
-    "Pause for a moment at the top, then slowly lower the dumbbells back down to the starting position.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "अपने पैरों को ज़मीन पर सपाट करके किसी बेंच या कुर्सी पर बैठें।",
-    "प्रत्येक हाथ में एक डम्बल पकड़ें, हथेलियाँ नीचे की ओर हों।",
-    "अपने अग्रबाहुओं को अपनी जाँघों पर टिकाएँ, जिससे आपकी कलाइयाँ किनारे से लटक जाएँ।",
-    "धीरे-धीरे अपनी कलाइयों को ऊपर की ओर मोड़ें, डम्बल को अपने शरीर की ओर लाएं।",
-    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में ले आएं।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560995/phool-gobhi/exercises/BLCvwr2-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560996/phool-gobhi/exercises/BLCvwr2-thumb.jpg"
- },
  "EZ-Bar Curl": {
   "mediaId": "6TG6x2w",
   "gifFile": "0447-6TG6x2w.gif",
@@ -3072,31 +2663,6 @@
   },
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561003/phool-gobhi/exercises/PdmaD0N-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561003/phool-gobhi/exercises/PdmaD0N-thumb.jpg"
- },
- "Triceps Kickback": {
-  "mediaId": "W6PxUkg",
-  "gifFile": "0333-W6PxUkg.gif",
-  "imageFile": "0333-W6PxUkg.jpg",
-  "steps": {
-   "en": [
-    "Stand with your feet shoulder-width apart and hold a dumbbell in each hand.",
-    "Bend your knees slightly and hinge forward at the hips, keeping your back straight.",
-    "Bring your upper arms close to your sides, with your elbows bent at a 90-degree angle.",
-    "Extend your arms straight back, squeezing your triceps at the top of the movement.",
-    "Pause for a moment, then slowly lower the dumbbells back to the starting position.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर खड़े हो जाएं और प्रत्येक हाथ में डंबल पकड़ लें।",
-    "अपने घुटनों को थोड़ा मोड़ें और अपनी पीठ को सीधा रखते हुए कूल्हों पर आगे की ओर झुकें।",
-    "अपनी ऊपरी भुजाओं को अपनी भुजाओं के करीब लाएँ, अपनी कोहनियों को 90 डिग्री के कोण पर मोड़ें।",
-    "अपनी भुजाओं को पीछे की ओर सीधा फैलाएँ, अपनी ट्राइसेप्स को गति के शीर्ष पर दबाएँ।",
-    "एक पल के लिए रुकें, फिर धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में ले आएं।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561004/phool-gobhi/exercises/W6PxUkg-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561005/phool-gobhi/exercises/W6PxUkg-thumb.jpg"
  },
  "Barbell Triceps Extension": {
   "mediaId": "iZop9xO",
@@ -3230,29 +2796,6 @@
   },
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561011/phool-gobhi/exercises/HPlPoQA-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561012/phool-gobhi/exercises/HPlPoQA-thumb.jpg"
- },
- "Single-Arm Cable Curl": {
-  "mediaId": "YTur5nR",
-  "gifFile": "0190-YTur5nR.gif",
-  "imageFile": "0190-YTur5nR.jpg",
-  "steps": {
-   "en": [
-    "Stand facing the cable machine with your feet shoulder-width apart.",
-    "Grasp the cable handle with an underhand grip, palm facing up.",
-    "Keep your elbow close to your side and slowly curl your forearm up towards your shoulder.",
-    "Pause for a moment at the top, then slowly lower your forearm back down to the starting position.",
-    "Repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "अपने पैरों को कंधे की चौड़ाई से अलग रखते हुए केबल मशीन की ओर मुंह करके खड़े हो जाएं।",
-    "केबल के हैंडल को अंडरहैंड ग्रिप से पकड़ें, हथेली ऊपर की ओर।",
-    "अपनी कोहनी को अपनी बगल में रखें और धीरे-धीरे अपने अग्रभाग को अपने कंधे की ओर मोड़ें।",
-    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे अपनी बांह को वापस प्रारंभिक स्थिति में ले आएं।",
-    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561013/phool-gobhi/exercises/YTur5nR-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561014/phool-gobhi/exercises/YTur5nR-thumb.jpg"
  },
  "Cable Reverse Curl": {
   "mediaId": "eOG0r6v",
@@ -3890,29 +3433,6 @@
   "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561051/phool-gobhi/exercises/UHJlbu3-demo.gif",
   "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561052/phool-gobhi/exercises/UHJlbu3-thumb.jpg"
  },
- "Kettlebell Snatch": {
-  "mediaId": "aXcUyKb",
-  "gifFile": "0542-aXcUyKb.gif",
-  "imageFile": "0542-aXcUyKb.jpg",
-  "steps": {
-   "en": [
-    "Stand with your feet shoulder-width apart, holding a kettlebell in one hand between your legs.",
-    "Bend your knees slightly and hinge at the hips, lowering the kettlebell towards the ground.",
-    "Explosively extend your hips and knees, using the momentum to swing the kettlebell up towards your shoulder.",
-    "As the kettlebell reaches shoulder height, rotate your hand and punch it straight up overhead, fully extending your arm.",
-    "Lower the kettlebell back down between your legs and repeat for the desired number of repetitions."
-   ],
-   "hi": [
-    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर खड़े हो जाएं, अपने पैरों के बीच एक हाथ में केटलबेल पकड़ लें।",
-    "अपने घुटनों को थोड़ा मोड़ें और कूल्हों पर टिकाएं, केटलबेल को ज़मीन की ओर नीचे करें।",
-    "केटलबेल को अपने कंधे की ओर ऊपर घुमाने के लिए गति का उपयोग करते हुए, अपने कूल्हों और घुटनों को तेजी से फैलाएँ।",
-    "जैसे ही केटलबेल कंधे की ऊंचाई तक पहुंचती है, अपने हाथ को घुमाएं और अपनी बांह को पूरी तरह फैलाते हुए इसे सीधे ऊपर की ओर मुक्का मारें।",
-    "केटलबेल को वापस अपने पैरों के बीच नीचे लाएँ और वांछित संख्या में दोहराव के लिए दोहराएँ।"
-   ]
-  },
-  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561053/phool-gobhi/exercises/aXcUyKb-demo.gif",
-  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561054/phool-gobhi/exercises/aXcUyKb-thumb.jpg"
- },
  "Turkish Get-up": {
   "mediaId": "Ha7SZ3y",
   "gifFile": "0551-Ha7SZ3y.gif",
@@ -4150,15 +3670,6 @@
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/alterna-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
- "Alternate Heel Touchers": {
-  "mediaId": "alterna0",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/alterna0-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/alterna0-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
  "Alternate Incline Dumbbell Curl": {
   "mediaId": "alterna1",
   "gifFile": null,
@@ -4286,13 +3797,27 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Arnold Dumbbell Press": {
-  "mediaId": "arnoldd",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/arnoldd-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/arnoldd-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "Xy4jlWA",
+  "gifFile": "2137-Xy4jlWA.gif",
+  "imageFile": "2137-Xy4jlWA.jpg",
+  "steps": {
+   "en": [
+    "Sit on a bench with back support and hold a dumbbell in each hand at shoulder level, palms facing your body and elbows bent.",
+    "Press the dumbbells upward until your arms are fully extended and your palms are facing forward.",
+    "Rotate your wrists as you lift, so that your palms are facing forward at the top of the movement.",
+    "Pause for a moment at the top, then slowly lower the dumbbells back to the starting position.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "पीठ के सहारे एक बेंच पर बैठें और प्रत्येक हाथ में कंधे के स्तर पर डम्बल पकड़ें, हथेलियाँ आपके शरीर की ओर हों और कोहनियाँ मुड़ी हुई हों।",
+    "डम्बल को ऊपर की ओर तब तक दबाएँ जब तक आपकी भुजाएँ पूरी तरह विस्तारित न हो जाएँ और आपकी हथेलियाँ आगे की ओर न आ जाएँ।",
+    "उठाते समय अपनी कलाइयों को घुमाएँ, ताकि आपकी हथेलियाँ गति के शीर्ष पर आगे की ओर हों।",
+    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में ले आएं।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560959/phool-gobhi/exercises/Xy4jlWA-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560960/phool-gobhi/exercises/Xy4jlWA-thumb.jpg"
  },
  "Around The Worlds": {
   "mediaId": "aroundt",
@@ -4475,13 +4000,33 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Barbell Full Squat": {
-  "mediaId": "barbell4",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/barbell4-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/barbell4-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "qXTaZnJ",
+  "gifFile": "0043-qXTaZnJ.gif",
+  "imageFile": "0043-qXTaZnJ.jpg",
+  "steps": {
+   "en": [
+    "Stand with your feet shoulder-width apart, toes slightly turned out.",
+    "Hold the barbell across your upper back, resting it on your traps or rear delts.",
+    "Engage your core and keep your chest up as you begin to lower your body down.",
+    "Bend at the knees and hips, pushing your hips back and down as if sitting into a chair.",
+    "Lower yourself until your thighs are parallel to the ground or slightly below.",
+    "Keep your knees in line with your toes and your weight in your heels.",
+    "Drive through your heels to stand back up, extending your hips and knees.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर खड़े हो जाएं, पैर की उंगलियां थोड़ी बाहर निकली हुई हों।",
+    "बारबेल को अपनी ऊपरी पीठ पर पकड़ें, इसे अपने जाल या पीछे के डेल्टा पर टिकाएं।",
+    "जब आप अपने शरीर को नीचे करना शुरू करें तो अपने कोर को संलग्न करें और अपनी छाती को ऊपर रखें।",
+    "घुटनों और कूल्हों पर झुकें, अपने कूल्हों को पीछे और नीचे धकेलें जैसे कि कुर्सी पर बैठे हों।",
+    "अपने आप को तब तक नीचे रखें जब तक आपकी जांघें ज़मीन के समानांतर या थोड़ा नीचे न हो जाएं।",
+    "अपने घुटनों को अपने पंजों की सीध में रखें और अपना वजन अपनी एड़ियों पर रखें।",
+    "अपने कूल्हों और घुटनों को फैलाते हुए वापस खड़े होने के लिए अपनी एड़ी से ड्राइव करें।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560824/phool-gobhi/exercises/qXTaZnJ-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560825/phool-gobhi/exercises/qXTaZnJ-thumb.jpg"
  },
  "Barbell Guillotine Bench Press": {
   "mediaId": "barbell5",
@@ -4736,13 +4281,29 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Bent Over Barbell Row": {
-  "mediaId": "bentove",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/bentove-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/bentove-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "eZyBC3j",
+  "gifFile": "0027-eZyBC3j.gif",
+  "imageFile": "0027-eZyBC3j.jpg",
+  "steps": {
+   "en": [
+    "Stand with your feet shoulder-width apart and knees slightly bent.",
+    "Bend forward at the hips while keeping your back straight and chest up.",
+    "Grasp the barbell with an overhand grip, hands slightly wider than shoulder-width apart.",
+    "Pull the barbell towards your lower chest by retracting your shoulder blades and squeezing your back muscles.",
+    "Pause for a moment at the top, then slowly lower the barbell back to the starting position.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर और घुटनों को थोड़ा मोड़कर खड़े हो जाएं।",
+    "अपनी पीठ सीधी और छाती ऊपर रखते हुए कूल्हों के बल आगे की ओर झुकें।",
+    "बारबेल को ओवरहैंड ग्रिप से पकड़ें, हाथों को कंधे की चौड़ाई से थोड़ा चौड़ा रखें।",
+    "अपने कंधे के ब्लेड को पीछे खींचकर और अपनी पीठ की मांसपेशियों को निचोड़कर बारबेल को अपनी निचली छाती की ओर खींचें।",
+    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे बारबेल को वापस प्रारंभिक स्थिति में ले आएं।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560815/phool-gobhi/exercises/eZyBC3j-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560816/phool-gobhi/exercises/eZyBC3j-thumb.jpg"
  },
  "Bent Over Dumbbell Rear Delt Raise With Head On Bench": {
   "mediaId": "bentove0",
@@ -4996,15 +4557,6 @@
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/buttlif-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
- "Butterfly": {
-  "mediaId": "butterf",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/butterf-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/butterf-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
  "Cable Chest Press": {
   "mediaId": "cablech",
   "gifFile": null,
@@ -5021,15 +4573,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/cablede-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/cablede-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Cable Hammer Curls - Rope Attachment": {
-  "mediaId": "cableha",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/cableha-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/cableha-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Cable Hip Adduction": {
@@ -5428,15 +4971,6 @@
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/chestst-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
- "Child's Pose": {
-  "mediaId": "childsp",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/childsp-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/childsp-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
  "Chin-Up": {
   "mediaId": "chinup",
   "gifFile": null,
@@ -5537,13 +5071,29 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Close-Grip Barbell Bench Press": {
-  "mediaId": "closegr",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/closegr-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/closegr-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "J6Dx1Mu",
+  "gifFile": "0030-J6Dx1Mu.gif",
+  "imageFile": "0030-J6Dx1Mu.jpg",
+  "steps": {
+   "en": [
+    "Lie flat on a bench with your feet flat on the ground and your back pressed against the bench.",
+    "Grasp the barbell with a close grip, slightly narrower than shoulder-width apart.",
+    "Unrack the barbell and lower it slowly towards your chest, keeping your elbows close to your body.",
+    "Pause for a moment when the barbell touches your chest.",
+    "Push the barbell back up to the starting position, fully extending your arms.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "एक बेंच पर सीधे लेट जाएं और आपके पैर जमीन पर सपाट हों और आपकी पीठ बेंच से सटी हुई हो।",
+    "बारबेल को कंधे की चौड़ाई से थोड़ा अधिक संकीर्ण पकड़ के साथ पकड़ें।",
+    "बारबेल को खोलें और अपनी कोहनियों को अपने शरीर के करीब रखते हुए इसे धीरे-धीरे अपनी छाती की ओर नीचे करें।",
+    "जब बारबेल आपकी छाती को छूए तो एक पल के लिए रुकें।",
+    "अपनी भुजाओं को पूरी तरह फैलाते हुए बारबेल को वापस प्रारंभिक स्थिति में धकेलें।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560862/phool-gobhi/exercises/J6Dx1Mu-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560863/phool-gobhi/exercises/J6Dx1Mu-thumb.jpg"
  },
  "Close-Grip Dumbbell Press": {
   "mediaId": "closegr0",
@@ -5698,15 +5248,6 @@
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/crunchl-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
- "Crunches": {
-  "mediaId": "crunche",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/crunche-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/crunche-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
  "Cuban Press": {
   "mediaId": "cubanpr",
   "gifFile": null,
@@ -5762,13 +5303,27 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Decline Dumbbell Bench Press": {
-  "mediaId": "decline1",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/decline1-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/decline1-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "DwhEmmE",
+  "gifFile": "0301-DwhEmmE.gif",
+  "imageFile": "0301-DwhEmmE.jpg",
+  "steps": {
+   "en": [
+    "Lie down on a decline bench with your feet secured and your head lower than your hips.",
+    "Hold a dumbbell in each hand and extend your arms straight up above your chest, palms facing forward.",
+    "Lower the dumbbells slowly to the sides of your chest, keeping your elbows at a 90-degree angle.",
+    "Push the dumbbells back up to the starting position, fully extending your arms.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "अपने पैरों को सुरक्षित रखते हुए और अपने सिर को अपने कूल्हों से नीचे करके एक डिक्लाइन बेंच पर लेट जाएँ।",
+    "प्रत्येक हाथ में एक डम्बल पकड़ें और अपनी बाहों को सीधे अपनी छाती के ऊपर फैलाएँ, हथेलियाँ आगे की ओर हों।",
+    "अपनी कोहनियों को 90 डिग्री के कोण पर रखते हुए, डम्बल को धीरे-धीरे अपनी छाती के किनारों तक नीचे लाएँ।",
+    "अपनी भुजाओं को पूरी तरह फैलाते हुए, डम्बल को वापस प्रारंभिक स्थिति में धकेलें।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560869/phool-gobhi/exercises/DwhEmmE-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560869/phool-gobhi/exercises/DwhEmmE-thumb.jpg"
  },
  "Decline Dumbbell Flyes": {
   "mediaId": "decline2",
@@ -5824,15 +5379,6 @@
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/decline7-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
- "Decline Smith Press": {
-  "mediaId": "decline8",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/decline8-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/decline8-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
  "Deficit Deadlift": {
   "mediaId": "deficit",
   "gifFile": null,
@@ -5858,15 +5404,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dipmach-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dipmach-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Dips - Chest Version": {
-  "mediaId": "dipsche",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dipsche-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dipsche-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Dips - Triceps Version": {
@@ -5968,15 +5505,6 @@
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/droppus-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
- "Dumbbell Alternate Bicep Curl": {
-  "mediaId": "dumbbel",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
  "Dumbbell Bench Press with Neutral Grip": {
   "mediaId": "dumbbel0",
   "gifFile": null,
@@ -6011,24 +5539,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel3-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel3-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Dumbbell Flyes": {
-  "mediaId": "dumbbel4",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel4-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel4-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Dumbbell Incline Row": {
-  "mediaId": "dumbbel5",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel5-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel5-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Dumbbell Incline Shoulder Raise": {
@@ -6086,13 +5596,25 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Dumbbell One-Arm Shoulder Press": {
-  "mediaId": "dumbbel12",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel12-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel12-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "84RyJf8",
+  "gifFile": "0361-84RyJf8.gif",
+  "imageFile": "0361-84RyJf8.jpg",
+  "steps": {
+   "en": [
+    "Stand with your feet shoulder-width apart and hold a dumbbell in one hand at shoulder level, palm facing forward.",
+    "Press the dumbbell upward until your arm is fully extended overhead.",
+    "Pause for a moment at the top, then slowly lower the dumbbell back to the starting position.",
+    "Repeat for the desired number of repetitions, then switch to the other arm."
+   ],
+   "hi": [
+    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर खड़े हो जाएं और एक हाथ में कंधे के स्तर पर डंबल पकड़ें, हथेली आगे की ओर हो।",
+    "डम्बल को तब तक ऊपर की ओर दबाएँ जब तक कि आपका हाथ पूरी तरह से ऊपर की ओर न फैल जाए।",
+    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में ले आएं।",
+    "दोहराव की वांछित संख्या के लिए दोहराएं, फिर दूसरे हाथ पर स्विच करें।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560965/phool-gobhi/exercises/84RyJf8-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560966/phool-gobhi/exercises/84RyJf8-thumb.jpg"
  },
  "Dumbbell One-Arm Triceps Extension": {
   "mediaId": "dumbbel13",
@@ -6130,15 +5652,6 @@
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel16-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
- "Dumbbell Rear Lunge": {
-  "mediaId": "dumbbel17",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel17-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel17-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
  "Dumbbell Scaption": {
   "mediaId": "dumbbel18",
   "gifFile": null,
@@ -6166,15 +5679,6 @@
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel20-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
- "Dumbbell Shoulder Press": {
-  "mediaId": "dumbbel21",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel21-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel21-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
  "Dumbbell Squat To A Bench": {
   "mediaId": "dumbbel22",
   "gifFile": null,
@@ -6182,15 +5686,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel22-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel22-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Dumbbell Step Ups": {
-  "mediaId": "dumbbel23",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel23-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel23-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Dumbbell Tricep Extension -Pronated Grip": {
@@ -6328,15 +5823,6 @@
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/externa0-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
- "External Rotation with Cable": {
-  "mediaId": "externa1",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/externa1-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/externa1-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
  "Face Pull": {
   "mediaId": "facepul",
   "gifFile": null,
@@ -6416,15 +5902,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/floorgl-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/floorgl-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Floor Press": {
-  "mediaId": "floorpr",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/floorpr-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/floorpr-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Floor Press with Chains": {
@@ -6526,15 +6003,6 @@
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/frontbo-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
- "Front Cable Raise": {
-  "mediaId": "frontca",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/frontca-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/frontca-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
  "Front Cone Hops (or hurdle hops)": {
   "mediaId": "frontco",
   "gifFile": null,
@@ -6542,15 +6010,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/frontco-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/frontco-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Front Dumbbell Raise": {
-  "mediaId": "frontdu",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/frontdu-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/frontdu-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Front Incline Dumbbell Raise": {
@@ -6608,13 +6067,25 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Front Two-Dumbbell Raise": {
-  "mediaId": "fronttw",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/fronttw-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/fronttw-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "3eGE2JC",
+  "gifFile": "0310-3eGE2JC.gif",
+  "imageFile": "0310-3eGE2JC.jpg",
+  "steps": {
+   "en": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand with your palms facing your thighs.",
+    "Keeping your arms straight, exhale and lift the dumbbells in front of you until they are at shoulder level.",
+    "Pause for a moment at the top, then inhale and slowly lower the dumbbells back down to the starting position.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर खड़े हो जाएं, प्रत्येक हाथ में डंबल पकड़ें और अपनी हथेलियों को अपनी जांघों की ओर रखें।",
+    "अपनी बाहों को सीधा रखते हुए, सांस छोड़ें और डम्बल को अपने सामने तब तक उठाएं जब तक वे कंधे के स्तर पर न आ जाएं।",
+    "शीर्ष पर एक पल के लिए रुकें, फिर सांस लें और धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में ले आएं।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560961/phool-gobhi/exercises/3eGE2JC-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560962/phool-gobhi/exercises/3eGE2JC-thumb.jpg"
  },
  "Full Range-Of-Motion Lat Pulldown": {
   "mediaId": "fullran",
@@ -6650,15 +6121,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/gluteki-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/gluteki-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Good Morning": {
-  "mediaId": "goodmor",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/goodmor-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/goodmor-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Good Morning off Pins": {
@@ -6965,15 +6427,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/incline3-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/incline3-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Incline Dumbbell Flyes": {
-  "mediaId": "incline4",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/incline4-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/incline4-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Incline Dumbbell Flyes - With A Twist": {
@@ -7579,15 +7032,6 @@
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/legupha-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
- "Leg Extensions": {
-  "mediaId": "legexte",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/legexte-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/legexte-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
  "Leg Lift": {
   "mediaId": "leglift",
   "gifFile": null,
@@ -7643,13 +7087,29 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Leverage Incline Chest Press": {
-  "mediaId": "leverag3",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/leverag3-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/leverag3-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "jHAnWmT",
+  "gifFile": "1299-jHAnWmT.gif",
+  "imageFile": "1299-jHAnWmT.jpg",
+  "steps": {
+   "en": [
+    "Adjust the seat and backrest of the leverage machine to a comfortable position.",
+    "Sit on the machine with your back against the backrest and your feet flat on the floor.",
+    "Grasp the handles with an overhand grip and position your hands slightly wider than shoulder-width apart.",
+    "Push the handles forward and away from your body until your arms are fully extended.",
+    "Pause for a moment, then slowly bend your elbows and lower the handles back towards your chest.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "लीवरेज मशीन की सीट और बैकरेस्ट को आरामदायक स्थिति में समायोजित करें।",
+    "मशीन पर अपनी पीठ को पीछे की ओर टिकाकर बैठें और आपके पैर फर्श पर सपाट हों।",
+    "हैंडल को ओवरहैंड ग्रिप से पकड़ें और अपने हाथों को कंधे की चौड़ाई से थोड़ा चौड़ा रखें।",
+    "जब तक आपकी बाहें पूरी तरह विस्तारित न हो जाएं तब तक हैंडल को अपने शरीर से आगे और दूर धकेलें।",
+    "एक पल के लिए रुकें, फिर धीरे-धीरे अपनी कोहनियों को मोड़ें और हैंडल को वापस अपनी छाती की ओर नीचे करें।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560873/phool-gobhi/exercises/jHAnWmT-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560874/phool-gobhi/exercises/jHAnWmT-thumb.jpg"
  },
  "Leverage Iso Row": {
   "mediaId": "leverag4",
@@ -8327,13 +7787,27 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "One-Arm Kettlebell Snatch": {
-  "mediaId": "onearmk7",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/onearmk7-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/onearmk7-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "aXcUyKb",
+  "gifFile": "0542-aXcUyKb.gif",
+  "imageFile": "0542-aXcUyKb.jpg",
+  "steps": {
+   "en": [
+    "Stand with your feet shoulder-width apart, holding a kettlebell in one hand between your legs.",
+    "Bend your knees slightly and hinge at the hips, lowering the kettlebell towards the ground.",
+    "Explosively extend your hips and knees, using the momentum to swing the kettlebell up towards your shoulder.",
+    "As the kettlebell reaches shoulder height, rotate your hand and punch it straight up overhead, fully extending your arm.",
+    "Lower the kettlebell back down between your legs and repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर खड़े हो जाएं, अपने पैरों के बीच एक हाथ में केटलबेल पकड़ लें।",
+    "अपने घुटनों को थोड़ा मोड़ें और कूल्हों पर टिकाएं, केटलबेल को ज़मीन की ओर नीचे करें।",
+    "केटलबेल को अपने कंधे की ओर ऊपर घुमाने के लिए गति का उपयोग करते हुए, अपने कूल्हों और घुटनों को तेजी से फैलाएँ।",
+    "जैसे ही केटलबेल कंधे की ऊंचाई तक पहुंचती है, अपने हाथ को घुमाएं और अपनी बांह को पूरी तरह फैलाते हुए इसे सीधे ऊपर की ओर मुक्का मारें।",
+    "केटलबेल को वापस अपने पैरों के बीच नीचे लाएँ और वांछित संख्या में दोहराव के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561053/phool-gobhi/exercises/aXcUyKb-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561054/phool-gobhi/exercises/aXcUyKb-thumb.jpg"
  },
  "One-Arm Kettlebell Split Jerk": {
   "mediaId": "onearmk8",
@@ -8531,15 +8005,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/onelegb-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/onelegb-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Open Palm Kettlebell Clean": {
-  "mediaId": "openpal",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/openpal-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/openpal-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Otis-Up": {
@@ -8902,15 +8367,6 @@
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/prowler-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
- "Pull Through": {
-  "mediaId": "pullthr",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/pullthr-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/pullthr-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
  "Pullups": {
   "mediaId": "pullups",
   "gifFile": null,
@@ -8918,15 +8374,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/pullups-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/pullups-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Push-Up Wide": {
-  "mediaId": "pushupw",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/pushupw-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/pushupw-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Push-Ups - Close Triceps Position": {
@@ -9055,15 +8502,6 @@
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/rackpul-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
- "Rack Pulls": {
-  "mediaId": "rackpul0",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/rackpul0-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/rackpul0-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
  "Rear Leg Raises": {
   "mediaId": "rearleg",
   "gifFile": null,
@@ -9145,15 +8583,6 @@
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/reverse4-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
- "Reverse Cable Curl": {
-  "mediaId": "reverse5",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/reverse5-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/reverse5-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
  "Reverse Flyes": {
   "mediaId": "reverse6",
   "gifFile": null,
@@ -9170,15 +8599,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/reverse7-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/reverse7-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Reverse Grip Bent-Over Rows": {
-  "mediaId": "reverse8",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/reverse8-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/reverse8-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Reverse Grip Triceps Pushdown": {
@@ -9524,13 +8944,29 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Seated Dumbbell Palms-Down Wrist Curl": {
-  "mediaId": "seatedd1",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/seatedd1-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/seatedd1-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "BLCvwr2",
+  "gifFile": "0385-BLCvwr2.gif",
+  "imageFile": "0385-BLCvwr2.jpg",
+  "steps": {
+   "en": [
+    "Sit on a bench or chair with your feet flat on the ground.",
+    "Hold a dumbbell in each hand with an overhand grip, palms facing down.",
+    "Rest your forearms on your thighs, allowing your wrists to hang off the edge.",
+    "Slowly curl your wrists upward, bringing the dumbbells towards your body.",
+    "Pause for a moment at the top, then slowly lower the dumbbells back down to the starting position.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "अपने पैरों को ज़मीन पर सपाट करके किसी बेंच या कुर्सी पर बैठें।",
+    "प्रत्येक हाथ में एक डम्बल पकड़ें, हथेलियाँ नीचे की ओर हों।",
+    "अपने अग्रबाहुओं को अपनी जाँघों पर टिकाएँ, जिससे आपकी कलाइयाँ किनारे से लटक जाएँ।",
+    "धीरे-धीरे अपनी कलाइयों को ऊपर की ओर मोड़ें, डम्बल को अपने शरीर की ओर लाएं।",
+    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में ले आएं।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560995/phool-gobhi/exercises/BLCvwr2-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560996/phool-gobhi/exercises/BLCvwr2-thumb.jpg"
  },
  "Seated Dumbbell Palms-Up Wrist Curl": {
   "mediaId": "seatedd2",
@@ -9539,15 +8975,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/seatedd2-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/seatedd2-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Seated Dumbbell Press": {
-  "mediaId": "seatedd3",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/seatedd3-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/seatedd3-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Seated Flat Bench Leg Pull-In": {
@@ -9803,13 +9230,27 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Side Lateral Raise": {
-  "mediaId": "sidelat",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/sidelat-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/sidelat-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "DsgkuIt",
+  "gifFile": "0334-DsgkuIt.gif",
+  "imageFile": "0334-DsgkuIt.jpg",
+  "steps": {
+   "en": [
+    "Stand with your feet shoulder-width apart and hold a dumbbell in each hand, palms facing your body.",
+    "Keep your back straight and engage your core.",
+    "Raise your arms out to the sides until they are parallel to the floor, keeping a slight bend in your elbows.",
+    "Pause for a moment at the top, then slowly lower your arms back down to the starting position.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "अपने पैरों को कंधे की चौड़ाई की दूरी पर फैलाकर खड़े हो जाएं और प्रत्येक हाथ में डंबल पकड़ें, हथेलियां आपके शरीर की ओर हों।",
+    "अपनी पीठ सीधी रखें और अपने कोर को संलग्न रखें।",
+    "अपनी कोहनियों को हल्का सा मोड़ते हुए अपनी भुजाओं को बगल की ओर तब तक उठाएं जब तक कि वे फर्श के समानांतर न हो जाएं।",
+    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे अपनी भुजाओं को वापस प्रारंभिक स्थिति में ले आएं।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560834/phool-gobhi/exercises/DsgkuIt-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560834/phool-gobhi/exercises/DsgkuIt-thumb.jpg"
  },
  "Side Laterals to Front Raise": {
   "mediaId": "sidelat0",
@@ -9836,15 +9277,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/sidelyi0-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/sidelyi0-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Side Neck Stretch": {
-  "mediaId": "sidenec",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/sidenec-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/sidenec-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Side Standing Long Jump": {
@@ -10163,13 +9595,29 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Smith Machine Incline Bench Press": {
-  "mediaId": "smithma6",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/smithma6-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/smithma6-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "5v7KYld",
+  "gifFile": "0757-5v7KYld.gif",
+  "imageFile": "0757-5v7KYld.jpg",
+  "steps": {
+   "en": [
+    "Adjust the bench to a 30-45 degree incline.",
+    "Sit on the bench with your back flat against the pad and feet firmly on the ground.",
+    "Grasp the barbell with an overhand grip slightly wider than shoulder-width apart.",
+    "Unrack the barbell and lower it slowly towards your upper chest, keeping your elbows slightly tucked in.",
+    "Pause for a moment at the bottom, then push the barbell back up to the starting position, fully extending your arms.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "बेंच को 30-45 डिग्री के झुकाव पर समायोजित करें।",
+    "अपनी पीठ को पैड से सटाकर और पैरों को ज़मीन पर मजबूती से टिकाकर बेंच पर बैठें।",
+    "बारबेल को कंधे की चौड़ाई से थोड़ी अधिक चौड़ी पकड़ के साथ पकड़ें।",
+    "बारबेल को खोलें और अपनी कोहनियों को थोड़ा अंदर की ओर रखते हुए इसे धीरे-धीरे अपनी ऊपरी छाती की ओर नीचे करें।",
+    "नीचे एक पल के लिए रुकें, फिर अपनी बाहों को पूरी तरह फैलाते हुए बारबेल को वापस प्रारंभिक स्थिति में धकेलें।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560876/phool-gobhi/exercises/5v7KYld-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560877/phool-gobhi/exercises/5v7KYld-thumb.jpg"
  },
  "Smith Machine Leg Press": {
   "mediaId": "smithma7",
@@ -10190,13 +9638,29 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Smith Machine Overhead Shoulder Press": {
-  "mediaId": "smithma9",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/smithma9-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/smithma9-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "903mzG8",
+  "gifFile": "0766-903mzG8.gif",
+  "imageFile": "0766-903mzG8.jpg",
+  "steps": {
+   "en": [
+    "Adjust the seat height and position yourself on the smith machine with your feet shoulder-width apart.",
+    "Grasp the bar with an overhand grip, slightly wider than shoulder-width apart.",
+    "Lift the bar off the rack and position it at shoulder level, with your elbows bent and palms facing forward.",
+    "Press the bar upward until your arms are fully extended overhead.",
+    "Pause for a moment at the top, then slowly lower the bar back down to shoulder level.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "सीट की ऊंचाई को समायोजित करें और अपने पैरों को कंधे की चौड़ाई से अलग रखते हुए अपने आप को स्मिथ मशीन पर रखें।",
+    "बार को ओवरहैंड पकड़ से पकड़ें, कंधे की चौड़ाई से थोड़ा अधिक चौड़ा।",
+    "बार को रैक से उठाएं और इसे कंधे के स्तर पर रखें, अपनी कोहनी मुड़ी हुई और हथेलियाँ आगे की ओर रखें।",
+    "बार को तब तक ऊपर की ओर दबाएं जब तक कि आपकी भुजाएं पूरी तरह से ऊपर की ओर न फैल जाएं।",
+    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे बार को वापस कंधे के स्तर तक नीचे लाएँ।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560983/phool-gobhi/exercises/903mzG8-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560984/phool-gobhi/exercises/903mzG8-thumb.jpg"
  },
  "Smith Machine Pistol Squat": {
   "mediaId": "smithma10",
@@ -10396,15 +9860,6 @@
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/splitsn-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
- "Split Squat with Dumbbells": {
-  "mediaId": "splitsq",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/splitsq-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/splitsq-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
  "Split Squats": {
   "mediaId": "splitsq0",
   "gifFile": null,
@@ -10586,13 +10041,25 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Standing Dumbbell Calf Raise": {
-  "mediaId": "standin12",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/standin12-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/standin12-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "dPmaUaU",
+  "gifFile": "0417-dPmaUaU.gif",
+  "imageFile": "0417-dPmaUaU.jpg",
+  "steps": {
+   "en": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand.",
+    "Raise your heels off the ground as high as possible, using your calves.",
+    "Pause for a moment at the top, then slowly lower your heels back down to the starting position.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर खड़े हो जाएं, प्रत्येक हाथ में डम्बल पकड़ें।",
+    "अपनी पिंडलियों का उपयोग करते हुए अपनी एड़ियों को जमीन से जितना संभव हो उतना ऊपर उठाएं।",
+    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे अपनी एड़ियों को वापस प्रारंभिक स्थिति में ले आएं।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560955/phool-gobhi/exercises/dPmaUaU-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560955/phool-gobhi/exercises/dPmaUaU-thumb.jpg"
  },
  "Standing Dumbbell Press": {
   "mediaId": "standin13",
@@ -10604,13 +10071,29 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Standing Dumbbell Reverse Curl": {
-  "mediaId": "standin14",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/standin14-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/standin14-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "nFc4FyV",
+  "gifFile": "1654-nFc4FyV.gif",
+  "imageFile": "1654-nFc4FyV.jpg",
+  "steps": {
+   "en": [
+    "Stand up straight with a dumbbell in each hand, palms facing down and arms fully extended.",
+    "Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps.",
+    "Continue to raise the dumbbells until your biceps are fully contracted and the dumbbells are at shoulder level.",
+    "Hold the contracted position for a brief pause as you squeeze your biceps.",
+    "Inhale and slowly begin to lower the dumbbells back to the starting position.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "प्रत्येक हाथ में डम्बल लेकर सीधे खड़े हो जाएं, हथेलियाँ नीचे की ओर हों और बाहें पूरी तरह फैली हुई हों।",
+    "अपनी ऊपरी बांहों को स्थिर रखते हुए, सांस छोड़ें और अपने बाइसेप्स को सिकोड़ते हुए वजन को मोड़ें।",
+    "डम्बल को तब तक उठाना जारी रखें जब तक कि आपके बाइसेप्स पूरी तरह से सिकुड़ न जाएं और डम्बल कंधे के स्तर पर न आ जाएं।",
+    "जब आप अपने बाइसेप्स को निचोड़ते हैं तो थोड़ी देर के लिए अनुबंधित स्थिति में रहें।",
+    "श्वास लें और धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में लाना शुरू करें।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560993/phool-gobhi/exercises/nFc4FyV-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560994/phool-gobhi/exercises/nFc4FyV-thumb.jpg"
  },
  "Standing Dumbbell Straight-Arm Front Delt Raise Above Head": {
   "mediaId": "standin15",
@@ -10631,13 +10114,27 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Standing Dumbbell Upright Row": {
-  "mediaId": "standin17",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/standin17-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/standin17-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "ainizkb",
+  "gifFile": "0437-ainizkb.gif",
+  "imageFile": "0437-ainizkb.jpg",
+  "steps": {
+   "en": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand with an overhand grip.",
+    "Let the dumbbells hang in front of your thighs, with your arms fully extended.",
+    "Keeping your back straight and your core engaged, exhale and lift the dumbbells straight up towards your chin, leading with your elbows.",
+    "Pause for a moment at the top, then inhale and slowly lower the dumbbells back down to the starting position.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर खड़े हो जाएं, प्रत्येक हाथ में डंबल को ओवरहैंड पकड़ के साथ पकड़ें।",
+    "अपनी बाहों को पूरी तरह फैलाकर डम्बल को अपनी जांघों के सामने लटका रहने दें।",
+    "अपनी पीठ को सीधा रखते हुए और अपने कोर को व्यस्त रखते हुए, सांस छोड़ें और डम्बल को अपनी कोहनियों की ओर ले जाते हुए सीधे अपनी ठुड्डी की ओर उठाएं।",
+    "शीर्ष पर एक पल के लिए रुकें, फिर सांस लें और धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में ले आएं।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560964/phool-gobhi/exercises/ainizkb-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560965/phool-gobhi/exercises/ainizkb-thumb.jpg"
  },
  "Standing Elevated Quad Stretch": {
   "mediaId": "standin18",
@@ -10766,13 +10263,27 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Standing One-Arm Cable Curl": {
-  "mediaId": "standin32",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/standin32-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/standin32-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "YTur5nR",
+  "gifFile": "0190-YTur5nR.gif",
+  "imageFile": "0190-YTur5nR.jpg",
+  "steps": {
+   "en": [
+    "Stand facing the cable machine with your feet shoulder-width apart.",
+    "Grasp the cable handle with an underhand grip, palm facing up.",
+    "Keep your elbow close to your side and slowly curl your forearm up towards your shoulder.",
+    "Pause for a moment at the top, then slowly lower your forearm back down to the starting position.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "अपने पैरों को कंधे की चौड़ाई से अलग रखते हुए केबल मशीन की ओर मुंह करके खड़े हो जाएं।",
+    "केबल के हैंडल को अंडरहैंड ग्रिप से पकड़ें, हथेली ऊपर की ओर।",
+    "अपनी कोहनी को अपनी बगल में रखें और धीरे-धीरे अपने अग्रभाग को अपने कंधे की ओर मोड़ें।",
+    "शीर्ष पर एक पल के लिए रुकें, फिर धीरे-धीरे अपनी बांह को वापस प्रारंभिक स्थिति में ले आएं।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561013/phool-gobhi/exercises/YTur5nR-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561014/phool-gobhi/exercises/YTur5nR-thumb.jpg"
  },
  "Standing One-Arm Dumbbell Curl Over Incline Bench": {
   "mediaId": "standin33",
@@ -11180,13 +10691,29 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Tricep Dumbbell Kickback": {
-  "mediaId": "tricepd",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/tricepd-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/tricepd-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "W6PxUkg",
+  "gifFile": "0333-W6PxUkg.gif",
+  "imageFile": "0333-W6PxUkg.jpg",
+  "steps": {
+   "en": [
+    "Stand with your feet shoulder-width apart and hold a dumbbell in each hand.",
+    "Bend your knees slightly and hinge forward at the hips, keeping your back straight.",
+    "Bring your upper arms close to your sides, with your elbows bent at a 90-degree angle.",
+    "Extend your arms straight back, squeezing your triceps at the top of the movement.",
+    "Pause for a moment, then slowly lower the dumbbells back to the starting position.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "अपने पैरों को कंधे की चौड़ाई पर फैलाकर खड़े हो जाएं और प्रत्येक हाथ में डंबल पकड़ लें।",
+    "अपने घुटनों को थोड़ा मोड़ें और अपनी पीठ को सीधा रखते हुए कूल्हों पर आगे की ओर झुकें।",
+    "अपनी ऊपरी भुजाओं को अपनी भुजाओं के करीब लाएँ, अपनी कोहनियों को 90 डिग्री के कोण पर मोड़ें।",
+    "अपनी भुजाओं को पीछे की ओर सीधा फैलाएँ, अपनी ट्राइसेप्स को गति के शीर्ष पर दबाएँ।",
+    "एक पल के लिए रुकें, फिर धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में ले आएं।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561004/phool-gobhi/exercises/W6PxUkg-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793561005/phool-gobhi/exercises/W6PxUkg-thumb.jpg"
  },
  "Tricep Side Stretch": {
   "mediaId": "triceps",
@@ -11195,24 +10722,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/triceps-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/triceps-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Triceps Overhead Extension with Rope": {
-  "mediaId": "triceps0",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/triceps0-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/triceps0-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Triceps Pushdown - Rope Attachment": {
-  "mediaId": "triceps1",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/triceps1-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/triceps1-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Triceps Pushdown - V-Bar Attachment": {
@@ -11243,13 +10752,31 @@
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Two-Arm Dumbbell Preacher Curl": {
-  "mediaId": "twoarmd",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/twoarmd-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/twoarmd-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+  "mediaId": "jivWf8n",
+  "gifFile": "0372-jivWf8n.gif",
+  "imageFile": "0372-jivWf8n.jpg",
+  "steps": {
+   "en": [
+    "Sit on a preacher curl bench with your upper arms resting on the pad and your chest against it.",
+    "Hold a dumbbell in each hand with your palms facing up and your arms fully extended.",
+    "Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps.",
+    "Continue to raise the dumbbells until your biceps are fully contracted and the dumbbells are at shoulder level.",
+    "Hold the contracted position for a brief pause as you squeeze your biceps.",
+    "Inhale and slowly begin to lower the dumbbells back to the starting position.",
+    "Repeat for the desired number of repetitions."
+   ],
+   "hi": [
+    "अपनी ऊपरी बांहों को पैड पर और अपनी छाती को पैड पर टिकाकर प्रीचर कर्ल बेंच पर बैठें।",
+    "अपनी हथेलियों को ऊपर की ओर रखते हुए और अपनी बाहों को पूरी तरह फैलाकर प्रत्येक हाथ में एक डम्बल पकड़ें।",
+    "अपनी ऊपरी बांहों को स्थिर रखते हुए, सांस छोड़ें और अपने बाइसेप्स को सिकोड़ते हुए वजन को मोड़ें।",
+    "डम्बल को तब तक उठाना जारी रखें जब तक कि आपके बाइसेप्स पूरी तरह से सिकुड़ न जाएं और डम्बल कंधे के स्तर पर न आ जाएं।",
+    "जब आप अपने बाइसेप्स को निचोड़ते हैं तो थोड़ी देर के लिए अनुबंधित स्थिति में रहें।",
+    "श्वास लें और धीरे-धीरे डम्बल को वापस प्रारंभिक स्थिति में लाना शुरू करें।",
+    "दोहराव की वांछित संख्या के लिए दोहराएँ।"
+   ]
+  },
+  "gifUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560991/phool-gobhi/exercises/jivWf8n-demo.gif",
+  "imageUrl": "https://res.cloudinary.com/dgbydysk2/image/upload/v1793560992/phool-gobhi/exercises/jivWf8n-thumb.jpg"
  },
  "Two-Arm Kettlebell Clean": {
   "mediaId": "twoarmk",
@@ -11258,15 +10785,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/twoarmk-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/twoarmk-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Two-Arm Kettlebell Jerk": {
-  "mediaId": "twoarmk0",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/twoarmk0-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/twoarmk0-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Two-Arm Kettlebell Military Press": {
@@ -11312,24 +10830,6 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/upperba0-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/upperba0-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Upright Barbell Row": {
-  "mediaId": "upright",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/upright-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/upright-thumb",
-  "mediaAttribution": "© Gym visual — https://gymvisual.com"
- },
- "Upright Cable Row": {
-  "mediaId": "upright0",
-  "gifFile": null,
-  "imageFile": null,
-  "steps": [],
-  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/upright0-demo",
-  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/upright0-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  },
  "Upright Row - With Bands": {
@@ -11627,6 +11127,60 @@
   "steps": [],
   "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/zottman-demo",
   "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/zottman-thumb",
+  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+ },
+ "Pec Deck Fly": {
+  "mediaId": "butterf",
+  "gifFile": null,
+  "imageFile": null,
+  "steps": [],
+  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/butterf-demo",
+  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/butterf-thumb",
+  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+ },
+ "Child Pose": {
+  "mediaId": "childsp",
+  "gifFile": null,
+  "imageFile": null,
+  "steps": [],
+  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/childsp-demo",
+  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/childsp-thumb",
+  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+ },
+ "Crunch": {
+  "mediaId": "crunche",
+  "gifFile": null,
+  "imageFile": null,
+  "steps": [],
+  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/crunche-demo",
+  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/crunche-thumb",
+  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+ },
+ "Alternating Dumbbell Curl": {
+  "mediaId": "dumbbel",
+  "gifFile": null,
+  "imageFile": null,
+  "steps": [],
+  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel-demo",
+  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/dumbbel-thumb",
+  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+ },
+ "Barbell Floor Press": {
+  "mediaId": "floorpr",
+  "gifFile": null,
+  "imageFile": null,
+  "steps": [],
+  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/floorpr-demo",
+  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/floorpr-thumb",
+  "mediaAttribution": "© Gym visual — https://gymvisual.com"
+ },
+ "Bulgarian Split Squat": {
+  "mediaId": "splitsq",
+  "gifFile": null,
+  "imageFile": null,
+  "steps": [],
+  "gifUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/splitsq-demo",
+  "imageUrl": "https://cloudinary.com{CLOUD_NAME}/image/upload/phool-gobhi/exercises/splitsq-thumb",
   "mediaAttribution": "© Gym visual — https://gymvisual.com"
  }
 }

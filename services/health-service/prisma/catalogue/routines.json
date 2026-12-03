@@ -49,7 +49,7 @@
           "rest": 60
         },
         {
-          "name": "Lateral Raise",
+          "name": "Side Lateral Raise",
           "sets": 3,
           "reps": 12,
           "rest": 60
@@ -88,7 +88,7 @@
       },
       "exercises": [
         {
-          "name": "Barbell Squat",
+          "name": "Barbell Full Squat",
           "sets": 3,
           "reps": 8,
           "rest": 150
@@ -214,7 +214,7 @@
           "rest": 90
         },
         {
-          "name": "Barbell Row",
+          "name": "Bent Over Barbell Row",
           "sets": 3,
           "reps": 10,
           "rest": 90
@@ -232,7 +232,7 @@
           "rest": 60
         },
         {
-          "name": "Cable Crunch",
+          "name": "Kneeling Cable Crunch",
           "sets": 3,
           "reps": 12,
           "rest": 60
@@ -466,7 +466,7 @@
           "rest": 60
         },
         {
-          "name": "Side Plank",
+          "name": "Forearm Side Plank",
           "sets": 2,
           "seconds": 20,
           "rest": 60
@@ -507,7 +507,7 @@
           "rest": 60
         },
         {
-          "name": "Step-Back Lunge",
+          "name": "Reverse Lunge",
           "sets": 3,
           "reps": 12,
           "rest": 60
@@ -796,7 +796,7 @@
           "rest": 90
         },
         {
-          "name": "Lateral Raise",
+          "name": "Side Lateral Raise",
           "sets": 3,
           "reps": 12,
           "rest": 60
@@ -865,7 +865,7 @@
           "rest": 90
         },
         {
-          "name": "Dumbbell Calf Raise",
+          "name": "Standing Dumbbell Calf Raise",
           "sets": 3,
           "reps": 15,
           "rest": 60
@@ -910,7 +910,7 @@
           "rest": 90
         },
         {
-          "name": "Lateral Raise",
+          "name": "Side Lateral Raise",
           "sets": 3,
           "reps": 12,
           "rest": 60
@@ -967,7 +967,7 @@
       },
       "exercises": [
         {
-          "name": "Barbell Squat",
+          "name": "Barbell Full Squat",
           "sets": 3,
           "reps": 5,
           "rest": 180
@@ -979,7 +979,7 @@
           "rest": 180
         },
         {
-          "name": "Barbell Row",
+          "name": "Bent Over Barbell Row",
           "sets": 3,
           "reps": 6,
           "rest": 150
@@ -1087,7 +1087,7 @@
           "rest": 180
         },
         {
-          "name": "Barbell Row",
+          "name": "Bent Over Barbell Row",
           "sets": 4,
           "reps": 6,
           "rest": 150
@@ -1138,7 +1138,7 @@
       },
       "exercises": [
         {
-          "name": "Barbell Squat",
+          "name": "Barbell Full Squat",
           "sets": 4,
           "reps": 5,
           "rest": 180
@@ -1372,7 +1372,7 @@
           "rest": 45
         },
         {
-          "name": "Step-Back Lunge",
+          "name": "Reverse Lunge",
           "sets": 3,
           "reps": 10,
           "rest": 45
@@ -1474,7 +1474,7 @@
           "instructions": "Pedal easily and gradually increase your pace."
         },
         {
-          "name": "Cycling",
+          "name": "Outdoor Cycling",
           "sets": 1,
           "seconds": 900,
           "rest": 60
@@ -1845,7 +1845,7 @@
           "rest": 45
         },
         {
-          "name": "Side Plank",
+          "name": "Forearm Side Plank",
           "sets": 2,
           "seconds": 20,
           "rest": 45
@@ -2055,7 +2055,7 @@
           "rest": 60
         },
         {
-          "name": "Lateral Raise",
+          "name": "Side Lateral Raise",
           "sets": 3,
           "reps": 15,
           "rest": 60
@@ -2100,13 +2100,13 @@
       },
       "exercises": [
         {
-          "name": "Barbell Row",
+          "name": "Bent Over Barbell Row",
           "sets": 3,
           "reps": 8,
           "rest": 120
         },
         {
-          "name": "Close-Grip Lat Pulldown",
+          "name": "Close-Grip Front Lat Pulldown",
           "sets": 3,
           "reps": 10,
           "rest": 90
@@ -2244,7 +2244,7 @@
           "rest": 60
         },
         {
-          "name": "Lateral Raise",
+          "name": "Side Lateral Raise",
           "sets": 4,
           "reps": 12,
           "rest": 60
@@ -2295,7 +2295,7 @@
           "rest": 120
         },
         {
-          "name": "Barbell Row",
+          "name": "Bent Over Barbell Row",
           "sets": 4,
           "reps": 8,
           "rest": 120
@@ -2352,7 +2352,7 @@
       },
       "exercises": [
         {
-          "name": "Barbell Squat",
+          "name": "Barbell Full Squat",
           "sets": 4,
           "reps": 6,
           "rest": 180
@@ -2433,7 +2433,7 @@
           "rest": 90
         },
         {
-          "name": "Lateral Raise",
+          "name": "Side Lateral Raise",
           "sets": 3,
           "reps": 12,
           "rest": 60
@@ -2667,7 +2667,7 @@
           "rest": 120
         },
         {
-          "name": "Barbell Row",
+          "name": "Bent Over Barbell Row",
           "sets": 3,
           "reps": 8,
           "rest": 120
@@ -2787,7 +2787,7 @@
       },
       "exercises": [
         {
-          "name": "Barbell Squat",
+          "name": "Barbell Full Squat",
           "sets": 3,
           "reps": 8,
           "rest": 150

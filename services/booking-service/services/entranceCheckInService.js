@@ -125,7 +125,18 @@ async function withPresence(result, { gymId, customerId }, deps) {
       console.error('[entrance] could not record a return', err.message);
     }
   }
-  return { ...result, presence: { inside: true, since, canCheckOut: true } };
+  let trainingReadiness;
+  if (deps.getTrainingMorningSummary) {
+    try {
+      trainingReadiness = await deps.getTrainingMorningSummary(customerId);
+    } catch (err) {
+      console.warn('[entrance] morning summary unavailable', err.message);
+    }
+  }
+  return {
+    ...result, presence: { inside: true, since, canCheckOut: true },
+    ...(trainingReadiness ? { trainingReadiness } : {}),
+  };
 }
 
 function membershipPending() {

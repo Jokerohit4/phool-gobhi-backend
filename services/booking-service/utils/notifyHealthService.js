@@ -30,3 +30,11 @@ export async function recordAttendanceForWorkout({ userId, bookingId, memberAtte
     console.error('[health-service] recordAttendanceForWorkout failed for', idempotencyKey, err.message);
   }
 }
+
+export async function getTrainingMorningSummary(userId) {
+  const response = await axios.get(`${HEALTH_SERVICE_URL}/internal/morning-summary/${userId}`, {
+    headers: { 'x-internal-key': INTERNAL_API_KEY, ...(await googleIdTokenHeader(HEALTH_SERVICE_URL)) },
+    timeout: 1200,
+  });
+  return response.data?.data ?? null;
+}

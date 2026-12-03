@@ -115,26 +115,6 @@
     "reviewType": "implementation_content_check",
     "reviewNotes": "Exact canonical name/equipment and setup checked; source/app fallback only, not approved coach instructions or trainer certification."
   },
-  "Cycling": {
-    "equipment": "other",
-    "language": "en",
-    "instructions": [
-      "Adjust the saddle so your knee is only slightly bent when the pedal is at the bottom of the stroke.",
-      "Sit on the saddle with your hands on the handlebars, elbows slightly bent and shoulders relaxed.",
-      "Place the balls of your feet over the pedal axles.",
-      "Push each pedal down and forward, then let it come up and over the top in a smooth circle.",
-      "Keep a steady cadence and choose a gear that lets you pedal without bouncing on the saddle.",
-      "Ride for the planned time or distance, easing the pace for the last few minutes to cool down."
-    ],
-    "provider": "RepDB",
-    "sourceId": "cycling",
-    "sourceUrl": "https://github.com/RepDB/exercise-dataset/blob/66c4298af8d99b9dc397dad6699e508fb871d249/exercises.json",
-    "attribution": "Exercise data by RepDB (repdb.co) · https://repdb.co · free-tier in-app license",
-    "rights": "repdb_free_in_app",
-    "licenseUrl": "https://github.com/RepDB/exercise-dataset/blob/66c4298af8d99b9dc397dad6699e508fb871d249/LICENSE-DATA.md",
-    "reviewType": "implementation_content_check",
-    "reviewNotes": "Exact canonical name/equipment and setup checked; source/app fallback only, not approved coach instructions or trainer certification."
-  },
   "Outdoor Cycling": {
     "equipment": "other",
     "language": "en",
@@ -1248,25 +1228,6 @@
     "reviewType": "implementation_content_check",
     "reviewNotes": "Exact canonical name/equipment and setup checked; source/app fallback only, not approved coach instructions or trainer certification."
   },
-  "Step-Back Lunge": {
-    "equipment": "bodyweight",
-    "language": "en",
-    "instructions": [
-      "Stand tall with feet about hip-width apart and hands held comfortably for balance.",
-      "Step one foot backward, keeping the feet on separate tracks rather than a tightrope line.",
-      "Bend both knees and lower the back knee toward the floor while keeping the front foot planted.",
-      "Keep your front knee following your toes and push through the front foot to return upright.",
-      "Alternate legs or finish the planned repetitions before switching sides."
-    ],
-    "provider": "Phool Gobhi",
-    "sourceId": null,
-    "sourceUrl": null,
-    "attribution": "Phool Gobhi · original English exercise guidance",
-    "rights": "phool_gobhi_original",
-    "licenseUrl": null,
-    "reviewType": "implementation_content_check",
-    "reviewNotes": "Exact canonical name/equipment and setup checked; source/app fallback only, not approved coach instructions or trainer certification."
-  },
   "Step-up": {
     "equipment": "bodyweight",
     "language": "en",
@@ -1556,5 +1517,24 @@
     "reviewNotes": "Retained guillotine-style bench instructions told users to contact the neck with the bar; that contact instruction is removed. This is a bench-press variant, not a neck/overhead press.",
     "mode": "replace_incompatible_source",
     "replacementReason": "Retained guillotine-style bench instructions told users to contact the neck with the bar; that contact instruction is removed. This is a bench-press variant, not a neck/overhead press."
+  },
+  "Reverse Lunge": {
+    "equipment": "bodyweight",
+    "language": "en",
+    "instructions": [
+      "Stand tall with feet about hip-width apart and hands held comfortably for balance.",
+      "Step one foot backward, keeping the feet on separate tracks rather than a tightrope line.",
+      "Bend both knees and lower the back knee toward the floor while keeping the front foot planted.",
+      "Keep your front knee following your toes and push through the front foot to return upright.",
+      "Alternate legs or finish the planned repetitions before switching sides."
+    ],
+    "provider": "Phool Gobhi",
+    "sourceId": null,
+    "sourceUrl": null,
+    "attribution": "Phool Gobhi · original English exercise guidance",
+    "rights": "phool_gobhi_original",
+    "licenseUrl": null,
+    "reviewType": "implementation_content_check",
+    "reviewNotes": "Exact canonical name/equipment and setup checked; source/app fallback only, not approved coach instructions or trainer certification."
   }
 }

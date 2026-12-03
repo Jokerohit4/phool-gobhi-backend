@@ -49,31 +49,6 @@
     "videoUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/references/517502/20ca291f0e77c46ee2f8dd9336c784c26373256438d58b5ae0ee0e482ff74ec6.mp4",
     "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/references/517502/3239d211a7d7569a883f75bf7aff68530276c494e456947a0010f6fdad4cf95b.jpg"
   },
-  "Side Plank": {
-    "equipment": "bodyweight",
-    "provider": "dvids",
-    "sourceUrl": "https://www.dvidshub.net/video/640254/side-plank",
-    "sourceTitle": "Side Plank",
-    "author": "CPT Matthew Holfinger",
-    "rights": "public_domain",
-    "licenseUrl": "https://www.dvidshub.net/about/copyright",
-    "sourceId": "640254",
-    "sourceVideoSha256": "cc8a0911df3a3fadf6f275f8b6554e8b1039c207f832e032777eb9071d2c3039",
-    "attribution": "CPT Matthew Holfinger / U.S. Marine Corps, via DVIDS. Public domain. The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
-    "durationSeconds": 10,
-    "codec": "h264",
-    "kind": "demo",
-    "reviewStatus": "approved_reference",
-    "reviewReason": "Reviewed lower side-view panel shows straight-leg side plank raised from the floor on one forearm, matching the unweighted catalogue hold.",
-    "assetSha256": {
-      "gif": "4f5d504ecd118af3b269f174192a96c928f531840c689278b77c2b06bc2a3a73",
-      "video": "63e836635bccb2369d10ba6a4ff8e78e4748c042321b4e04501c282907593d81",
-      "image": "dde56011be9f577eb9ff8a199ed77fdafbb3b2bc2b0badf9cc2a8c130f5dd34b"
-    },
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/references/640254/4f5d504ecd118af3b269f174192a96c928f531840c689278b77c2b06bc2a3a73.gif",
-    "videoUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/references/640254/63e836635bccb2369d10ba6a4ff8e78e4748c042321b4e04501c282907593d81.mp4",
-    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/references/640254/dde56011be9f577eb9ff8a199ed77fdafbb3b2bc2b0badf9cc2a8c130f5dd34b.jpg"
-  },
   "Plank": {
     "equipment": "bodyweight",
     "provider": "dvids",

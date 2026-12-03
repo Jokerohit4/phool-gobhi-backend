@@ -24,11 +24,30 @@ export function pushMessage({ id, campaign_id, config }, userId, token) {
   };
 }
 
-export async function sendPush(run, userId, token) {
-  messaging ??= getMessaging(initializeApp({
+function messagingClient() {
+  return messaging ??= getMessaging(initializeApp({
     credential: cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON)),
   }, 'notification-campaigns'));
-  return sendWithTelemetry((message) => messaging.send(message), pushMessage(run, userId, token), {
+}
+
+export async function sendPush(run, userId, token) {
+  return sendWithTelemetry((message) => messagingClient().send(message), pushMessage(run, userId, token), {
     recipientId: userId, recipientRole: 'customer', pushType: 'campaign', campaignId: run.campaign_id, service: 'notification-service',
   });
+}
+
+export function healthNudgeMessage({ title, body, nudge, route }, userId, token) {
+  return {
+    token,
+    notification: { title, body },
+    data: { type: 'health_nudge', nudge, route, recipientId: String(userId) },
+  };
+}
+
+export function sendHealthNudge(nudge, userId, token) {
+  return sendWithTelemetry(
+    (message) => messagingClient().send(message),
+    healthNudgeMessage(nudge, userId, token),
+    { recipientId: userId, recipientRole: 'customer', pushType: 'health_nudge', service: 'notification-service' },
+  );
 }

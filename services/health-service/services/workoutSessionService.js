@@ -364,6 +364,13 @@ export async function discardSessionService(sessionId, userId) {
     if (session.endedAt) {
       throw Object.assign(new Error('Session already finished'), { status: 409 });
     }
+    const completedSet = await tx.workoutSet.findFirst({
+      where: { completed: true, sessionExercise: { sessionId } },
+      select: { id: true },
+    });
+    if (completedSet) {
+      throw Object.assign(new Error('A workout with logged sets cannot be cancelled'), { status: 409 });
+    }
     if (session.bookingId != null || session.gymId != null) {
       const reset = await tx.workoutSession.updateMany({
         where,

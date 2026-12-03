@@ -19,7 +19,7 @@ test('reference aliases fill actual movement gaps and preserve the canonical ID'
 });
 
 test('only reviewed hold imagery and compatible rights-cleared video are published', () => {
-  const plank = withExerciseSource(row('Side Plank'));
+  const plank = withExerciseSource(row('Forearm Side Plank'));
   assert.equal(plank.sourceImageUrls.length, 1);
   assert.ok(plank.sourceImageUrls[0].endsWith('/Side_Bridge/1.jpg'));
   assert.deepEqual(profiles['Bird Dog'].images, []);

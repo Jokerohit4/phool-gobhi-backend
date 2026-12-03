@@ -679,11 +679,12 @@ export const entranceCheckIn = async (req, res) => {
   try {
     const { resolveEntranceCheckIn } = await import('../services/entranceCheckInService.js');
     const presence = await import('../services/presenceService.js');
+    const { getTrainingMorningSummary } = await import('../utils/notifyHealthService.js');
     const result = await resolveEntranceCheckIn({
       gymId: Number(req.params.gymId), customerId: req.userId,
       lat: req.body?.lat, lng: req.body?.lng, confirmEarly: req.body?.confirmEarly === true,
       join: req.body?.join === true, checkout: req.body?.checkout === true,
-    }, { ...bookingService, openPresence: presence.openPresence, checkOutByScan: presence.checkOutByScan, recordPresence: presence.recordPresence });
+    }, { ...bookingService, openPresence: presence.openPresence, checkOutByScan: presence.checkOutByScan, recordPresence: presence.recordPresence, getTrainingMorningSummary });
     res.json({ data: result });
   } catch (err) {
     recordRequestError(err);

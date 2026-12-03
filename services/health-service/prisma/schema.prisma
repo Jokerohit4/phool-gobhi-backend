@@ -945,7 +945,7 @@ model NudgeOptOut {
   @@schema("health")
 }
 
-// Every nudge actually sent. This is not analytics — it is what the
+// Every reserved nudge attempt, including unknown delivery outcomes. This is not analytics — it is what the
 // frequency guards read: max 3 a week, never two within 24 hours. Without a
 // record of what went out there is no way to enforce either, and the
 // failure mode of getting it wrong is push-spamming someone.
@@ -2362,6 +2362,8 @@ model WellnessMoodCheckIn {
   localDate String
   slot      WellnessMoodSlot
   mood      String
+  energy    String?
+  energyOnly Boolean         @default(false)
   factors   String[]         @default([])
   support   String?
   note      String           @default("")

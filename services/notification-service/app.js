@@ -7,6 +7,7 @@ import { customers } from './audience.js';
 import { cohorts, destinations, events, invalid, isUserId, isUuid, validateConfig } from './config.js';
 import { addRun, pool, queueEvent, transaction } from './store.js';
 import { tick } from './worker.js';
+import { sendHealthNudge } from './push.js';
 
 if (process.env.NODE_ENV !== 'test') installProcessErrorLogging();
 const app = express();

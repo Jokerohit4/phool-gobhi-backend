@@ -20,3 +20,35 @@ export const getMuscleReadiness = async (req, res) => {
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
+
+export const getMorningSummary = async (req, res, next) => {
+  try {
+    res.json({ data: await progressService.getMorningSummary(req.userId) });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const saveMorningEnergy = async (req, res, next) => {
+  try {
+    await progressService.saveMorningEnergy(req.userId, req.body?.energy);
+    res.json({ data: await progressService.getMorningSummary(req.userId) });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const getTrainingMorningSummary = async (req, res, next) => {
+  try {
+    const userId = Number(req.params.userId);
+    if (!Number.isSafeInteger(userId) || userId <= 0) return res.sendStatus(400);
+    const summary = await progressService.getMorningSummary(userId, { trainingOnly: true });
+    res.json({ data: summary && {
+      score: summary.score,
+      verdict: summary.verdict,
+      targetMuscles: summary.targetMuscles,
+    } });
+  } catch (err) {
+    next(err);
+  }
+};

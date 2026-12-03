@@ -1319,28 +1319,6 @@
     "labels": "Reference pose 1, 2, ...; exercise photo sequence",
     "userApprovedPoseSequences": true
   },
-  "Butterfly": {
-    "equipment": "machine",
-    "kind": "pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/ac90a20b5408fe2302c4bfb9ad8b2d6ee0f7935a90451344a85ba1ef068f2ff2.gif",
-    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
-    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Butterfly.json",
-    "sourceImageUrls": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Butterfly/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Butterfly/1.jpg"
-    ],
-    "sourceImageSha256": [
-      "8819cc3e699ff1d0b5d18c21a411a0e380fc0f316e83d9dcaa1207617f78ea23",
-      "7f471857324312b07e14f3fe73dd783d2ecd3a3ff15f9f52e9813390cda314db"
-    ],
-    "licenseUrl": "https://unlicense.org/",
-    "rights": "public_domain",
-    "assetSha256": "ac90a20b5408fe2302c4bfb9ad8b2d6ee0f7935a90451344a85ba1ef068f2ff2",
-    "frameCount": 2,
-    "frameDurationMs": 1500,
-    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
-    "userApprovedPoseSequences": true
-  },
   "Cable Chest Press": {
     "equipment": "cable",
     "kind": "pose_sequence",
@@ -1913,28 +1891,6 @@
     "labels": "Reference pose 1, 2, ...; exercise photo sequence",
     "userApprovedPoseSequences": true
   },
-  "Child's Pose": {
-    "equipment": "other",
-    "kind": "pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/5ac83d6e6eabb216264b1e3393e8e3086fa3cbcd01baad3f1aa3b27ac74298a5.gif",
-    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
-    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Childs_Pose.json",
-    "sourceImageUrls": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Childs_Pose/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Childs_Pose/1.jpg"
-    ],
-    "sourceImageSha256": [
-      "2026c0cd4584ae4adfa9809e01e39f8ef0c610d8fbd7d9bf73980efb529accec",
-      "88e74c578129c5eda3e3ec2563afec214759a31c12f7f09d6956040ffb89e91d"
-    ],
-    "licenseUrl": "https://unlicense.org/",
-    "rights": "public_domain",
-    "assetSha256": "5ac83d6e6eabb216264b1e3393e8e3086fa3cbcd01baad3f1aa3b27ac74298a5",
-    "frameCount": 2,
-    "frameDurationMs": 1500,
-    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
-    "userApprovedPoseSequences": true
-  },
   "Chin To Chest Stretch": {
     "equipment": "other",
     "kind": "pose_sequence",
@@ -2199,28 +2155,6 @@
     "labels": "Reference pose 1, 2, ...; exercise photo sequence",
     "userApprovedPoseSequences": true
   },
-  "Close-Grip Lat Pulldown": {
-    "equipment": "cable",
-    "kind": "pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/273069a8dd09344b759a5dfd3c86f87b5d230654744ac358bdf0a4523ddb10a6.gif",
-    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
-    "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Close-Grip_Front_Lat_Pulldown/0.jpg",
-    "sourceImageUrls": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Close-Grip_Front_Lat_Pulldown/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Close-Grip_Front_Lat_Pulldown/1.jpg"
-    ],
-    "sourceImageSha256": [
-      "fb9296bc0adba543a709d6f85930bcb0735776a3bd19ef4cdc7caf9fe5e9768c",
-      "9ba65cff05532f616996c077d8936578376ebab3f27fbea5511cec33aa1d6301"
-    ],
-    "licenseUrl": "https://unlicense.org/",
-    "rights": "public_domain",
-    "assetSha256": "273069a8dd09344b759a5dfd3c86f87b5d230654744ac358bdf0a4523ddb10a6",
-    "frameCount": 2,
-    "frameDurationMs": 1500,
-    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
-    "userApprovedPoseSequences": true
-  },
   "Close-Grip Push-Up off of a Dumbbell": {
     "equipment": "bodyweight",
     "kind": "pose_sequence",
@@ -2348,28 +2282,6 @@
     "licenseUrl": "https://unlicense.org/",
     "rights": "public_domain",
     "assetSha256": "58e15ecadd8200bac8dcde7fa3caf23e8b6f712d53372a90f90811ed32ed4d7c",
-    "frameCount": 2,
-    "frameDurationMs": 1500,
-    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
-    "userApprovedPoseSequences": true
-  },
-  "Crunches": {
-    "equipment": "bodyweight",
-    "kind": "pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/76f88763ea0196f2f4f0ac6961ea1ec87cd37e9626bb4c950f2b4c83d1da1043.gif",
-    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
-    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Crunches.json",
-    "sourceImageUrls": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Crunches/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Crunches/1.jpg"
-    ],
-    "sourceImageSha256": [
-      "8b424d42b3196b9b6fdd70c86db60ba6fdae7a337710e8c01c278a6ea5c4220a",
-      "84df8957fcc20c051475a2d28fedb0c1a3b3e63b00913ae4acec1ed0dc150d22"
-    ],
-    "licenseUrl": "https://unlicense.org/",
-    "rights": "public_domain",
-    "assetSha256": "76f88763ea0196f2f4f0ac6961ea1ec87cd37e9626bb4c950f2b4c83d1da1043",
     "frameCount": 2,
     "frameDurationMs": 1500,
     "labels": "Reference pose 1, 2, ...; exercise photo sequence",
@@ -2568,28 +2480,6 @@
     "licenseUrl": "https://unlicense.org/",
     "rights": "public_domain",
     "assetSha256": "a1509ea7f0542bc7adb02408274cd6303aae8f04d1466a77dbf0e67f43cdef34",
-    "frameCount": 2,
-    "frameDurationMs": 1500,
-    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
-    "userApprovedPoseSequences": true
-  },
-  "Dips - Chest Version": {
-    "equipment": "other",
-    "kind": "pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/bb2335a6cb12d33ae1debf63e83e994898502e077b1ec7d50a99a030c73a72bb.gif",
-    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
-    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Dips_-_Chest_Version.json",
-    "sourceImageUrls": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Dips_-_Chest_Version/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Dips_-_Chest_Version/1.jpg"
-    ],
-    "sourceImageSha256": [
-      "4140a8932a82e7437e10894369a0205d6f35ba333715fffd5a64de77c2c92e34",
-      "3d537e22cb97304c0c2068c5209e8db5fec69be86e0465799e1a1b502f6e992f"
-    ],
-    "licenseUrl": "https://unlicense.org/",
-    "rights": "public_domain",
-    "assetSha256": "bb2335a6cb12d33ae1debf63e83e994898502e077b1ec7d50a99a030c73a72bb",
     "frameCount": 2,
     "frameDurationMs": 1500,
     "labels": "Reference pose 1, 2, ...; exercise photo sequence",
@@ -3057,28 +2947,6 @@
     "labels": "Reference pose 1, 2, ...; exercise photo sequence",
     "userApprovedPoseSequences": true
   },
-  "External Rotation with Cable": {
-    "equipment": "cable",
-    "kind": "pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/6ac12d316d1919eb3c58bd57f16975676b90e42c930491ff764417f593219c5b.gif",
-    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
-    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/External_Rotation_with_Cable.json",
-    "sourceImageUrls": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/External_Rotation_with_Cable/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/External_Rotation_with_Cable/1.jpg"
-    ],
-    "sourceImageSha256": [
-      "257b354403173f5e9acd99b31b252d8be61e70062fbfc10a3835e28638df74cb",
-      "94d34acb3c806ad0ff087002b7720c4901e0395d113209177248efc520929f20"
-    ],
-    "licenseUrl": "https://unlicense.org/",
-    "rights": "public_domain",
-    "assetSha256": "6ac12d316d1919eb3c58bd57f16975676b90e42c930491ff764417f593219c5b",
-    "frameCount": 2,
-    "frameDurationMs": 1500,
-    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
-    "userApprovedPoseSequences": true
-  },
   "Fast Skipping": {
     "equipment": "bodyweight",
     "kind": "pose_sequence",
@@ -3162,28 +3030,6 @@
     "licenseUrl": "https://unlicense.org/",
     "rights": "public_domain",
     "assetSha256": "c330c7911a6b18ad4b55d35c54265d3811d45d17b172ef2fc49c7191cc8fe50b",
-    "frameCount": 2,
-    "frameDurationMs": 1500,
-    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
-    "userApprovedPoseSequences": true
-  },
-  "Floor Press": {
-    "equipment": "barbell",
-    "kind": "pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/6e55c8628ec6dec17b00ab2bb17bef9199a52a95944fd023a7165fc3da592e7e.gif",
-    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
-    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Floor_Press.json",
-    "sourceImageUrls": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Floor_Press/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Floor_Press/1.jpg"
-    ],
-    "sourceImageSha256": [
-      "9156e46da48d6ecd2e51b16bd4cdfb52bc84e0b52943d84e8e422fa3ddd8b589",
-      "94e7c71506e1c65873b76d4dbf501edf2e63dbe897a27a82a8d0a5e008c29e71"
-    ],
-    "licenseUrl": "https://unlicense.org/",
-    "rights": "public_domain",
-    "assetSha256": "6e55c8628ec6dec17b00ab2bb17bef9199a52a95944fd023a7165fc3da592e7e",
     "frameCount": 2,
     "frameDurationMs": 1500,
     "labels": "Reference pose 1, 2, ...; exercise photo sequence",
@@ -6335,28 +6181,6 @@
     "labels": "Reference pose 1, 2, ...; exercise photo sequence",
     "userApprovedPoseSequences": true
   },
-  "Open Palm Kettlebell Clean": {
-    "equipment": "kettlebell",
-    "kind": "pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/1478a2dfbd614da986678e379854c95901601afda60035ee89a0bca84d7fb544.gif",
-    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
-    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Open_Palm_Kettlebell_Clean.json",
-    "sourceImageUrls": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Open_Palm_Kettlebell_Clean/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Open_Palm_Kettlebell_Clean/1.jpg"
-    ],
-    "sourceImageSha256": [
-      "8634ff139d3e3338e7cad7171014a51d7a3ad5c3cfa3ce53850114f2a66295f1",
-      "81a64d331c19c084e499a40d34945216d0ead0cc1368d6b76379cc11fa24bf71"
-    ],
-    "licenseUrl": "https://unlicense.org/",
-    "rights": "public_domain",
-    "assetSha256": "1478a2dfbd614da986678e379854c95901601afda60035ee89a0bca84d7fb544",
-    "frameCount": 2,
-    "frameDurationMs": 1500,
-    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
-    "userApprovedPoseSequences": true
-  },
   "Overhead Lat": {
     "equipment": "other",
     "kind": "pose_sequence",
@@ -6951,28 +6775,6 @@
     "labels": "Reference pose 1, 2, ...; exercise photo sequence",
     "userApprovedPoseSequences": true
   },
-  "Pull Through": {
-    "equipment": "cable",
-    "kind": "pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/bb02949765d9cfb68b232a77a64db1161a4e7da020810e07d77fd5fdb7756628.gif",
-    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
-    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Pull_Through.json",
-    "sourceImageUrls": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Pull_Through/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Pull_Through/1.jpg"
-    ],
-    "sourceImageSha256": [
-      "9c0d877f1cfc455f655cac63d7b13ad41b987d46879069b5a36fb271d20cc684",
-      "c9c71951a1879295e2a9d1e5d05d166c94aaab93a9cc3754316b30bb601f7956"
-    ],
-    "licenseUrl": "https://unlicense.org/",
-    "rights": "public_domain",
-    "assetSha256": "bb02949765d9cfb68b232a77a64db1161a4e7da020810e07d77fd5fdb7756628",
-    "frameCount": 2,
-    "frameDurationMs": 1500,
-    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
-    "userApprovedPoseSequences": true
-  },
   "Push Press": {
     "equipment": "barbell",
     "kind": "pose_sequence",
@@ -7012,28 +6814,6 @@
     "licenseUrl": "https://unlicense.org/",
     "rights": "public_domain",
     "assetSha256": "13155b3d74c9e43def6712a210f25f1de4a85e850b0b7026ae8aa12dcc29129d",
-    "frameCount": 2,
-    "frameDurationMs": 1500,
-    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
-    "userApprovedPoseSequences": true
-  },
-  "Push-Up Wide": {
-    "equipment": "bodyweight",
-    "kind": "pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/483a71b1c6e00c4df9a10bd15f850d94a92f5c2166403cd47ab3c3e2af4186ab.gif",
-    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
-    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Push-Up_Wide.json",
-    "sourceImageUrls": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Push-Up_Wide/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Push-Up_Wide/1.jpg"
-    ],
-    "sourceImageSha256": [
-      "94f027d2a6aa5de82866d3c2a1519cc564bc168810c652632a2ac9ae20ff39a8",
-      "19eef3f2315e5013eed2934297f3943cdcbb020d69b42a983b4b09d68a13fe07"
-    ],
-    "licenseUrl": "https://unlicense.org/",
-    "rights": "public_domain",
-    "assetSha256": "483a71b1c6e00c4df9a10bd15f850d94a92f5c2166403cd47ab3c3e2af4186ab",
     "frameCount": 2,
     "frameDurationMs": 1500,
     "labels": "Reference pose 1, 2, ...; exercise photo sequence",
@@ -9437,28 +9217,6 @@
     "labels": "Reference pose 1, 2, ...; exercise photo sequence",
     "userApprovedPoseSequences": true
   },
-  "Split Squat with Dumbbells": {
-    "equipment": "dumbbell",
-    "kind": "pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/1b7817ce487e71d89495d8805bbfe262f2ef4abf800c482398643f6c8eb4ef8f.gif",
-    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
-    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Split_Squat_with_Dumbbells.json",
-    "sourceImageUrls": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Split_Squat_with_Dumbbells/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Split_Squat_with_Dumbbells/1.jpg"
-    ],
-    "sourceImageSha256": [
-      "3c5813f67aed71721eda63b2c102bd4d3e841bf6a7357c07967470bdda2d8fc8",
-      "376ed996e650ce4d796ca75a4c0de1ec2133ecc9a3e9b7a285bdd718309e4c08"
-    ],
-    "licenseUrl": "https://unlicense.org/",
-    "rights": "public_domain",
-    "assetSha256": "1b7817ce487e71d89495d8805bbfe262f2ef4abf800c482398643f6c8eb4ef8f",
-    "frameCount": 2,
-    "frameDurationMs": 1500,
-    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
-    "userApprovedPoseSequences": true
-  },
   "Squat with Bands": {
     "equipment": "barbell",
     "kind": "pose_sequence",
@@ -10471,28 +10229,6 @@
     "labels": "Reference pose 1, 2, ...; exercise photo sequence",
     "userApprovedPoseSequences": true
   },
-  "Triceps Overhead Extension with Rope": {
-    "equipment": "cable",
-    "kind": "pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/b06ee3cefe5b3d9882e70ac7cfcf36f0e9998ace04b28949e5873e1fbf4fd7f4.gif",
-    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
-    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Triceps_Overhead_Extension_with_Rope.json",
-    "sourceImageUrls": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Triceps_Overhead_Extension_with_Rope/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Triceps_Overhead_Extension_with_Rope/1.jpg"
-    ],
-    "sourceImageSha256": [
-      "3854dbd93fb1739912d6bcec1a748fb6d704de19d767e7b6ff3abbbe55f5d2bf",
-      "d6b07f64965f583d5afbbcf7a5b967bf7abc0ef0597d576ba48c6983ff4ebc64"
-    ],
-    "licenseUrl": "https://unlicense.org/",
-    "rights": "public_domain",
-    "assetSha256": "b06ee3cefe5b3d9882e70ac7cfcf36f0e9998ace04b28949e5873e1fbf4fd7f4",
-    "frameCount": 2,
-    "frameDurationMs": 1500,
-    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
-    "userApprovedPoseSequences": true
-  },
   "Triceps Stretch": {
     "equipment": "other",
     "kind": "pose_sequence",
@@ -10510,28 +10246,6 @@
     "licenseUrl": "https://unlicense.org/",
     "rights": "public_domain",
     "assetSha256": "e800254374a19629f4a212fe72720bd5efe2bcc166165739882e305dac8c02b2",
-    "frameCount": 2,
-    "frameDurationMs": 1500,
-    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
-    "userApprovedPoseSequences": true
-  },
-  "Two-Arm Kettlebell Jerk": {
-    "equipment": "kettlebell",
-    "kind": "pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/5fd5f7852daa1220201b393037e0eabb09cd0818e23cde10ffb349610411943d.gif",
-    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
-    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Two-Arm_Kettlebell_Jerk.json",
-    "sourceImageUrls": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Two-Arm_Kettlebell_Jerk/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Two-Arm_Kettlebell_Jerk/1.jpg"
-    ],
-    "sourceImageSha256": [
-      "95f0bff5a8e829acd7204763a83b91f5fd7cdecbd9db7334c1346a427c764ebc",
-      "b915124a00cbb1a07741587e0c02294c3504d51512de6d2b45b24dcaa44311b8"
-    ],
-    "licenseUrl": "https://unlicense.org/",
-    "rights": "public_domain",
-    "assetSha256": "5fd5f7852daa1220201b393037e0eabb09cd0818e23cde10ffb349610411943d",
     "frameCount": 2,
     "frameDurationMs": 1500,
     "labels": "Reference pose 1, 2, ...; exercise photo sequence",
@@ -11016,28 +10730,6 @@
     "licenseUrl": "https://unlicense.org/",
     "rights": "public_domain",
     "assetSha256": "1b7817ce487e71d89495d8805bbfe262f2ef4abf800c482398643f6c8eb4ef8f",
-    "frameCount": 2,
-    "frameDurationMs": 1500,
-    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
-    "userApprovedPoseSequences": true
-  },
-  "Cable Woodchopper": {
-    "equipment": "cable",
-    "kind": "pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/4007a6470194021ef2b3ab78c76e47a3caa406bec51855e003c1593b0d7aff94.gif",
-    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
-    "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Standing_Cable_Wood_Chop/0.jpg",
-    "sourceImageUrls": [
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Standing_Cable_Wood_Chop/0.jpg",
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Standing_Cable_Wood_Chop/1.jpg"
-    ],
-    "sourceImageSha256": [
-      "2527b5e163dbfe02a51665d32867da2a09c09a2757280e4f16f4dcc28db97489",
-      "ae61b06de1c58add97f35c138fa67deac5433b4480239a2832bbbd36520a02c4"
-    ],
-    "licenseUrl": "https://unlicense.org/",
-    "rights": "public_domain",
-    "assetSha256": "4007a6470194021ef2b3ab78c76e47a3caa406bec51855e003c1593b0d7aff94",
     "frameCount": 2,
     "frameDurationMs": 1500,
     "labels": "Reference pose 1, 2, ...; exercise photo sequence",
@@ -12610,34 +12302,6 @@
     "reviewStatus": "approved_reference",
     "reviewReason": "Unloaded reverse lunge, front foot planted, front knee over ankle and rear knee lowered under control."
   },
-  "Step-Back Lunge": {
-    "equipment": "bodyweight",
-    "kind": "schematic_pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/74cc755f3378f20d59f79fb8dbc0656ee88fe56da19028d802d50c9bba928c38.gif",
-    "previewImageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/7f8c4cfc5ba25b748ddac2d95834a27fe16da7a3f2f59791efc3bd9e166ffd9b.jpg",
-    "previewImageSha256": "7f8c4cfc5ba25b748ddac2d95834a27fe16da7a3f2f59791efc3bd9e166ffd9b",
-    "attribution": "Phool Gobhi original schematic pose reference. Illustrations show selected exercise positions.",
-    "sourceUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/0165ab950d605269cf8227c3f234ae0e84ced9b86678c39075c6a47c4a3c2d0e.svg",
-    "sourceImageUrls": [
-      "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/0165ab950d605269cf8227c3f234ae0e84ced9b86678c39075c6a47c4a3c2d0e.svg",
-      "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/64e8e72adb9ad8a1a2ba0aa9b202f8acb766280bf97f8d13d346ca8d31243d55.svg",
-      "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/2b27d32b99d8a54a39142e82968ce378a1c6765e02ec60e3b588346ff9255495.svg"
-    ],
-    "sourceImageSha256": [
-      "0165ab950d605269cf8227c3f234ae0e84ced9b86678c39075c6a47c4a3c2d0e",
-      "64e8e72adb9ad8a1a2ba0aa9b202f8acb766280bf97f8d13d346ca8d31243d55",
-      "2b27d32b99d8a54a39142e82968ce378a1c6765e02ec60e3b588346ff9255495"
-    ],
-    "licenseUrl": null,
-    "rights": "phool_gobhi_original",
-    "assetSha256": "74cc755f3378f20d59f79fb8dbc0656ee88fe56da19028d802d50c9bba928c38",
-    "frameCount": 3,
-    "frameDurationMs": 1500,
-    "labels": "Schematic pose reference; phase cue on every frame",
-    "userApprovedPoseSequences": true,
-    "reviewStatus": "approved_reference",
-    "reviewReason": "Unloaded reverse lunge, front foot planted, front knee over ankle and rear knee lowered under control."
-  },
   "Step Jack": {
     "equipment": "bodyweight",
     "kind": "schematic_pose_sequence",
@@ -12777,32 +12441,6 @@
     "userApprovedPoseSequences": true,
     "reviewStatus": "approved_reference",
     "reviewReason": "Basic unloaded step-up on a stable low platform; no dumbbells or extra knee-drive phase."
-  },
-  "Cycling": {
-    "equipment": "other",
-    "kind": "schematic_pose_sequence",
-    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/d3a1c87a04f494ed234873db2e35107c6656f2129b763ffa982c654bacecddfd.gif",
-    "previewImageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/5a5484b5638038888a4aa4dc73bda6e1f9af560f1c1ee5020ca7863e3943215a.jpg",
-    "previewImageSha256": "5a5484b5638038888a4aa4dc73bda6e1f9af560f1c1ee5020ca7863e3943215a",
-    "attribution": "Phool Gobhi original schematic pose reference. Illustrations show selected exercise positions.",
-    "sourceUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/76bc6fdee9765e927a043afd8f7a77006956dd587419546c4aeedc45df3378d0.svg",
-    "sourceImageUrls": [
-      "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/76bc6fdee9765e927a043afd8f7a77006956dd587419546c4aeedc45df3378d0.svg",
-      "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/87d685b93b339d41a1e6d5f44d0e0b735300c1366820a794c2dd13606843078d.svg"
-    ],
-    "sourceImageSha256": [
-      "76bc6fdee9765e927a043afd8f7a77006956dd587419546c4aeedc45df3378d0",
-      "87d685b93b339d41a1e6d5f44d0e0b735300c1366820a794c2dd13606843078d"
-    ],
-    "licenseUrl": null,
-    "rights": "phool_gobhi_original",
-    "assetSha256": "d3a1c87a04f494ed234873db2e35107c6656f2129b763ffa982c654bacecddfd",
-    "frameCount": 2,
-    "frameDurationMs": 1500,
-    "labels": "Schematic pose reference; phase cue on every frame",
-    "userApprovedPoseSequences": true,
-    "reviewStatus": "approved_reference",
-    "reviewReason": "Ordinary bicycle riding, with two wheels and alternating pedal positions; no stationary trainer."
   },
   "Outdoor Cycling": {
     "equipment": "other",
@@ -13597,5 +13235,137 @@
     "userApprovedPoseSequences": true,
     "reviewStatus": "approved_reference",
     "reviewReason": "Example gentle cat-to-child mobility flow; explicitly presented as an example rather than a complete yoga programme."
+  },
+  "Crunch": {
+    "equipment": "bodyweight",
+    "kind": "pose_sequence",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/76f88763ea0196f2f4f0ac6961ea1ec87cd37e9626bb4c950f2b4c83d1da1043.gif",
+    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
+    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Crunches.json",
+    "sourceImageUrls": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Crunches/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Crunches/1.jpg"
+    ],
+    "sourceImageSha256": [
+      "8b424d42b3196b9b6fdd70c86db60ba6fdae7a337710e8c01c278a6ea5c4220a",
+      "84df8957fcc20c051475a2d28fedb0c1a3b3e63b00913ae4acec1ed0dc150d22"
+    ],
+    "licenseUrl": "https://unlicense.org/",
+    "rights": "public_domain",
+    "assetSha256": "76f88763ea0196f2f4f0ac6961ea1ec87cd37e9626bb4c950f2b4c83d1da1043",
+    "frameCount": 2,
+    "frameDurationMs": 1500,
+    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
+    "userApprovedPoseSequences": true
+  },
+  "Chest Dip": {
+    "equipment": "bodyweight",
+    "kind": "pose_sequence",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/bb2335a6cb12d33ae1debf63e83e994898502e077b1ec7d50a99a030c73a72bb.gif",
+    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
+    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Dips_-_Chest_Version.json",
+    "sourceImageUrls": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Dips_-_Chest_Version/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Dips_-_Chest_Version/1.jpg"
+    ],
+    "sourceImageSha256": [
+      "4140a8932a82e7437e10894369a0205d6f35ba333715fffd5a64de77c2c92e34",
+      "3d537e22cb97304c0c2068c5209e8db5fec69be86e0465799e1a1b502f6e992f"
+    ],
+    "licenseUrl": "https://unlicense.org/",
+    "rights": "public_domain",
+    "assetSha256": "bb2335a6cb12d33ae1debf63e83e994898502e077b1ec7d50a99a030c73a72bb",
+    "frameCount": 2,
+    "frameDurationMs": 1500,
+    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
+    "userApprovedPoseSequences": true
+  },
+  "Cable External Rotation": {
+    "equipment": "cable",
+    "kind": "pose_sequence",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/6ac12d316d1919eb3c58bd57f16975676b90e42c930491ff764417f593219c5b.gif",
+    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
+    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/External_Rotation_with_Cable.json",
+    "sourceImageUrls": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/External_Rotation_with_Cable/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/External_Rotation_with_Cable/1.jpg"
+    ],
+    "sourceImageSha256": [
+      "257b354403173f5e9acd99b31b252d8be61e70062fbfc10a3835e28638df74cb",
+      "94d34acb3c806ad0ff087002b7720c4901e0395d113209177248efc520929f20"
+    ],
+    "licenseUrl": "https://unlicense.org/",
+    "rights": "public_domain",
+    "assetSha256": "6ac12d316d1919eb3c58bd57f16975676b90e42c930491ff764417f593219c5b",
+    "frameCount": 2,
+    "frameDurationMs": 1500,
+    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
+    "userApprovedPoseSequences": true
+  },
+  "Cable Pull-Through": {
+    "equipment": "cable",
+    "kind": "pose_sequence",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/bb02949765d9cfb68b232a77a64db1161a4e7da020810e07d77fd5fdb7756628.gif",
+    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
+    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Pull_Through.json",
+    "sourceImageUrls": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Pull_Through/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Pull_Through/1.jpg"
+    ],
+    "sourceImageSha256": [
+      "9c0d877f1cfc455f655cac63d7b13ad41b987d46879069b5a36fb271d20cc684",
+      "c9c71951a1879295e2a9d1e5d05d166c94aaab93a9cc3754316b30bb601f7956"
+    ],
+    "licenseUrl": "https://unlicense.org/",
+    "rights": "public_domain",
+    "assetSha256": "bb02949765d9cfb68b232a77a64db1161a4e7da020810e07d77fd5fdb7756628",
+    "frameCount": 2,
+    "frameDurationMs": 1500,
+    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
+    "userApprovedPoseSequences": true
+  },
+  "Wide Push-up": {
+    "equipment": "bodyweight",
+    "kind": "pose_sequence",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/483a71b1c6e00c4df9a10bd15f850d94a92f5c2166403cd47ab3c3e2af4186ab.gif",
+    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
+    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Push-Up_Wide.json",
+    "sourceImageUrls": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Push-Up_Wide/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Push-Up_Wide/1.jpg"
+    ],
+    "sourceImageSha256": [
+      "94f027d2a6aa5de82866d3c2a1519cc564bc168810c652632a2ac9ae20ff39a8",
+      "19eef3f2315e5013eed2934297f3943cdcbb020d69b42a983b4b09d68a13fe07"
+    ],
+    "licenseUrl": "https://unlicense.org/",
+    "rights": "public_domain",
+    "assetSha256": "483a71b1c6e00c4df9a10bd15f850d94a92f5c2166403cd47ab3c3e2af4186ab",
+    "frameCount": 2,
+    "frameDurationMs": 1500,
+    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
+    "userApprovedPoseSequences": true
+  },
+  "Double Kettlebell Jerk": {
+    "equipment": "kettlebell",
+    "kind": "pose_sequence",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/pose-references/5fd5f7852daa1220201b393037e0eabb09cd0818e23cde10ffb349610411943d.gif",
+    "attribution": "free-exercise-db (Public Domain / Unlicense). Labelled photo-sequence GIF; source poses retained.",
+    "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Two-Arm_Kettlebell_Jerk.json",
+    "sourceImageUrls": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Two-Arm_Kettlebell_Jerk/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/a859101d633a01c4a1a920d6a8ce41dabba0705f/exercises/Two-Arm_Kettlebell_Jerk/1.jpg"
+    ],
+    "sourceImageSha256": [
+      "95f0bff5a8e829acd7204763a83b91f5fd7cdecbd9db7334c1346a427c764ebc",
+      "b915124a00cbb1a07741587e0c02294c3504d51512de6d2b45b24dcaa44311b8"
+    ],
+    "licenseUrl": "https://unlicense.org/",
+    "rights": "public_domain",
+    "assetSha256": "5fd5f7852daa1220201b393037e0eabb09cd0818e23cde10ffb349610411943d",
+    "frameCount": 2,
+    "frameDurationMs": 1500,
+    "labels": "Reference pose 1, 2, ...; exercise photo sequence",
+    "userApprovedPoseSequences": true
   }
 }

@@ -3,7 +3,8 @@ import prisma from '../db/prisma.js';
 
 import { notifyUser } from '../utils/notifyUser.js';
 import { fetchUserProfileInternal } from '../utils/fetchUserProfile.js';
-import { isWellnessProfile } from '../utils/persona.js';
+import { hasCoachScopeService } from './coachConsentService.js';
+import { isWellnessProfile, morningPersona } from '../utils/persona.js';
 import { findUnloggedUsersService } from './unloggedService.js';
 import { getScoreTargetState } from './ledger/scoreTargetService.js';
 import { fetchLifecycleCandidates } from '../utils/fetchLifecycleCandidates.js';
@@ -138,8 +139,8 @@ export function isWithinFreeTime(freeTimeWindow, now = new Date()) {
 /// Whether this user may be sent this nudge right now. Checks the opt-out
 /// first because it is the user's own instruction and outranks everything
 /// else here.
-export async function canSendService(userId, type, now = new Date(), opts = {}) {
-  const optedOut = await prisma.nudgeOptOut.findUnique({
+export async function canSendService(userId, type, now = new Date(), opts = {}, db = prisma) {
+  const optedOut = await db.nudgeOptOut.findUnique({
     where: { userId_type: { userId, type: optOutKey(type) } },
   });
   if (optedOut) return { allowed: false, reason: 'opted_out' };
@@ -148,17 +149,17 @@ export async function canSendService(userId, type, now = new Date(), opts = {}) 
   // the 7-day window below), so a user who got it 3 weeks ago never gets it
   // again, and a double-run of the sweep cannot double-send.
   if (LIFECYCLE_TYPES.includes(type)) {
-    const already = await prisma.nudgeLog.findFirst({ where: { userId, type } });
+    const already = await db.nudgeLog.findFirst({ where: { userId, type } });
     if (already) return { allowed: false, reason: 'already_sent' };
   }
   if (opts.sameTypeCooldownDays) {
     const since = new Date(now.getTime() - opts.sameTypeCooldownDays * DAY_MS);
-    const last = await prisma.nudgeLog.findFirst({ where: { userId, type, sentAt: { gte: since } } });
+    const last = await db.nudgeLog.findFirst({ where: { userId, type, sentAt: { gte: since } } });
     if (last) return { allowed: false, reason: 'type_cooldown' };
   }
 
   const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-  const recent = await prisma.nudgeLog.findMany({
+  const recent = await db.nudgeLog.findMany({
     where: { userId, sentAt: { gte: weekAgo } },
     orderBy: { sentAt: 'desc' },
   });
@@ -170,6 +171,7 @@ export async function canSendService(userId, type, now = new Date(), opts = {}) 
 
   const lastSent = recent[0];
   if (lastSent) {
+    if (isoDayIST(lastSent.sentAt) === isoDayIST(now)) return { allowed: false, reason: 'too_soon' };
     const hoursSince = (now.getTime() - lastSent.sentAt.getTime()) / (60 * 60 * 1000);
     if (hoursSince < MIN_GAP_HOURS) return { allowed: false, reason: 'too_soon' };
   }
@@ -252,8 +254,15 @@ function pickCopy(type, variant, userId) {
 }
 
 async function sendService(userId, type, now = new Date(), opts = {}) {
-  const { allowed, reason } = await canSendService(userId, type, now, opts);
-  if (!allowed) return { sent: false, reason };
+  // Reserve before calling FCM. A process crash or ambiguous FCM failure
+  // consumes this opportunity, so retrying the sweep cannot send a duplicate.
+  const reservation = await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(64371, ${userId}::int)`;
+    const result = await canSendService(userId, type, now, opts, tx);
+    if (result.allowed) await tx.nudgeLog.create({ data: { userId, type, sentAt: now } });
+    return result;
+  }, { isolationLevel: 'ReadCommitted' });
+  if (!reservation.allowed) return { sent: false, reason: reservation.reason };
 
   const original = pickCopy(type, opts.variant, userId);
   const copy = opts.personalPlan && original.route === 'quick_log'
@@ -262,15 +271,10 @@ async function sendService(userId, type, now = new Date(), opts = {}) {
   const sent = await notifyUser(userId, {
     title: copy.title,
     body: copy.body,
-    // Routing keys only - deep-links the app to the exact screen that
-    // completes the action (PRD F7), carries nothing about the session.
-    data: { type: 'health_nudge', nudge: type, route: copy.route },
+    data: { type: 'health_nudge', nudge: type, route: copy.route,
+    },
   });
-
-  // Logged only when it actually left: recording an unsent nudge would
-  // burn the user's weekly budget on a notification they never saw.
   if (!sent) return { sent: false, reason: 'no_token' };
-  await prisma.nudgeLog.create({ data: { userId, type } });
 
   // Server analytics. Props are the nudge kind and age only - never copy,
   // never anything the user logged.
@@ -289,7 +293,7 @@ async function sendService(userId, type, now = new Date(), opts = {}) {
 
 /// The whole sweep, called by a scheduled workflow. Returns counts rather
 /// than user ids: this runs unattended and its output lands in CI logs.
-export async function runNudgeSweepService(now = new Date()) {
+export async function runNudgeSweepService(now = new Date(), { personaNudges = false } = {}) {
   if (isQuietHours(now)) {
     return { skipped: 'quiet_hours', localHour: localHour(now), sent: 0 };
   }
@@ -301,6 +305,11 @@ export async function runNudgeSweepService(now = new Date()) {
     maxHours: LOG_NUDGE_WINDOW_HOURS,
   });
   for (const candidate of unlogged) {
+    if (personaNudges &&
+        (await nudgeProfile(candidate.userId)).persona !== 'training') {
+      results.suppressed += 1;
+      continue;
+    }
     const result = await sendService(candidate.userId, 'log', now);
     if (result.sent) {
       results.log += 1;
@@ -308,6 +317,8 @@ export async function runNudgeSweepService(now = new Date()) {
       results.suppressed += 1;
     }
   }
+
+  const morning = personaNudges ? await runPersonaSweep(now) : 0;
 
   for (const userId of await findComebackCandidatesService(now)) {
     // Only the comeback nudge is timed to free time. The log nudge is a
@@ -320,7 +331,8 @@ export async function runNudgeSweepService(now = new Date()) {
     const profile = await fetchUserProfileInternal(userId);
     // Candidates come from workout history. Someone who has since switched to
     // wellness stopped working out on purpose; "come back" is the wrong push.
-    if (isWellnessProfile(profile)) {
+    if (isWellnessProfile(profile) || (personaNudges &&
+        (await nudgeProfile(userId, profile)).persona !== 'training')) {
       results.suppressed += 1;
       continue;
     }
@@ -363,6 +375,7 @@ export async function runNudgeSweepService(now = new Date()) {
     }
   }
 
+  results.persona = morning;
   const lifecycle = await runLifecycleSweep(now);
   Object.assign(results, {
     onboarding_resume: lifecycle.onboarding_resume,
@@ -376,10 +389,83 @@ export async function runNudgeSweepService(now = new Date()) {
   results.deferred += lifecycle.deferred;
 
   results.sent =
-    results.log + results.comeback + results.target +
+    results.log + results.comeback + results.target + morning +
     lifecycle.onboarding_resume + lifecycle.first_step +
     lifecycle.first_step_followup + lifecycle.comeback_soft;
   return results;
+}
+
+async function nudgeProfile(userId, knownProfile) {
+  const [profile, guidance] = await Promise.all([
+    knownProfile === undefined ? fetchUserProfileInternal(userId) : knownProfile,
+    prisma.guidanceProfile.findUnique({ where: { userId }, select: { riskBucket: true } }),
+  ]);
+  return { profile, persona: morningPersona(profile, guidance) };
+}
+
+export function personaNudge({ persona, gymId, lastGymActivity, morningDone, now }) {
+  if (persona === 'training' && gymId && lastGymActivity &&
+      now - lastGymActivity >= 3 * DAY_MS && now - lastGymActivity < 30 * DAY_MS) {
+    return { type: 'comeback', copy: {
+      title: 'Ready for another visit?',
+      body: "Your check-in is here whenever you are back at the gym.",
+      route: '/selfCheckIn',
+    } };
+  }
+  if (persona === 'wellness' && !morningDone && localHour(now) >= 9 && localHour(now) < 12) {
+    return { type: 'comeback', copy: {
+      title: "How is your energy today?",
+      body: 'Take a moment to check in when you?re ready.',
+      route: '/main',
+    } };
+  }
+  return null;
+}
+
+async function runPersonaSweep(now) {
+  const morning = localHour(now) >= 9 && localHour(now) < 12;
+  const [gymVisits, candidates] = await Promise.all([
+    prisma.workoutSession.groupBy({
+      by: ['userId', 'gymId'],
+      where: { gymId: { not: null }, attendedAt: { gte: new Date(now.getTime() - 30 * DAY_MS) } },
+      _max: { attendedAt: true },
+    }),
+    morning ? fetchLifecycleCandidates({
+      createdBefore: new Date(now.getTime() - 3 * DAY_MS), maxAgeDays: 90,
+    }) : [],
+  ]);
+  const lastByUser = new Map();
+  for (const { userId, gymId, _max } of gymVisits) {
+    if (now - _max.attendedAt < 3 * DAY_MS) continue;
+    const visits = lastByUser.get(userId) ?? new Map();
+    visits.set(gymId, _max.attendedAt);
+    lastByUser.set(userId, visits);
+  }
+  const users = new Set(lastByUser.keys());
+  for (const candidate of candidates) {
+    if (candidate.hasToken && candidate.onboardingComplete) users.add(candidate.id);
+  }
+  let sent = 0;
+  for (const userId of users) {
+    const { profile, persona } = await nudgeProfile(userId);
+    if (!profile?.fcmToken || profile.isActive === false || profile.archivedAt ||
+        (persona === 'training' && !isWithinFreeTime(profile.freeTimeWindow, now))) continue;
+    if (persona !== 'training' && (persona !== 'wellness' || !morning ||
+        !(await hasCoachScopeService(userId, 'basic')))) continue;
+    const gymId = profile.linkedGymId;
+    const lastGymActivity = lastByUser.get(userId)?.get(gymId);
+    const mood = persona === 'wellness' ? await prisma.wellnessMoodCheckIn.findUnique({
+      where: { userId_localDate_slot: { userId, localDate: isoDayIST(now), slot: 'morning' } },
+      select: { id: true },
+    }) : null;
+    const nudge = personaNudge({ persona, gymId, lastGymActivity, morningDone: !!mood, now });
+    if (!nudge) continue;
+    const result = await sendService(userId, nudge.type, now, {
+      copy: nudge.copy, sameTypeCooldownDays: persona === 'training' ? 3 : 2,
+    });
+    if (result.sent) sent += 1;
+  }
+  return sent;
 }
 
 /// Which lifecycle nudge, if any, a recent signup is due, from age and
