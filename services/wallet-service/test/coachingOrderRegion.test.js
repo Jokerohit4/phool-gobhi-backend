@@ -6,6 +6,7 @@ let service, member, orders, providerOrders, coupons;
 before(async t => {
   const db = {
     coachingCatalogConfig: { findUnique: async () => null },
+    $executeRaw: async () => 0,
     $queryRaw: async (sql, key) => sql.join('').includes('FOR UPDATE') && coupons[key] ? [coupons[key]] : [],
     coupon: { findUnique: async ({ where }) => coupons[where.code] },
     couponRedemption: { create: async () => {}, updateMany: async () => ({ count: 0 }) },

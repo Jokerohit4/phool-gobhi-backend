@@ -8,6 +8,7 @@ const update = (row, data) => { for (const [k, v] of Object.entries(data)) row[k
 before(async t => {
   const db = {
     $queryRaw: async () => [],
+    $executeRaw: async () => 0,
     coachingMembership: { findUnique: async () => ({ ...member }), update: async ({ data }) => update(member, data), updateMany: async ({ where, data }) => { if (!matches(member, where)) return { count: 0 };update(member, data);return { count: 1 }; } },
     coachingFulfillment: { findUnique: async ({ where }) => records.find(r => r.idempotencyKey === where.idempotencyKey), findFirst: async () => records.find(r => r.kind === 'LAB' && ['REQUESTED', 'CONFIRMED'].includes(r.status)), create: async ({ data }) => { const row = { id: records.length + 1, status: 'REQUESTED', ...data };records.push(row);return row; } },
     coachingAddonGrant: { findFirst: async () => grants.find(g => g.remaining > 0 && g.expiresAt > new Date()), update: async ({ where, data }) => update(grants.find(g => g.id === where.id), data) },

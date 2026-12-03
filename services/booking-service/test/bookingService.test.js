@@ -300,6 +300,7 @@ test('setup: mock dependencies once, import bookingService once', async (t) => {
             },
           };
           this.$queryRaw = async () => [];
+          this.$executeRaw = async () => 0;
           this.$transaction = async (fn) => fn(this);
         }
       },
