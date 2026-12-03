@@ -14,7 +14,7 @@ test('GET /coaching/mine records the exception caught by the coaching wrapper', 
     exports: {
       default: {
         coachingOrder: { findMany: async () => [] },
-        $transaction: async fn => fn({ $queryRaw: async () => { throw error; } }),
+        $transaction: async fn => fn({ $executeRaw: async () => { throw error; } }),
       },
     },
   });
