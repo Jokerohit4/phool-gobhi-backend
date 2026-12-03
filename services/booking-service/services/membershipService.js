@@ -20,7 +20,7 @@ function parseDate(value) {
 // Serialize deliveries for a term, including a cancellation that arrives
 // before the original grant. Booking reservations use Serializable isolation.
 async function lockTerm(tx, orderRef) {
-  await tx.$queryRaw`SELECT pg_advisory_xact_lock(724, hashtext(${orderRef}::text))`;
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(724, hashtext(${orderRef}::text))`;
 }
 
 export function trackMembershipEvent(send) {

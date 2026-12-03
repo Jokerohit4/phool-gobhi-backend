@@ -83,7 +83,7 @@ export function signatureMatches(orderId, paymentId, signature) {
   const supplied = Buffer.from(typeof signature === 'string' && /^[a-f\d]{64}$/i.test(signature) ? signature : '', 'hex');
   return supplied.length === expected.length && crypto.timingSafeEqual(expected, supplied);
 }
-async function locked(tx, userId) { await tx.$queryRaw`SELECT pg_advisory_xact_lock(${userId}::bigint)`; }
+async function locked(tx, userId) { await tx.$executeRaw`SELECT pg_advisory_xact_lock(${userId}::bigint)`; }
 
 // Queue the delivery in the same transaction as the payment, activation or
 // refund. Booking-service deduplicates each operation after that commit.
