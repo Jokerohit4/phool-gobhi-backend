@@ -1,3 +1,4 @@
+import { recordRequestError, errorStatus, logFailure, warnFailure } from '../utils/logger.js';
 import { Router } from 'express';
 import axios from 'axios';
 import prisma from '../db/prisma.js';
@@ -19,7 +20,16 @@ import { riskNoticeFor } from '../utils/reportRiskNotice.js';
 import { conditionAnswer, conditionView, checkoutCondition, lockGuidanceCondition, recordReportCondition, saveGuidanceCondition } from '../services/guidanceConditionService.js';
 
 const router = Router();
-const run = fn => async (req, res) => { try { res.json({ data: await fn(req, res) }); } catch (e) { res.status(e.status || 500).json({ error: e.status && e.status < 500 ? (e.error || e.message) : 'Could not complete this request right now. Please try again.' }); } };
+const run = fn => async (req, res) => {
+  try {
+    res.json({ data: await fn(req, res) });
+  } catch (error) {
+    recordRequestError(error, req);
+    const status = errorStatus(error);
+    const message = status < 500 ? error.error || error.message : 'Could not complete this request right now. Please try again.';
+    res.status(status).json({ error: message });
+  }
+};
 const bad = message => { throw Object.assign(new Error(message), { status: 400 }); };
 const cap = (v, n) => typeof v === 'string' ? v.trim().slice(0, n) : null;
 function profileUserId(value) {
@@ -92,10 +102,10 @@ router.post('/guidance/reports', requireRole('customer'), requireFeatureFlag('re
   let report;
   try {
     report = await createReportService({ userId: req.userId, storagePath: path, fileName: cap(req.file.originalname, 160) || 'Blood report', mimeType: req.file.mimetype, fileSha256, readConsentAt: new Date() });
-  } catch (e) { await deleteObjects([path]).catch(() => {}); throw e; }
+  } catch (e) { await deleteObjects([path]).catch(error => logFailure('report_object_cleanup_failed', error)); throw e; }
   // Await the reader: Cloud Run can suspend background work after a response.
   // A failed read still returns its stored report so the user can retry or continue.
-  await processReportService(report.id).catch(() => {});
+  await processReportService(report.id).catch(error => warnFailure('report_processing_failed', error));
   return reportView(await ownReport(req.userId, report.id));
 }));
 // Recover an upload whose connection closed before it could return the report
@@ -120,7 +130,7 @@ router.post('/guidance/reports/:id/retry', requireRole('customer'), requireFeatu
     bad('This report is still being read. Try again in a few minutes');
   }
   const claimed = await prisma.healthReport.updateMany({ where: { id: row.id, status: row.status, processingToken: row.processingToken }, data: { status: 'PENDING', processingToken: null } });
-  if (claimed.count) await processReportService(row.id).catch(() => {});
+  if (claimed.count) await processReportService(row.id).catch(error => warnFailure('report_processing_failed', error));
   return reportView(await ownReport(req.userId, row.id));
 }));
 router.post('/guidance/reports/:id/confirm', requireRole('customer'), run(async req => {
@@ -199,7 +209,7 @@ router.post('/guidance/reports/:id/confirm', requireRole('customer'), run(async 
   // Off unless REPORT_RISK_PUSH_ENABLED=true (dev only until the cutoffs are
   // clinically signed off).
   const notice = process.env.REPORT_RISK_PUSH_ENABLED === 'true' ? riskNoticeFor(previous?.riskBucket, result.riskBucket) : null;
-  if (notice) notifyUser(req.userId, notice).catch(() => {});
+  if (notice) notifyUser(req.userId, notice).catch(error => warnFailure('guidance_notification_failed', error));
   return { ...result, confirmedReadings };
 }));
 router.patch('/guidance/me', requireRole('customer'), run(async req => {

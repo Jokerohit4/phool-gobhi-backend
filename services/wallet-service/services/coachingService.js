@@ -1,3 +1,4 @@
+import { warnFailure } from '../utils/logger.js';
 import crypto from 'crypto';
 import Razorpay from 'razorpay';
 import axios from 'axios';
@@ -35,7 +36,7 @@ const gymFulfillmentPaths = {
 };
 const includeCouponStatus = { couponRedemption: { select: { status: true } } };
 function trackCoachingEvent(send) {
-  try { void Promise.resolve(send()).catch(() => {}); } catch {}
+  void Promise.resolve().then(send).catch(error => warnFailure('coaching_telemetry_failed', error));
 }
 async function withCouponTelemetry(userId, run) {
   try { return await run(); }
@@ -168,7 +169,10 @@ const requiresClearance = context => context?.clinicalStatus === 'NOT_CLEARED' |
   (context?.riskBucket === 'RED' && context.clinicalStatus !== 'CLEARED');
 
 async function medicalClearanceRequired(userId) {
-  return guidanceContext(userId).then(requiresClearance, () => true);
+  return guidanceContext(userId).then(requiresClearance, error => {
+    warnFailure('coaching_clearance_lookup_failed', error);
+    return true;
+  });
 }
 
 async function coachingGymEntitlement({ action, payload }) {
@@ -186,13 +190,14 @@ async function bookingGymAddonRemaining(userId) {
   try {
     const response = await axios.get(`${BOOKING_SERVICE_URL}/internal/entitlements/${userId}`, await bookingServiceOptions());
     return response.data?.data?.addonRemaining ?? 0;
-  } catch {
+  } catch (error) {
+    warnFailure('coaching_gym_balance_unavailable', error);
     return 0;
   }
 }
 
 function logGymFulfillmentError(error) {
-  console.error('Could not sync coaching gym fulfillment', error.code || error.response?.status || error.name);
+  warnFailure('coaching_gym_fulfillment_deferred', error);
 }
 
 export async function retryGymFulfillment(userId) {
@@ -228,7 +233,10 @@ export async function notifyCoachingFulfillment(userId) {
 }
 export async function membershipView(userId, { includeGymBalance = true } = {}) {
   const row = await refreshMembership(userId), now = new Date();
-  const account = row ? await coachingAccount(userId).catch(() => null) : null;
+  const account = row ? await coachingAccount(userId).catch(error => {
+    warnFailure('coaching_account_lookup_failed', error);
+    return null;
+  }) : null;
   if (row && account) {
     if (account.archivedAt || account.isActive === false) {
       await prisma.coachingMembership.update({ where: { userId }, data: { planStatus: 'INACTIVE', gymPassStatus: 'CANCELLED' } });
@@ -549,7 +557,7 @@ export async function settleCoachingPayment(orderId, paymentId) {
   const latest = await prisma.coachingOrder.findUnique({ where: { orderId } });
   if (latest.status === 'DUPLICATE_REFUND') await refundCoachingOrder(latest.id);
   if (isV2(settled?.offerSnapshot)) await retryGymFulfillment(order.userId).catch(logGymFulfillmentError);
-  await notifyCoachingFulfillment(order.userId).catch(() => {});
+  await notifyCoachingFulfillment(order.userId).catch(error => warnFailure('coaching_notification_failed', error));
   return true;
 }
 export async function reconcileCoaching(userId) {

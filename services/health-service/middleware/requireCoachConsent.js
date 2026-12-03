@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import {
   hasCoachScopeService,
   BASIC_SCOPE,
@@ -26,10 +27,10 @@ export const requireCoachConsent = (scope) => async (req, res, next) => {
       code: 'CONSENT_REQUIRED',
     });
   } catch (err) {
+    recordRequestError(err);
     // Fails CLOSED, same as requireLedgerConsent: "you have not consented" is
     // a statement about the person, and saying it when the real problem is
     // our database is a lie the app would render as a consent prompt.
-    console.error('requireCoachConsent: consent check failed:', err.message);
     return res.status(503).json({
       error: 'Could not verify your consent. Please try again.',
       code: 'CONSENT_CHECK_FAILED',

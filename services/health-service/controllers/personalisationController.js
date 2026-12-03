@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as personalisationService from '../services/personalisationService.js';
 import { recordAudit } from '../services/auditService.js';
 import { serializeDecimals } from '../utils/serializeDecimals.js';
@@ -44,6 +45,7 @@ export const getProfile = async (req, res) => {
       },
     });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -105,6 +107,7 @@ export const updateProfile = async (req, res) => {
     });
     res.json({ data: serializeDecimals(profile) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -131,6 +134,7 @@ export const setProgrammingMode = async (req, res) => {
     recordAudit({ userId: req.userId, actorId: req.userId, action: 'write', dataType: 'personalisation' });
     res.json({ data: serializeDecimals(profile) });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

@@ -1,11 +1,12 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as catalogue from '../services/routines/catalogueService.js';
 import * as admin from '../services/routines/catalogueAdminService.js';
 
 // 5xx detail is logged, never returned; 4xx messages are meant for the caller.
 function respondError(res, err) {
+  recordRequestError(err);
   const status = err.status || 500;
   if (status >= 500) {
-    console.error('[routine-catalogue]', err);
     return res.status(500).json({ error: 'Server error' });
   }
   return res.status(status).json({

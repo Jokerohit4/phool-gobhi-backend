@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import {
   hasNutritionConsentService,
   hasMedicalRecordsConsentService,
@@ -50,12 +51,12 @@ function check(hasConsent, readScope, scope) {
         code: 'CONSENT_REQUIRED',
       });
     } catch (err) {
+      recordRequestError(err);
       // Fails CLOSED. A consent lookup that throws must not become an open door
       // to reading someone's food log or prescriptions. 503 rather than 403,
       // because "you have not consented" is a statement about the person, and
       // saying that when the real problem is our database is a lie the app
       // would render as a consent prompt.
-      console.error('requireLedgerScope: consent check failed:', err.message);
       return res.status(503).json({
         error: 'Could not verify your consent. Please try again.',
         code: 'CONSENT_CHECK_FAILED',

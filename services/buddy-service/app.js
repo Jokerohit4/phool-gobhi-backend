@@ -1,3 +1,4 @@
+import { createErrorHandler, installProcessErrorLogging, recordRequestError, requestLogging } from './utils/logger.js';
 import './bootstrap-secrets.js';
 import { analyticsMiddleware } from './utils/analyticsTransport.js';
 import dotenv from 'dotenv';
@@ -9,7 +10,9 @@ import prisma from './db/prisma.js';
 import buddyRoutes from './routes/buddy.js';
 import socialRoutes from './routes/social.js';
 
+if (process.env.NODE_ENV !== 'test') installProcessErrorLogging();
 const app = express();
+app.use(requestLogging);
 app.use(analyticsMiddleware());
 
 // Middleware
@@ -25,7 +28,7 @@ app.get('/health', async (req, res) => {
     await prisma.$queryRaw`SELECT 1`;
     res.json({ status: 'Buddy Service is healthy' });
   } catch (err) {
-    console.error('Health check failed:', err);
+    recordRequestError(err, req);
     res.status(503).json({ status: 'unhealthy', error: 'Service unavailable' });
   }
 });
@@ -34,23 +37,12 @@ app.get('/health', async (req, res) => {
 app.use('/', socialRoutes);
 app.use('/', buddyRoutes);
 
-// Global error handler — catches anything a route/middleware passes to
-// next(err) instead of handling itself (e.g. Multer's file-too-large error),
-// so upload failures return the same JSON shape as every other error path
-// instead of falling through to Express's default HTML response.
-app.use((err, req, res, next) => {
-  if (err?.code === 'LIMIT_FILE_SIZE') {
-    return res.status(413).json({ error: 'Photo is too large (max 8 MB)' });
-  }
+app.use(createErrorHandler((err, _req, res) => {
+  if (err?.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ error: 'Photo is too large (max 8 MB)' });
   if (err?.code === 'LIMIT_FILE_COUNT' || err?.code === 'LIMIT_UNEXPECTED_FILE') {
     return res.status(400).json({ error: 'Too many photos in one upload (max 6)' });
   }
-  console.error('Unhandled error:', err);
-  // Never leak internal detail (SQL, hostnames, stack text) on 5xx; the full
-  // error is logged above. 4xx messages are intentional and kept.
-  const status = err?.status || 500;
-  res.status(status).json({ error: status >= 500 ? 'Server error' : (err?.message || 'Server error') });
-});
+}));
 
 // Start server
 const PORT = process.env.PORT || process.env.BUDDY_SERVICE_PORT || 5007;

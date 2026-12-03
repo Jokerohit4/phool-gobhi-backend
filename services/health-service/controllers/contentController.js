@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 import * as contentService from '../services/contentService.js';
 
@@ -14,9 +15,9 @@ import * as contentService from '../services/contentService.js';
 //   POST /content/admin/:type/:id/approve       200 {data:row}   body {version?}
 //   POST /content/admin/:type/:id/reject        200 {data:row}   body {version?}
 
-function fail(res, err, tag) {
+function fail(res, err) {
+  recordRequestError(err);
   const status = err.status || 500;
-  if (status >= 500) console.error(`[${tag}]`, err);
   return res.status(status).json({
     error: status >= 500 ? 'Server error' : (err.error || err.message),
     code: err.code,
@@ -42,7 +43,7 @@ export const getExercise = async (req, res) => {
     if (!data) return res.status(404).json({ error: 'No instructions for this exercise yet', code: 'NOT_FOUND' });
     return res.json({ data });
   } catch (err) {
-    return fail(res, err, 'content');
+    return fail(res, err);
   }
 };
 
@@ -54,7 +55,7 @@ export const listArticles = async (req, res) => {
     });
     return res.json({ data });
   } catch (err) {
-    return fail(res, err, 'content');
+    return fail(res, err);
   }
 };
 
@@ -64,7 +65,7 @@ export const getArticle = async (req, res) => {
     if (!data) return res.status(404).json({ error: 'Article not found', code: 'NOT_FOUND' });
     return res.json({ data });
   } catch (err) {
-    return fail(res, err, 'content');
+    return fail(res, err);
   }
 };
 
@@ -77,7 +78,7 @@ export const adminQueue = async (req, res) => {
     });
     return res.json({ data });
   } catch (err) {
-    return fail(res, err, 'content-admin');
+    return fail(res, err);
   }
 };
 
@@ -88,7 +89,7 @@ const edit = (type) => async (req, res) => {
     const data = await contentService.editContent(prisma, { type, id, updates: req.body });
     return res.json({ data });
   } catch (err) {
-    return fail(res, err, 'content-admin');
+    return fail(res, err);
   }
 };
 
@@ -115,7 +116,7 @@ const review = (decision) => async (req, res) => {
     });
     return res.json({ data });
   } catch (err) {
-    return fail(res, err, 'content-admin');
+    return fail(res, err);
   }
 };
 

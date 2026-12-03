@@ -1,3 +1,4 @@
+import { errorStatus, recordRequestError, warnFailure } from '../utils/logger.js';
 import { Router } from 'express';
 import crypto from 'crypto';
 import axios from 'axios';
@@ -15,15 +16,20 @@ const router = Router();
 const run = fn => async (req, res) => {
   try { res.json({ data: await fn(req) }); }
   catch (e) {
-    const body = e.status && e.status < 500 ? errorBody(e) : { error: 'Could not complete this request right now. Please try again.' };
-    res.status(e.status || 500).json(body);
+    recordRequestError(e, req);
+    const status = errorStatus(e);
+    const body = status < 500 ? errorBody(e) : { error: 'Could not complete this request right now. Please try again.' };
+    res.status(status).json(body);
   }
 };
 router.get('/mine', requireRole('customer'), run(async req => {
   // Provider failure must not hide an already granted membership. Pending
   // payments remain visible and can be reconciled on the next read/webhook.
   let reconciliationPending = false;
-  await reconcileCoaching(req.userId).catch(() => { reconciliationPending = true; });
+  await reconcileCoaching(req.userId).catch(error => {
+    warnFailure('coaching_reconciliation_deferred', error);
+    reconciliationPending = true;
+  });
   return { ...(await membershipView(req.userId)), reconciliationPending };
 }));
 router.put('/mine', requireRole('customer'), run(async req => {
@@ -62,7 +68,7 @@ router.post('/verify', requireRole('customer'), run(async req => {
 router.post('/refund', requireRole('customer'), run(req => requestCoachingRefund(req.userId, req.body?.orderId)));
 router.post('/labs', requireRole('customer'), run(async req => {
   const record = await requestLab(req.userId, req.body.address, req.body.idempotencyKey);
-  await notifyCoachingFulfillment(req.userId).catch(() => {});
+  await notifyCoachingFulfillment(req.userId).catch(error => warnFailure('coaching_notification_failed', error));
   return record;
 }));
 router.get('/internal/:userId', requireInternal, run(req => membershipView(Number(req.params.userId), { includeGymBalance: false })));

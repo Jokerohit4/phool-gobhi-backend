@@ -3,6 +3,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomUUID } from 'node:crypto';
 import { GoogleAuth } from 'google-auth-library';
+import { recordRequestError, warnFailure } from './logger.js';
 
 export const PROPERTY_KEYS = 'amount anon_distinct_id app channel city geo_city geo_country granted gym_id landing_path method nearest_gym_distance_km permission reason referrer_host screen_name session_id step surface training_location utm_campaign utm_source'.split(' ');
 const requests = new AsyncLocalStorage();
@@ -37,8 +38,10 @@ export function eventEnvelope({ event, distinctId, properties = {}, source = 'se
 }
 
 function recordFailure() {
-  // No payload, identity, token, URL or raw provider exception in logs.
-  console.error(JSON.stringify({ severity: 'ERROR', component: 'analytics', code: 'ANALYTICS_PUBLISH_FAILED' }));
+  // Provider errors may embed complete event batches in the request.
+  const failure = new Error('Analytics publish failed');
+  failure.code = 'ANALYTICS_PUBLISH_FAILED';
+  warnFailure('analytics_publish_failed', failure);
 }
 
 export async function publishRows(rows, { client, topic = process.env.ANALYTICS_TOPIC, attemptTimeoutMs = 1500, retries = 1 } = {}) {
@@ -118,15 +121,17 @@ export function analyticsMiddleware({ publish = publishRows, timeoutMs = 4000, b
         let timer;
         Promise.race([drain(), new Promise((_, reject) => { timer = setTimeout(() => reject(Error('analytics deadline')), deadlineMs); })])
           .catch(() => {
-            recordFailure();
             // A client analytics 202 means durable Pub/Sub acceptance. Optional
             // server telemetry must not turn a successful payment/booking into a failure.
             if (isEvents && !res.headersSent) {
+              recordRequestError(Object.assign(new Error('Analytics publish failed'), { code: 'ANALYTICS_PUBLISH_FAILED' }), req);
               res.statusCode = 503;
               res.setHeader('Retry-After', '5');
-              args = [JSON.stringify({ error: 'ANALYTICS_UNAVAILABLE', retryable: true })];
+              args = [JSON.stringify({ error: 'ANALYTICS_UNAVAILABLE', retryable: true, requestId: req.requestId })];
               res.removeHeader('Content-Length');
               res.removeHeader('ETag');
+            } else {
+              recordFailure();
             }
           }).finally(() => {
             clearTimeout(timer);

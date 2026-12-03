@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 import { challengeActivity } from '../services/challengeActivityService.js';
 import { orgActivityForUsers, orgConsentForUsers } from '../services/orgActivityService.js';
@@ -20,6 +21,7 @@ export async function getChallengeActivityInternal(req, res) {
       metric: req.query.metric, verifiedAttendance: req.query.verifiedAttendance === 'true' });
     return res.json({ data });
   } catch (error) {
+    recordRequestError(error);
     return res.status(error.status || 500).json({ error: error.error || 'Could not load activity' });
   }
 }
@@ -34,6 +36,7 @@ export async function getOrgActivityInternal(req, res) {
     const data = await orgActivityForUsers(prisma, { userIds: ids, from: req.query.from, to: req.query.to });
     return res.json({ data });
   } catch (error) {
+    recordRequestError(error);
     return res.status(error.status || 500).json({ error: error.status ? error.error : 'Could not load activity' });
   }
 }
@@ -47,6 +50,7 @@ export async function getOrgConsentInternal(req, res) {
     if (ids.length > 500) return res.status(400).json({ error: 'ids must contain at most 500 user ids' });
     return res.json({ data: await orgConsentForUsers(prisma, ids) });
   } catch (error) {
+    recordRequestError(error);
     return res.status(500).json({ error: 'Could not load consent' });
   }
 }

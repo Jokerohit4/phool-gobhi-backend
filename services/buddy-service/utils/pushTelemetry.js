@@ -1,3 +1,4 @@
+import { warnFailure } from './logger.js';
 // Canonical push-notification telemetry. Vendored into the service builds that
 // send FCM messages by tools/analytics/sync.mjs; do not edit a service copy
 // independently.
@@ -61,14 +62,14 @@ function emitSent(meta, ctx, messageId) {
   try {
     if (ctx.recipientId == null) return;
     detachFromRequest(() => track('push_sent', ctx.recipientId, props(meta, ctx, typeof messageId === 'string' ? { fcm_message_id: messageId.slice(0, 200) } : {})));
-  } catch { /* telemetry never affects a push */ }
+  } catch (error) { warnFailure('push_telemetry_failed', error); }
 }
 
 function emitFailed(meta, ctx, error) {
   try {
     if (ctx.recipientId == null) return;
     detachFromRequest(() => track('push_failed', ctx.recipientId, props(meta, ctx, { error_code: errorCodeOf(error) })));
-  } catch { /* telemetry never affects a push */ }
+  } catch (error) { warnFailure('push_telemetry_failed', error); }
 }
 
 // send: (message) => Promise<fcmMessageId>. ctx: { recipientId, recipientRole,
@@ -78,7 +79,8 @@ export async function sendWithTelemetry(send, message, ctx = {}) {
   let meta = null;
   try {
     ({ message: stamped, meta } = stampPush(message, ctx));
-  } catch {
+  } catch (error) {
+    warnFailure('push_telemetry_failed', error);
     stamped = message;
     meta = null;
   }

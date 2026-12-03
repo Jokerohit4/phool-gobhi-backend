@@ -1,3 +1,4 @@
+import { createErrorHandler, installProcessErrorLogging, recordProxyError, recordProxyResponse, requestLogging, setProxyTarget, warnFailure } from './utils/logger.js';
 import './bootstrap-secrets.js';
 import { analyticsMiddleware } from './utils/analyticsTransport.js';
 import dotenv from 'dotenv';
@@ -16,7 +17,12 @@ import { QUEUE_DIAGNOSTIC_EVENTS, validQueueDiagnostic } from './utils/exploreQu
 import { withGoogleIdToken, prewarmIdTokens } from './utils/googleIdToken.js';
 import { loaderFactsHandler } from './utils/loaderFacts.js';
 
+if (process.env.NODE_ENV !== 'test') installProcessErrorLogging();
 export const app = express();
+app.use((req, res, next) => {
+  delete req.headers['x-user-id'];
+  requestLogging(req, res, next);
+});
 app.use(analyticsMiddleware());
 
 // Single source of truth for valid event names (docs/analytics-events.json,
@@ -71,10 +77,35 @@ export function isSlowProxyRoute(method, url) {
   // multipart uploads / large writes on the mounts that raise the body limit
   return m !== 'GET' && m !== 'HEAD' && m !== 'OPTIONS' && SLOW_UPLOAD_MOUNT.test(path);
 }
-function timedProxy(target, opts = {}) {
-  const normal = proxy(target, { ...opts, timeout: PROXY_TIMEOUT_MS });
-  const slow = proxy(target, { ...opts, timeout: PROXY_SLOW_TIMEOUT_MS });
-  return (req, res, next) => (isSlowProxyRoute(req.method, req.originalUrl) ? slow : normal)(req, res, next);
+function timedProxy(target, upstreamService, mount, opts) {
+  const options = {
+    ...opts,
+    userResHeaderDecorator(headers, req, res, _proxyReq, proxyRes) {
+      recordProxyResponse(req, proxyRes.statusCode);
+      proxyRes.on('error', error => {
+        recordProxyError(req, error, 'proxy_error');
+        res.destroy();
+      });
+      return { ...headers, 'x-request-id': req.requestId };
+    },
+    proxyErrorHandler(error, res, next) {
+      const req = res.req;
+      const timeout = error.code === 'ECONNRESET';
+      recordProxyError(req, error, timeout ? 'proxy_timeout' : 'proxy_error');
+      if (timeout && !res.headersSent) {
+        res.setHeader('X-Timeout-Reason', 'express-http-proxy reset the request.');
+        res.writeHead(504, { 'Content-Type': 'text/plain' });
+        return res.end();
+      }
+      next(error);
+    },
+  };
+  const normal = proxy(target, { ...options, timeout: PROXY_TIMEOUT_MS });
+  const slow = proxy(target, { ...options, timeout: PROXY_SLOW_TIMEOUT_MS });
+  return (req, res, next) => {
+    setProxyTarget(req, mount, upstreamService);
+    return (isSlowProxyRoute(req.method, req.originalUrl) ? slow : normal)(req, res, next);
+  };
 }
 
 // Routes that do NOT require JWT verification
@@ -124,7 +155,7 @@ export function authMiddleware(req, res, next) {
 
   if (isPublicRoute(req.method, req.path)) return next();
   const token = req.headers['authorization']?.split(' ')[1];
-  const exploreAuthFailure = () => res.status(401).json({ error: { code: 'AUTH_REQUIRED', messageKey: 'explore.error.auth_required', retryable: false, requestId: randomUUID() } });
+  const exploreAuthFailure = () => res.status(401).json({ error: { code: 'AUTH_REQUIRED', messageKey: 'explore.error.auth_required', retryable: false, requestId: req.requestId || randomUUID() } });
   const isExplore = req.path === '/api/auth/explore' || req.path.startsWith('/api/auth/explore/');
   if (!token) return isExplore ? exploreAuthFailure() : res.status(401).json({ error: 'Unauthorized' });
   try {
@@ -253,7 +284,6 @@ export function eventsHandler(req, res) {
     // and logged once per request, so a client that is silently rejected shows
     // up in Cloud Run logs instead of as an unexplained gap in the warehouse.
     const drops = Object.create(null);
-    const unregistered = new Set();
     const drop = (reason) => { drops[reason] = (drops[reason] || 0) + 1; };
     for (const e of list) {
       if (!e || typeof e.event !== 'string') { drop('malformed'); continue; }
@@ -261,7 +291,6 @@ export function eventsHandler(req, res) {
       // which names are valid, that just makes probing easier. Still 202.
       if (!CLIENT_EVENT_ALLOWLIST.has(e.event)) {
         drop('not_allowlisted');
-        if (unregistered.size < 5) unregistered.add(e.event.slice(0, 64));
         continue;
       }
       if (typeof e.distinct_id !== 'undefined' && (typeof e.distinct_id !== 'string' || e.distinct_id.length > 200)) continue;
@@ -300,13 +329,15 @@ export function eventsHandler(req, res) {
       console.warn(JSON.stringify({
         severity: 'WARNING',
         message: 'client_events_dropped',
+        service: 'gateway',
+        event: 'client_events_dropped',
+        requestId: req.requestId,
         received: list.length,
         drops,
-        ...(unregistered.size ? { unregistered_events: [...unregistered] } : {}),
       }));
     }
-  } catch (_) {
-    // swallow — analytics never fails the client
+  } catch (error) {
+    warnFailure('client_events_ingest_failed', error);
   }
   res.status(202).json({ ok: true });
 }
@@ -317,7 +348,7 @@ app.post('/api/events', express.json({ limit: '128kb' }), eventsHandler);
 // service's URL (see utils/googleIdToken.js) — on Cloud Run this is what lets
 // each service's IAM invoker check confirm the call genuinely came from this
 // gateway, rather than trusting the x-user-id headers alone. No-ops locally.
-app.use('/api/auth', timedProxy(AUTH_SERVICE_URL, {
+app.use('/api/auth', timedProxy(AUTH_SERVICE_URL, 'auth-service', '/api/auth', {
   proxyReqOptDecorator: withGoogleIdToken(AUTH_SERVICE_URL),
   // Raised for the same reason as /api/users and /api/gyms below — this
   // mount now also carries the careers page's resume-upload multipart body.
@@ -329,32 +360,32 @@ app.use('/api/auth', timedProxy(AUTH_SERVICE_URL, {
 // pictures) — raised to match the receiving service's own multer cap so
 // that cap is what actually rejects an oversized file, not this proxy
 // buffer failing first with an unparseable HTML error.
-app.use('/api/users', timedProxy(AUTH_SERVICE_URL, {
+app.use('/api/users', timedProxy(AUTH_SERVICE_URL, 'auth-service', '/api/users', {
   proxyReqPathResolver: req => '/users' + req.url,
   proxyReqOptDecorator: withGoogleIdToken(AUTH_SERVICE_URL),
   limit: '15mb',
 }));
-app.use('/api/wallet', timedProxy(WALLET_SERVICE_URL, {
+app.use('/api/wallet', timedProxy(WALLET_SERVICE_URL, 'wallet-service', '/api/wallet', {
   proxyReqOptDecorator: withGoogleIdToken(WALLET_SERVICE_URL),
 }));
-app.use('/api/gyms', timedProxy(GYM_SERVICE_URL, {
+app.use('/api/gyms', timedProxy(GYM_SERVICE_URL, 'gym-service', '/api/gyms', {
   proxyReqOptDecorator: withGoogleIdToken(GYM_SERVICE_URL),
   limit: '15mb',
 }));
-app.use('/api/bookings', timedProxy(BOOKING_SERVICE_URL, {
+app.use('/api/bookings', timedProxy(BOOKING_SERVICE_URL, 'booking-service', '/api/bookings', {
   proxyReqOptDecorator: withGoogleIdToken(BOOKING_SERVICE_URL),
 }));
 // Buddy matchmaking: no public routes (nothing added to PUBLIC_ROUTES above)
 // — discovery/swipes/matches/chat all require a verified JWT. Raised limit
 // to match the multi-photo profile upload, same reasoning as /api/gyms.
-app.use('/api/buddy', timedProxy(BUDDY_SERVICE_URL, {
+app.use('/api/buddy', timedProxy(BUDDY_SERVICE_URL, 'buddy-service', '/api/buddy', {
   proxyReqOptDecorator: withGoogleIdToken(BUDDY_SERVICE_URL),
   limit: '15mb',
 }));
 // Gamification suite (badges/streaks/coins/challenges): no public routes —
 // same posture as buddy-service, everything requires a verified JWT. Plain
 // JSON only (no uploads), so no raised limit needed.
-app.use('/api/challenges', timedProxy(CHALLENGE_SERVICE_URL, {
+app.use('/api/challenges', timedProxy(CHALLENGE_SERVICE_URL, 'challenge-service', '/api/challenges', {
   proxyReqOptDecorator: withGoogleIdToken(CHALLENGE_SERVICE_URL),
 }));
 // Health & Activity (exercise records, routines, workout sessions, device
@@ -363,7 +394,7 @@ app.use('/api/challenges', timedProxy(CHALLENGE_SERVICE_URL, {
 // carries the workout-photo multipart upload (POST /sessions/:id/photo), which
 // must reach health-service's own multer cap rather than fail first in this
 // proxy's smaller default body buffer.
-app.use('/api/health', timedProxy(HEALTH_SERVICE_URL, {
+app.use('/api/health', timedProxy(HEALTH_SERVICE_URL, 'health-service', '/api/health', {
   proxyReqOptDecorator: withGoogleIdToken(HEALTH_SERVICE_URL),
   limit: '15mb',
 }));
@@ -372,10 +403,12 @@ app.use('/api/notifications', (req, res, next) => {
   const campaignRoute = /^\/admin\/(?:options|campaigns(?:\/[a-f0-9-]{36}(?:\/(?:status|test|runs))?)?)$/i;
   if (req.path === '/events' || campaignRoute.test(req.path)) return next();
   res.sendStatus(404);
-}, timedProxy(NOTIFICATION_SERVICE_URL, {
+}, timedProxy(NOTIFICATION_SERVICE_URL, 'notification-service', '/api/notifications', {
   proxyReqOptDecorator: withGoogleIdToken(NOTIFICATION_SERVICE_URL),
   limit: '24kb',
 }));
+
+app.use(createErrorHandler());
 
 const PORT = process.env.PORT || process.env.GATEWAY_PORT || 5000;
 

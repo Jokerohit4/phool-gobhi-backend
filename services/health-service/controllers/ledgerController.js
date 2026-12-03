@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import { isoDayIST } from '../utils/sessionDay.js';
 import { lookupFood } from '../services/ledger/foodTextLookup.js';
 import { getSharingPreference, setSharingPreference, withdrawSharing, tryShareConfirmedPhoto } from '../services/ledger/photoSharingService.js';
@@ -44,8 +45,8 @@ function handle(fn) {
       const data = await fn(req);
       return res.json({ data });
     } catch (err) {
+      recordRequestError(err);
       const status = err.status || 500;
-      if (status >= 500) console.error('[ledger]', err);
       return res.status(status).json({
         error: err.error || err.message || 'Server error',
         code: err.code,
@@ -134,7 +135,6 @@ export const saveSetup = async (req, res) => {
     return res.json({ data: out });
   } catch (err) {
     const status = err.status || 500;
-    if (status >= 500) console.error('[ledger-intake]', err);
     return res
       .status(status)
       .json({ error: err.error || err.message || 'Server error', code: err.code });

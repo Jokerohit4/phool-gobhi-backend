@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as coachConsent from '../services/coachConsentService.js';
 import { track } from '../utils/analytics.js';
 
@@ -14,8 +15,8 @@ function handle(fn) {
     try {
       return res.json({ data: await fn(req) });
     } catch (err) {
+      recordRequestError(err);
       const status = err.status || 500;
-      if (status >= 500) console.error('[coach-consent]', err);
       return res.status(status).json({
         error: err.error || err.message || 'Server error',
         code: err.code,
@@ -50,8 +51,8 @@ export const revokeConsent = async (req, res) => {
     res.status(204).end();
     return out;
   } catch (err) {
+    recordRequestError(err);
     const status = err.status || 500;
-    if (status >= 500) console.error('[coach-consent]', err);
     return res.status(status).json({
       error: err.error || err.message || 'Server error',
       code: err.code,

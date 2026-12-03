@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as consistencyStreakService from '../services/consistencyStreakService.js';
 
 // GET /api/health/consistency-streak
@@ -21,6 +22,7 @@ export const getConsistencyStreak = async (req, res) => {
     );
     res.json({ data: streak });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

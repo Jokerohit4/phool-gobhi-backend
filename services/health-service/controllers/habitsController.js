@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import { isoDayIST } from '../utils/sessionDay.js';
 import { firstWaterLogProbe } from '../services/activationEvents.js';
 import { payRoutineClaims, retryRoutineWorkouts, recordRoutineWater, recordRoutineCheckIn } from '../services/routineJourneyService.js';
@@ -23,9 +24,9 @@ import * as moodCheckInService from '../services/wellnessMoodCheckInService.js';
 //   DELETE /habits/supplements/:id     204
 //   POST /habits/supplements/:id/taken 201 {data:log}
 
-function fail(res, err, tag) {
+function fail(res, err) {
+  recordRequestError(err);
   const status = err.status || 500;
-  if (status >= 500) console.error(`[${tag}]`, err);
   return res.status(status).json({
     error: err.error || err.message || 'Server error',
     code: err.code,
@@ -40,7 +41,7 @@ export const getToday = async (req, res) => {
     });
     return res.json({ data });
   } catch (err) {
-    return fail(res, err, 'habits');
+    return fail(res, err);
   }
 };
 
@@ -52,7 +53,7 @@ export const listMoodCheckIns = async (req, res) => {
     });
     return res.json({ data });
   } catch (err) {
-    return fail(res, err, 'mood-checkins');
+    return fail(res, err);
   }
 };
 
@@ -73,7 +74,7 @@ export const saveMoodCheckIn = async (req, res) => {
     });
     return res.status(201).json({ data, reward });
   } catch (err) {
-    return fail(res, err, 'mood-checkins');
+    return fail(res, err);
   }
 };
 
@@ -89,7 +90,7 @@ export const logWater = async (req, res) => {
     firstWater.emit({ ml: req.body?.ml });
     return res.status(201).json({ data });
   } catch (err) {
-    return fail(res, err, 'habits');
+    return fail(res, err);
   }
 };
 
@@ -98,7 +99,7 @@ export const deleteWaterLog = async (req, res) => {
     await habitsService.deleteWaterLog(prisma, { userId: req.userId, id: req.params.id });
     return res.status(204).end();
   } catch (err) {
-    return fail(res, err, 'habits');
+    return fail(res, err);
   }
 };
 
@@ -107,7 +108,7 @@ export const listSupplements = async (req, res) => {
     const data = await habitsService.listSupplements(prisma, { userId: req.userId });
     return res.json({ data });
   } catch (err) {
-    return fail(res, err, 'habits');
+    return fail(res, err);
   }
 };
 
@@ -120,7 +121,7 @@ export const createSupplement = async (req, res) => {
     });
     return res.status(201).json({ data });
   } catch (err) {
-    return fail(res, err, 'habits');
+    return fail(res, err);
   }
 };
 
@@ -134,7 +135,7 @@ export const updateSupplement = async (req, res) => {
     });
     return res.json({ data });
   } catch (err) {
-    return fail(res, err, 'habits');
+    return fail(res, err);
   }
 };
 
@@ -143,7 +144,7 @@ export const deleteSupplement = async (req, res) => {
     await habitsService.deleteSupplement(prisma, { userId: req.userId, id: req.params.id });
     return res.status(204).end();
   } catch (err) {
-    return fail(res, err, 'habits');
+    return fail(res, err);
   }
 };
 
@@ -156,7 +157,7 @@ export const markTaken = async (req, res) => {
     });
     return res.status(201).json({ data });
   } catch (err) {
-    return fail(res, err, 'habits');
+    return fail(res, err);
   }
 };
 
@@ -176,5 +177,5 @@ export const retryRoutineRewards = async (req, res) => {
     data.coinsAwarded += await retryRoutineWorkouts(prisma, req.userId);
     return res.json({ data });
   }
-  catch (err) { return fail(res, err, 'routine-rewards'); }
+  catch (err) { return fail(res, err); }
 };

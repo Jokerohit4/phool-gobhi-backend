@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 // Gym-link HTTP layer (coach-journey B2). Thin: parse, guard, delegate to
 // services/gymLinkService.js, shape the response. Owns the Prisma client so
 // tests can inject an in-memory double (same pattern as deviceController.js).
@@ -32,6 +33,7 @@ function requesterId(req) {
 }
 
 function fail(res, err) {
+  recordRequestError(err);
   res.status(err.status || 500).json({
     error: err.error || err.message || 'Server error',
     ...(err.errorCode ? { code: err.errorCode } : {}),

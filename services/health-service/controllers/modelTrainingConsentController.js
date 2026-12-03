@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as consentService from '../services/modelTrainingConsentService.js';
 import { recordAudit } from '../services/auditService.js';
 import { track } from '../utils/analytics.js';
@@ -7,6 +8,7 @@ function handle(fn, successStatus = 200) {
     try {
       res.status(successStatus).json({ data: await fn(req) });
     } catch (err) {
+      recordRequestError(err);
       res.status(err.status || 500).json({
         error: err.error || err.message || 'Server error',
         ...(err.currentVersion ? { currentVersion: err.currentVersion } : {}),

@@ -1,3 +1,4 @@
+import { logFailure, warnFailure } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 import axios from 'axios';
 import Razorpay from 'razorpay';
@@ -52,7 +53,7 @@ async function refundCoinRedemption(redemptionId, idempotencyKey) {
       await internalHeadersFor(CHALLENGE_SERVICE_URL),
     );
   } catch (err) {
-    console.error('refundCoinRedemption failed for redemption', redemptionId, err.message);
+    logFailure('coin_redemption_refund_failed', err);
   }
 }
 
@@ -1251,7 +1252,7 @@ async function purchaseSubscriptionUnderLock(customerId, gymId, planType, { coin
           null, 'customer', gymId);
       }
     } catch (refundErr) {
-      console.error('purchaseSubscription compensation credit failed for order', syntheticOrderId, refundErr.message);
+      logFailure('subscription_compensation_failed', refundErr);
     }
     if (redemption) await refundCoinRedemption(redemption.redemptionId, `refund-${syntheticOrderId}`);
     throw err;
@@ -1433,7 +1434,7 @@ export async function closeOutSubscriptionIfLapsed(subscriptionId) {
     } catch (err) {
       // Best-effort — a failed credit shouldn't block recording the rest of
       // close-out; bonusPaid stays false below so this isn't mistaken for success.
-      console.error('Subscription attendance bonus credit failed', subscriptionId, err.message);
+      logFailure('subscription_attendance_credit_failed', err);
     }
   }
 
@@ -1454,7 +1455,7 @@ export async function closeOutSubscriptionIfLapsed(subscriptionId) {
       title: 'A gift is waiting for you',
       body: `It's okay you missed a few days — here's ${messageParts.join(' and ')} to help you reach your goal.`,
       data: { type: 'gift_ready', subscriptionId: String(subscriptionId) },
-    }).catch(() => {});
+    }).catch(error => warnFailure('wallet_notification_failed', error));
   }
 
   return serializeSubscription(updated);
@@ -1653,7 +1654,7 @@ export async function reconcilePendingRazorpayOrdersService({ userId } = {}) {
       else if (outcome === 'failed') failed++;
       else unresolved++;
     } catch (err) {
-      console.error(`Reconcile order ${order.orderId} error:`, err.message);
+      logFailure('wallet_order_reconciliation_failed', err);
       unresolved++;
     }
   }

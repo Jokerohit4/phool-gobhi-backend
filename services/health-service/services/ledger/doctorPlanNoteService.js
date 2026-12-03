@@ -1,3 +1,4 @@
+import { logFailure } from '../../utils/logger.js';
 // User-authored records. Only confirmed structured targets affect scoring;
 // free text is never interpreted or converted into tasks.
 import { validateDoctorPlan } from './doctorPlan.js';
@@ -24,11 +25,9 @@ export async function saveDoctorPlanNote({ prisma, storage, userId, description 
     }) : await prisma.medicalDocument.create({ data });
     const { storagePath: omitted, ...safe } = doc;
     return safe;
-  } catch {
+  } catch (cause) {
     // A failed row write must not leave an unlisted private record behind.
-    await storage.deleteObjects([storagePath]).catch(() => {});
-    // Prisma validation errors can include write arguments. Do not let those
-    // reach the controller logger with private instructions embedded in them.
-    throw new Error('Could not save your plan description. Please try again.');
+    await storage.deleteObjects([storagePath]).catch(error => logFailure('plan_document_cleanup_failed', error));
+    throw new Error('Could not save your plan description. Please try again.', { cause });
   }
 }

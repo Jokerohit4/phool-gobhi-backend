@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import { createHash } from 'node:crypto';
 import {
   createReportService,
@@ -124,6 +125,7 @@ export const uploadReport = async (req, res) => {
     // when a trend looks wrong with no way to see why.
     res.status(201).json({ data: await getReportSummaryService({ reportId: report.id, userId }) });
   } catch (err) {
+    recordRequestError(err);
     // code is passed through so the app can say "that date isn't real" rather
     // than "upload failed" - the two are very different things to a user who
     // just watched their file upload successfully.
@@ -139,6 +141,7 @@ export const listReports = async (req, res) => {
     const reports = await listReportsService(req.userId);
     res.json({ data: reports });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Internal server error' });
   }
 };
@@ -149,6 +152,7 @@ export const getPendingExtractions = async (req, res) => {
     const extractions = await getPendingExtractionsService(userId);
     res.json({ data: extractions });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Internal server error' });
   }
 };
@@ -170,6 +174,7 @@ export const verifyExtraction = async (req, res) => {
 
     res.json({ data: { message: result.message } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Internal server error' });
   }
 };
@@ -179,6 +184,7 @@ export const deleteReport = async (req, res) => {
     const out = await deleteReportService({ reportId: req.params.id, userId: req.userId });
     res.json({ data: out });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Internal server error' });
   }
 };

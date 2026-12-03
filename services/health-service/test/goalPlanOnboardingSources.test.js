@@ -19,6 +19,8 @@ test('setup goal plan controller with consent and profile sources', async (t) =>
   t.mock.module('../db/prisma.js', {
     exports: { default: {
       goalPlan: { findUnique: read('saved', () => existing) },
+      healthConsent: { findUnique: read('deviceConsent', null) },
+      exerciseRecord: { findMany: read('walkActivity', []) },
       coachConsent: { findUnique: read('coachConsent', () => consent ? { scopes: ['basic'] } : null) },
       healthProfileConsent: { findUnique: read('healthConsent', () => consent ? { policyVersion: HEALTH_PROFILE_POLICY_VERSION } : null) },
       biometricConsent: { findUnique: read('bodyConsent', () => consent ? { policyVersion: BIOMETRIC_POLICY_VERSION } : null) },
@@ -155,5 +157,5 @@ test('a saved plan does not re-read onboarding or override the user’s edits', 
     schedule: [{ date: '2026-12-01', tasks: [{ key: 'walk', points: 10 }] }],
   };
   assert.equal((await readPlan()).plan.revision, 1);
-  assert.deepEqual(reads, ['saved']);
+  assert.deepEqual(reads, ['saved', 'deviceConsent', 'walkActivity']);
 });

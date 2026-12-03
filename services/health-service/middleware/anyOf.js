@@ -1,3 +1,4 @@
+import { recordRequestError, warnFailure } from '../utils/logger.js';
 // Express cannot OR two gate arrays: a route gets one middleware chain, and
 // the first middleware that rejects ends the request. The coach journey needs
 // exactly that OR — the plan and score routes must stay reachable under the
@@ -86,7 +87,8 @@ function runGate(middlewares, req) {
         // B still gets its chance; none of this service's gates use it, but
         // a middleware that throws mid-chain must not hang the request.
         captured.status = Number.isInteger(err?.status) ? err.status : 500;
-        captured.body = { error: err?.message || 'Server error' };
+        captured.error = err;
+        captured.body = { error: captured.status >= 500 ? 'Server error' : err?.message || 'Server error' };
         settle(false);
         return;
       }
@@ -101,13 +103,15 @@ function runGate(middlewares, req) {
           out.catch((asyncErr) => {
             if (captured.done) return;
             captured.status = 500;
-            captured.body = { error: asyncErr?.message || 'Server error' };
+            captured.error = asyncErr;
+            captured.body = { error: 'Server error' };
             settle(false);
           });
         }
       } catch (err) {
         captured.status = 500;
-        captured.body = { error: err?.message || 'Server error' };
+        captured.error = err;
+        captured.body = { error: 'Server error' };
         settle(false);
       }
     };
@@ -129,17 +133,15 @@ export function anyOf(gateA, gateB) {
     runGate(a, req)
       .then((fromA) => {
         if (fromA.passed) return next();
+        if (fromA.error && fromA.status >= 500) warnFailure('alternative_gate_failed', fromA.error);
         return runGate(b, req).then((fromB) => {
           if (fromB.passed) return next();
+          if (fromB.error) recordRequestError(fromB.error, req);
           // Both rejected. B's status/body were captured, not sent; sending
           // them here is the one write this helper ever makes.
           return res.status(fromB.status ?? 403).json(fromB.body ?? { error: 'Forbidden' });
         });
       })
-      .catch(() => {
-        // The runners resolve rather than reject, so this is belt-and-braces:
-        // a bug inside a gate must never 500 a route the gate is guarding.
-        res.status(500).json({ error: 'Server error' });
-      });
+      .catch(next);
   };
 }

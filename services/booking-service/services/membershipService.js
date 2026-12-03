@@ -1,3 +1,4 @@
+import { warnFailure } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 import axios from 'axios';
 import { track } from '../utils/analytics.js';
@@ -25,8 +26,10 @@ async function lockTerm(tx, orderRef) {
 
 export function trackMembershipEvent(send) {
   try {
-    void Promise.resolve(send()).catch(() => {});
-  } catch {}
+    void Promise.resolve(send()).catch(error => warnFailure('membership_telemetry_failed', error));
+  } catch (error) {
+    warnFailure('membership_telemetry_failed', error);
+  }
 }
 
 export async function createGymEntitlement({ customerId, orderRef, offerKey, startsAt, endsAt, region, requiresClearance = false, source = 'purchase' }) {

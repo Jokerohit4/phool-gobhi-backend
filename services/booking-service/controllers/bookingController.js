@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as bookingService from '../services/bookingService.js';
 import * as globalLeaderboardService from '../services/globalLeaderboardService.js';
 import * as exportService from '../services/exportService.js';
@@ -19,6 +20,7 @@ export const createBooking = async (req, res) => {
     const booking = await bookingService.createBooking(req.userId, { gymId, date, startTime, endTime, classId });
     res.status(201).json({ data: booking });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({
       error: err.error || err.message || 'Server error',
       ...(err.code === 'CLEARANCE_REQUIRED' ? { code: err.code } : {}),
@@ -31,6 +33,7 @@ function membershipHandler(handle) {
     try {
       res.json({ data: await handle(req) });
     } catch (err) {
+      recordRequestError(err);
       res.status(err.status || 500).json(errorBody(err));
     }
   };
@@ -83,6 +86,7 @@ export const getMyBookings = async (req, res) => {
     const { items, meta } = await bookingService.getCustomerBookingsPage(req.userId, { limit, cursor });
     res.json({ data: items, meta });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -92,6 +96,7 @@ export const getMyAttendanceSummary = async (req, res) => {
     const summary = await bookingService.getCustomerAttendanceSummary(req.userId);
     res.json({ data: summary });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -105,6 +110,7 @@ export const getVisitedGyms = async (req, res) => {
     const visitedGyms = await bookingService.getVisitedGyms(req.userId, { version: Number(version) });
     res.json({ data: visitedGyms });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -114,6 +120,7 @@ export const getCancellationPolicy = async (req, res) => {
     const policy = await bookingService.getCancellationPolicy();
     res.json({ data: policy });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -124,6 +131,7 @@ export const updateCancellationPolicy = async (req, res) => {
     const policy = await bookingService.updateCancellationPolicy(tiers, req.userId, expectedUpdatedAt);
     res.json({ data: policy });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json(errorBody(err));
   }
 };
@@ -135,6 +143,7 @@ export const getSlotCounts = async (req, res) => {
     const counts = await bookingService.getSlotCounts(gymId, date);
     res.json({ data: counts });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -151,6 +160,7 @@ export const getSlotCountsRange = async (req, res) => {
     const counts = await bookingService.getSlotCountsRange(gymId, from, to);
     res.json({ data: counts });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -164,6 +174,7 @@ export const getClassCounts = async (req, res) => {
     const counts = await bookingService.getClassCounts(classId, dates);
     res.json({ data: counts });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -174,6 +185,7 @@ export const getBookingCountForGym = async (req, res) => {
     const count = await bookingService.getBookingCountForGym(gymId);
     res.json({ data: { count } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -184,6 +196,7 @@ export const getCompletedVisitCountForSubscription = async (req, res) => {
     const count = await bookingService.getCompletedVisitCountForSubscription(subscriptionId);
     res.json({ data: { count } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -197,6 +210,7 @@ export const getCustomerIdsWithCompletedBooking = async (req, res) => {
     const active = await bookingService.getCustomerIdsWithCompletedBooking(customerIds);
     res.json({ data: active });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -207,6 +221,7 @@ export const getLastVisitDateForSubscription = async (req, res) => {
     const lastVisitDate = await bookingService.getLastVisitDateForSubscription(subscriptionId);
     res.json({ data: { lastVisitDate } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -234,6 +249,7 @@ export const getCheckinDaysInternal = async (req, res) => {
     const days = await checkinDaysService.getDays(userId, from);
     res.json({ days });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -251,6 +267,7 @@ export const getUnclaimedGymCustomersInternal = async (req, res) => {
     const customerIds = await bookingService.getUnclaimedGymCustomerIds(unclaimedGymId);
     res.json({ customerIds });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -268,6 +285,7 @@ export const getUnclaimedGymPeopleCount = async (req, res) => {
     const count = await bookingService.getUnclaimedGymPeopleCount(unclaimedGymId);
     res.json({ count });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -278,6 +296,7 @@ export const getGymBookings = async (req, res) => {
     const bookings = await bookingService.getGymBookings(gymId, req.userId);
     res.json({ data: bookings });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -288,6 +307,7 @@ export const getGymSalesSummary = async (req, res) => {
     const summary = await bookingService.getGymSalesSummary(gymId, req.userId);
     res.json({ data: summary });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -298,6 +318,7 @@ export const getGymAttendanceSummary = async (req, res) => {
     const summary = await bookingService.getGymAttendanceSummary(gymId, req.userId);
     res.json({ data: summary });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -308,6 +329,7 @@ export const getAdminAttendanceSummary = async (req, res) => {
     const summary = await bookingService.getAdminAttendanceSummary(gymId);
     res.json({ data: summary });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -317,6 +339,7 @@ export const getAdminAttendanceByGym = async (req, res) => {
     const rows = await bookingService.getAdminAttendanceByGym(req.query.period);
     res.json({ data: rows });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -330,6 +353,7 @@ export const getGymBookingsAdmin = async (req, res) => {
     const bookings = await bookingService.getGymBookingsAdmin(gymId);
     res.json({ data: bookings });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -340,6 +364,7 @@ export const getGymLiveOccupancy = async (req, res) => {
     const result = await bookingService.getGymLiveOccupancy(gymId, req.userId);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -350,6 +375,7 @@ export const getAdminLiveOccupancy = async (req, res) => {
     const result = await bookingService.getAdminLiveOccupancy(gymId);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -362,6 +388,7 @@ export const getGymLivePresence = async (req, res) => {
     res.set('Cache-Control', 'no-store');
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -372,6 +399,7 @@ export const getGymAttendanceHeatmap = async (req, res) => {
     const result = await bookingService.getGymAttendanceHeatmap(gymId, req.userId, req.query.days);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -382,6 +410,7 @@ export const getAdminAttendanceHeatmap = async (req, res) => {
     const result = await bookingService.getAdminAttendanceHeatmap(gymId, req.query.days);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -392,6 +421,7 @@ export const getMemberActivityForGym = async (req, res) => {
     const result = await bookingService.getMemberActivityForGym(gymId, req.userId, req.query.days);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -402,6 +432,7 @@ export const getMemberActivityAdmin = async (req, res) => {
     const result = await bookingService.getMemberActivityAdmin(gymId, req.query.days);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -415,6 +446,7 @@ export const trainerCheckIn = async (req, res) => {
     const result = await bookingService.trainerCheckIn(req.userId, gymId, Number(lat), Number(lng));
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -425,6 +457,7 @@ export const getMyTrainerAttendance = async (req, res) => {
     const result = await bookingService.getMyTrainerAttendance(req.userId, gymId, req.query.days);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -435,6 +468,7 @@ export const getTodaysTrainableBookings = async (req, res) => {
     const result = await bookingService.getTodaysTrainableBookings(gymId);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -446,6 +480,7 @@ export const logTrainingSession = async (req, res) => {
     const result = await bookingService.logTrainingSession(req.userId, gymId, bookingId);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -456,6 +491,7 @@ export const getMyTrainingSessions = async (req, res) => {
     const result = await bookingService.getMyTrainingSessions(req.userId, gymId, req.query.days);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -466,6 +502,7 @@ export const getTrainersOverviewForGym = async (req, res) => {
     const result = await bookingService.getTrainersOverviewForGym(gymId, req.userId, req.query.days);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -476,6 +513,7 @@ export const getTrainersOverviewAdmin = async (req, res) => {
     const result = await bookingService.getTrainersOverviewAdmin(gymId, req.query.days);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -487,6 +525,7 @@ export const getTrainerSessionsForPartner = async (req, res) => {
     const result = await bookingService.getTrainerSessionsForPartner(trainerId, gymId, req.userId, req.query.days);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -498,6 +537,7 @@ export const getTrainerSessionsAdmin = async (req, res) => {
     const result = await bookingService.getTrainerSessionsAdmin(trainerId, gymId, req.query.days);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -507,6 +547,7 @@ export const getTopPerformingGyms = async (req, res) => {
     const result = await bookingService.getTopPerformingGyms(req.query.days, req.query.limit);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -516,6 +557,7 @@ export const getPublicAttendanceStats = async (req, res) => {
     const stats = await bookingService.getPublicAttendanceStats();
     res.json({ data: stats });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -544,6 +586,7 @@ export const cancelBooking = async (req, res) => {
     });
     res.json({ data: booking });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -555,6 +598,7 @@ export const requestCheckIn = async (req, res) => {
     const result = await bookingService.requestCheckIn(bookingId, req.userId, lat, lng);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -571,6 +615,7 @@ export const completeBooking = async (req, res) => {
     });
     res.json({ data: booking });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -586,6 +631,7 @@ export const cancelBookingByGym = async (req, res) => {
     });
     res.json({ data: booking });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -599,6 +645,7 @@ export const verifyAttendance = async (req, res) => {
     const result = await bookingService.verifyAttendance(bookingId, gymId, req.userId, { qrToken, confirmSlotShift: !!confirmSlotShift });
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error', code: err.code, confirmation: err.confirmation });
   }
 };
@@ -608,6 +655,7 @@ export const getMyAttendanceWarnings = async (req, res) => {
     const result = await bookingService.getMyAttendanceWarnings(req.userId);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -622,6 +670,7 @@ export const getMemberVisitPatterns = async (req, res) => {
     const data = await bookingService.getMemberVisitPatterns(gymId, customerId, req.userId, req.query.days);
     res.json({ data });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -637,6 +686,7 @@ export const entranceCheckIn = async (req, res) => {
     }, { ...bookingService, openPresence: presence.openPresence, checkOutByScan: presence.checkOutByScan, recordPresence: presence.recordPresence });
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     // `booking` accompanies UPCOMING_BOOKING: the guest's soonest booking, so the
     // client can say when it is.
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error', code: err.code, confirmation: err.confirmation, booking: err.booking });
@@ -650,6 +700,7 @@ export const selfCheckIn = async (req, res) => {
     const result = await bookingService.selfCheckIn(gymId, req.userId, lat, lng, !!confirmEarly);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({
       error: err.error || err.message || 'Server error',
       code: err.code,
@@ -673,6 +724,7 @@ export const independentCheckIn = async (req, res) => {
     );
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({
       error: err.error || err.message || 'Server error',
       code: err.code,
@@ -685,6 +737,7 @@ export const myIndependentCheckIns = async (req, res) => {
     const rows = await bookingService.listIndependentCheckIns(req.userId);
     res.json({ data: rows });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -697,6 +750,7 @@ export const confirmBooking = async (req, res) => {
     const booking = await bookingService.confirmBooking(bookingId, gymId, req.userId);
     res.json({ data: booking });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -709,6 +763,7 @@ export const memberCheckIn = async (req, res) => {
     const result = await bookingService.memberCheckIn(gymId, req.userId, lat, lng);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({
       error: err.error || err.message || 'Server error',
       code: err.code,
@@ -721,6 +776,7 @@ export const getMemberAttendance = async (req, res) => {
     const records = await bookingService.getMemberAttendance(req.userId);
     res.json({ data: records });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -741,6 +797,7 @@ export const memberCheckOut = async (req, res) => {
     const result = await bookingService.memberCheckOut(gymId, req.userId);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({
       error: err.error || err.message || 'Server error',
       code: err.code,
@@ -754,6 +811,7 @@ export const getGymLeaderboard = async (req, res) => {
     const result = await bookingService.getGymLeaderboard(gymId, req.query.window, req.userId);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -764,6 +822,7 @@ export const getGlobalLeaderboard = async (req, res) => {
     const result = await globalLeaderboardService.getGlobalLeaderboard(req.query.window, req.userId);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -783,6 +842,7 @@ export const exportUserInternal = async (req, res) => {
     const data = await exportService.buildExportService(userId);
     res.json({ data });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -794,6 +854,7 @@ export const sendDailyBriefing = async (req, res) => {
     const result = await bookingService.sendDailyBriefings();
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -810,6 +871,7 @@ export const autoCompleteSessions = async (req, res) => {
     const payouts = await bookingService.retryOwedPayouts();
     res.json({ data: { ...result, refunds, payouts } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -821,6 +883,7 @@ export const sendSessionReminders = async (req, res) => {
     const result = await bookingService.sendSessionReminders();
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

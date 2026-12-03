@@ -1,3 +1,4 @@
+import { recordRequestError, warnFailure } from '../utils/logger.js';
 
 import { buildFullExportService } from '../services/exportService.js';
 import { adminUserDataCategories } from './adminUserDataController.js';
@@ -71,7 +72,7 @@ const signup = async (req, res) => {
     const result = await signupService({ ...(req.body ?? {}), type: 'general' });
     res.status(201).json(result);
   } catch (err) {
-    console.error('Signup controller error:', JSON.stringify(err, null, 2));
+    recordRequestError(err);
     // Include error code in response for debugging
     const response = { error: err.error || 'Unknown error' };
     if (err.errorCode) {
@@ -96,6 +97,7 @@ const login = async (req, res) => {
     const result = await loginService(req.body ?? {});
     res.json(result);
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Unknown error' });
   }
 };
@@ -119,6 +121,7 @@ const exportMyData = async (req, res) => {
     }
     res.json({ data });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Unknown error' });
   }
 };
@@ -128,6 +131,7 @@ const deleteUser = async (req, res) => {
     const result = await deleteUserService(req.user.id);
     res.json(result);
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Unknown error' });
   }
 };
@@ -137,6 +141,7 @@ const refreshToken = async (req, res) => {
     const result = await refreshTokenService(req.body?.token);
     res.json(result);
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Unknown error', errorCode: err.errorCode });
   }
 };
@@ -153,6 +158,7 @@ const sendOtp = async (req, res) => {
     const result = await sendOtpService(req.body?.phone);
     res.json(result);
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Server error', errorCode: err.errorCode });
   }
 };
@@ -162,6 +168,7 @@ const verifyOtp = async (req, res) => {
     const result = await verifyOtpService(req.body ?? {}, clientAnalyticsProps(req.headers));
     res.status(result.isNewUser ? 201 : 200).json(result);
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Server error', errorCode: err.errorCode });
   }
 };
@@ -171,6 +178,7 @@ const verifyFirebaseToken = async (req, res) => {
     const result = await verifyFirebaseTokenService(req.body ?? {}, clientAnalyticsProps(req.headers));
     res.status(result.isNewUser ? 201 : 200).json(result);
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Server error', errorCode: err.errorCode });
   }
 };
@@ -180,6 +188,7 @@ const googleSignIn = async (req, res) => {
     const result = await googleSignInService(req.body ?? {});
     res.json(result);
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Server error', errorCode: err.errorCode });
   }
 };
@@ -189,7 +198,7 @@ const getOtpConfig = async (req, res) => {
     const provider = await loadOtpProvider();
     res.json({ provider });
   } catch (err) {
-    console.error('getOtpConfig error:', err);
+    warnFailure('otp_configuration_fallback', err);
     res.json({ provider: 'firebase' });
   }
 };
@@ -200,6 +209,7 @@ const getOtpConfigAdmin = async (req, res) => {
     const { provider, updatedAt } = await loadOtpProviderAdmin();
     res.json({ data: { provider }, updatedAt });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -210,6 +220,7 @@ const updateOtpConfigAdmin = async (req, res) => {
     evictAppConfigBundle();
     res.json({ data: { provider: updated.provider }, updatedAt: updated.updatedAt });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json(errorBody(err));
   }
 };
@@ -223,6 +234,7 @@ const getProfileCompletionBonusAdmin = async (req, res) => {
     const { amount, updatedAt } = await loadProfileCompletionBonusAdmin();
     res.json({ data: { amount }, updatedAt });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -233,6 +245,7 @@ const updateProfileCompletionBonusAdmin = async (req, res) => {
     evictAppConfigBundle();
     res.json({ data: { amount: updated.amount }, updatedAt: updated.updatedAt });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json(errorBody(err));
   }
 };
@@ -242,6 +255,7 @@ const listOtpSkipAllowlist = async (req, res) => {
     const data = await listSkipAllowlist();
     res.json({ data });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -251,6 +265,7 @@ const addOtpSkipAllowlist = async (req, res) => {
     const entry = await addSkipAllowlistEntry(req.body ?? {});
     res.status(201).json({ data: entry });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -260,6 +275,7 @@ const removeOtpSkipAllowlist = async (req, res) => {
     await removeSkipAllowlistEntry(req.params.id);
     res.json({ ok: true });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -450,7 +466,7 @@ const getAppConfig = async (req, res) => {
       updateAvailable = semver.lt(coerced, entry.latestVersion);
     }
   } catch (err) {
-    console.error('getAppConfig error:', err);
+    warnFailure('app_configuration_fallback', err);
   }
   res.json({
     schemaVersion: FLAG_SCHEMA_VERSION,
@@ -495,6 +511,7 @@ const getFeatureFlagRegistry = async (req, res) => {
       schemaVersion: FLAG_SCHEMA_VERSION,
     });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -505,6 +522,7 @@ const getAppConfigAdmin = async (req, res) => {
     const { config, updatedAt } = await loadAppVersionConfigAdmin();
     res.json({ data: config, updatedAt });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -580,6 +598,7 @@ const updateAppConfigAdmin = async (req, res) => {
     }
     res.json({ data: updated.config, changedFlags, updatedAt: updated.updatedAt });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json(errorBody(err));
   }
 };
@@ -598,6 +617,7 @@ const listAppConfigHistory = async (req, res) => {
     });
     res.json({ data: rows });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -627,7 +647,7 @@ const getLaunchStatus = async (req, res) => {
     const launchAt = gate.launchAt.toISOString();
     res.json({ launchAt, isLive: Date.now() >= gate.launchAt.getTime() });
   } catch (err) {
-    console.error('getLaunchStatus error:', err);
+    warnFailure('launch_configuration_fallback', err);
     res.json({ launchAt: null, isLive: false });
   }
 };
@@ -639,6 +659,7 @@ const getLaunchGateAdmin = async (req, res) => {
     const gate = row ? { enabled: row.enabled, launchAt: row.launchAt } : DEFAULT_LAUNCH_GATE;
     res.json({ data: gate, updatedAt: row?.updatedAt || null });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -665,6 +686,7 @@ const updateLaunchGateAdmin = async (req, res) => {
     evictLaunchGate();
     res.json({ data: { enabled: updated.enabled, launchAt: updated.launchAt }, updatedAt: updated.updatedAt });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json(errorBody(err));
   }
 };
@@ -674,6 +696,7 @@ const listStaff = async (req, res) => {
     const staff = await listStaffService();
     res.json({ data: staff });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -683,6 +706,7 @@ const createStaff = async (req, res) => {
     const result = await createStaffService(req.body ?? {}, req.user.id);
     res.status(201).json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Server error', errorCode: err.errorCode });
   }
 };
@@ -692,6 +716,7 @@ const updateStaffStatus = async (req, res) => {
     const updated = await updateStaffStatusService(req.params.id, !!req.body?.isActive, req.user.id);
     res.json({ data: updated });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Server error' });
   }
 };
@@ -700,6 +725,7 @@ const getAccountCohortsInternal = async (_req, res) => {
   try {
     res.json({ data: await listNonDefaultCohortIdsService() });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -711,6 +737,7 @@ const listUsersByCohort = async (req, res) => {
     const deletionCategories = adminUserDataCategories();
     res.json({ data: deletionCategories.length ? { ...data, deletionCategories } : data });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Server error' });
   }
 };
@@ -720,6 +747,7 @@ const setAccountCohort = async (req, res) => {
     const updated = await setAccountCohortService(req.params.id, req.body?.accountCohort, req.user.id);
     res.json({ data: updated });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Server error' });
   }
 };
@@ -729,6 +757,7 @@ const setAccountCohortBulk = async (req, res) => {
     const result = await setAccountCohortBulkService(req.body?.userIds, req.body?.accountCohort, req.user.id);
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || 'Server error' });
   }
 };
@@ -824,6 +853,7 @@ const getMe = async (req, res) => {
       profileImageUrl: user.profileImageUrl || '',
     });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -927,6 +957,7 @@ const getUserInternal = async (req, res) => {
       createdAt: user.createdAt ?? null,
     });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -944,6 +975,7 @@ const getUserByPhoneInternal = async (req, res) => {
     if (!user) return res.status(404).json({ error: 'User not found' });
     res.json({ id: user.id, name: user.name, phone: user.phone });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -964,6 +996,7 @@ const getUsersBatchInternal = async (req, res) => {
     });
     res.json({ data: users });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -975,6 +1008,7 @@ const runAttendanceSaasReengagementSweep = async (req, res) => {
     const result = await runAttendanceSaasReengagementSweepService();
     res.json({ data: result });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -990,6 +1024,7 @@ const countGymJoinedUsersByMonthInternal = async (req, res) => {
     const counts = await countGymJoinedUsersByMonthService(gymIds, req.body?.month);
     res.json({ data: { month: req.body?.month, counts } });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1054,6 +1089,7 @@ const listAttendanceSaasMembers = async (req, res) => {
     const members = await gymRoster(gymId, { includePhone: true });
     res.json({ data: members });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -1072,6 +1108,7 @@ export const listGymMembersForPartner = async (req, res) => {
     const members = await gymRoster(gymId, { includePhone: false, includeRecord: true });
     res.json({ data: members });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1087,6 +1124,7 @@ export const createTrainer = async (req, res) => {
     const trainer = await createTrainerService(req.body ?? {}, gymId, req.user.id);
     res.status(201).json({ data: trainer });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1098,6 +1136,7 @@ export const listTrainers = async (req, res) => {
     const trainers = await listTrainersForGymService(gymId, req.user.id);
     res.json({ data: trainers });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1111,6 +1150,7 @@ export const updateTrainerStatus = async (req, res) => {
     const trainer = await updateTrainerStatusService(trainerId, isActive, gymId, req.user.id);
     res.json({ data: trainer });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -1125,6 +1165,7 @@ const updateMe = async (req, res) => {
     const user = await prisma.user.update({ where: { id: req.user.id }, data: { name } });
     res.json({ id: user.id, name: user.name });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -1139,6 +1180,7 @@ const getBankAccount = async (req, res) => {
     const account = await prisma.partnerBankAccount.findUnique({ where: { userId: req.user.id } });
     res.json({ data: account });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -1163,6 +1205,7 @@ const updateBankAccount = async (req, res) => {
     });
     res.json({ data: account });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -1175,6 +1218,7 @@ const getBankAccountAdmin = async (req, res) => {
     const account = await prisma.partnerBankAccount.findUnique({ where: { userId } });
     res.json({ data: account });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -1186,6 +1230,7 @@ const updateFcmToken = async (req, res) => {
     await prisma.user.update({ where: { id: req.user.id }, data: { fcmToken } });
     res.json({ ok: true });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };
@@ -1201,6 +1246,7 @@ const updateLeaderboardOptIn = async (req, res) => {
     await prisma.user.update({ where: { id: req.user.id }, data: { leaderboardOptIn: optIn } });
     res.json({ ok: true, leaderboardOptIn: optIn });
   } catch (err) {
+    recordRequestError(err);
     res.status(500).json({ error: err.message || 'Server error' });
   }
 };

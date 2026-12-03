@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 import * as todayService from '../services/plan/todayService.js';
 import { getPlanToday, setPlanToday } from '../utils/planResponseCache.js';
@@ -25,8 +26,8 @@ function handle(fn) {
     try {
       return await fn(req, res);
     } catch (err) {
+      recordRequestError(err);
       const status = err.status || 500;
-      if (status >= 500) console.error('[coachPlan]', err);
       return res.status(status).json({
         error: err.error || err.message || 'Server error',
         code: err.code,

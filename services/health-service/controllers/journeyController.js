@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 import {
   getJourney,
@@ -22,7 +23,7 @@ export async function getJourneyController(req, res) {
     }
     return res.json({ data: journey });
   } catch (err) {
-    console.error('[journey] GET /journey error:', err);
+    recordRequestError(err);
     return res.status(err.status || 500).json({
       error: err.error || err.message || 'Server error',
       code: err.code,
@@ -37,7 +38,7 @@ export async function startWellnessJourneyController(req, res) {
     const result = await startWellnessJourney(req.userId);
     return res.json({ data: result });
   } catch (err) {
-    console.error('[journey] POST /journey/wellness/start error:', err);
+    recordRequestError(err);
     return res.status(err.status || 500).json({ error: err.error || err.message || 'Server error', code: err.code });
   }
 }
@@ -72,7 +73,7 @@ export async function startJourneyController(req, res) {
     const result = await startJourney(req.userId, { experienceLevel, goals, daysPerWeek: dpw, location, quitReason });
     return res.json({ data: result });
   } catch (err) {
-    console.error('[journey] POST /journey/start error:', err);
+    recordRequestError(err);
     return res.status(err.status || 500).json({
       error: err.error || err.message || 'Server error',
       code: err.code,
@@ -88,7 +89,7 @@ export async function journeySummaryController(req, res) {
     const summary = await getJourneySummary(req.userId);
     return res.json({ data: summary });
   } catch (err) {
-    console.error('[journey] GET /journey/summary error:', err);
+    recordRequestError(err);
     return res.status(err.status || 500).json({
       error: err.error || err.message || 'Server error',
       code: err.code,
@@ -111,7 +112,7 @@ export async function personaChangedInternalController(req, res) {
     const result = await switchJourneyTrack(userId, toPersona);
     return res.json({ data: result });
   } catch (err) {
-    console.error('[journey] POST /internal/journey/persona-changed error:', err);
+    recordRequestError(err);
     return res.status(err.status || 500).json({ error: err.error || err.message || 'Server error', code: err.code });
   }
 }

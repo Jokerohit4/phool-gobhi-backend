@@ -1,3 +1,4 @@
+import { createErrorHandler, installProcessErrorLogging, recordRequestError, requestLogging } from './utils/logger.js';
 import './bootstrap-secrets.js';
 import { analyticsMiddleware } from './utils/analyticsTransport.js';
 import dotenv from 'dotenv';
@@ -9,7 +10,9 @@ import prisma from './db/prisma.js';
 import { extractUser } from './middleware/requireAuth.js';
 import walletRoutes from './routes/wallet.js';
 
+if (process.env.NODE_ENV !== 'test') installProcessErrorLogging();
 const app = express();
+app.use(requestLogging);
 app.use(analyticsMiddleware());
 // Razorpay signs the exact raw bytes of the webhook payload — stash them here
 // since express.json() only exposes the re-parsed object, and re-serializing
@@ -27,23 +30,14 @@ app.get('/health', async (req, res) => {
     await prisma.$queryRaw`SELECT 1`;
     res.json({ status: 'Wallet Service is healthy' });
   } catch (err) {
-    console.error('Health check failed:', err);
+    recordRequestError(err, req);
     res.status(503).json({ status: 'unhealthy', error: 'Service unavailable' });
   }
 });
 
 app.use('/', walletRoutes);
 
-// Global error handler — catches anything a route/middleware passes to next(err)
-// instead of handling it itself, so unexpected errors return JSON rather than
-// Express's default HTML error page.
-app.use((err, req, res, next) => {
-  console.error('Unhandled error:', err);
-  // Never leak internal detail (SQL, hostnames, stack text) on 5xx; the full
-  // error is logged above. 4xx messages are intentional and kept.
-  const status = err?.status || 500;
-  res.status(status).json({ error: status >= 500 ? 'Server error' : (err?.message || 'Server error') });
-});
+app.use(createErrorHandler());
 
 const PORT = process.env.PORT || process.env.WALLET_SERVICE_PORT || 5003;
 app.listen(PORT, () => {

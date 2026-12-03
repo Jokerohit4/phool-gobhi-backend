@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import { Router } from 'express';
 import multer from 'multer';
 import prisma from '../db/prisma.js';
@@ -14,7 +15,7 @@ const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 30 
 const route = run => async (req, res) => {
   res.set('Cache-Control', 'no-store');
   try { res.json({ data: await run(req) ?? null }); }
-  catch (err) { res.status(err.status || 500).json({ error: err.status ? err.error : 'Could not load or update this buddy profile' }); }
+  catch (err) { recordRequestError(err); res.status(err.status || 500).json({ error: err.status ? err.error : 'Could not load or update this buddy profile' }); }
 };
 
 // The only anonymous buddy route: explicit consent, minimal fields, read-only.

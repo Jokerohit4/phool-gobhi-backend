@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import { getConsentStatusService } from '../services/assistant/assistantService.js';
 
 /// Blocks the message routes until this user has agreed to the CURRENT
@@ -21,6 +22,7 @@ export async function requireAssistantConsent(req, res, next) {
       code: status.needsReconsent ? 'CONSENT_STALE' : 'CONSENT_REQUIRED',
     });
   } catch (err) {
+    recordRequestError(err, req);
     // Fails CLOSED. Everywhere else in this service a lookup failure degrades
     // to showing less; here it would degrade to answering questions about
     // someone's body without a recorded agreement, which is the one outcome

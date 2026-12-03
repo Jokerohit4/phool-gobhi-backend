@@ -1,3 +1,4 @@
+import { createErrorHandler, installProcessErrorLogging, logFailure, requestLogging } from './utils/logger.js';
 import './bootstrap.js';
 import { randomUUID, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -7,7 +8,9 @@ import { cohorts, destinations, events, invalid, isUserId, isUuid, validateConfi
 import { addRun, pool, queueEvent, transaction } from './store.js';
 import { tick } from './worker.js';
 
+if (process.env.NODE_ENV !== 'test') installProcessErrorLogging();
 const app = express();
+app.use(requestLogging);
 app.use(express.json({ limit: '24kb' }));
 
 function identity(role) {
@@ -170,10 +173,9 @@ app.post('/internal/tick', async (req, res) => {
   res.json(await tick());
 });
 
-app.use((err, _req, res, _next) => {
-  if (!err.status) console.error('Notification request failed', err.code || err.message);
-  res.status(err.status || 500).json({ error: err.status ? err.message : 'Notification service unavailable' });
-});
+app.use(createErrorHandler((err, _req, res, status) => {
+  return res.status(status).json({ error: status >= 500 ? 'Notification service unavailable' : err.message });
+}));
 
 if (!process.env.DATABASE_URL || !process.env.INTERNAL_API_KEY || !process.env.FIREBASE_SERVICE_ACCOUNT_JSON) {
   throw new Error('Notification service requires DATABASE_URL, INTERNAL_API_KEY and FIREBASE_SERVICE_ACCOUNT_JSON');
@@ -184,5 +186,5 @@ await transaction(pool, async db => {
 });
 app.listen(process.env.PORT || 5010);
 if (!process.env.K_SERVICE) {
-  setInterval(() => tick().catch(error => console.error('Notification worker failed', error.code || error.message)), 30000).unref();
+  setInterval(() => tick().catch(error => logFailure('notification_worker_error', error)), 30000).unref();
 }

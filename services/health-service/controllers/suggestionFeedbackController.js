@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import * as suggestionFeedbackService from '../services/suggestionFeedbackService.js';
 
 const VOTES = ['up', 'down', 'skip', 'done'];
@@ -14,6 +15,7 @@ export const recordImpression = async (req, res) => {
     });
     res.status(201).json({ data: impression });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -31,6 +33,7 @@ export const recordVote = async (req, res) => {
     );
     res.json({ data: updated });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };
@@ -40,6 +43,7 @@ export const getFeedbackStats = async (req, res) => {
     const stats = await suggestionFeedbackService.getFeedbackStatsService();
     res.json({ data: stats });
   } catch (err) {
+    recordRequestError(err);
     res.status(err.status || 500).json({ error: err.error || err.message || 'Server error' });
   }
 };

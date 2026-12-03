@@ -232,7 +232,7 @@ test('dropped client events are counted per reason and logged once, still answer
     not_allowlisted: 1,
     malformed: 1,
   });
-  assert.deepEqual(line.unregistered_events, ['definitely_not_registered_event']);
+  assert.equal(Object.hasOwn(line, 'unregistered_events'), false);
 });
 
 test('a fully valid batch logs nothing and never echoes event payloads', (t) => {

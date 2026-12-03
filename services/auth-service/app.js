@@ -1,3 +1,4 @@
+import { createErrorHandler, installProcessErrorLogging, recordRequestError, requestLogging } from './utils/logger.js';
 import './bootstrap-secrets.js';
 import { analyticsMiddleware } from './utils/analyticsTransport.js';
 import dotenv from 'dotenv';
@@ -15,7 +16,9 @@ import gymMemberRoutes from './routes/gymMembers.js';
 import { startPickupDelivery, deliverPickupBatch, isExploreRequest } from './exploration/telemetry.js';
 import { deliverReceiptEvent } from './utils/analytics.js';
 
+if (process.env.NODE_ENV !== 'test') installProcessErrorLogging();
 const app = express();
+app.use(requestLogging);
 app.use(analyticsMiddleware({
   // Explore requests only — see isExploreRequest for why not every request.
   beforeDrain: (req) => isExploreRequest(req)
@@ -25,6 +28,16 @@ app.use(analyticsMiddleware({
 
 // Middleware
 app.use(express.json());
+
+app.get('/health', async (req, res) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    res.json({ status: 'Auth Service is healthy' });
+  } catch (err) {
+    recordRequestError(err, req);
+    res.status(503).json({ status: 'unhealthy', error: 'Service unavailable' });
+  }
+});
 
 // Routes
 app.use('/', authRoutes);
@@ -42,34 +55,12 @@ app.use('/', deviceRoutes);
 app.use('/', gymLinkRoutes);
 app.use('/', gymMemberRoutes);
 
-app.get('/health', async (req, res) => {
-  try {
-    await prisma.$queryRaw`SELECT 1`;
-    res.json({ status: 'Auth Service is healthy' });
-  } catch (err) {
-    console.error('Health check failed:', err);
-    res.status(503).json({ status: 'unhealthy', error: 'Service unavailable' });
-  }
-});
-
-// Global error handler — catches anything a route/middleware passes to
-// next(err) instead of handling itself (e.g. Multer's file-too-large error
-// from the profile-picture upload, or a Cloudinary storage failure), so
-// upload failures return the same JSON shape as every other error path
-// instead of falling through to Express's default HTML response.
-app.use((err, req, res, next) => {
+app.use(createErrorHandler((err, req, res, status) => {
   if (req.path === '/explore' || req.path.startsWith('/explore/')) {
-    return errorResponse(res, err?.type === 'entity.parse.failed' || err?.type === 'entity.too.large' ? 'INVALID_REQUEST' : 'INTERNAL_ERROR');
+    return errorResponse(res, status < 500 && ['entity.parse.failed', 'entity.too.large'].includes(err.type) ? 'INVALID_REQUEST' : 'INTERNAL_ERROR', req.requestId);
   }
-  if (err?.code === 'LIMIT_FILE_SIZE') {
-    return res.status(413).json({ error: 'File is too large' });
-  }
-  console.error('Unhandled error:', err);
-  // Never leak internal detail (SQL, hostnames, stack text) on 5xx; the full
-  // error is logged above. 4xx messages are intentional and kept.
-  const status = err?.status || 500;
-  res.status(status).json({ error: status >= 500 ? 'Server error' : (err?.message || 'Server error') });
-});
+  if (err?.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ error: 'File is too large' });
+}));
 
 // Start server
 const PORT = process.env.PORT || process.env.AUTH_SERVICE_PORT || 5001;

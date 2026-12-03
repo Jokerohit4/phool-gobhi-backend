@@ -1,3 +1,4 @@
+import { logFailure } from '../utils/logger.js';
 import prisma from '../db/prisma.js';
 import cloudinary from '../config/cloudinary.js';
 import { track } from '../utils/analytics.js';
@@ -554,7 +555,7 @@ export async function addPhotoFromUrl(userId, sourceUrl) {
     profileChanged(userId);
     return added;
   } catch (err) {
-    await cloudinary.uploader.destroy(uploaded.public_id).catch(() => {});
+    await cloudinary.uploader.destroy(uploaded.public_id).catch(error => logFailure('buddy_media_cleanup_failed', error));
     throw err;
   }
 }

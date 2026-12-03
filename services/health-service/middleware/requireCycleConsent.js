@@ -1,3 +1,4 @@
+import { recordRequestError } from '../utils/logger.js';
 import { hasCycleConsentService } from '../services/cycleTrackingService.js';
 
 /// Gates the routes that read or write actual cycle data.
@@ -13,6 +14,7 @@ export async function requireCycleConsent(req, res, next) {
       code: 'CONSENT_REQUIRED',
     });
   } catch (err) {
+    recordRequestError(err, req);
     // Fails CLOSED. This is the most sensitive data the platform holds; a
     // lookup failure must not become an open door to reading or writing it.
     return res.status(503).json({

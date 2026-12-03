@@ -1,3 +1,4 @@
+import { warnFailure } from './logger.js';
 import axios from 'axios';
 import { googleIdTokenHeader } from './googleIdToken.js';
 
@@ -11,7 +12,7 @@ const INTERNAL_API_KEY = (process.env.INTERNAL_API_KEY || '').trim();
 // goal — the caller falls back to a neutral default — because failing to
 // read an onboarding preference is not a reason to show someone a broken
 // home screen. Same fire-and-forget posture as notifyChallengeService.
-export async function fetchUserProfileInternal(userId, { purpose } = {}) {
+export async function fetchUserProfileInternal(userId, { purpose, required = false } = {}) {
   try {
     // `/internal/:id`, matching booking- and wallet-service's notify helpers.
     // (CLAUDE.md's `/internal/users/:authId` is stale — that path doesn't
@@ -26,7 +27,8 @@ export async function fetchUserProfileInternal(userId, { purpose } = {}) {
     });
     return res.data || null;
   } catch (err) {
-    console.error('[auth-service] fetchUserProfileInternal failed for', userId, err.message);
+    if (required) throw err;
+    warnFailure('profile_lookup_failed', err);
     return null;
   }
 }
