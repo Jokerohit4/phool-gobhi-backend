@@ -114,6 +114,14 @@ test('device sleep sync updates imported entries and preserves manual sleep and 
   resetFakes();
 });
 
+test('device hrvMs is written as an hrv biometric, alongside sleep', async () => {
+  resetFakes();
+  const row = { date: '2026-09-01', source: 'healthkit', hrvMs: 48 };
+  await syncDailyActivityService(1, [row]);
+  assert.ok(sleepRows.some((r) => r.metric === 'hrv' && r.value === 48 && r.localDate === row.date));
+  resetFakes();
+});
+
 test('partial and empty device snapshots preserve previously synced activity', async () => {
   resetFakes();
   const date = '2026-09-01';

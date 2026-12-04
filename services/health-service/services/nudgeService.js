@@ -264,7 +264,7 @@ async function sendService(userId, type, now = new Date(), opts = {}) {
   }, { isolationLevel: 'ReadCommitted' });
   if (!reservation.allowed) return { sent: false, reason: reservation.reason };
 
-  const original = pickCopy(type, opts.variant, userId);
+  const original = opts.copy ?? pickCopy(type, opts.variant, userId);
   const copy = opts.personalPlan && original.route === 'quick_log'
     ? { title: 'Your plan is ready when you are', body: 'See what to do next on Today.', route: '/main' }
     : original;
@@ -415,7 +415,7 @@ export function personaNudge({ persona, gymId, lastGymActivity, morningDone, now
   if (persona === 'wellness' && !morningDone && localHour(now) >= 9 && localHour(now) < 12) {
     return { type: 'comeback', copy: {
       title: "How is your energy today?",
-      body: 'Take a moment to check in when you?re ready.',
+      body: 'Take a moment to check in when you’re ready.',
       route: '/main',
     } };
   }
