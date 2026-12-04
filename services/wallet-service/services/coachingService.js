@@ -231,6 +231,24 @@ export async function notifyCoachingFulfillment(userId) {
     await prisma.coachingFulfillment.update({ where: { id: row.id }, data: { notificationDeliveredAt: new Date() } });
   }
 }
+
+const includedLabPanels = member => member.offerSnapshot?.labCredits ?? 2;
+const isLabRetest = member => member.labCreditsRemaining < includedLabPanels(member);
+const canRequestIncludedLab = (member, now) =>
+  hasGuidance(member, now) && membershipBenefits(member).doorstepLabs &&
+  !!member.trialEndsAt && now >= member.trialEndsAt && member.labCreditsRemaining > 0;
+const retestIsDue = (member, now) => !isLabRetest(member) ||
+  (!!member.purchasedAt && now.getTime() >= member.purchasedAt.getTime() + 89 * DAY);
+
+function pendingLabRequest(db, userId, member) {
+  return db.coachingFulfillment.findFirst({
+    where: {
+      userId, kind: 'LAB', status: { in: ['REQUESTED', 'CONFIRMED'] },
+      ...(member.activeOrderId ? { details: { path: ['membershipOrderId'], equals: member.activeOrderId } } : {}),
+    },
+  });
+}
+
 export async function membershipView(userId, { includeGymBalance = true } = {}) {
   const row = await refreshMembership(userId), now = new Date();
   const account = row ? await coachingAccount(userId).catch(error => {
@@ -251,16 +269,23 @@ export async function membershipView(userId, { includeGymBalance = true } = {}) 
   const grants = await prisma.coachingAddonGrant.findMany({ where: { userId, expiresAt: { gt: now }, remaining: { gt: 0 } }, orderBy: { expiresAt: 'asc' } });
   const addonOffer = hasGuidance(row) && membershipBenefits(row).trainerFloorSessions ? trainerAddonOffer((await getCoachingConfig()).config) : null;
   const v2 = isV2(row?.offerSnapshot), guided = hasGuidance(row, now);
+  const benefits = membershipBenefits(row);
+  const labPanels = guided && benefits.doorstepLabs ? includedLabPanels(row) : 0;
+  const pendingLab = labPanels > 0 ? await pendingLabRequest(prisma, userId, row) : null;
   const renewal = row?.scheduledOrderId ? await prisma.coachingOrder.findUnique({ where: { id: row.scheduledOrderId } }) : null;
   return {
     trainer_addon: addonOffer, free_delight_sessions_total: row?.offerSnapshot?.freeFormSessions ?? (!v2 && row?.planType && row.planType !== 'FREE' ? 2 : 0),
     region: row?.offerSnapshot?.region || (row ? 'GURUGRAM' : null), service_city: row?.offerSnapshot?.city || null,
-    benefits: membershipBenefits(row), offer: row?.offerSnapshot || {}, membership_order_id: row?.activeOrderId || null,
+    benefits, offer: row?.offerSnapshot || {}, membership_order_id: row?.activeOrderId || null,
     purchased_at: row?.purchasedAt || null, plan_type: row?.planType || 'FREE', plan_status: row?.planStatus || 'INACTIVE',
     trial_ends_at: row?.trialEndsAt || null, plan_ends_at: row?.planEndsAt || null, isGuided: guided,
     has_existing_gym: row?.hasExistingGym || false, free_delight_sessions_remaining: row?.freeDelightSessionsRemaining || 0,
     addon_trainer_sessions_remaining: grants.reduce((a, g) => a + g.remaining, 0), addon_grants: grants.map(g => ({ remaining: g.remaining, expires_at: g.expiresAt })),
     lab_credits_remaining: row?.labCreditsRemaining || 0, gym_pass_status: row?.gymPassStatus || 'NOT_ISSUED',
+    lab_panels_included: labPanels,
+    lab_booking_pending: !!pendingLab,
+    lab_booking_available: !pendingLab && eligibleCoachingAccount(account, now) &&
+      canRequestIncludedLab(row, now) && retestIsDue(row, now),
     trial_cleared: !!row?.trialEndsAt && row.trialEndsAt <= now,
     trainer_sessions_remaining: guided ? row.trainerSessionsRemaining ?? 0 : 0,
     nutritionist_sessions_remaining: guided ? row.nutritionistSessionsRemaining ?? 0 : 0,
@@ -670,15 +695,13 @@ export async function requestLab(userId, address, idempotencyKey) {
     const prior = await tx.coachingFulfillment.findUnique({ where: { idempotencyKey: `lab:${userId}:${idempotencyKey}` } });
     if (prior) return prior;
     const m = await tx.coachingMembership.findUnique({ where: { userId } });
-    if (!hasGuidance(m) || !membershipBenefits(m).doorstepLabs || !m.trialEndsAt || now < m.trialEndsAt || m.labCreditsRemaining < 1) fail('An included panel is not available yet', 409);
-    const existing = await tx.coachingFulfillment.findFirst({ where: { userId, kind: 'LAB', status: { in: ['REQUESTED', 'CONFIRMED'] }, ...(m.activeOrderId ? { details: { path: ['membershipOrderId'], equals: m.activeOrderId } } : {}) } });
+    if (!canRequestIncludedLab(m, now)) fail('An included panel is not available yet', 409);
+    const existing = await pendingLabRequest(tx, userId, m);
     if (existing) return existing;
     // The second included panel is the re-test, not a second immediate baseline.
-    const includedPanels = m.offerSnapshot?.labCredits ?? 2;
-    const isRetest = m.labCreditsRemaining < includedPanels;
-    if (isRetest && now < new Date(m.purchasedAt.getTime() + 89 * DAY)) fail('Your second panel becomes available on Day 90', 409);
+    if (!retestIsDue(m, now)) fail('Your second panel becomes available on Day 90', 409);
     await tx.coachingMembership.update({ where: { userId }, data: { labCreditsRemaining: { decrement: 1 } } });
-    return tx.coachingFulfillment.create({ data: { userId, kind: 'LAB', idempotencyKey: `lab:${userId}:${idempotencyKey}`, details: { address: address.trim(), panel: isRetest ? 'RETEST' : 'BASELINE', membershipOrderId: m.activeOrderId } } });
+    return tx.coachingFulfillment.create({ data: { userId, kind: 'LAB', idempotencyKey: `lab:${userId}:${idempotencyKey}`, details: { address: address.trim(), panel: isLabRetest(m) ? 'RETEST' : 'BASELINE', membershipOrderId: m.activeOrderId } } });
   });
 }
 async function prepareSessionConsumption(userId, kind, key) {

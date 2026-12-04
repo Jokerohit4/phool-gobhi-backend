@@ -40,8 +40,51 @@ test('wellness lab triage takes precedence over training and excludes muscle dat
   assert.equal(summary.source, 'check_in');
   assert.equal(summary.tip, 'recovery');
   assert.equal(summary.activeDays, 2);
-  assert.equal(summary.labTrend.changePer90Days, -0.3);
+  assert.deepEqual(summary.labTrend, {
+    marker: 'hba1c', changePer90Days: -0.3,
+    baselineValue: 5.8, baselineDate: '2026-08-27', latestValue: 5.5, latestDate: date,
+  });
+  assert.equal(summary.hba1cBaseline, null);
   assert.equal(Object.hasOwn(summary, 'targetMuscles'), false);
+});
+
+const wellnessSummary = labs => buildMorningSummary({ ...morning, persona: 'wellness', labs });
+
+test('no HbA1c readings expose neither a baseline nor a comparison', () => {
+  const { labTrend, hba1cBaseline } = wellnessSummary([]);
+  assert.equal(labTrend, null);
+  assert.equal(hba1cBaseline, null);
+});
+
+test('one HbA1c reading exposes a baseline and a date 90 days later', () => {
+  const { labTrend, hba1cBaseline } = wellnessSummary([{ localDate: date, value: '5.8' }]);
+  assert.equal(labTrend, null);
+  assert.deepEqual(hba1cBaseline, { value: 5.8, date, nextDueDate: '2027-02-23' });
+});
+
+test('readings under 30 days apart retain the oldest baseline', () => {
+  const { labTrend, hba1cBaseline } = wellnessSummary([
+    { localDate: date, value: 5.5 },
+    { localDate: '2026-10-27', value: 5.8 },
+  ]);
+  assert.equal(labTrend, null);
+  assert.deepEqual(hba1cBaseline, {
+    value: 5.8, date: '2026-10-27', nextDueDate: '2027-01-25',
+  });
+});
+
+test('the comparison uses the most recent eligible pair, including exactly 30 days apart', () => {
+  const { labTrend, hba1cBaseline } = wellnessSummary([
+    { localDate: date, value: '5.6' },
+    { localDate: '2026-11-20', value: '5.7' },
+    { localDate: '2026-10-26', value: '5.8' },
+    { localDate: '2026-08-01', value: '6.1' },
+  ]);
+  assert.deepEqual(labTrend, {
+    marker: 'hba1c', changePer90Days: -0.6,
+    baselineValue: 5.8, baselineDate: '2026-10-26', latestValue: 5.6, latestDate: date,
+  });
+  assert.equal(hba1cBaseline, null);
 });
 
 test('no-watch training starts without a verdict, then uses fresh or sore energy', () => {
