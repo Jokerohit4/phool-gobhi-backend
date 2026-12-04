@@ -23,6 +23,7 @@ function matches(row, where) {
     if (key === 'NOT') return !matches(row, value);
     if (key === 'order') return matches(orders.find(order => order.orderId === row.orderId), value);
     if (value?.in) return value.in.includes(row[key]);
+    if (value?.path) return value.path.reduce((current, part) => current?.[part], row[key]) === value.equals;
     if (value && typeof value === 'object' && 'not' in value) return row[key] !== value.not;
     if (value?.lte) return row[key] <= value.lte;
     if (value?.lt) return row[key] < value.lt;
@@ -146,6 +147,7 @@ before(async t => {
     },
     coachingFulfillment: {
       findUnique: async ({ where }) => copy(records.find(row => matches(row, where))),
+      findFirst: async ({ where }) => copy(records.find(row => matches(row, where))),
       findMany: async ({ where }) => copy(records.filter(row => matches(row, where))),
       create: async ({ data }) => {
         const row = { id: records.length + 1, status: 'REQUESTED', ...copy(data) };
@@ -434,6 +436,19 @@ test('legacy keys still purchase and remain visible with v2 available', async ()
   assert.equal(view.plan_type, 'QUARTERLY_11999');
   assert.equal(view.trainer_addon.product, 'TRAINER_ADDON_1499');
   assert.equal(view.addon_trainer_sessions_remaining, 4);
+  assert.equal(view.lab_panels_included, 2);
+  assert.equal(view.lab_booking_available, false);
+
+  member.trialEndsAt = new Date(0);
+  assert.equal((await api.membershipView(userId)).lab_booking_available, true);
+  await api.requestLab(userId, '123 Sample Street', 'sample-panel-1');
+  const pending = await api.membershipView(userId);
+  assert.equal(pending.lab_booking_pending, true);
+  assert.equal(pending.lab_booking_available, false);
+  records.find(row => row.kind === 'LAB').status = 'COMPLETED';
+  assert.equal((await api.membershipView(userId)).lab_booking_available, false);
+  member.purchasedAt = new Date(Date.now() - 89 * day);
+  assert.equal((await api.membershipView(userId)).lab_booking_available, true);
 });
 
 test('a plan can be queued at any point in the term, starts at the old end and never restarts an active plan early', async t => {
