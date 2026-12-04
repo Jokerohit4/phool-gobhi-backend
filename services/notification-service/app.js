@@ -174,6 +174,25 @@ app.post('/internal/tick', async (req, res) => {
   res.json(await tick());
 });
 
+app.post('/internal/health-nudges/send', async (req, res) => {
+  const expected = Buffer.from((process.env.INTERNAL_API_KEY || '').trim());
+  const key = Buffer.from(req.get('x-internal-key') || '');
+  if (!expected.length || expected.length !== key.length || !timingSafeEqual(expected, key)) {
+    throw invalid('Forbidden', 403);
+  }
+  const { userId, title, body, nudge, route } = req.body ?? {};
+  if (!isUserId(userId) || typeof title !== 'string' || !title.trim() || title.length > 140 ||
+      typeof body !== 'string' || !body.trim() || body.length > 240 ||
+      typeof nudge !== 'string' || !/^[a-z_]{1,40}$/.test(nudge) ||
+      !['/main', '/selfCheckIn', '/plan/score', 'quick_log', 'book', 'score', 'open'].includes(route)) {
+    throw invalid('Invalid health nudge');
+  }
+  const [user] = await customers({ ids: [userId], includeTokens: true });
+  if (!user?.fcmToken) return res.json({ sent: false });
+  await sendHealthNudge({ title, body, nudge, route }, userId, user.fcmToken);
+  res.json({ sent: true });
+});
+
 app.use(createErrorHandler((err, _req, res, status) => {
   return res.status(status).json({ error: status >= 500 ? 'Notification service unavailable' : err.message });
 }));
