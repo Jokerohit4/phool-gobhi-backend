@@ -12,8 +12,9 @@ function components({ gym = null, sessions = 0, mode = 'online', nutritionist = 
 }
 
 export function defaultCoachingV2Config() {
-  const medical = (key, title, durationDays, amountPaise, sessions) => ({
-    key, family: 'medical', title, description: 'Weekly trainer sessions and nutrition guidance, with unlimited gym access in Gurugram and online home training elsewhere.',
+  const medical = (key, title, journey, durationDays, amountPaise, sessions) => ({
+    key, family: 'medical', title,
+    description: `${journey} Includes weekly trainer sessions, nutrition guidance, and unlimited access at participating Gurugram gyms. Train online at home elsewhere.`,
     regions: [...COACHING_REGIONS], durationDays, amountPaise, enabled: true, refundPolicy: 'self_serve_72h',
     components: components({ gym: 'unlimited', sessions, mode: 'in_person' }),
     regionOverrides: { REST_INDIA: { components: components({ sessions }) } },
@@ -29,9 +30,12 @@ export function defaultCoachingV2Config() {
   return {
     schemaVersion: 2,
     offers: [
-      medical('MED_30', '30-Day Medical Guidance', 30, 500000, 4),
-      medical('MED_90', '90-Day Medical Guidance', 90, 1300000, 12),
-      wellness('WELL_GYM', 'Gym Access', 'Unlimited partner gym visits.', 200000, { gym: 'unlimited' }),
+      medical('MED_30', '30-Day Metabolic Guidance',
+        'Start with a dated HbA1c baseline. Spend 30 days tracking Indian meals and strength workouts, and plan a follow-up around Day 90.', 30, 500000, 4),
+      medical('MED_90', '90-Day Metabolic Guidance',
+        'Track Indian meals and strength workouts between your dated HbA1c baseline and a follow-up around Day 90.', 90, 1300000, 12),
+      wellness('WELL_GYM', 'Metabolic Strength Access',
+        'Train across participating Gurugram gyms with one 30-day network membership.', 200000, { gym: 'unlimited' }),
       wellness('WELL_TRAINER_WEEKLY', 'Weekly Online Training', 'Four online trainer sessions.', 300000, { sessions: 4 }),
       wellness('WELL_TRAINER_BIWEEKLY', 'Twice-Weekly Online Training', 'Eight online trainer sessions.', 500000, { sessions: 8 }),
       wellness('WELL_TRAINER_ALLDAYS', 'Online Training', 'Sixteen online trainer sessions.', 800000, { sessions: 16 }),
