@@ -336,6 +336,26 @@ export async function runNudgeSweepService(now = new Date(), { personaNudges = f
 
   const morning = personaNudges ? await runPersonaSweep(now) : 0;
 
+  // Before comeback and target: those recur, this one comes once per 90 days
+  // and has a date attached, so it gets first claim on the weekly budget.
+  results.hba1c_followup = 0;
+  for (const userId of await findHba1cFollowUpCandidatesService(now)) {
+    const profile = await fetchUserProfileInternal(userId);
+    if (!isWithinFreeTime(profile?.freeTimeWindow, now)) {
+      results.deferred += 1;
+      continue;
+    }
+    const result = await sendService(userId, 'hba1c_followup', now, {
+      sameTypeCooldownDays: HBA1C_FOLLOWUP_COOLDOWN_DAYS,
+    });
+    if (result.sent) {
+      results.hba1c_followup += 1;
+    } else {
+      results.suppressed += 1;
+    }
+  }
+
+
   for (const userId of await findComebackCandidatesService(now)) {
     // Only the comeback nudge is timed to free time. The log nudge is a
     // reaction to a check-in 90 minutes ago — delaying it to the evening
@@ -386,23 +406,6 @@ export async function runNudgeSweepService(now = new Date(), { personaNudges = f
     const result = await sendService(userId, 'target', now);
     if (result.sent) {
       results.target += 1;
-    } else {
-      results.suppressed += 1;
-    }
-  }
-
-  results.hba1c_followup = 0;
-  for (const userId of await findHba1cFollowUpCandidatesService(now)) {
-    const profile = await fetchUserProfileInternal(userId);
-    if (!isWithinFreeTime(profile?.freeTimeWindow, now)) {
-      results.deferred += 1;
-      continue;
-    }
-    const result = await sendService(userId, 'hba1c_followup', now, {
-      sameTypeCooldownDays: HBA1C_FOLLOWUP_COOLDOWN_DAYS,
-    });
-    if (result.sent) {
-      results.hba1c_followup += 1;
     } else {
       results.suppressed += 1;
     }

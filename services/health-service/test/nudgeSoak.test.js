@@ -43,6 +43,8 @@ let attemptsAll = [];
 let groupedSessions = [];
 let unloggedUsers = [];
 let healthTargets = [];
+// Earliest/latest saved HbA1c per user, as biometricEntry.groupBy returns them.
+let hba1cGroups = [];
 let scoreBands = {};
 let profiles = {};
 let sendResult = true;
@@ -90,6 +92,7 @@ test('setup: mock prisma and FCM once', async (t) => {
               return row;
             },
           };
+          this.biometricEntry = { groupBy: async () => hba1cGroups };
           this.workoutSession = {
             groupBy: async () => groupedSessions,
             findMany: async () => [],
@@ -249,6 +252,14 @@ function makeWorld(rand, userCount) {
       pausedUntil: paused ? istDay(5) : null,
     });
     scoreBands[userId] = pinned ? 'behind' : bands[Math.floor(rand() * bands.length)];
+
+    // HbA1c follow-up: a Day 0 report 78-90 days before the soak, so the
+    // Day 83-100 window opens during it. Pinned user 2 always has one, so the
+    // branch is exercised on every seed.
+    if ((pinned && i === 2) || (!pinned && rand() < 0.4)) {
+      const first = istDay(-(pinned ? 82 : 78 + Math.floor(rand() * 13)));
+      hba1cGroups.push({ userId, _min: { localDate: first }, _max: { localDate: first } });
+    }
   }
 
   return users;
@@ -277,6 +288,7 @@ function reset() {
   groupedSessions = [];
   unloggedUsers = [];
   healthTargets = [];
+  hba1cGroups = [];
   scoreBands = {};
   profiles = {};
   sendResult = true;
