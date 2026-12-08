@@ -196,6 +196,8 @@ const featureDefinitions = [
       'wording has been reviewed — the same bar healthPersonalisation was held to, and this ' +
       'is more sensitive than that was.',
   },
+  // Listed in the admin portal from GET /app-config/registry, so auth-service must be
+  // deployed for this flag to be switchable there. Off by default; needs healthMetrics.
   {
     name: 'glucoseSync',
     defaultEnabled: false,
