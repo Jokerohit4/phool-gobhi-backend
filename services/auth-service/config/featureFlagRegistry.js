@@ -196,22 +196,6 @@ const featureDefinitions = [
       'wording has been reviewed — the same bar healthPersonalisation was held to, and this ' +
       'is more sensitive than that was.',
   },
-  // Listed in the admin portal from GET /app-config/registry, so auth-service must be
-  // deployed for this flag to be switchable there. Off by default; needs healthMetrics.
-  {
-    name: 'glucoseSync',
-    defaultEnabled: false,
-    deps: ['healthMetrics'],
-    clientKey: 'glucoseSyncEnabled',
-    group: 'health',
-    dataClass: 'medical',
-    blastRadius: 'Automatic glucose readings: POST/GET /api/health/glucose/* and the app\'s CGM sync',
-    rationale:
-      'A reading every few minutes from a CGM or glucometer is the most sensitive data this ' +
-      'platform would hold, and showing live glucose invites someone to act on a number. Off ' +
-      'until the consent wording and the on-screen safety wording have been reviewed. Erasure ' +
-      'and withdrawal (DELETE /glucose/readings) work whether or not the flag is on.',
-  },
   {
     name: 'fhirExport',
     defaultEnabled: false,

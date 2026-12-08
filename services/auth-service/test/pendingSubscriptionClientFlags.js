@@ -12,7 +12,6 @@ export const pendingSubscriptionClientFlags = new Set([
 
 // Declared server-side before the customer app reads them. Kept apart from the
 // WP10 set above because that set's test pins deps to [] / the offers switch.
-// Empty: glucoseSyncEnabled has landed in the app.
 export const pendingOtherClientFlags = new Set([]);
 
 export function isPendingSubscriptionClientFlag(clientKey, dart) {

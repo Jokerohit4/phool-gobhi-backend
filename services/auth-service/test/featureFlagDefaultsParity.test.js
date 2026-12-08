@@ -225,8 +225,6 @@ test('the cubit pre-fetch defaults match the registry too', (t) => {
     'exploreFoodFindsEnabled',
     // the widgets/routes read the AppConfigStore getter directly; the cubit holds no field for it.
     'weeklySummaryEnabled',
-    // glucose sync reads AppConfigStore.glucoseSyncVisible only (flag-gated, no startup default needed).
-    'glucoseSyncEnabled',
   ]);
 
   const divergence = [];

@@ -365,19 +365,14 @@ router.get('/biometrics/latest', ...metricsGated, biometricCtrl.getLatest);
 router.delete('/biometrics/:metric/:localDate', ...metricsGated, biometricCtrl.deleteEntry);
 
 // ---- Glucose readings (CGM / glucometer sync) ----------------------------
-// A reading every few minutes, so NOT BiometricEntry (one value per day). Dark
-// behind its own `glucoseSync` flag on top of healthMetrics. Writes carry the
-// same consents as /biometrics (typed = body numbers, device = device access).
-// Reading is flag-gated; DELETE is requireAuth only, like every erase route here:
-// a person must always be able to remove their own readings, switch or no switch.
-const glucoseGated = [
-  requireAuth,
-  requireFeatureFlag('healthMetrics'),
-  requireFeatureFlag('glucoseSync'),
-];
-router.post('/glucose/readings', ...glucoseGated, requireGlucoseWriteConsent, glucoseCtrl.ingestReadings);
-router.get('/glucose/summary', ...glucoseGated, glucoseCtrl.getSummary);
-router.get('/glucose/readings', ...glucoseGated, glucoseCtrl.listReadings);
+// A reading every few minutes, so NOT BiometricEntry (one value per day). On the
+// same gate as the other body numbers. Writes carry the same consents as
+// /biometrics (typed = body numbers, device = device access). DELETE is
+// requireAuth only, like every erase route here: a person must always be able to
+// remove their own readings.
+router.post('/glucose/readings', ...metricsGated, requireGlucoseWriteConsent, glucoseCtrl.ingestReadings);
+router.get('/glucose/summary', ...metricsGated, glucoseCtrl.getSummary);
+router.get('/glucose/readings', ...metricsGated, glucoseCtrl.listReadings);
 router.delete('/glucose/readings', requireAuth, glucoseCtrl.deleteReadings);
 
 // ---- Suggestion feedback (FR-15) ----------------------------------------
