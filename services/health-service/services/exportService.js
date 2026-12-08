@@ -346,7 +346,7 @@ export function seriesToCsv({ sessions, biometrics }) {
 // be deleting on request something we never showed on request - so keep the
 // two in step.
 export async function buildFullExportService(userId) {
-  const [goalPlan, consent, ledgerConsent, personalisation, weeklyGoal, activePlan, templates, customExercises, records, activity, biometrics, feedback, assistantConsent, assistantConversations, assistantMemories, cycleProfile, cyclePhases, cycleDayLogs, healthGoal, nutritionTarget, customFoods, foodLogs, savedMeals, planItems, planCompletions, snapshots, conditions, appointments, photoLogs, medicalDocuments, biometricConsent, healthProfile, medicationReminders, healthProfileConsent, foodRequests, waterLogs, supplementSchedules, supplementLogs, journeyProgress, coachConsent, moodCheckIns] =
+  const [goalPlan, consent, ledgerConsent, personalisation, weeklyGoal, activePlan, templates, customExercises, records, activity, biometrics, glucoseReadings, feedback, assistantConsent, assistantConversations, assistantMemories, cycleProfile, cyclePhases, cycleDayLogs, healthGoal, nutritionTarget, customFoods, foodLogs, savedMeals, planItems, planCompletions, snapshots, conditions, appointments, photoLogs, medicalDocuments, biometricConsent, healthProfile, medicationReminders, healthProfileConsent, foodRequests, waterLogs, supplementSchedules, supplementLogs, journeyProgress, coachConsent, moodCheckIns] =
     await Promise.all([
       prisma.goalPlan.findUnique({ where: { userId } }),
       prisma.healthConsent.findUnique({ where: { userId } }),
@@ -367,6 +367,7 @@ export async function buildFullExportService(userId) {
       prisma.exerciseRecord.findMany({ where: { userId }, include: { runTrack: true }, orderBy: { startedAt: 'asc' } }),
       prisma.dailyActivityMetric.findMany({ where: { userId }, orderBy: { date: 'asc' } }),
       prisma.biometricEntry.findMany({ where: { userId }, orderBy: [{ localDate: 'asc' }, { metric: 'asc' }] }),
+      prisma.glucoseReading.findMany({ where: { userId }, orderBy: { measuredAt: 'asc' } }),
       prisma.suggestionFeedback.findMany({ where: { userId }, orderBy: { shownAt: 'asc' } }),
       // The comment above this function is explicit that export and erasure
       // must stay in step — we must not delete on request something we never
@@ -773,6 +774,9 @@ export async function buildFullExportService(userId) {
     })),
     biometrics: biometrics.map((b) => ({
       localDate: b.localDate, metric: b.metric, value: Number(b.value), unit: b.unit, source: b.source,
+    })),
+    glucoseReadings: glucoseReadings.map((g) => ({
+      measuredAt: g.measuredAt, valueMgDl: Number(g.valueMgDl), unit: 'mg/dL', source: g.source,
     })),
     // Consent for the hand-typed numbers above, kept separate from the device
     // `consent` block because they are separate grants. Numbers logged before

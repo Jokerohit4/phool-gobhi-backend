@@ -47,7 +47,7 @@
 /** Bumped whenever the flag SET changes shape, so a client can tell a flag that
  * is off from a server that predates the flag existing. Emitted as
  * `schemaVersion` on GET /api/auth/app-config. */
-export const FLAG_SCHEMA_VERSION = 7;
+export const FLAG_SCHEMA_VERSION = 8;
 
 /**
  * Ordering within a group is only for the admin portal's render order. `deps`
@@ -195,6 +195,20 @@ const featureDefinitions = [
       'which deliberately kept zero cycle columns server-side. Off until the consent ' +
       'wording has been reviewed — the same bar healthPersonalisation was held to, and this ' +
       'is more sensitive than that was.',
+  },
+  {
+    name: 'glucoseSync',
+    defaultEnabled: false,
+    deps: ['healthMetrics'],
+    clientKey: 'glucoseSyncEnabled',
+    group: 'health',
+    dataClass: 'medical',
+    blastRadius: 'Automatic glucose readings: POST/GET /api/health/glucose/* and the app\'s CGM sync',
+    rationale:
+      'A reading every few minutes from a CGM or glucometer is the most sensitive data this ' +
+      'platform would hold, and showing live glucose invites someone to act on a number. Off ' +
+      'until the consent wording and the on-screen safety wording have been reviewed. Erasure ' +
+      'and withdrawal (DELETE /glucose/readings) work whether or not the flag is on.',
   },
   {
     name: 'fhirExport',

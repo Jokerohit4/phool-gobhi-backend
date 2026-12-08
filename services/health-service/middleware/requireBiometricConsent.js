@@ -48,8 +48,19 @@ async function refuseUnlessBodyNumbersConsent(req, res) {
 /// both. Nothing here touches reads or deletes: seeing, exporting and removing
 /// what you already logged never depends on agreeing to log more.
 export async function requireBiometricWriteConsent(req, res, next) {
+  return gateWrites(rowsOf(req.body), req, res, next);
+}
+
+/// Gates POST /glucose/readings with the same two consents and the same errors
+/// as /biometrics: a typed reading needs body-numbers consent, a device reading
+/// needs device-access consent, a mixed batch needs both.
+export async function requireGlucoseWriteConsent(req, res, next) {
+  const list = Array.isArray(req.body?.readings) ? req.body.readings : [];
+  return gateWrites(list.map((r) => ({ source: r?.source })), req, res, next);
+}
+
+async function gateWrites(rows, req, res, next) {
   try {
-    const rows = rowsOf(req.body);
     // An empty body is the controller's 400 to give, not a consent question.
     if (rows.length === 0) return next();
 

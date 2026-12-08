@@ -27,7 +27,8 @@ import * as locationRoutesCtrl from '../controllers/locationRoutesController.js'
 import { requireLocationRoutesConsent } from '../middleware/requireLocationRoutesConsent.js';
 import { requireAssistantConsent } from '../middleware/requireAssistantConsent.js';
 import { requireDeviceHealthConsent } from '../middleware/requireDeviceHealthConsent.js';
-import { requireBiometricWriteConsent } from '../middleware/requireBiometricConsent.js';
+import { requireBiometricWriteConsent, requireGlucoseWriteConsent } from '../middleware/requireBiometricConsent.js';
+import * as glucoseCtrl from '../controllers/glucoseController.js';
 import { anyOf } from '../middleware/anyOf.js';
 import { requireCoachConsent } from '../middleware/requireCoachConsent.js';
 import * as biometricConsentCtrl from '../controllers/biometricConsentController.js';
@@ -362,6 +363,18 @@ router.get('/biometrics', ...metricsGated, biometricCtrl.listEntries);
 // Must precede the :metric route below so "latest" isn't parsed as a metric.
 router.get('/biometrics/latest', ...metricsGated, biometricCtrl.getLatest);
 router.delete('/biometrics/:metric/:localDate', ...metricsGated, biometricCtrl.deleteEntry);
+
+// ---- Glucose readings (CGM / glucometer sync) ----------------------------
+// A reading every few minutes, so NOT BiometricEntry (one value per day). Dark
+// behind its own `glucoseSync` flag on top of healthMetrics. Writes carry the
+// same consents as /biometrics (typed = body numbers, device = device access).
+// Reading is flag-gated; DELETE is requireAuth only, like every erase route here:
+// a person must always be able to remove their own readings, switch or no switch.
+const glucoseGated = [...metricsGated, requireFeatureFlag('glucoseSync')];
+router.post('/glucose/readings', ...glucoseGated, requireGlucoseWriteConsent, glucoseCtrl.ingestReadings);
+router.get('/glucose/summary', ...glucoseGated, glucoseCtrl.getSummary);
+router.get('/glucose/readings', ...glucoseGated, glucoseCtrl.listReadings);
+router.delete('/glucose/readings', requireAuth, glucoseCtrl.deleteReadings);
 
 // ---- Suggestion feedback (FR-15) ----------------------------------------
 // The impression POST fires when a suggestion is shown, the vote PATCH when

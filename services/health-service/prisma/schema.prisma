@@ -674,6 +674,31 @@ model BiometricEntry {
   @@schema("health")
 }
 
+// Automatic glucose readings (CGM / glucometer data the phone syncs from Health
+// Connect or HealthKit, plus hand-typed readings). Kept apart from
+// BiometricEntry on purpose: that table holds ONE value per metric per day, and
+// a CGM produces a reading every few minutes, so folding it in would either
+// discard the stream or break the day-grain unique key.
+//
+// Idempotent re-sync is enforced by the database, two ways (see the migration):
+//   - a platform record id (`externalId`) is unique per user + source, and
+//   - a reading with no id is unique per user + source + instant, via a partial
+//     unique index Prisma cannot express (so it lives only in the migration SQL).
+// Stored in mg/dL, the unit every range and summary is computed in.
+model GlucoseReading {
+  id         Int             @id @default(autoincrement())
+  userId     Int
+  measuredAt DateTime        @db.Timestamptz(6)
+  valueMgDl  Decimal         @db.Decimal(6, 1)
+  source     BiometricSource
+  externalId String?
+  createdAt  DateTime        @default(now())
+
+  @@unique([userId, source, externalId])
+  @@index([userId, measuredAt])
+  @@schema("health")
+}
+
 // Consent to store the body numbers a person TYPES IN (weight, body fat, and
 // the Health+ quick-add metrics), kept apart from HealthConsent on purpose.
 //

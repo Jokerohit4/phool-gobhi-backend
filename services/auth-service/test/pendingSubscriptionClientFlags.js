@@ -10,7 +10,11 @@ export const pendingSubscriptionClientFlags = new Set([
   'coachingSessionConfirmEnabled',
 ]);
 
+// Declared server-side before the customer app reads them. Kept apart from the
+// WP10 set above because that set's test pins deps to [] / the offers switch.
+export const pendingOtherClientFlags = new Set(['glucoseSyncEnabled']);
+
 export function isPendingSubscriptionClientFlag(clientKey, dart) {
-  return pendingSubscriptionClientFlags.has(clientKey) &&
+  return (pendingSubscriptionClientFlags.has(clientKey) || pendingOtherClientFlags.has(clientKey)) &&
     !new RegExp(`\\b${clientKey}\\b`).test(dart);
 }

@@ -68,6 +68,9 @@ export async function deleteAllDataService(userId) {
     // Health+ Phase 1 lands) are among the most sensitive rows here, so they
     // must never outlive the account (the BRD's 30-day erasure line).
     prisma.biometricEntry.deleteMany({ where: { userId } }),
+    // CGM / glucometer readings: a reading every few minutes, and as sensitive
+    // as it gets, so it goes with the account like every other health row.
+    prisma.glucoseReading.deleteMany({ where: { userId } }),
     // Suggestion impressions/votes are per-user behavioural data — the
     // aggregate GS-5 numbers are recomputed from what remains, never
     // retained per-user after deletion.
