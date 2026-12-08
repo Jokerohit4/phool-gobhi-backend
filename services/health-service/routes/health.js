@@ -370,7 +370,11 @@ router.delete('/biometrics/:metric/:localDate', ...metricsGated, biometricCtrl.d
 // same consents as /biometrics (typed = body numbers, device = device access).
 // Reading is flag-gated; DELETE is requireAuth only, like every erase route here:
 // a person must always be able to remove their own readings, switch or no switch.
-const glucoseGated = [...metricsGated, requireFeatureFlag('glucoseSync')];
+const glucoseGated = [
+  requireAuth,
+  requireFeatureFlag('healthMetrics'),
+  requireFeatureFlag('glucoseSync'),
+];
 router.post('/glucose/readings', ...glucoseGated, requireGlucoseWriteConsent, glucoseCtrl.ingestReadings);
 router.get('/glucose/summary', ...glucoseGated, glucoseCtrl.getSummary);
 router.get('/glucose/readings', ...glucoseGated, glucoseCtrl.listReadings);

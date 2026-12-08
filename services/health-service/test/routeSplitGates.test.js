@@ -342,6 +342,9 @@ test('and the rest of the delete surface is accounted for rather than unlisted',
       // Same rule for one logged cycle entry: flag-gated, never consent-gated.
       "router.delete('/cycle/phases/:id', ...cycleGated, cycleCtrl.deletePhase);",
       "router.delete('/cycle/days/:date', ...cycleGated, cycleCtrl.deleteDayLog);",
+      // Erasing one's own glucose readings: auth only, so it still works after
+      // glucoseSync is switched off. Same rule as DELETE /me erasure.
+      "router.delete('/glucose/readings', requireAuth, glucoseCtrl.deleteReadings);",
       "router.delete('/templates/:id', ...workoutGated, templateCtrl.deleteTemplate);",
       "router.delete('/sessions/:id', ...workoutGated, sessionCtrl.discardSession);",
       "router.delete('/plans/active', ...workoutGated, planCtrl.abandonPlan);",
@@ -366,6 +369,7 @@ test('every gate array authenticates before it checks a flag', () => {
     'assistantGated',
     'runTrackerGated',
     'cycleGated',
+    'glucoseGated',
     'profileWrite',
     'coachMedications',
   ]) {
@@ -388,14 +392,14 @@ test('every customer-facing route is behind some gate or internal auth', () => {
   // anyOf's arguments name a declared gate array - checking for the anyOf
   // call alone would let `anyOf(anything, anything)` through, and the
   // medication route is exactly where a future typo would hide.
-  const GATE_NAMES = /^(workoutGated|metricsGated|vaultGated|consentGated|exportGated|personalisationGated|recapGated|assistantGated|runTrackerGated|cycleGated|profileWrite|coachMedications)$/;
+  const GATE_NAMES = /^(workoutGated|metricsGated|vaultGated|consentGated|exportGated|personalisationGated|recapGated|assistantGated|runTrackerGated|cycleGated|glucoseGated|profileWrite|coachMedications)$/;
   const onAnyOfGate = (line) => {
     const m = line.match(/anyOf\(\s*(\w+)\s*,\s*(\w+)\s*\)/);
     return !!m && GATE_NAMES.test(m[1]) && GATE_NAMES.test(m[2]);
   };
   const ungated = all.filter(
     (r) =>
-        !/\.\.\.(workoutGated|metricsGated|vaultGated|consentGated|exportGated|personalisationGated|recapGated|assistantGated|runTrackerGated|cycleGated|profileWrite)\b/.test(r.line) &&
+        !/\.\.\.(workoutGated|metricsGated|vaultGated|consentGated|exportGated|personalisationGated|recapGated|assistantGated|runTrackerGated|cycleGated|glucoseGated|profileWrite)\b/.test(r.line) &&
         !onAnyOfGate(r.line) &&
         !/^router\.\w+\('\/reports\//.test(r.line) &&
         !/\brequireInternal\b/.test(r.line) &&
