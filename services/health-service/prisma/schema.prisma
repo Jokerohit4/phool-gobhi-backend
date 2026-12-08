@@ -932,6 +932,8 @@ enum NudgeType {
   first_step
   first_step_followup
   lifecycle
+  // "Your follow-up HbA1c is due" around Day 90 (migration 20261208000000).
+  hba1c_followup
 
   @@schema("health")
 }

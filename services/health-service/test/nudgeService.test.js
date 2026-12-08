@@ -37,6 +37,8 @@ let scoreBands = {};
 // excluded a user before any scoring happened, rather than scoring them and
 // discarding the answer.
 let scored = [];
+// Earliest/latest saved HbA1c per user, as biometricEntry.groupBy returns them.
+let hba1cGroups = [];
 
 // Lifecycle feed: recent signups (as auth-service reports them), their
 // activity rows, and workout sessions; plus captured analytics events.
@@ -108,6 +110,9 @@ test('setup: mock prisma, FCM and the unlogged feed once', async (t) => {
               nudgeLogs.push(row);
               return row;
             },
+          };
+          this.biometricEntry = {
+            groupBy: async () => hba1cGroups,
           };
           this.workoutSession = {
             groupBy: async ({ where }) => {
@@ -202,6 +207,7 @@ function reset() {
   healthTargets = [];
   scoreBands = {};
   scored = [];
+  hba1cGroups = [];
   lifecycleCandidates = [];
   lifecycleActivity = [];
   lifecycleSessions = [];
@@ -594,6 +600,9 @@ test('every nudge type has copy, and the payload carries nothing but routing key
     unloggedUsers = type === 'log' ? [{ userId: 3, localDate: '2026-09-10' }] : [];
     groupedSessions = type === 'comeback' ? [{ userId: 3, _max: { startedAt: daysAgo(10) } }] : [];
     healthTargets = type === 'target' ? [targetGoal(3)] : [];
+    hba1cGroups = type === 'hba1c_followup'
+      ? [{ userId: 3, _min: { localDate: isoDay(-90) }, _max: { localDate: isoDay(-90) } }]
+      : [];
     scoreBands = { 3: 'behind' };
 
     await nudge.runNudgeSweepService(middayIST);
@@ -869,8 +878,8 @@ test('one lifecycle opt-out row is accepted by settings and listed', async () =>
   reset();
   assert.deepEqual(await nudge.setOptOutService(1, 'lifecycle', true), ['lifecycle']);
   assert.ok(nudge.OPT_OUT_TYPES.includes('lifecycle'));
-  // The three sendable types are unchanged.
-  assert.deepEqual(nudge.NUDGE_TYPES, ['log', 'comeback', 'target']);
+  // The sendable types: the original three plus the HbA1c follow-up.
+  assert.deepEqual(nudge.NUDGE_TYPES, ['log', 'comeback', 'target', 'hba1c_followup']);
 });
 
 test('overlapping sweeps reserve no more than one notification per user', async () => {
@@ -889,4 +898,49 @@ test('persona nudges use gym check-in or a private wellness prompt', () => {
   assert.equal(nudge.personaNudge({ ...input, persona: 'wellness' }).copy.route, '/main');
   assert.equal(nudge.personaNudge({ ...input, persona: 'wellness', morningDone: true }), null);
   assert.equal(nudge.personaNudge({ ...input, persona: 'explorer' }), null);
+});
+
+test('the HbA1c follow-up window is Day 83 to Day 100 with no follow-up saved', () => {
+  const due = (first, last, today) => nudge.hba1cFollowUpDue({ first, last }, today);
+  assert.equal(due('2026-06-01', '2026-06-01', '2026-08-22'), false); // Day 82
+  assert.equal(due('2026-06-01', '2026-06-01', '2026-08-23'), true); // Day 83
+  assert.equal(due('2026-06-01', '2026-06-01', '2026-09-09'), true); // Day 100
+  assert.equal(due('2026-06-01', '2026-06-01', '2026-09-10'), false); // Day 101
+  // A second reading under 30 days after Day 0 is not a follow-up.
+  assert.equal(due('2026-06-01', '2026-06-20', '2026-08-30'), true);
+  // A real follow-up cancels the reminder.
+  assert.equal(due('2026-06-01', '2026-08-25', '2026-08-30'), false);
+  assert.equal(due(null, null, '2026-08-30'), false);
+});
+
+test('the sweep sends the HbA1c follow-up once, to the comparison screen', async () => {
+  reset();
+  // FIXED_NOW is 2026-09-10 IST, Day 90 after 2026-06-12.
+  hba1cGroups = [
+    { userId: 21, _min: { localDate: '2026-06-12' }, _max: { localDate: '2026-06-12' } },
+    { userId: 22, _min: { localDate: '2026-06-12' }, _max: { localDate: '2026-09-01' } },
+    { userId: 23, _min: { localDate: '2026-08-01' }, _max: { localDate: '2026-08-01' } },
+  ];
+  const result = await nudge.runNudgeSweepService(middayIST);
+  assert.equal(result.hba1c_followup, 1);
+  assert.deepEqual(sent.map((s) => s.userId), [21]);
+  assert.equal(sent[0].payload.data.nudge, 'hba1c_followup');
+  assert.equal(sent[0].payload.data.route, 'hba1c_compare');
+  assert.doesNotMatch(sent[0].payload.body, /\d+(\.\d+)?\s*%/);
+
+  // A second run inside the window does not send it again.
+  sent = [];
+  const later = new Date(middayIST.getTime() + 3 * 24 * 60 * 60 * 1000);
+  const again = await nudge.runNudgeSweepService(later);
+  assert.equal(again.hba1c_followup, 0);
+  assert.equal(sent.length, 0);
+});
+
+test('the HbA1c follow-up respects its own opt-out', async () => {
+  reset();
+  hba1cGroups = [{ userId: 21, _min: { localDate: '2026-06-12' }, _max: { localDate: '2026-06-12' } }];
+  optOuts = [{ userId: 21, type: 'hba1c_followup' }];
+  const result = await nudge.runNudgeSweepService(middayIST);
+  assert.equal(result.hba1c_followup, 0);
+  assert.equal(sent.length, 0);
 });

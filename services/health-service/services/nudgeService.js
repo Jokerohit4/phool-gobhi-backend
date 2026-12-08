@@ -28,7 +28,17 @@ import { track } from '../utils/analytics.js';
 // Everything below exists to make these safe rather than clever. The
 // failure mode of a nudge bug is not a wrong pixel; it is a push
 // notification to a real person at three in the morning.
-export const NUDGE_TYPES = ['log', 'comeback', 'target'];
+export const NUDGE_TYPES = ['log', 'comeback', 'target', 'hba1c_followup'];
+
+// hba1c_followup (2026-12-08): the website promises a Day 90 follow-up next to
+// the Day 0 result. Sent once, from Day 83 to Day 100 after the first saved
+// HbA1c, only while no follow-up reading has been saved. Its own opt-out.
+export const HBA1C_FOLLOWUP_FROM_DAY = 83;
+export const HBA1C_FOLLOWUP_UNTIL_DAY = 100;
+const HBA1C_FOLLOWUP_COOLDOWN_DAYS = 60;
+// Mirrors utils/hba1cComparison.js: a reading under 30 days after Day 0 is not
+// a follow-up, so it does not cancel the reminder.
+const HBA1C_FOLLOWUP_MIN_GAP_DAYS = 30;
 
 // Lifecycle nudges (2026-11-23): the first-week gap. A new user who never did
 // a workout was eligible for none of the above. They are deliberately NOT
@@ -213,6 +223,12 @@ const COPY = {
     body: 'A couple of good days puts you back on pace.',
     route: 'score',
   },
+  // A date, not a verdict: no number and no judgement on a lock screen.
+  hba1c_followup: {
+    title: 'Time for your follow-up HbA1c',
+    body: 'It has been about 90 days since your first report. Add the new one to see what changed.',
+    route: 'hba1c_compare',
+  },
 };
 
 // Lifecycle copy. Several variants per type, picked deterministically from
@@ -375,6 +391,23 @@ export async function runNudgeSweepService(now = new Date(), { personaNudges = f
     }
   }
 
+  results.hba1c_followup = 0;
+  for (const userId of await findHba1cFollowUpCandidatesService(now)) {
+    const profile = await fetchUserProfileInternal(userId);
+    if (!isWithinFreeTime(profile?.freeTimeWindow, now)) {
+      results.deferred += 1;
+      continue;
+    }
+    const result = await sendService(userId, 'hba1c_followup', now, {
+      sameTypeCooldownDays: HBA1C_FOLLOWUP_COOLDOWN_DAYS,
+    });
+    if (result.sent) {
+      results.hba1c_followup += 1;
+    } else {
+      results.suppressed += 1;
+    }
+  }
+
   results.persona = morning;
   const lifecycle = await runLifecycleSweep(now);
   Object.assign(results, {
@@ -389,10 +422,33 @@ export async function runNudgeSweepService(now = new Date(), { personaNudges = f
   results.deferred += lifecycle.deferred;
 
   results.sent =
-    results.log + results.comeback + results.target + morning +
+    results.log + results.comeback + results.target + results.hba1c_followup + morning +
     lifecycle.onboarding_resume + lifecycle.first_step +
     lifecycle.first_step_followup + lifecycle.comeback_soft;
   return results;
+}
+
+/// Pure: is this person inside the follow-up window? `first` / `last` are the
+/// earliest and latest saved HbA1c dates ('YYYY-MM-DD'), `today` the IST day.
+export function hba1cFollowUpDue({ first, last }, today) {
+  if (!first || !last || !today) return false;
+  const day = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY_MS);
+  const since = day(first, today);
+  if (since < HBA1C_FOLLOWUP_FROM_DAY || since > HBA1C_FOLLOWUP_UNTIL_DAY) return false;
+  return day(first, last) < HBA1C_FOLLOWUP_MIN_GAP_DAYS;
+}
+
+export async function findHba1cFollowUpCandidatesService(now = new Date(), db = prisma) {
+  const today = localDateIST(now);
+  const rows = await db.biometricEntry.groupBy({
+    by: ['userId'],
+    where: { metric: 'hba1c' },
+    _min: { localDate: true },
+    _max: { localDate: true },
+  });
+  return rows
+    .filter((row) => hba1cFollowUpDue({ first: row._min.localDate, last: row._max.localDate }, today))
+    .map((row) => row.userId);
 }
 
 async function nudgeProfile(userId, knownProfile) {
