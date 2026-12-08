@@ -17,6 +17,7 @@ import { invalidateBlendedScore } from '../services/ledger/blendedScoreCache.js'
 import { listAdminReports, adminReportLink } from '../services/adminReportsService.js';
 import { notifyUser } from '../utils/notifyUser.js';
 import { riskNoticeFor } from '../utils/reportRiskNotice.js';
+import { getHba1cComparisonService } from '../services/hba1cComparisonService.js';
 import { conditionAnswer, conditionView, checkoutCondition, lockGuidanceCondition, recordReportCondition, saveGuidanceCondition } from '../services/guidanceConditionService.js';
 
 const router = Router();
@@ -82,6 +83,7 @@ router.get('/guidance/me', requireAuth, run(async req => ({
   requests: await prisma.guidanceRequest.findMany({ where: { userId: req.userId }, orderBy: { createdAt: 'desc' }, take: 30 }),
   reports: (await prisma.healthReport.findMany({ where: { userId: req.userId }, orderBy: { createdAt: 'desc' }, take: 10, select: SUMMARY_FIELDS })).map(reportSummary),
 })));
+router.get('/guidance/hba1c-comparison', requireRole('customer'), run(req => getHba1cComparisonService(req.userId)));
 router.get('/guidance/profile/condition', requireRole('customer'), run(async req =>
   conditionView(await prisma.guidanceProfile.findUnique({ where: { userId: req.userId } }))));
 router.put('/guidance/profile/condition', requireRole('customer'), run(req =>
