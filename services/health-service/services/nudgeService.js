@@ -225,8 +225,8 @@ const COPY = {
   },
   // A date, not a verdict: no number and no judgement on a lock screen.
   hba1c_followup: {
-    title: 'Time for your follow-up HbA1c',
-    body: 'It has been about 90 days since your first report. Add the new one to see what changed.',
+    title: 'Day 90: the sequel to your first report',
+    body: "Add the new number. We'll show you what moved.",
     route: 'hba1c_compare',
   },
 };
