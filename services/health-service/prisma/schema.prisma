@@ -685,6 +685,17 @@ model BiometricEntry {
 //   - a reading with no id is unique per user + source + instant, via a partial
 //     unique index Prisma cannot express (so it lives only in the migration SQL).
 // Stored in mg/dL, the unit every range and summary is computed in.
+// When a typed glucose reading was taken, relative to a meal. Only manual
+// readings carry one; device readings never do.
+enum GlucoseMoment {
+  fasting
+  before_meal
+  after_meal
+  bedtime
+
+  @@schema("health")
+}
+
 model GlucoseReading {
   id         Int             @id @default(autoincrement())
   userId     Int
@@ -692,6 +703,7 @@ model GlucoseReading {
   valueMgDl  Decimal         @db.Decimal(6, 1)
   source     BiometricSource
   externalId String?
+  moment     GlucoseMoment?
   createdAt  DateTime        @default(now())
 
   @@unique([userId, source, externalId])

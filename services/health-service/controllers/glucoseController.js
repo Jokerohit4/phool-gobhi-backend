@@ -27,8 +27,8 @@ export const getSummary = async (req, res) => {
 
 export const listReadings = async (req, res) => {
   try {
-    const { from, to } = req.query || {};
-    res.json({ data: await glucoseService.listGlucoseReadingsService(req.userId, { from, to }) });
+    const { from, to, days, source } = req.query || {};
+    res.json({ data: await glucoseService.listGlucoseReadingsService(req.userId, { from, to, days, source }) });
   } catch (err) {
     fail(res, err);
   }

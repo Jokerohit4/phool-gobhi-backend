@@ -16,6 +16,13 @@ export const GLUCOSE_BOUNDS = { min: 20, max: 600 };
 export const GLUCOSE_RANGE = { lowMgDl: 70, highMgDl: 180 };
 export const MAX_BATCH = 500;
 export const MAX_AGE_DAYS = 120;
+// A typed reading may be back-dated, but only this far.
+export const MANUAL_MAX_AGE_DAYS = 14;
+export const GLUCOSE_MOMENTS = ['fasting', 'before_meal', 'after_meal', 'bedtime'];
+export const LOW_MGDL = 70;
+export const VERY_LOW_MGDL = 54;
+export const DEFAULT_LIST_DAYS = 14;
+export const MAX_LIST_DAYS = 30;
 export const FUTURE_SKEW_MS = 5 * 60 * 1000;
 export const DEFAULT_SUMMARY_DAYS = 14;
 export const MAX_SUMMARY_DAYS = 90;
@@ -23,6 +30,7 @@ export const MAX_READ_SPAN_DAYS = 14;
 export const READ_LIMIT = 2000;
 
 const DAY_MS = 86400000;
+const TREND_DAYS = 14;
 const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
 
 const bad = (message, status = 400) => Object.assign(new Error(message), { status, error: message });
@@ -43,6 +51,9 @@ export function validateReading(reading, now = new Date()) {
   if (!at) return 'measuredAt must be an ISO 8601 date-time';
   if (at.getTime() > now.getTime() + FUTURE_SKEW_MS) return 'measuredAt is in the future';
   if (at.getTime() < now.getTime() - MAX_AGE_DAYS * DAY_MS) return `measuredAt is older than ${MAX_AGE_DAYS} days`;
+  if (reading.source === 'manual' && at.getTime() < now.getTime() - MANUAL_MAX_AGE_DAYS * DAY_MS) {
+    return `measuredAt is older than ${MANUAL_MAX_AGE_DAYS} days for a typed reading`;
+  }
   const value = reading.valueMgDl;
   if (typeof value !== 'number' || !Number.isFinite(value)) return 'valueMgDl must be a number';
   if (value < GLUCOSE_BOUNDS.min || value > GLUCOSE_BOUNDS.max) {
@@ -52,6 +63,11 @@ export function validateReading(reading, now = new Date()) {
   const id = reading.externalId;
   if (id !== undefined && id !== null && (typeof id !== 'string' || id.length < 1 || id.length > 128)) {
     return 'externalId must be a string of 1 to 128 characters';
+  }
+  const moment = reading.moment;
+  if (moment !== undefined && moment !== null) {
+    if (reading.source !== 'manual') return 'moment is only allowed on typed (manual) readings';
+    if (!GLUCOSE_MOMENTS.includes(moment)) return `moment must be one of: ${GLUCOSE_MOMENTS.join(', ')}`;
   }
   return null;
 }
@@ -77,6 +93,7 @@ export async function ingestReadingsService(userId, readings, now = new Date()) 
       valueMgDl: round1(reading.valueMgDl),
       source: reading.source,
       externalId: reading.externalId ?? null,
+      moment: reading.moment ?? null,
     });
   });
 
@@ -128,7 +145,12 @@ export function summarizeReadings(rows, { days }) {
   return {
     days,
     count: overall.count,
-    latest: { measuredAt: new Date(latest.measuredAt).toISOString(), valueMgDl: Number(latest.valueMgDl) },
+    // mgDl duplicates valueMgDl: the trend card reads latest.mgDl, older clients valueMgDl.
+    latest: {
+      measuredAt: new Date(latest.measuredAt).toISOString(),
+      valueMgDl: Number(latest.valueMgDl),
+      mgDl: Number(latest.valueMgDl),
+    },
     averageMgDl: overall.averageMgDl,
     timeInRangePct: overall.timeInRangePct,
     range,
@@ -150,21 +172,80 @@ export async function glucoseSummaryService(userId, days = DEFAULT_SUMMARY_DAYS,
     select: { measuredAt: true, valueMgDl: true },
     orderBy: { measuredAt: 'asc' },
   });
-  return summarizeReadings(rows, { days });
+  const summary = summarizeReadings(rows, { days });
+  return { ...summary, ...(await trendInputs(userId, now)) };
 }
 
-/// Raw readings, newest first, over a window of at most MAX_READ_SPAN_DAYS.
-export async function listGlucoseReadingsService(userId, { from, to } = {}, now = new Date()) {
-  const end = to === undefined ? now : parseInstant(to);
-  if (!end) throw bad('to must be an ISO 8601 date-time');
-  const start = from === undefined ? new Date(end.getTime() - MAX_READ_SPAN_DAYS * DAY_MS) : parseInstant(from);
-  if (!start) throw bad('from must be an ISO 8601 date-time');
-  if (start > end) throw bad('from must not be after to');
-  if (end.getTime() - start.getTime() > MAX_READ_SPAN_DAYS * DAY_MS) {
-    throw bad(`the window may span at most ${MAX_READ_SPAN_DAYS} days`);
+/// The fields the CGM trend card needs, aggregated by the database so no
+/// per-minute rows are loaded. Always the last 7 / 14 logging days, whatever
+/// `days` the caller asked for.
+async function trendInputs(userId, now) {
+  const since = loggingDayStart(shiftDay(isoDayIST(now), -(TREND_DAYS - 1)));
+  const rows = await prisma.$queryRaw`
+    SELECT floor(extract(epoch FROM ("measuredAt" - ${since}::timestamptz)) / 86400)::int AS "idx",
+           count(*)::int AS "n",
+           sum("valueMgDl")::float8 AS "total",
+           count(*) FILTER (WHERE "valueMgDl" < ${LOW_MGDL})::int AS "low",
+           count(*) FILTER (WHERE "valueMgDl" < ${VERY_LOW_MGDL})::int AS "veryLow"
+    FROM "health"."GlucoseReading"
+    WHERE "userId" = ${userId} AND "measuredAt" >= ${since}::timestamptz AND "measuredAt" <= ${now}::timestamptz
+    GROUP BY 1`;
+  return trendFromDayAggregates(rows);
+}
+
+/// Pure: day aggregates (idx 0 = oldest of the 14 days) to the trend fields.
+export function trendFromDayAggregates(rows) {
+  const byIdx = new Map(rows.map((r) => [Number(r.idx), r]));
+  const dailyMeans = Array.from({ length: TREND_DAYS }, (_, i) => {
+    const r = byIdx.get(i);
+    return r && Number(r.n) > 0 ? round1(Number(r.total) / Number(r.n)) : null;
+  });
+  let n = 0;
+  let low = 0;
+  let veryLow = 0;
+  let daysWithData7 = 0;
+  for (let i = TREND_DAYS - 7; i < TREND_DAYS; i += 1) {
+    const r = byIdx.get(i);
+    if (!r || Number(r.n) === 0) continue;
+    daysWithData7 += 1;
+    n += Number(r.n);
+    low += Number(r.low);
+    veryLow += Number(r.veryLow);
+  }
+  return {
+    daysWithData7,
+    lowPct7: n === 0 ? null : round1((low / n) * 100),
+    veryLowPct7: n === 0 ? null : round1((veryLow / n) * 100),
+    dailyMeans,
+  };
+}
+
+/// Raw readings, newest first. Either an explicit from/to window (at most
+/// MAX_READ_SPAN_DAYS) or the last `days` (default 14, max 30). Optional
+/// `source` filter.
+export async function listGlucoseReadingsService(userId, { from, to, days, source } = {}, now = new Date()) {
+  if (source !== undefined && !GLUCOSE_SOURCES.includes(source)) {
+    throw bad(`source must be one of: ${GLUCOSE_SOURCES.join(', ')}`);
+  }
+  let start;
+  let end;
+  if (from === undefined && to === undefined && days !== undefined) {
+    const n = Number(days);
+    if (!Number.isInteger(n) || n < 1 || n > MAX_LIST_DAYS) throw bad(`days must be a whole number from 1 to ${MAX_LIST_DAYS}`);
+    end = now;
+    start = new Date(now.getTime() - n * DAY_MS);
+  } else {
+    end = to === undefined ? now : parseInstant(to);
+    if (!end) throw bad('to must be an ISO 8601 date-time');
+    start = from === undefined ? new Date(end.getTime() - DEFAULT_LIST_DAYS * DAY_MS) : parseInstant(from);
+    if (!start) throw bad('from must be an ISO 8601 date-time');
+    if (start > end) throw bad('from must not be after to');
+    if (end.getTime() - start.getTime() > MAX_READ_SPAN_DAYS * DAY_MS) {
+      throw bad(`the window may span at most ${MAX_READ_SPAN_DAYS} days`);
+    }
   }
   const rows = await prisma.glucoseReading.findMany({
-    where: { userId, measuredAt: { gte: start, lte: end } },
+    where: { userId, measuredAt: { gte: start, lte: end }, ...(source ? { source } : {}) },
     orderBy: { measuredAt: 'desc' },
     take: READ_LIMIT,
   });
@@ -172,6 +253,7 @@ export async function listGlucoseReadingsService(userId, { from, to } = {}, now 
     measuredAt: new Date(r.measuredAt).toISOString(),
     valueMgDl: Number(r.valueMgDl),
     source: r.source,
+    moment: r.moment ?? null,
   }));
 }
 

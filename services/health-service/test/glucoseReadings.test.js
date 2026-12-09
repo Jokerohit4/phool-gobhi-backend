@@ -8,10 +8,13 @@ const NOW = new Date('2026-12-08T10:00:00.000Z'); // 15:30 IST
 let stored;
 let createManyCalls;
 let findManyArgs;
+let rawRows = [];
+let rawCalls = 0;
 let bodyConsent = { granted: true };
 let deviceConsent = { granted: true };
 
 const db = {
+  $queryRaw: async () => { rawCalls += 1; return rawRows; },
   glucoseReading: {
     createMany: async ({ data, skipDuplicates }) => {
       createManyCalls.push({ data, skipDuplicates });
@@ -60,6 +63,8 @@ function reset() {
   stored = new Map();
   createManyCalls = [];
   findManyArgs = null;
+  rawRows = [];
+  rawCalls = 0;
   bodyConsent = { granted: true };
   deviceConsent = { granted: true };
 }
@@ -174,7 +179,7 @@ test('summary: time in range, below, above and average (boundaries are in range)
   assert.equal(s.belowRangePct, 20);
   assert.equal(s.aboveRangePct, 20);
   assert.equal(s.averageMgDl, 120);
-  assert.deepEqual(s.latest, { measuredAt: '2026-12-08T05:00:00.000Z', valueMgDl: 181 });
+  assert.deepEqual(s.latest, { measuredAt: '2026-12-08T05:00:00.000Z', valueMgDl: 181, mgDl: 181 });
   assert.equal(s.days, 7);
 });
 
@@ -220,6 +225,120 @@ test('summary service: queries the last N logging days and validates days', asyn
   assert.equal((await svc.glucoseSummaryService(2, 14, NOW)).count, 0, 'another user sees nothing');
 });
 
+// --- moment, back-dating --------------------------------------------------
+
+const manual = (iso, extra = {}) => ({ measuredAt: iso, valueMgDl: 95, source: 'manual', ...extra });
+
+test('moment: accepted on manual readings, one of four values', () => {
+  for (const m of ['fasting', 'before_meal', 'after_meal', 'bedtime']) {
+    assert.equal(svc.validateReading(manual('2026-12-08T09:00:00Z', { moment: m }), NOW), null, m);
+  }
+  assert.equal(svc.validateReading(manual('2026-12-08T09:00:00Z', { moment: null }), NOW), null);
+  assert.match(svc.validateReading(manual('2026-12-08T09:00:00Z', { moment: 'lunch' }), NOW), /moment must be one of/);
+});
+
+test('moment: refused on device sources', () => {
+  for (const source of ['healthkit', 'health_connect']) {
+    assert.match(svc.validateReading(at('2026-12-08T09:00:00Z', { source, moment: 'fasting' }), NOW), /only allowed on typed/);
+  }
+});
+
+test('moment: stored for manual, null otherwise', async () => {
+  reset();
+  await svc.ingestReadingsService(1, [manual('2026-12-08T09:00:00Z', { moment: 'fasting' }), manual('2026-12-08T09:30:00Z'), at('2026-12-08T09:40:00Z')], NOW);
+  assert.deepEqual(createManyCalls[0].data.map((d) => d.moment), ['fasting', null, null]);
+});
+
+test('manual back-dating: up to 14 days, not older, not in the future', () => {
+  const v = (iso) => svc.validateReading(manual(iso), NOW);
+  assert.equal(v('2026-11-24T10:01:00Z'), null, 'just inside 14 days');
+  assert.match(v('2026-11-24T09:59:00Z'), /older than 14 days/);
+  assert.equal(v('2026-12-05T06:30:00+05:30'), null, 'a chosen day and time in IST');
+  assert.match(v('2026-12-08T10:06:00Z'), /future/);
+  assert.equal(v('2026-12-08T10:04:00Z'), null);
+  assert.equal(svc.validateReading(at('2026-11-10T00:00:00Z'), NOW), null, 'device sync keeps its 120 day window');
+});
+
+test('manual readings keep the 20-600 bounds', () => {
+  assert.match(svc.validateReading(manual('2026-12-08T09:00:00Z', { valueMgDl: 19 }), NOW), /between 20 and 600/);
+  assert.match(svc.validateReading(manual('2026-12-08T09:00:00Z', { valueMgDl: 601 }), NOW), /between 20 and 600/);
+});
+
+test('manual dedup: same instant twice is a duplicate, not an error', async () => {
+  reset();
+  await svc.ingestReadingsService(1, [manual('2026-12-08T09:00:00Z')], NOW);
+  assert.deepEqual(await svc.ingestReadingsService(1, [manual('2026-12-08T09:00:00Z', { moment: 'bedtime' })], NOW), { accepted: 0, duplicates: 1, rejected: [] });
+});
+
+// --- trend inputs -----------------------------------------------------------
+
+test('trendFromDayAggregates: no data is null / zero days, 14 null means', () => {
+  const t = svc.trendFromDayAggregates([]);
+  assert.deepEqual(t, { daysWithData7: 0, lowPct7: null, veryLowPct7: null, dailyMeans: Array(14).fill(null) });
+});
+
+test('trendFromDayAggregates: last 7 days only drive daysWithData7 and low percentages', () => {
+  const t = svc.trendFromDayAggregates([
+    { idx: 0, n: 10, total: 1000, low: 10, veryLow: 10 }, // old, outside the last 7
+    { idx: 7, n: 4, total: 400, low: 1, veryLow: 0 },
+    { idx: 9, n: 4, total: 480, low: 0, veryLow: 0 },
+    { idx: 13, n: 2, total: 100, low: 1, veryLow: 1 },
+  ]);
+  assert.equal(t.daysWithData7, 3);
+  assert.equal(t.lowPct7, 20); // 2 of 10
+  assert.equal(t.veryLowPct7, 10); // 1 of 10
+  assert.equal(t.dailyMeans.length, 14);
+  assert.equal(t.dailyMeans[0], 100);
+  assert.equal(t.dailyMeans[7], 100);
+  assert.equal(t.dailyMeans[9], 120);
+  assert.equal(t.dailyMeans[13], 50);
+  assert.equal(t.dailyMeans[1], null);
+});
+
+test('summary service: adds trend fields, keeps every existing field, aggregates in SQL', async () => {
+  reset();
+  await svc.ingestReadingsService(1, [at('2026-12-08T09:00:00Z', { externalId: 'a' })], NOW);
+  rawRows = [{ idx: 13, n: 1, total: 110, low: 0, veryLow: 0 }];
+  const s = await svc.glucoseSummaryService(1, 14, NOW);
+  for (const k of ['days', 'count', 'latest', 'averageMgDl', 'timeInRangePct', 'range', 'belowRangePct', 'aboveRangePct', 'byDay']) {
+    assert.ok(k in s, `existing field ${k} kept`);
+  }
+  assert.equal(rawCalls, 1);
+  assert.equal(s.daysWithData7, 1);
+  assert.equal(s.lowPct7, 0);
+  assert.equal(s.veryLowPct7, 0);
+  assert.equal(s.dailyMeans[13], 110);
+  assert.deepEqual(s.latest, { measuredAt: '2026-12-08T09:00:00.000Z', valueMgDl: 110, mgDl: 110 });
+});
+
+test('summary service: no readings gives null latest and empty trend, not zeros', async () => {
+  reset();
+  const s = await svc.glucoseSummaryService(1, 14, NOW);
+  assert.equal(s.latest, null);
+  assert.equal(s.lowPct7, null);
+  assert.equal(s.daysWithData7, 0);
+});
+
+// --- list: days, source, moment --------------------------------------------
+
+test('list: days defaults to a 14 day window, max 30, source filter validated', async () => {
+  reset();
+  await svc.ingestReadingsService(1, [manual('2026-12-07T09:00:00Z', { moment: 'fasting' }), at('2026-12-07T09:05:00Z')], NOW);
+  const all = await svc.listGlucoseReadingsService(1, { days: '30', source: undefined }, NOW);
+  assert.equal(all.length, 2);
+  assert.equal(((NOW - findManyArgs.where.measuredAt.gte) / 86400000), 30);
+  const onlyManual = await svc.listGlucoseReadingsService(1, { source: 'manual' }, NOW);
+  assert.equal(findManyArgs.where.source, 'manual');
+  assert.equal(onlyManual[0].moment, 'fasting');
+  assert.equal(onlyManual[0].source, 'manual');
+  await svc.listGlucoseReadingsService(1, {}, NOW);
+  assert.equal(((NOW - findManyArgs.where.measuredAt.gte) / 86400000), 14);
+  for (const days of ['0', '31', '1.5', 'x']) {
+    await assert.rejects(svc.listGlucoseReadingsService(1, { days }, NOW), (e) => e.status === 400, `days=${days}`);
+  }
+  await assert.rejects(svc.listGlucoseReadingsService(1, { source: 'fitbit' }, NOW), (e) => e.status === 400);
+});
+
 // --- list / delete ----------------------------------------------------------
 
 test('list: window must be ISO and at most 14 days; results are newest first and capped', async () => {
@@ -229,7 +348,7 @@ test('list: window must be ISO and at most 14 days; results are newest first and
   await assert.rejects(svc.listGlucoseReadingsService(1, { from: '2026-12-08T00:00:00Z', to: '2026-12-07T00:00:00Z' }, NOW), /not be after/);
   await svc.ingestReadingsService(1, [at('2026-12-08T09:00:00Z', { externalId: 'a' })], NOW);
   const out = await svc.listGlucoseReadingsService(1, { from: '2026-12-08T00:00:00Z', to: '2026-12-08T12:00:00Z' }, NOW);
-  assert.deepEqual(out, [{ measuredAt: '2026-12-08T09:00:00.000Z', valueMgDl: 110, source: 'health_connect' }]);
+  assert.deepEqual(out, [{ measuredAt: '2026-12-08T09:00:00.000Z', valueMgDl: 110, source: 'health_connect', moment: null }]);
   assert.equal(findManyArgs.take, 2000);
   assert.deepEqual(findManyArgs.orderBy, { measuredAt: 'desc' });
 });
