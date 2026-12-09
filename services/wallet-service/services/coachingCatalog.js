@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { defaultCoachingConfig } from './coachingDefaults.js';
 import { defaultCoachingV2Config } from './coachingV2Config.js';
+import { isPhysicalAddonKind } from './coachingDelivery.js';
 
 const invalid = message => { throw Object.assign(new Error(message), { status: 400 }); };
 export function coachingRegion(city) {
@@ -96,7 +97,9 @@ export function coachingCatalogV2(city, configuration) {
       const { regionOverrides, ...offer } = item;
       return render(item, { ...offer, components: regionOverrides?.[region]?.components ?? offer.components });
     }),
-    addons: addons.filter(item => item.enabled !== false && inRegion(item)).map(item => render(item, item)),
+    addons: addons.filter(item => item.enabled !== false && inRegion(item)).map(item => render(item, {
+      ...item, ...(isPhysicalAddonKind(item.kind) && { requiresDelivery: true }),
+    })),
   };
 }
 export function coachingOffer(product, city, offerId, configuration = defaultCoachingConfig()) {

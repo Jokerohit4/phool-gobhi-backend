@@ -9,6 +9,7 @@ import { membershipBenefits, trainerAddonOffer } from './coachingCatalog.js';
 import { loadCoachingOffer, loadCoachingOfferV2, loadTrainerAddon } from './coachingOfferService.js';
 import { getCoachingConfig } from './coachingConfigService.js';
 import { priceCoachingV2Order, V2_ADDON_BALANCES } from './coachingV2Order.js';
+import { formatDeliveryAddress, isPhysicalAddonKind, validateDeliveryAddress } from './coachingDelivery.js';
 import { coachingPrice, couponHasCapacity, loadCoachingCoupon, redeemCoachingCoupon, rejectCoupon, releaseCouponReservations, requestedCouponCode } from './coachingCoupons.js';
 
 export const COACHING_PRODUCTS = Object.freeze({ MONTHLY_4499: 449900, QUARTERLY_11999: 1199900, TRAINER_ADDON_1499: 149900 });
@@ -388,6 +389,7 @@ async function createOrder(userId, product, selection) {
     ? await loadTrainerAddon(selection.offerId)
     : { ...await loadCoachingOffer(product, selection.city, selection.offerId), city: selection.city.trim() });
   const addon = legacyAddon || !!offerSnapshot.kind;
+  if (v2 && isPhysicalAddonKind(offerSnapshot.kind)) offerSnapshot.delivery = validateDeliveryAddress(selection.deliveryAddress);
   const coupon = prepared ? prepared.coupon : await loadCoachingCoupon(prisma, requestedCouponCode(selection.couponCode, addon));
   const price = prepared?.price ?? coachingPrice(offerSnapshot, coupon, new Date());
   const term = prepared?.term;
@@ -398,6 +400,7 @@ async function createOrder(userId, product, selection) {
   }
   const matchesOffer = order => order?.offerSnapshot?.offerId === offerSnapshot.offerId &&
     order?.offerSnapshot?.region === offerSnapshot.region && order.amountPaise === amountPaise &&
+    JSON.stringify(order.offerSnapshot.delivery ?? null) === JSON.stringify(offerSnapshot.delivery ?? null) &&
     (!price.couponCode || !couponCheckoutExpired(order)) &&
     (v2 ? order.offerSnapshot.price?.couponCode === price.couponCode && order.offerSnapshot.price?.quantity === price.quantity &&
       order.offerSnapshot.membershipOrderId === offerSnapshot.membershipOrderId && order.isRenewal === term.isRenewal &&
@@ -506,11 +509,16 @@ async function grantV2Addon(tx, order, member) {
     });
   } else if (balance) {
     await tx.coachingMembership.update({ where: { userId: order.userId }, data: { [balance]: { increment: quantity } } });
-  } else if (offer.kind === 'glucometer') {
-    // A physical product: support ships it and collects the delivery address.
+  } else if (isPhysicalAddonKind(offer.kind)) {
+    // A physical product: support ships it to the address given at checkout.
+    const strips = offer.kind === 'glucometer_strips';
     await tx.coachingFulfillment.create({ data: {
-      userId: order.userId, kind: 'GLUCOMETER_ADDON', idempotencyKey: `glucometer-addon:${order.id}`,
-      details: { quantity, region: offer.region, membershipOrderId: member.activeOrderId },
+      userId: order.userId, kind: strips ? 'GLUCOMETER_STRIPS_ADDON' : 'GLUCOMETER_ADDON',
+      idempotencyKey: `${strips ? 'glucometer-strips' : 'glucometer'}-addon:${order.id}`,
+      details: {
+        title: offer.title ?? offer.key, panel: offer.title ?? offer.key, quantity, region: offer.region,
+        membershipOrderId: member.activeOrderId, delivery: offer.delivery, address: formatDeliveryAddress(offer.delivery),
+      },
     } });
   } else {
     await tx.coachingFulfillment.create({ data: {

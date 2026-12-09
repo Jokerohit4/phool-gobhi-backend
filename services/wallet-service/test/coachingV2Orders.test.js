@@ -404,17 +404,46 @@ test('add-ons need a matching active family and region, keep trainer tiers and r
   await assert.rejects(quote('ADDON_LAB_TEST'), { status: 403 });
 });
 
-test('the glucometer add-on needs an active plan, is capped at one, and queues a shipment', async () => {
+const home = {
+  name: ' Asha  Rao ', phone: '+91 98765-43210', line1: '12 Park Road', line2: 'Sector 4',
+  city: 'Gurugram', state: 'Haryana', pincode: '122001',
+};
+
+test('device add-ons need an active plan, a delivery address, and queue a shipment with it', async () => {
   await assert.rejects(quote('ADDON_GLUCOMETER'), { status: 403 });
-  await assert.rejects(checkout('ADDON_GLUCOMETER'), { status: 403 });
+  await assert.rejects(checkout('ADDON_GLUCOMETER', { deliveryAddress: home }), { status: 403 });
   await buy('MED_30', { statedCondition: 'diabetes' });
   assert.equal((await quote('ADDON_GLUCOMETER')).amountPaise, 49900);
   await assert.rejects(quote('ADDON_GLUCOMETER', { quantity: 2 }), { status: 400 });
-  const meter = await buy('ADDON_GLUCOMETER');
+  await assert.rejects(checkout('ADDON_GLUCOMETER'), { status: 400 });
+  for (const patch of [{ phone: '12345' }, { pincode: '012345' }, { name: 'A' }, { line1: 'x' }, { state: '' }]) {
+    await assert.rejects(checkout('ADDON_GLUCOMETER', { deliveryAddress: { ...home, ...patch } }), { status: 400 });
+  }
+  assert.equal(providerOrders.length, 1);
+  const meter = await buy('ADDON_GLUCOMETER', { deliveryAddress: home });
   assert.equal(meter.amountPaise, 49900);
   const shipment = records.find(row => row.kind === 'GLUCOMETER_ADDON');
-  assert.deepEqual(shipment.details, { quantity: 1, region: 'GURUGRAM', membershipOrderId: member.activeOrderId });
+  assert.deepEqual(shipment.details.delivery, {
+    name: 'Asha Rao', phone: '9876543210', line1: '12 Park Road', line2: 'Sector 4', city: 'Gurugram', state: 'Haryana', pincode: '122001',
+  });
+  assert.equal(shipment.details.title, 'Glucometer');
+  assert.equal(shipment.details.quantity, 1);
+  assert.equal(shipment.details.address, 'Asha Rao, 9876543210, 12 Park Road, Sector 4, Gurugram, Haryana 122001');
   assert.equal(records.filter(row => row.kind === 'GLUCOMETER_ADDON').length, 1);
+});
+
+test('strips allow several packs, ship to the address, and a changed address makes a new checkout', async () => {
+  await buy('MED_30', { statedCondition: 'diabetes' });
+  await assert.rejects(quote('ADDON_GLUCOMETER_STRIPS', { quantity: 11 }), { status: 400 });
+  assert.equal((await quote('ADDON_GLUCOMETER_STRIPS', { quantity: 3 })).amountPaise, 120000);
+  const first = await checkout('ADDON_GLUCOMETER_STRIPS', { quantity: 3, deliveryAddress: home });
+  assert.equal((await checkout('ADDON_GLUCOMETER_STRIPS', { quantity: 3, deliveryAddress: home })).orderId, first.orderId);
+  const moved = await checkout('ADDON_GLUCOMETER_STRIPS', { quantity: 3, deliveryAddress: { ...home, line1: '99 New Street' } });
+  assert.notEqual(moved.orderId, first.orderId);
+  await settle(moved);
+  const shipment = records.find(row => row.kind === 'GLUCOMETER_STRIPS_ADDON');
+  assert.equal(shipment.details.quantity, 3);
+  assert.equal(shipment.details.delivery.line1, '99 New Street');
 });
 
 test('region and offer hash are rechecked and v1 edits preserve published v2 settings', async () => {

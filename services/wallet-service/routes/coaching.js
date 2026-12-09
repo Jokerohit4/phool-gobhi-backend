@@ -51,8 +51,8 @@ router.get('/admin/coupons', requireRole('gobhi'), run(() => listCoachingCoupons
 router.post('/admin/coupons', requireRole('gobhi'), run(req => createCoachingCoupon(req.body ?? {}, req.userId)));
 router.patch('/admin/coupons/:code', requireRole('gobhi'), run(req => updateCoachingCoupon(req.params.code, req.body ?? {}, req.userId)));
 router.post('/orders', requireRole('customer'), run(req => {
-  const { product, city, offerId, couponCode, expectedAmountPaise, quoteOnly, quantity, statedCondition } = req.body;
-  const selection = { city, offerId, couponCode, expectedAmountPaise, quantity, statedCondition };
+  const { product, city, offerId, couponCode, expectedAmountPaise, quoteOnly, quantity, statedCondition, deliveryAddress } = req.body;
+  const selection = { city, offerId, couponCode, expectedAmountPaise, quantity, statedCondition, deliveryAddress };
   return quoteOnly === true ? quoteCoachingOrder(product, selection, req.userId) : createCoachingOrder(req.userId, product, selection);
 }));
 router.post('/verify', requireRole('customer'), run(async req => {
@@ -130,7 +130,12 @@ router.patch('/admin/requests/:id', requireRole('gobhi'), run(async req => {
       const includedPanels = member?.offerSnapshot?.labCredits ?? 2;
       await tx.coachingMembership.updateMany({ where: { userId: row.userId, activeOrderId: current.details?.membershipOrderId ?? null, planStatus: { in: ['TRIAL_72H', 'ACTIVE'] }, labCreditsRemaining: { lt: includedPanels } }, data: { labCreditsRemaining: { increment: 1 } } });
     }
-    return tx.coachingFulfillment.update({ where: { id: row.id }, data: { status: req.body.status, completedBy: req.userId } });
+    const note = typeof req.body.note === 'string' ? req.body.note.trim() : '';
+    if (note.length > 200) throw Object.assign(new Error('Keep the tracking note under 200 characters'), { status: 400 });
+    return tx.coachingFulfillment.update({ where: { id: row.id }, data: {
+      status: req.body.status, completedBy: req.userId,
+      ...(note && { details: { ...(current.details ?? {}), trackingNote: note } }),
+    } });
   });
 }));
 // Alternate webhook URL for dedicated provider configuration. The shared

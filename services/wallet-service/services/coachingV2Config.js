@@ -1,6 +1,6 @@
 const COACHING_FAMILIES = ['medical', 'wellness'];
 export const COACHING_REGIONS = ['GURUGRAM', 'REST_INDIA'];
-const ADDON_KINDS = ['gym_session', 'trainer_session', 'nutritionist_session', 'lab_test', 'glucometer'];
+const ADDON_KINDS = ['gym_session', 'trainer_session', 'nutritionist_session', 'lab_test', 'glucometer', 'glucometer_strips'];
 const REFUND_POLICIES = ['self_serve_72h', 'support'];
 const TRAINER_MODES = ['online', 'in_person'];
 const RESERVED_KEYS = ['FREE', 'MONTHLY_4499', 'QUARTERLY_11999', 'TRAINER_ADDON_1499'];
@@ -50,7 +50,10 @@ export function defaultCoachingV2Config() {
         volumeTiers: [{ minQty: 4, discountPct: 10 }], volumeTierFamilies: ['medical'] },
       addon('ADDON_NUTRITIONIST', 'nutritionist_session', 100000),
       addon('ADDON_LAB_TEST', 'lab_test', 100000, true, ['medical']),
-      { ...addon('ADDON_GLUCOMETER', 'glucometer', 49900), maxQuantity: 1 },
+      { ...addon('ADDON_GLUCOMETER', 'glucometer', 49900), maxQuantity: 1, title: 'Glucometer',
+        description: 'A blood glucose meter delivered to your address. Log your readings in the app.' },
+      { ...addon('ADDON_GLUCOMETER_STRIPS', 'glucometer_strips', 40000), maxQuantity: 10, title: 'Glucometer test strips',
+        description: 'A pack of test strips delivered to your address. Check that they match your meter.' },
     ],
   };
 }
@@ -122,6 +125,11 @@ function validateAddon(addon) {
     requiresActivePlan: choice(addon.requiresActivePlan, [true], 'active plan requirement'),
     enabled: choice(addon.enabled ?? true, [true, false], 'add-on availability'),
   };
+  for (const [field, max] of [['title', 120], ['description', 500]]) {
+    if (addon[field] === undefined) continue;
+    if (typeof addon[field] !== 'string' || !addon[field].trim() || addon[field].trim().length > max) bad(`Check add-on ${field}`);
+    result[field] = addon[field].trim();
+  }
   if (addon.maxQuantity !== undefined) result.maxQuantity = whole(addon.maxQuantity, 1, MAX_COACHING_ADDON_QUANTITY, 'maximum quantity');
   if (addon.volumeTiers !== undefined) {
     if (!Array.isArray(addon.volumeTiers) || !addon.volumeTiers.length) bad('Check volume tiers');

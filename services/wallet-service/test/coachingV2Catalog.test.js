@@ -41,9 +41,9 @@ test('v2 defaults return every local price and component and resolve only remote
   assertOffers(local, false);
   assertOffers(remote, true);
   assert.deepEqual(local.addons.map(addon => [addon.key, addon.unitPaise]), [
-    ['ADDON_GYM', 9900], ['ADDON_TRAINER', 50000], ['ADDON_NUTRITIONIST', 100000], ['ADDON_LAB_TEST', 100000], ['ADDON_GLUCOMETER', 49900],
+    ['ADDON_GYM', 9900], ['ADDON_TRAINER', 50000], ['ADDON_NUTRITIONIST', 100000], ['ADDON_LAB_TEST', 100000], ['ADDON_GLUCOMETER', 49900], ['ADDON_GLUCOMETER_STRIPS', 40000],
   ]);
-  assert.deepEqual(remote.addons.map(addon => addon.key), ['ADDON_TRAINER', 'ADDON_NUTRITIONIST', 'ADDON_GLUCOMETER']);
+  assert.deepEqual(remote.addons.map(addon => addon.key), ['ADDON_TRAINER', 'ADDON_NUTRITIONIST', 'ADDON_GLUCOMETER', 'ADDON_GLUCOMETER_STRIPS']);
   assert.ok(local.addons.every(addon => addon.requiresActivePlan && /^[a-f0-9]{64}$/.test(addon.offerId)));
   assert.deepEqual(local.addons[3].families, ['medical']);
   assert.notEqual(local.offers[0].offerId, remote.offers[0].offerId);
