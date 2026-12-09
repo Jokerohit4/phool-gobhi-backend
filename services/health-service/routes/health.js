@@ -374,6 +374,8 @@ router.post('/glucose/readings', ...metricsGated, requireGlucoseWriteConsent, gl
 router.get('/glucose/summary', ...metricsGated, glucoseCtrl.getSummary);
 router.get('/glucose/readings', ...metricsGated, glucoseCtrl.listReadings);
 router.delete('/glucose/readings', requireAuth, glucoseCtrl.deleteReadings);
+// Internal only (wallet-service supply tracking): counts of typed readings, never values.
+router.get('/internal/glucose/usage/:userId', requireInternal, glucoseCtrl.usageCountsInternal);
 
 // ---- Suggestion feedback (FR-15) ----------------------------------------
 // The impression POST fires when a suggestion is shown, the vote PATCH when

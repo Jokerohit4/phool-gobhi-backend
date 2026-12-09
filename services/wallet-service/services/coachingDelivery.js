@@ -1,5 +1,5 @@
-// Delivery details for physical add-ons (glucometers and test strips).
-export const PHYSICAL_ADDON_KINDS = Object.freeze(['glucometer', 'glucometer_strips']);
+// Delivery details for physical add-ons (glucometers, test strips and any other shipped product).
+export const PHYSICAL_ADDON_KINDS = Object.freeze(['glucometer', 'glucometer_strips', 'product']);
 export const isPhysicalAddonKind = kind => PHYSICAL_ADDON_KINDS.includes(kind);
 
 const bad = message => { throw Object.assign(new Error(message), { status: 400 }); };

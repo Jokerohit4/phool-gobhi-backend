@@ -10,6 +10,7 @@ import { loadCoachingOffer, loadCoachingOfferV2, loadTrainerAddon } from './coac
 import { getCoachingConfig } from './coachingConfigService.js';
 import { priceCoachingV2Order, V2_ADDON_BALANCES } from './coachingV2Order.js';
 import { formatDeliveryAddress, isPhysicalAddonKind, validateDeliveryAddress } from './coachingDelivery.js';
+import { loadSupplies } from './coachingSupply.js';
 import { coachingPrice, couponHasCapacity, loadCoachingCoupon, redeemCoachingCoupon, rejectCoupon, releaseCouponReservations, requestedCouponCode } from './coachingCoupons.js';
 
 export const COACHING_PRODUCTS = Object.freeze({ MONTHLY_4499: 449900, QUARTERLY_11999: 1199900, TRAINER_ADDON_1499: 149900 });
@@ -250,7 +251,7 @@ function pendingLabRequest(db, userId, member) {
   });
 }
 
-export async function membershipView(userId, { includeGymBalance = true } = {}) {
+export async function membershipView(userId, { includeGymBalance = true, includeSupplies = true } = {}) {
   const row = await refreshMembership(userId), now = new Date();
   const account = row ? await coachingAccount(userId).catch(error => {
     warnFailure('coaching_account_lookup_failed', error);
@@ -295,6 +296,7 @@ export async function membershipView(userId, { includeGymBalance = true } = {}) 
     clearanceRequired: guided && v2 && row.offerSnapshot.family === 'medical' && await medicalClearanceRequired(userId),
     scheduled_renewal: renewal ? { product: renewal.product, orderId: renewal.orderId, startsAt: renewal.termStartsAt, status: renewal.status } : null,
     fulfillment: await prisma.coachingFulfillment.findMany({ where: { userId, kind: { not: GYM_ENTITLEMENT_SYNC } }, orderBy: { createdAt: 'desc' }, take: 30 }),
+    supplies: includeSupplies ? await loadSupplies(userId) : [],
   };
 }
 
@@ -498,6 +500,17 @@ function v2PaymentEligible(order, member, now) {
   return +order.termStartsAt === +member?.planEndsAt && +now < +order.termStartsAt + offer.durationDays * DAY;
 }
 
+const SHIPMENTS = {
+  glucometer: { kind: 'GLUCOMETER_ADDON', prefix: 'glucometer' },
+  glucometer_strips: { kind: 'GLUCOMETER_STRIPS_ADDON', prefix: 'glucometer-strips' },
+  product: { kind: 'PRODUCT_ADDON', prefix: 'product' },
+};
+const shipmentIdentity = kind => SHIPMENTS[kind];
+// What the supply tracker needs later, frozen at purchase so a catalog edit never changes a shipped product.
+const supplySnapshot = offer => ({
+  key: offer.key, category: offer.category ?? null, usage: offer.usage ?? null, reminderLeadDays: offer.reminderLeadDays ?? null,
+});
+
 async function grantV2Addon(tx, order, member) {
   const offer = order.offerSnapshot;
   const { quantity } = offer.price;
@@ -511,13 +524,14 @@ async function grantV2Addon(tx, order, member) {
     await tx.coachingMembership.update({ where: { userId: order.userId }, data: { [balance]: { increment: quantity } } });
   } else if (isPhysicalAddonKind(offer.kind)) {
     // A physical product: support ships it to the address given at checkout.
-    const strips = offer.kind === 'glucometer_strips';
+    const shipment = shipmentIdentity(offer.kind);
     await tx.coachingFulfillment.create({ data: {
-      userId: order.userId, kind: strips ? 'GLUCOMETER_STRIPS_ADDON' : 'GLUCOMETER_ADDON',
-      idempotencyKey: `${strips ? 'glucometer-strips' : 'glucometer'}-addon:${order.id}`,
+      userId: order.userId, kind: shipment.kind,
+      idempotencyKey: `${shipment.prefix}-addon:${order.id}`,
       details: {
         title: offer.title ?? offer.key, panel: offer.title ?? offer.key, quantity, region: offer.region,
         membershipOrderId: member.activeOrderId, delivery: offer.delivery, address: formatDeliveryAddress(offer.delivery),
+        ...supplySnapshot(offer),
       },
     } });
   } else {

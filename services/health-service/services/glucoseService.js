@@ -258,6 +258,19 @@ export async function listGlucoseReadingsService(userId, { from, to, days, sourc
 }
 
 /// Everything this person has stored; used when they withdraw consent.
+// Counts of typed (manual) readings, for wallet-service's supply tracking: how
+// many since a shipment arrived and how many in the last 14 days. Counts only;
+// no reading value ever leaves this service through this path.
+export const USAGE_RECENT_DAYS = 14;
+export async function glucoseUsageCountsService(userId, since, now = new Date()) {
+  const recentFrom = new Date(now.getTime() - USAGE_RECENT_DAYS * 24 * 60 * 60 * 1000);
+  const [sinceCount, last14dCount] = await Promise.all([
+    prisma.glucoseReading.count({ where: { userId, source: 'manual', measuredAt: { gte: since } } }),
+    prisma.glucoseReading.count({ where: { userId, source: 'manual', measuredAt: { gte: recentFrom } } }),
+  ]);
+  return { sinceCount, last14dCount };
+}
+
 export async function deleteGlucoseReadingsService(userId) {
   const result = await prisma.glucoseReading.deleteMany({ where: { userId } });
   return { deleted: result.count };

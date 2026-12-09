@@ -10,7 +10,7 @@ const userId = 7;
 const day = 86400000;
 let api, configApi, router, extractUser, account, context, config, history, member, orders, grants, records, events, providerOrders, refunds, trackingFailure;
 let coupons, redemptions, locks, failedPayments, beforeProviderOrder, db;
-let bookingRequests, bookingUnavailable, sessionLogs, guidanceWrites, otherGuidanceProfiles;
+let bookingRequests, bookingUnavailable, sessionLogs, guidanceWrites, otherGuidanceProfiles, usageCounts;
 
 const copy = value => structuredClone(value ?? null);
 function guidanceFor(id) {
@@ -149,8 +149,9 @@ before(async t => {
       findUnique: async ({ where }) => copy(records.find(row => matches(row, where))),
       findFirst: async ({ where }) => copy(records.find(row => matches(row, where))),
       findMany: async ({ where }) => copy(records.filter(row => matches(row, where))),
+      update: async ({ where, data }) => update(records.find(row => matches(row, where)), data),
       create: async ({ data }) => {
-        const row = { id: records.length + 1, status: 'REQUESTED', ...copy(data) };
+        const row = { id: records.length + 1, status: 'REQUESTED', createdAt: new Date(), updatedAt: new Date(), ...copy(data) };
         records.push(row);
         return copy(row);
       },
@@ -187,6 +188,10 @@ before(async t => {
   t.mock.module('../utils/googleIdToken.js', { exports: { googleIdTokenHeader: async () => ({}) } });
   t.mock.module('axios', { exports: { default: {
     get: async url => {
+      if (url.includes('/internal/glucose/usage/')) {
+        if (usageCounts === 'fail') throw new Error('health service unavailable');
+        return { data: { data: copy(usageCounts) } };
+      }
       if (url.includes('/internal/entitlements/')) {
         const addonRemaining = bookingRequests.filter(row => row.path.endsWith('/addon-balance') && row.delivered)
           .reduce((total, row) => total + row.body.sessions, 0);
@@ -254,6 +259,7 @@ beforeEach(() => {
   config = member = trackingFailure = null;
   orders = []; grants = []; records = []; events = []; providerOrders = []; refunds = []; history = [];
   bookingRequests = [];
+  usageCounts = { sinceCount: 0, last14dCount: 0 };
   sessionLogs = [];
   bookingUnavailable = false;
   locks = new Map();
@@ -1103,4 +1109,114 @@ test('legacy coupon import is idempotent and preserves owner edits', async () =>
   const snapshot = copy(coupons);
   await importCoachingCoupons(db, raw);
   assert.deepEqual(coupons, snapshot);
+});
+
+// ---- Admin-defined shipped products with a usage length ----
+
+const sensor = () => ({
+  ...defaultCoachingV2Config().addons.find(row => row.kind === 'glucometer'), key: 'ADDON_CGM_SENSOR', kind: 'product',
+  title: 'CGM sensor', description: 'A 14-day glucose sensor shipped to you.', unitPaise: 350000, maxQuantity: 4,
+  category: 'consumable', usage: { mode: 'days', days: 14 }, reminderLeadDays: 3,
+});
+async function publishProducts(...products) {
+  config = { id: 1, version: 1, config: defaultCoachingConfig() };
+  const updated = defaultCoachingV2Config();
+  updated.addons.push(...products);
+  await configApi.saveCoachingConfig(updated, 1, 91);
+}
+async function patchRequest(id, body) {
+  const app = express();
+  app.use(express.json(), extractUser, router);
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise(resolve => server.once('listening', resolve));
+  try {
+    const res = await fetch(`http://127.0.0.1:${server.address().port}/admin/requests/${id}`, {
+      method: 'PATCH', headers: { 'x-user-id': '91', 'x-user-role': 'gobhi', 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    });
+    return { status: res.status, body: await res.json() };
+  } finally { await new Promise(resolve => server.close(resolve)); }
+}
+
+test('an admin-defined product ships like a device: plan, address, shipment with its usage snapshot', async () => {
+  await publishProducts(sensor());
+  const listed = coachingCatalogV2('Gurugram', config.config).addons.find(row => row.key === 'ADDON_CGM_SENSOR');
+  assert.equal(listed.requiresDelivery, true);
+  assert.deepEqual(
+    { title: listed.title, description: listed.description, category: listed.category, usage: listed.usage, lead: listed.reminderLeadDays, max: listed.maxQuantity },
+    { title: 'CGM sensor', description: 'A 14-day glucose sensor shipped to you.', category: 'consumable', usage: { mode: 'days', days: 14 }, lead: 3, max: 4 },
+  );
+  await assert.rejects(quote('ADDON_CGM_SENSOR'), { status: 403 });
+  await buy('MED_30', { statedCondition: 'diabetes' });
+  await assert.rejects(checkout('ADDON_CGM_SENSOR', { quantity: 2 }), { status: 400 });
+  await assert.rejects(quote('ADDON_CGM_SENSOR', { quantity: 5 }), { status: 400 });
+  await assert.rejects(checkout('ADDON_CGM_SENSOR', { quantity: 2, couponCode: 'SAVE10', deliveryAddress: home }), { status: 400 });
+  const order = await buy('ADDON_CGM_SENSOR', { quantity: 2, deliveryAddress: home });
+  assert.equal(order.amountPaise, 700000);
+  const shipment = records.find(row => row.kind === 'PRODUCT_ADDON');
+  assert.match(shipment.idempotencyKey, /^product-addon:\d+$/);
+  assert.equal(shipment.details.title, 'CGM sensor');
+  assert.equal(shipment.details.quantity, 2);
+  assert.equal(shipment.details.address, 'Asha Rao, 9876543210, 12 Park Road, Sector 4, Gurugram, Haryana 122001');
+  assert.deepEqual(
+    { key: shipment.details.key, category: shipment.details.category, usage: shipment.details.usage, lead: shipment.details.reminderLeadDays },
+    { key: 'ADDON_CGM_SENSOR', category: 'consumable', usage: { mode: 'days', days: 14 }, lead: 3 },
+  );
+  assert.equal(records.filter(row => row.kind === 'PRODUCT_ADDON').length, 1);
+});
+
+test('the legacy device kinds also freeze their usage on the shipment', async () => {
+  await publishProducts();
+  config.config.addons.find(row => row.kind === 'glucometer_strips').usage = { mode: 'logs', logType: 'glucose_reading', uses: 25 };
+  await buy('MED_30', { statedCondition: 'diabetes' });
+  await buy('ADDON_GLUCOMETER_STRIPS', { quantity: 2, deliveryAddress: home });
+  const shipment = records.find(row => row.kind === 'GLUCOMETER_STRIPS_ADDON');
+  assert.equal(shipment.details.key, 'ADDON_GLUCOMETER_STRIPS');
+  assert.deepEqual(shipment.details.usage, { mode: 'logs', logType: 'glucose_reading', uses: 25 });
+  const meter = (await buy('ADDON_GLUCOMETER', { deliveryAddress: home }), records.find(row => row.kind === 'GLUCOMETER_ADDON'));
+  assert.equal(meter.details.usage, null);
+});
+
+test('completing a shipment records the delivery date once and keeps the tracking note', async () => {
+  await publishProducts(sensor());
+  await buy('MED_30', { statedCondition: 'diabetes' });
+  await buy('ADDON_CGM_SENSOR', { deliveryAddress: home });
+  const shipment = records.find(row => row.kind === 'PRODUCT_ADDON');
+  const confirmed = await patchRequest(shipment.id, { status: 'CONFIRMED', note: 'Courier AWB 123' });
+  assert.equal(confirmed.status, 200);
+  assert.equal(shipment.details.deliveredAt, undefined);
+  const done = await patchRequest(shipment.id, { status: 'COMPLETED' });
+  assert.equal(done.status, 200);
+  assert.equal(shipment.details.trackingNote, 'Courier AWB 123');
+  const deliveredAt = shipment.details.deliveredAt;
+  assert.ok(!Number.isNaN(Date.parse(deliveredAt)));
+  await patchRequest(shipment.id, { status: 'COMPLETED' });
+  assert.equal(shipment.details.deliveredAt, deliveredAt);
+});
+
+test('the membership view lists supplies and survives a health-service failure', async () => {
+  await publishProducts(sensor());
+  config.config.addons.find(row => row.kind === 'glucometer_strips').usage = { mode: 'logs', logType: 'glucose_reading', uses: 25 };
+  await buy('MED_30', { statedCondition: 'diabetes' });
+  await buy('ADDON_CGM_SENSOR', { deliveryAddress: home });
+  await buy('ADDON_GLUCOMETER_STRIPS', { deliveryAddress: home });
+  const view = () => api.membershipView(userId);
+  assert.deepEqual((await view()).supplies.map(row => [row.key, row.state]), [['ADDON_CGM_SENSOR', 'awaiting_delivery'], ['ADDON_GLUCOMETER_STRIPS', 'awaiting_delivery']]);
+  for (const row of records.filter(item => item.kind.endsWith('_ADDON') && item.details.usage)) {
+    await patchRequest(row.id, { status: 'COMPLETED' });
+    row.details.deliveredAt = new Date(Date.now() - 2 * day).toISOString();
+  }
+  usageCounts = { sinceCount: 20, last14dCount: 14 };
+  const supplies = (await view()).supplies;
+  const sensorSupply = supplies.find(row => row.key === 'ADDON_CGM_SENSOR');
+  assert.equal(sensorSupply.mode, 'days');
+  assert.equal(sensorSupply.state, 'ok');
+  assert.equal(sensorSupply.remainingDays, 12);
+  const stripSupply = supplies.find(row => row.key === 'ADDON_GLUCOMETER_STRIPS');
+  assert.deepEqual([stripSupply.state, stripSupply.remainingUses, stripSupply.totalUses], ['low', 5, 25]);
+  usageCounts = 'fail';
+  const degraded = await view();
+  const unknown = degraded.supplies.find(row => row.key === 'ADDON_GLUCOMETER_STRIPS');
+  assert.deepEqual([unknown.state, unknown.remainingUses, unknown.totalUses], ['ok', null, 25]);
+  assert.equal(degraded.supplies.find(row => row.key === 'ADDON_CGM_SENSOR').remainingDays, 12);
+  assert.ok(degraded.fulfillment.length >= 2);
 });

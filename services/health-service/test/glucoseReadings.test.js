@@ -36,6 +36,9 @@ const db = {
         .filter((r) => !args.where.measuredAt?.gte || r.measuredAt >= args.where.measuredAt.gte)
         .filter((r) => !args.where.measuredAt?.lte || r.measuredAt <= args.where.measuredAt.lte);
     },
+    count: async ({ where }) => [...stored.values()].filter((r) => r.userId === where.userId
+      && (!where.source || r.source === where.source)
+      && (!where.measuredAt?.gte || r.measuredAt >= where.measuredAt.gte)).length,
     deleteMany: async ({ where }) => {
       let count = 0;
       for (const [k, v] of stored) if (v.userId === where.userId) { stored.delete(k); count += 1; }
@@ -422,4 +425,36 @@ test('consent gate fails closed when the lookup throws', async () => {
   const out = await run({ readings: [at('2026-12-08T09:00:00Z', { source: 'manual' })] });
   assert.equal(out.next, false);
   assert.equal(out.res.statusCode, 503);
+});
+
+// --- internal usage counts (wallet-service supply tracking) -----------------
+
+function fakeRes() {
+  return { statusCode: 200, body: null, status(code) { this.statusCode = code; return this; }, json(body) { this.body = body; return this; } };
+}
+
+test('usage counts: only typed readings, only since the date, never values', async () => {
+  reset();
+  const row = (userId, source, measuredAt) => ({ userId, source, measuredAt: new Date(measuredAt), valueMgDl: 123 });
+  [
+    row(7, 'manual', '2026-12-07T09:00:00Z'), row(7, 'manual', '2026-12-01T09:00:00Z'), row(7, 'manual', '2026-11-01T09:00:00Z'),
+    row(7, 'health_connect', '2026-12-07T09:30:00Z'), row(8, 'manual', '2026-12-07T09:00:00Z'),
+  ].forEach((r, i) => stored.set(String(i), r));
+  const counts = await svc.glucoseUsageCountsService(7, new Date('2026-11-15T00:00:00Z'), NOW);
+  assert.deepEqual(counts, { sinceCount: 2, last14dCount: 2 });
+  assert.deepEqual(await svc.glucoseUsageCountsService(7, new Date('2026-12-05T00:00:00Z'), NOW), { sinceCount: 1, last14dCount: 2 });
+  assert.deepEqual(await svc.glucoseUsageCountsService(9, new Date('2026-01-01T00:00:00Z'), NOW), { sinceCount: 0, last14dCount: 0 });
+});
+
+test('usage counts endpoint validates the user and the date and returns counts only', async () => {
+  reset();
+  const { usageCountsInternal } = await import('../controllers/glucoseController.js');
+  const call = async (userId, since) => { const res = fakeRes(); await usageCountsInternal({ params: { userId }, query: { since } }, res); return res; };
+  for (const bad of [['abc', '2026-12-01T00:00:00Z'], ['0', '2026-12-01T00:00:00Z'], ['99999999999', '2026-12-01T00:00:00Z'], ['7', undefined], ['7', '2026-12-01'], ['7', 'nope']]) {
+    assert.equal((await call(...bad)).statusCode, 400, JSON.stringify(bad));
+  }
+  stored.set('a', { userId: 7, source: 'manual', measuredAt: new Date(), valueMgDl: 150 });
+  const ok = await call('7', '2020-01-01T00:00:00Z');
+  assert.equal(ok.statusCode, 200);
+  assert.deepEqual(Object.keys(ok.body.data).sort(), ['last14dCount', 'sinceCount']);
 });

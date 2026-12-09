@@ -98,3 +98,50 @@ test('config refuses ambiguous keys, unsupported regions, invalid components and
     assert.throws(() => validateCoachingConfig(config), { status: 400 });
   }
 });
+
+test('products need a title and description, and usage fields are checked and defaulted', () => {
+  const product = () => ({
+    ...defaultCoachingV2Config().addons.find(row => row.kind === 'glucometer'), key: 'ADDON_SUPPLEMENT', kind: 'product',
+    title: 'Chromium supplement', description: 'A 30-day bottle shipped to you.',
+  });
+  const publish = (...edits) => {
+    const config = defaultCoachingV2Config();
+    const addon = product();
+    for (const edit of edits) edit(addon);
+    config.addons.push(addon);
+    return validateCoachingConfig(config).addons.at(-1);
+  };
+  const saved = publish();
+  assert.equal(saved.category, 'other');
+  assert.equal(saved.usage, undefined);
+  assert.equal(saved.reminderLeadDays, undefined);
+  const days = publish(addon => { addon.category = 'supplement'; addon.usage = { mode: 'days', days: 30 }; });
+  assert.deepEqual([days.category, days.usage, days.reminderLeadDays], ['supplement', { mode: 'days', days: 30 }, 5]);
+  const logs = publish(addon => { addon.usage = { mode: 'logs', logType: 'glucose_reading', uses: 25 }; addon.reminderLeadDays = 0; });
+  assert.deepEqual([logs.usage, logs.reminderLeadDays], [{ mode: 'logs', logType: 'glucose_reading', uses: 25 }, 0]);
+  for (const edit of [
+    addon => { delete addon.title; },
+    addon => { delete addon.description; },
+    addon => { addon.title = '  '; },
+    addon => { addon.category = 'food'; },
+    addon => { addon.usage = { mode: 'days', days: 0 }; },
+    addon => { addon.usage = { mode: 'days', days: 731 }; },
+    addon => { addon.usage = { mode: 'days', days: 1.5 }; },
+    addon => { addon.usage = { mode: 'logs', logType: 'glucose_reading', uses: 1001 }; },
+    addon => { addon.usage = { mode: 'logs', logType: 'steps', uses: 5 }; },
+    addon => { addon.usage = { mode: 'weekly', days: 7 }; },
+    addon => { addon.usage = 'monthly'; },
+    addon => { addon.reminderLeadDays = 61; },
+    addon => { addon.reminderLeadDays = -1; },
+  ]) assert.throws(() => publish(edit), { status: 400 });
+  // Session and lab add-ons are not shipped, so they carry no product fields.
+  for (const field of [['category', 'device'], ['usage', { mode: 'days', days: 30 }], ['reminderLeadDays', 3]]) {
+    const config = defaultCoachingV2Config();
+    config.addons[0][field[0]] = field[1];
+    assert.throws(() => validateCoachingConfig(config), { status: 400 });
+  }
+  // The legacy device kinds may carry a usage length too.
+  const config = defaultCoachingV2Config();
+  config.addons.find(row => row.kind === 'glucometer_strips').usage = { mode: 'logs', logType: 'glucose_reading', uses: 25 };
+  assert.equal(validateCoachingConfig(config).addons.find(row => row.kind === 'glucometer_strips').reminderLeadDays, 5);
+});

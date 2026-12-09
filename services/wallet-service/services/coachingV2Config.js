@@ -1,6 +1,10 @@
+import { isPhysicalAddonKind } from './coachingDelivery.js';
+
 const COACHING_FAMILIES = ['medical', 'wellness'];
 export const COACHING_REGIONS = ['GURUGRAM', 'REST_INDIA'];
-const ADDON_KINDS = ['gym_session', 'trainer_session', 'nutritionist_session', 'lab_test', 'glucometer', 'glucometer_strips'];
+const ADDON_KINDS = ['gym_session', 'trainer_session', 'nutritionist_session', 'lab_test', 'glucometer', 'glucometer_strips', 'product'];
+export const PRODUCT_CATEGORIES = ['device', 'consumable', 'supplement', 'other'];
+export const USAGE_LOG_TYPES = ['glucose_reading'];
 const REFUND_POLICIES = ['self_serve_72h', 'support'];
 const TRAINER_MODES = ['online', 'in_person'];
 const RESERVED_KEYS = ['FREE', 'MONTHLY_4499', 'QUARTERLY_11999', 'TRAINER_ADDON_1499'];
@@ -114,6 +118,34 @@ function validateOffer(offer) {
   return result;
 }
 
+// Shipped products: a generic `product` needs a title and description; every shipped
+// kind may carry a category and a usage length, which drives supply reminders.
+function validateProductFields(addon, kind, result) {
+  const shipped = isPhysicalAddonKind(kind);
+  const extras = ['category', 'usage', 'reminderLeadDays'].filter(field => addon[field] !== undefined);
+  if (!shipped) {
+    if (extras.length) bad(`${extras[0]} is only available on shipped products`);
+    return;
+  }
+  if (kind === 'product' && (!result.title || !result.description)) bad('Products need a title and a description');
+  if (addon.category !== undefined || kind === 'product') {
+    result.category = choice(addon.category ?? 'other', PRODUCT_CATEGORIES, 'product category');
+  }
+  if (addon.usage !== undefined) {
+    const usage = addon.usage;
+    if (!object(usage)) bad('Check the usage length');
+    if (usage.mode === 'days') result.usage = { mode: 'days', days: whole(usage.days, 1, 730, 'usage days') };
+    else if (usage.mode === 'logs') {
+      result.usage = {
+        mode: 'logs', logType: choice(usage.logType, USAGE_LOG_TYPES, 'usage log type'),
+        uses: whole(usage.uses, 1, 1000, 'uses per unit'),
+      };
+    } else bad('Choose a usage mode');
+  }
+  if (addon.reminderLeadDays !== undefined) result.reminderLeadDays = whole(addon.reminderLeadDays, 0, 60, 'reminder lead days');
+  else if (result.usage) result.reminderLeadDays = 5;
+}
+
 function validateAddon(addon) {
   const kind = choice(addon.kind, ADDON_KINDS, 'add-on kind');
   const families = choices(addon.families, COACHING_FAMILIES, 'add-on families');
@@ -131,6 +163,7 @@ function validateAddon(addon) {
     result[field] = addon[field].trim();
   }
   if (addon.maxQuantity !== undefined) result.maxQuantity = whole(addon.maxQuantity, 1, MAX_COACHING_ADDON_QUANTITY, 'maximum quantity');
+  validateProductFields(addon, kind, result);
   if (addon.volumeTiers !== undefined) {
     if (!Array.isArray(addon.volumeTiers) || !addon.volumeTiers.length) bad('Check volume tiers');
     result.volumeTiers = addon.volumeTiers.map(tier => {

@@ -34,6 +34,21 @@ export const listReadings = async (req, res) => {
   }
 };
 
+// Internal (wallet-service): counts of manual readings since a date. Never values.
+export const usageCountsInternal = async (req, res) => {
+  try {
+    const userId = Number(req.params.userId);
+    if (!/^\d+$/.test(String(req.params.userId)) || userId < 1 || userId > 2147483647) {
+      return res.status(400).json({ error: 'A positive integer userId is required' });
+    }
+    const since = glucoseService.parseInstant(req.query?.since);
+    if (!since) return res.status(400).json({ error: 'since must be an ISO timestamp' });
+    res.json({ data: await glucoseService.glucoseUsageCountsService(userId, since) });
+  } catch (err) {
+    fail(res, err);
+  }
+};
+
 export const deleteReadings = async (req, res) => {
   try {
     res.json({ data: await glucoseService.deleteGlucoseReadingsService(req.userId) });

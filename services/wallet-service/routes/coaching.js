@@ -9,6 +9,7 @@ import { loadCoachingCatalog, loadCoachingCatalogV2 } from '../services/coaching
 import { getCoachingConfig, saveCoachingConfig, coachingConfigHistory } from '../services/coachingConfigService.js';
 import { createCoachingCoupon, listCoachingCoupons, updateCoachingCoupon } from '../services/coachingCouponAdmin.js';
 import { errorBody } from '../utils/configConcurrency.js';
+import { sendSupplyReminders } from '../services/coachingSupply.js';
 import { requireRole, requireInternal } from '../middleware/requireAuth.js';
 import { membershipView, createCoachingOrder, quoteCoachingOrder, signatureMatches, settleCoachingPayment, markCoachingPaymentFailed, reconcileCoaching, activateDueCoachingRenewals, requestCoachingRefund, requestLab, consumeSession, guidanceContext, notifyCoachingFulfillment, retryGymFulfillment, GYM_ENTITLEMENT_SYNC } from '../services/coachingService.js';
 import { logCoachingSession, listOwnCoachingSessions, confirmCoachingSession, disputeCoachingSession, listDisputedCoachingSessions, resolveCoachingSession, autoConfirmCoachingSessions } from '../services/coachingService.js';
@@ -73,6 +74,8 @@ router.post('/labs', requireRole('customer'), run(async req => {
 }));
 router.get('/internal/:userId', requireInternal, run(req => membershipView(Number(req.params.userId), { includeGymBalance: false })));
 router.post('/internal/auto-confirm', requireInternal, run(() => autoConfirmCoachingSessions()));
+// Reminders for shipped products that are running low or out. Scheduling is wired outside this repo.
+router.post('/internal/supply-reminders/tick', requireInternal, run(() => sendSupplyReminders()));
 const runReconciliation = run(async () => {
   await autoConfirmCoachingSessions();
   await activateDueCoachingRenewals();
@@ -101,7 +104,7 @@ router.get('/admin/fulfillment', requireRole('gobhi'), run(async () => {
   }
   return Promise.all(users.map(async row => {
     const context = await guidanceContext(row.userId);
-    return { id: row.userId, name: info.get(row.userId)?.name || context?.confirmedDetails?.name || 'Customer', phone: info.get(row.userId)?.phone || '', risk_bucket: context?.riskBucket || 'UNSET', clinical_status: context?.clinicalStatus || 'PENDING', ...(await membershipView(row.userId)) };
+    return { id: row.userId, name: info.get(row.userId)?.name || context?.confirmedDetails?.name || 'Customer', phone: info.get(row.userId)?.phone || '', risk_bucket: context?.riskBucket || 'UNSET', clinical_status: context?.clinicalStatus || 'PENDING', ...(await membershipView(row.userId, { includeSupplies: false })) };
   }));
 }));
 router.post('/admin/fulfillment/:userId/sessions', requireRole('gobhi'), run(req => consumeSession(Number(req.params.userId), req.body.kind, req.userId, req.body.idempotencyKey)));
@@ -132,9 +135,14 @@ router.patch('/admin/requests/:id', requireRole('gobhi'), run(async req => {
     }
     const note = typeof req.body.note === 'string' ? req.body.note.trim() : '';
     if (note.length > 200) throw Object.assign(new Error('Keep the tracking note under 200 characters'), { status: 400 });
+    // Delivery starts the supply clock for shipped products, so remember when the request closed.
+    const detailsPatch = {
+      ...(note && { trackingNote: note }),
+      ...(req.body.status === 'COMPLETED' && !current.details?.deliveredAt && { deliveredAt: new Date().toISOString() }),
+    };
     return tx.coachingFulfillment.update({ where: { id: row.id }, data: {
       status: req.body.status, completedBy: req.userId,
-      ...(note && { details: { ...(current.details ?? {}), trackingNote: note } }),
+      ...(Object.keys(detailsPatch).length && { details: { ...(current.details ?? {}), ...detailsPatch } }),
     } });
   });
 }));
