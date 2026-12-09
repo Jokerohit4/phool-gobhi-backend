@@ -404,6 +404,19 @@ test('add-ons need a matching active family and region, keep trainer tiers and r
   await assert.rejects(quote('ADDON_LAB_TEST'), { status: 403 });
 });
 
+test('the glucometer add-on needs an active plan, is capped at one, and queues a shipment', async () => {
+  await assert.rejects(quote('ADDON_GLUCOMETER'), { status: 403 });
+  await assert.rejects(checkout('ADDON_GLUCOMETER'), { status: 403 });
+  await buy('MED_30', { statedCondition: 'diabetes' });
+  assert.equal((await quote('ADDON_GLUCOMETER')).amountPaise, 49900);
+  await assert.rejects(quote('ADDON_GLUCOMETER', { quantity: 2 }), { status: 400 });
+  const meter = await buy('ADDON_GLUCOMETER');
+  assert.equal(meter.amountPaise, 49900);
+  const shipment = records.find(row => row.kind === 'GLUCOMETER_ADDON');
+  assert.deepEqual(shipment.details, { quantity: 1, region: 'GURUGRAM', membershipOrderId: member.activeOrderId });
+  assert.equal(records.filter(row => row.kind === 'GLUCOMETER_ADDON').length, 1);
+});
+
 test('region and offer hash are rechecked and v1 edits preserve published v2 settings', async () => {
   config = { id: 1, version: 4, config: defaultCoachingConfig() };
   const original = selection('MED_30');

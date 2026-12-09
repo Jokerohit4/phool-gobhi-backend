@@ -9,7 +9,7 @@ export const V2_ADDON_BALANCES = {
 export function priceCoachingV2Order(offer, selection, family, coupon, now) {
   const isAddon = !!offer.kind;
   const quantity = selection.quantity === undefined ? 1 : selection.quantity;
-  if (!Number.isInteger(quantity) || quantity < 1 || quantity > (isAddon ? MAX_COACHING_ADDON_QUANTITY : 1)) {
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > (isAddon ? offer.maxQuantity ?? MAX_COACHING_ADDON_QUANTITY : 1)) {
     throw Object.assign(new Error('Choose a valid quantity'), { status: 400 });
   }
   const unitPaise = isAddon ? offer.unitPaise : offer.amountPaise;

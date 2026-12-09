@@ -1,6 +1,6 @@
 const COACHING_FAMILIES = ['medical', 'wellness'];
 export const COACHING_REGIONS = ['GURUGRAM', 'REST_INDIA'];
-const ADDON_KINDS = ['gym_session', 'trainer_session', 'nutritionist_session', 'lab_test'];
+const ADDON_KINDS = ['gym_session', 'trainer_session', 'nutritionist_session', 'lab_test', 'glucometer'];
 const REFUND_POLICIES = ['self_serve_72h', 'support'];
 const TRAINER_MODES = ['online', 'in_person'];
 const RESERVED_KEYS = ['FREE', 'MONTHLY_4499', 'QUARTERLY_11999', 'TRAINER_ADDON_1499'];
@@ -50,6 +50,7 @@ export function defaultCoachingV2Config() {
         volumeTiers: [{ minQty: 4, discountPct: 10 }], volumeTierFamilies: ['medical'] },
       addon('ADDON_NUTRITIONIST', 'nutritionist_session', 100000),
       addon('ADDON_LAB_TEST', 'lab_test', 100000, true, ['medical']),
+      { ...addon('ADDON_GLUCOMETER', 'glucometer', 49900), maxQuantity: 1 },
     ],
   };
 }
@@ -121,6 +122,7 @@ function validateAddon(addon) {
     requiresActivePlan: choice(addon.requiresActivePlan, [true], 'active plan requirement'),
     enabled: choice(addon.enabled ?? true, [true, false], 'add-on availability'),
   };
+  if (addon.maxQuantity !== undefined) result.maxQuantity = whole(addon.maxQuantity, 1, MAX_COACHING_ADDON_QUANTITY, 'maximum quantity');
   if (addon.volumeTiers !== undefined) {
     if (!Array.isArray(addon.volumeTiers) || !addon.volumeTiers.length) bad('Check volume tiers');
     result.volumeTiers = addon.volumeTiers.map(tier => {

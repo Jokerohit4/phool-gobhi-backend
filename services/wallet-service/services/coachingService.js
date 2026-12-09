@@ -506,6 +506,12 @@ async function grantV2Addon(tx, order, member) {
     });
   } else if (balance) {
     await tx.coachingMembership.update({ where: { userId: order.userId }, data: { [balance]: { increment: quantity } } });
+  } else if (offer.kind === 'glucometer') {
+    // A physical product: support ships it and collects the delivery address.
+    await tx.coachingFulfillment.create({ data: {
+      userId: order.userId, kind: 'GLUCOMETER_ADDON', idempotencyKey: `glucometer-addon:${order.id}`,
+      details: { quantity, region: offer.region, membershipOrderId: member.activeOrderId },
+    } });
   } else {
     await tx.coachingFulfillment.create({ data: {
       userId: order.userId, kind: 'LAB_ADDON', idempotencyKey: `lab-addon:${order.id}`,
