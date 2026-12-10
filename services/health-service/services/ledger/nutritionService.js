@@ -597,7 +597,10 @@ export function sumFoodLogs(logs) {
     addInto(day, log.nutrients);
   }
 
-  return { totals: day, bySlot, logCount: logs.length, pendingCount, logs };
+  // Measured logs with no sugar figure. Sugar totals only count foods that
+  // have one, so the app uses this to say the number may be low.
+  const sugarUnknownCount = logs.filter((l) => !l.nutrients?.unknown && l.nutrients?.sugarG == null).length;
+  return { totals: day, bySlot, logCount: logs.length, pendingCount, sugarUnknownCount, logs };
 }
 
 /**
