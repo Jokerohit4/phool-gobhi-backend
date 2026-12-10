@@ -1,4 +1,5 @@
 import { addDays, dayString, dayToDate } from '../../utils/sessionDay.js';
+import { fitnessGoalsFromBroughtHere } from '../../utils/goalVocabulary.js';
 
 const goalDefaults = {
   weight_loss: 'portions', muscle_gain: 'protein', general_fitness: 'routine',
@@ -74,8 +75,7 @@ export function suggestGoalPlan({
   ];
   const goals = [...new Set([...fitness, ...preferences.filter((key) => ['whole_health', 'immune_health', 'healthy_ageing'].includes(key))])];
   if (!goals.length) {
-    const motivationGoals = { lose_weight: 'weight_loss', build_muscle: 'muscle_gain', get_fitter: 'general_fitness', stay_consistent: 'whole_health', feel_better: 'whole_health' };
-    goals.push(...new Set(motivations.map((key) => motivationGoals[key]).filter(Boolean)));
+    goals.push(...fitnessGoalsFromBroughtHere(motivations));
   }
   const requestedPrimary = preferences.find((entry) => entry.startsWith('primary/'))?.slice('primary/'.length);
   const primary = goals.includes(requestedPrimary) ? requestedPrimary : goals[0];

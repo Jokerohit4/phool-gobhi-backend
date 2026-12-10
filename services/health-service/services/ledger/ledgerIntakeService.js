@@ -43,6 +43,7 @@ import { rebuildPlan } from '../plan/rebuildPlan.js';
 import { refreshWorkoutSlotsForProfile } from './starterPlanService.js';
 import { warnFailure } from '../../utils/logger.js';
 import { shareLedgerFactsToProfile } from '../profileFacts.js';
+import { ledgerGoalsFromFitness, fitnessGoalsFromBroughtHere, TRAINING_LEDGER_GOALS } from '../../utils/goalVocabulary.js';
 
 /**
  * The user's own calendar day, used only as a fallback when a caller omits one.
@@ -376,10 +377,13 @@ export async function getSetupState({ prisma, userId, localDate, fetchProfile = 
   // when the goal has none of its own — the "only what's missing is asked"
   // promise again. Optional-chained because the profile table is newer than
   // most callers' test doubles, and a prefill must never fail the screen.
-  const healthProfile = goal?.allergies?.length
-    ? null
-    : await prisma.healthProfile?.findUnique({ where: { userId }, select: { allergyStatus: true, allergies: true } })
-        .catch(() => null);
+  // Also read once for the "brought here" motivations, which seed the goal
+  // prefill below when onboarding recorded no fitness goal.
+  const needHealthProfile = !goal?.allergies?.length || !goal?.goals?.length;
+  const healthProfile = needHealthProfile
+    ? await prisma.healthProfile?.findUnique({ where: { userId }, select: { allergyStatus: true, allergies: true, broughtHere: true } })
+        .catch(() => null)
+    : null;
   const profileAllergies = healthProfile?.allergyStatus === 'has' ? healthProfile.allergies || [] : [];
 
   // Prefill is not a write. The HealthGoal snapshot contract (header, rule 2)
@@ -392,15 +396,17 @@ export async function getSetupState({ prisma, userId, localDate, fetchProfile = 
 
   // Reuse explicit onboarding goals only where their meaning is equivalent.
   // Wellness status alone does not imply a nutrition goal or an activity band.
-  const onboardingGoals = {
-    weight_loss: 'lose_fat', muscle_gain: 'build_muscle',
-    general_fitness: 'general_health', sports_training: 'endurance',
-  };
+  // The translation tables live in utils/goalVocabulary.js. When onboarding
+  // recorded no fitness goal, the health profile's "brought here" answers are
+  // used instead, so the same intent is not asked twice.
   const persona = authUser?.persona || (isWellnessProfile(authUser) ? 'wellness' : null);
-  const trainingGoals = ['build_muscle', 'recomp', 'endurance'];
   const nonTraining = ['wellness', 'explorer'].includes(persona);
+  const trainingGoals = TRAINING_LEDGER_GOALS;
+  const fitnessSource = authUser?.fitnessGoals?.length
+    ? authUser.fitnessGoals
+    : fitnessGoalsFromBroughtHere(healthProfile?.broughtHere);
   const goals = goal?.goals?.length ? goal.goals
-    : [...new Set((authUser?.fitnessGoals || []).map(g => onboardingGoals[g]).filter(g => g && (!nonTraining || !trainingGoals.includes(g))))].slice(0, MAX_GOALS);
+    : ledgerGoalsFromFitness(fitnessSource).filter(g => !nonTraining || !trainingGoals.includes(g)).slice(0, MAX_GOALS);
   const prefill = {
     goals, primaryHint: goals[0] ?? null, weightKg,
     heightCm: goal?.heightCm ?? profile?.heightCm ?? null,
