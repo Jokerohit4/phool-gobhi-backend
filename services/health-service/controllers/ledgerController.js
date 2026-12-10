@@ -2,9 +2,9 @@ import { recordRequestError } from '../utils/logger.js';
 import { allergenWarningsFor } from '../services/ledger/allergenWarnings.js';
 import { adviceForUser } from '../services/ledger/foodAdvice.js';
 import { loadClinicalContext, sugarLimitG } from '../services/ledger/clinicalAdjustments.js';
-import { buildDietDay } from '../services/diet/dietRoutine.js';
+import { buildDietDay, optionFoodNames } from '../services/diet/dietRoutine.js';
+import { localiseGuide, normaliseLang } from '../services/diet/dietText.js';
 import { currentNutritionTarget } from '../services/ledger/currentTarget.js';
-import { LIFESTYLE_GUIDE, LIFESTYLE_GUIDE_VERSION } from '../services/diet/lifestyleGuide.js';
 import { loadUserAllergies } from '../services/profileFacts.js';
 import { isoDayIST } from '../utils/sessionDay.js';
 import { lookupFood } from '../services/ledger/foodTextLookup.js';
@@ -1056,9 +1056,19 @@ export const getDietRoutine = handle(async (req) => {
   ]);
   const dietType = goal?.diet ?? (profile?.followsDiet === false ? null : profile?.dietType) ?? null;
   const targetKcal = target?.kcal == null ? null : Number(target.kcal);
+  // The shared catalogue foods an option is made of, so the app can log one in
+  // a tap. A food that cannot be found is simply not loggable.
+  const rows = await prisma.foodItem
+    .findMany({ where: { name: { in: optionFoodNames() }, createdByUserId: null }, select: { id: true, name: true }, orderBy: { id: 'asc' } })
+    .catch(() => []);
+  const foodIds = new Map();
+  for (const r of rows) if (!foodIds.has(r.name)) foodIds.set(r.name, r.id);
+  const num = (v) => (v == null ? null : Number(v));
   const routine = buildDietDay({
-    day, dietType, targetKcal, allergies, clinical,
+    day, dietType, targetKcal, allergies, clinical, foodIds,
     sugarLimitG: sugarLimitG(targetKcal, clinical),
+    targets: target ? { kcal: num(target.kcal), proteinG: num(target.proteinG), carbsG: num(target.carbsG), fibreG: num(target.fibreG) } : null,
+    lang: normaliseLang(req.query.lang ?? req.headers['accept-language']),
   });
   if (!routine) throw Object.assign(new Error('Choose a valid date'), { status: 400 });
   return routine;
@@ -1066,7 +1076,7 @@ export const getDietRoutine = handle(async (req) => {
 
 // The written guidance that sits beside the routine. Static, so it carries no
 // personal data and needs no consent beyond being signed in.
-export const getLifestyleGuide = handle(async () => ({ version: LIFESTYLE_GUIDE_VERSION, sections: LIFESTYLE_GUIDE }));
+export const getLifestyleGuide = handle(async (req) => localiseGuide(normaliseLang(req.query.lang ?? req.headers['accept-language'])));
 
 export const customizeFood = handle(async (req) => {
   const food = await createFoodVariant(prisma, {

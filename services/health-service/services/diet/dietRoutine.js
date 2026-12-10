@@ -7,11 +7,12 @@
 
 import { FOODS } from '../../prisma/seed/foods.seed.js';
 import { allergenWarningsFor } from '../ledger/allergenWarnings.js';
-import { DAIRY, FRUITS, OPTIONS, SLOTS } from './dietCatalogue.js';
+import { DAIRY, FRUITS, JAIN_EXCLUDED, OPTIONS, SLOTS } from './dietCatalogue.js';
+import { localiseDay } from './dietText.js';
 
 export const DIET_ROUTINE_VERSION = 'provisional-1';
 // The average day in the catalogue, in kcal. Portions scale by target / this.
-export const BASELINE_KCAL = 1475;
+export const BASELINE_KCAL = 1455;
 export const MIN_SCALE = 0.8;
 export const MAX_SCALE = 1.4;
 const OPTIONS_PER_SLOT = 4;
@@ -48,15 +49,26 @@ export function dietClassFor(dietType) {
   return DIET_CLASS[dietType] ?? 'non_veg';
 }
 
+/** Every food name the catalogue uses, for resolving them to database ids. */
+export function optionFoodNames() {
+  return [...new Set(OPTIONS.flatMap((o) => o.items.map((i) => i.food)))];
+}
+
 export function isDairyFree(option) {
   return !option.items.some((i) => DAIRY.has(i.food));
+}
+
+export function isJainSafe(option) {
+  return !option.items.some((i) => JAIN_EXCLUDED.has(i.food));
 }
 
 export function eligible(option, cls) {
   if (cls === 'non_veg') return true;
   if (cls === 'egg') return option.diet !== 'non_veg';
   if (option.diet !== 'veg') return false;
-  return cls === 'vegan' ? isDairyFree(option) : true;
+  if (cls === 'vegan') return isDairyFree(option);
+  if (cls === 'jain') return isJainSafe(option);
+  return true;
 }
 
 function coprimeStep(n) {
@@ -91,7 +103,18 @@ export function optionTotals(option, scale = 1) {
   return Object.fromEntries(Object.entries(t).map(([k, v]) => [k, Math.round(v * 10) / 10]));
 }
 
-function render(option, scale, allergies) {
+// Which meal slot of the food log each routine slot is filed under.
+export const LOG_SLOT = {
+  early_morning: 'snack', breakfast: 'breakfast', mid_morning: 'snack', lunch: 'lunch', evening: 'snack', dinner: 'dinner',
+};
+
+export const NOTE_TEXT = {
+  pick_one: 'Pick one option for each meal. You do not need to eat every option.',
+  jain: 'Cook without onion, garlic, potato, carrot and other root vegetables. Only options that avoid them are shown.',
+  disclaimer: 'This is general food guidance, not medical advice. It never changes any medicine: follow your doctor on that.',
+};
+
+function render(option, scale, allergies, foodIds) {
   const near = Math.abs(scale - 1) <= 0.08;
   const warnings = new Set();
   for (const item of option.items) {
@@ -104,6 +127,7 @@ function render(option, scale, allergies) {
     diet: option.diet,
     items: option.items.map((i) => ({
       food: i.food,
+      foodItemId: foodIds.get(i.food) ?? null,
       grams: scaledGrams(i, scale),
       // A household measure only holds at the catalogue portion.
       label: near ? i.label : null,
@@ -120,7 +144,10 @@ function render(option, scale, allergies) {
  * calorie target or null; `allergies` their allergy list; `clinical` the
  * loadClinicalContext result (null unless diabetes or prediabetes).
  */
-export function buildDietDay({ day, dietType = null, targetKcal = null, allergies = [], clinical = null, sugarLimitG = null }) {
+export function buildDietDay({
+  day, dietType = null, targetKcal = null, allergies = [], clinical = null, sugarLimitG = null,
+  foodIds = new Map(), targets = null, lang = 'en',
+}) {
   const idx = dayIndexOf(day);
   if (idx == null) return null;
   const cls = dietClassFor(dietType);
@@ -134,9 +161,9 @@ export function buildDietDay({ day, dietType = null, targetKcal = null, allergie
     const step = coprimeStep(pool.length);
     const picked = [];
     for (let i = 0; i < take; i++) picked.push(pool[(idx * step + i) % pool.length]);
-    return { ...slot, options: picked.map((o) => render(o, scale, allergies)) };
+    return { ...slot, logSlot: LOG_SLOT[slot.key], options: picked.map((o) => render(o, scale, allergies, foodIds)) };
   });
-  return {
+  const result = {
     version: DIET_ROUTINE_VERSION,
     day,
     dayIndex: idx,
@@ -148,12 +175,14 @@ export function buildDietDay({ day, dietType = null, targetKcal = null, allergie
     scale,
     targetKcal: Number(targetKcal) > 0 ? Number(targetKcal) : null,
     sugarLimitG,
+    // The day's calorie and nutrient targets, so the user can see what the
+    // options add up to. Present for everyone with a target, not just those
+    // with a condition.
+    targets,
     conditionAware: Boolean(clinical),
-    notes: [
-      'Pick one option for each meal. You do not need to eat every option.',
-      ...(cls === 'jain' ? ['Some options contain onion, potato or root vegetables. Leave those out or swap them for another vegetable.'] : []),
-      'This is general food guidance, not medical advice. It never changes any medicine: follow your doctor on that.',
-    ],
+    notes: ['pick_one', ...(cls === 'jain' ? ['jain'] : []), 'disclaimer'].map((k) => NOTE_TEXT[k]),
+    noteKeys: ['pick_one', ...(cls === 'jain' ? ['jain'] : []), 'disclaimer'],
     slots,
   };
+  return localiseDay(result, lang);
 }

@@ -199,3 +199,36 @@ test('the routes are wired with the right gates', () => {
   assert.match(ctrl, /export const getLifestyleGuide = handle/);
   assert.match(ctrl, /import \{ currentNutritionTarget \}/);
 });
+
+test('a Jain user sees only options without onion, garlic or root vegetables', async () => {
+  const { JAIN_EXCLUDED } = await import('../services/diet/dietCatalogue.js');
+  for (let d = 7; d <= 13; d++) {
+    const day = buildDietDay({ day: `2026-12-${String(d).padStart(2, '0')}`, dietType: 'jain' });
+    assert.ok(day.notes.some((n) => /onion, garlic/.test(n)));
+    for (const s of day.slots) {
+      assert.ok(s.options.length >= 3, `${day.day} ${s.key}`);
+      for (const o of s.options) {
+        assert.equal(o.diet, 'veg');
+        for (const i of OPTIONS.find((x) => x.id === o.id).items) assert.ok(!JAIN_EXCLUDED.has(i.food), `${o.id}: ${i.food}`);
+      }
+    }
+  }
+  const veg = buildDietDay({ day: '2026-12-07', dietType: 'vegetarian' });
+  assert.ok(!veg.notes.some((n) => /onion, garlic/.test(n)));
+});
+
+test('options carry the food ids and log slots the app needs to log them', () => {
+  const ids = new Map([['Apple', 11], ['Almonds', 12]]);
+  const day = buildDietDay({ day: '2026-12-07', dietType: 'vegetarian', foodIds: ids });
+  assert.deepEqual(day.slots.map((s) => s.logSlot), ['snack', 'breakfast', 'snack', 'lunch', 'snack', 'dinner']);
+  const items = day.slots.flatMap((s) => s.options.flatMap((o) => o.items));
+  assert.ok(items.some((i) => i.food === 'Apple' && i.foodItemId === 11) || !items.some((i) => i.food === 'Apple'));
+  assert.ok(items.every((i) => i.foodItemId === null || Number.isInteger(i.foodItemId)));
+  assert.ok(buildDietDay({ day: '2026-12-07' }).slots.flatMap((s) => s.options.flatMap((o) => o.items)).every((i) => i.foodItemId === null));
+});
+
+test('the day carries the user targets for everyone who has them', () => {
+  const targets = { kcal: 1800, proteinG: 90, carbsG: 200, fibreG: 28 };
+  assert.deepEqual(buildDietDay({ day: '2026-12-07', targets }).targets, targets);
+  assert.equal(buildDietDay({ day: '2026-12-07' }).targets, null);
+});

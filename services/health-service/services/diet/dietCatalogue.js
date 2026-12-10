@@ -31,6 +31,16 @@ export const FRUIT_PARTNERS = new Set([
 export const FRUITS = new Set(['Apple', 'Guava', 'Papaya', 'Pomegranate', 'Orange', 'Kiwi', 'Pineapple', 'Watermelon', 'Jamun', 'Grapes', 'Banana', 'Mango', 'Chikoo (sapodilla)']);
 export const DAIRY = new Set(['Curd / dahi', 'Chaas', 'Milk, toned', 'Paneer', 'Paneer bhurji', 'Palak paneer', 'Paneer tikka', 'Ghee', 'Butter', 'Kadhi', 'Cream']);
 
+// Jain food avoids onion, garlic and root vegetables, and the masala dishes
+// below are normally cooked with them, so they are left out for Jain users.
+// Plain boiled dal, steamed idli, roti, curd, fruit, nuts, leafy and gourd
+// vegetables are kept.
+export const JAIN_EXCLUDED = new Set([
+  'Onion', 'Carrot', 'Potato, boiled', 'Sweet potato, boiled', 'Mixed salad (cucumber, tomato, carrot)',
+  'Besan chilla', 'Upma, cooked', 'Poha, cooked', 'Sambar', 'Chole', 'Rajma curry', 'Palak paneer', 'Paneer tikka',
+  'Paneer bhurji', 'Bhindi masala', 'Mixed vegetable curry', 'Khichdi', 'Vegetable pulao', 'Dal tadka',
+]);
+
 const o = (id, slot, diet, name, items, note = '') => ({ id, slot, diet, name, items: items.map(([food, grams, label]) => ({ food, grams, label: label || null })), note });
 
 export const OPTIONS = [
@@ -48,6 +58,9 @@ export const OPTIONS = [
   o('bf-poha', 'breakfast', 'veg', 'Poha with peanuts and sprouts', [['Poha, cooked', 110, '1 small bowl'], ['Peanuts', 15, 'a small handful'], ['Sprouts (moong/chana)', 100, '1 bowl']]),
   o('bf-khichdi', 'breakfast', 'veg', 'Light moong khichdi with curd and almonds', [['Khichdi', 180, '1 bowl'], ['Curd / dahi', 100, '1 small bowl'], ['Almonds', 10, '6 almonds']]),
   o('bf-bhurji-roti', 'breakfast', 'veg', 'Paneer bhurji with one multigrain roti', [['Paneer bhurji', 120, '1 bowl'], ['Multigrain roti', 50, '1 roti'], ['Mixed salad (cucumber, tomato, carrot)', 80, '1 small bowl']]),
+  // Jain-friendly: no onion, garlic or root vegetables.
+  o('bf-j-idli', 'breakfast', 'veg', 'Idli with plain moong dal, tomato and peanuts', [['Idli', 80, '2 small idli'], ['Moong dal, cooked', 100, '1 small bowl'], ['Tomato', 80, '1 tomato'], ['Peanuts', 15, 'a small handful']]),
+  o('bf-j-roti-curd', 'breakfast', 'veg', 'One multigrain roti with curd, almonds and tomato', [['Multigrain roti', 50, '1 roti'], ['Curd / dahi', 150, '1 bowl'], ['Almonds', 10, '6 almonds'], ['Tomato', 80, '1 tomato']]),
   o('bf-omelette', 'breakfast', 'egg', 'Vegetable omelette with brown bread and salad', [['Omelette, cooked', 100, '2 eggs'], ['Bread, brown', 40, '1 slice'], ['Mixed salad (cucumber, tomato, carrot)', 100, '1 bowl']]),
   o('bf-boiled-egg', 'breakfast', 'egg', 'Boiled eggs with sprouts salad and almonds', [['Egg, whole (boiled)', 100, '2 eggs'], ['Sprouts (moong/chana)', 100, '1 bowl'], ['Mixed salad (cucumber, tomato, carrot)', 80, '1 small bowl'], ['Almonds', 8, '5 almonds']]),
   o('bf-egg-roti', 'breakfast', 'egg', 'Egg bhurji with one multigrain roti', [['Egg bhurji', 120, '2 eggs'], ['Multigrain roti', 50, '1 roti'], ['Mixed salad (cucumber, tomato, carrot)', 80, '1 small bowl']]),
@@ -67,10 +80,14 @@ export const OPTIONS = [
   o('ln-chole', 'lunch', 'veg', 'Chole with one small multigrain roti, curd and salad', [['Chole', 120, '1 small bowl'], ['Multigrain roti', 40, '1 small roti'], ['Curd / dahi', 100, '1 small bowl'], ['Mixed salad (cucumber, tomato, carrot)', 100, '1 bowl']]),
   o('ln-rajma-rice', 'lunch', 'veg', 'Rajma with a small portion of rice, peanuts and salad', [['Rajma curry', 150, '1 bowl'], ['Rice, cooked (white)', 50, '3 tablespoons'], ['Peanuts', 10, 'a small handful'], ['Mixed salad (cucumber, tomato, carrot)', 100, '1 bowl']]),
   o('ln-palak-paneer', 'lunch', 'veg', 'Palak paneer with one roti and salad', [['Palak paneer', 150, '1 bowl'], ['Roti / chapati', 50, '1 roti'], ['Mixed salad (cucumber, tomato, carrot)', 100, '1 bowl']]),
-  o('ln-khichdi', 'lunch', 'veg', 'Vegetable khichdi with mixed vegetables, paneer and curd', [['Khichdi', 200, '1 bowl'], ['Mixed vegetable curry', 100, '1 small bowl'], ['Paneer', 40, '3 cubes'], ['Curd / dahi', 100, '1 small bowl']]),
+  o('ln-khichdi', 'lunch', 'veg', 'Vegetable khichdi with mixed vegetables, paneer and curd', [['Khichdi', 180, '1 bowl'], ['Mixed vegetable curry', 100, '1 small bowl'], ['Paneer', 40, '3 cubes'], ['Curd / dahi', 100, '1 small bowl']]),
   o('ln-sambar-rice', 'lunch', 'veg', 'Sambar with a little rice, beans, soya and sprouts', [['Rice, cooked (white)', 60, '3 to 4 tablespoons'], ['Sambar', 150, '1 bowl'], ['French beans', 100, '1 bowl'], ['Sprouts (moong/chana)', 50, '3 tablespoons'], ['Soya chunks, cooked', 60, '1 small bowl'], ['Peanuts', 15, 'a small handful']]),
   o('ln-soya', 'lunch', 'veg', 'Soya chunk curry with one roti, vegetables and curd', [['Soya chunks, cooked', 100, '1 bowl'], ['Mixed vegetable curry', 100, '1 small bowl'], ['Roti / chapati', 50, '1 roti'], ['Curd / dahi', 100, '1 small bowl'], ['Mixed salad (cucumber, tomato, carrot)', 100, '1 bowl']]),
   o('ln-toor-lauki', 'lunch', 'veg', 'Toor dal, lauki sabzi, one small roti and peanuts', [['Toor dal, cooked', 130, '1 small bowl'], ['Roti / chapati', 40, '1 small roti'], ['Bottle gourd (lauki)', 150, '1 bowl'], ['Peanuts', 15, 'a small handful'], ['Mixed salad (cucumber, tomato, carrot)', 100, '1 bowl']]),
+  o('ln-j-dal-lauki', 'lunch', 'veg', 'Moong dal, lauki sabzi, one roti and curd', [['Roti / chapati', 40, '1 small roti'], ['Moong dal, cooked', 120, '1 small bowl'], ['Bottle gourd (lauki)', 150, '1 bowl'], ['Curd / dahi', 100, '1 small bowl'], ['Tomato', 80, '1 tomato'], ['Peanuts', 15, 'a small handful']]),
+  o('ln-j-paneer-gourd', 'lunch', 'veg', 'Paneer with lauki, one roti and cabbage salad', [['Paneer', 80, '6 cubes'], ['Bottle gourd (lauki)', 150, '1 bowl'], ['Roti / chapati', 50, '1 roti'], ['Cabbage', 100, '1 bowl'], ['Tomato', 60, '1 small tomato']]),
+  o('ln-j-rajma-rice', 'lunch', 'veg', 'Plain rajma with a little rice, cabbage and curd', [['Rajma, cooked', 150, '1 bowl'], ['Rice, cooked (white)', 40, '2 to 3 tablespoons'], ['Cabbage', 100, '1 bowl'], ['Curd / dahi', 100, '1 small bowl'], ['Peanuts', 10, 'a small handful']]),
+  o('ln-j-soya-cauli', 'lunch', 'veg', 'Soya chunks with cauliflower, one roti and curd', [['Soya chunks, cooked', 100, '1 bowl'], ['Cauliflower', 120, '1 bowl'], ['Roti / chapati', 50, '1 roti'], ['Curd / dahi', 100, '1 small bowl'], ['Tomato', 60, '1 small tomato'], ['Almonds', 10, '6 almonds']]),
   o('ln-egg-curry', 'lunch', 'egg', 'Egg curry with one roti and salad', [['Egg curry', 150, '2 eggs with gravy'], ['Roti / chapati', 50, '1 roti'], ['Mixed salad (cucumber, tomato, carrot)', 100, '1 bowl'], ['Cabbage', 100, '1 bowl']]),
   o('ln-chicken-curry', 'lunch', 'non_veg', 'Chicken curry with one roti and salad', [['Chicken curry, home style', 150, '1 bowl'], ['Roti / chapati', 50, '1 roti'], ['Mixed salad (cucumber, tomato, carrot)', 100, '1 bowl'], ['Moong dal, cooked', 80, '1 small bowl']]),
   o('ln-fish-rice', 'lunch', 'non_veg', 'Fish curry with a small portion of rice, dal and beans', [['Fish curry', 150, '1 bowl'], ['Rice, cooked (white)', 80, '4 to 5 tablespoons'], ['Moong dal, cooked', 100, '1 small bowl'], ['French beans', 100, '1 bowl'], ['Mixed salad (cucumber, tomato, carrot)', 100, '1 bowl']]),
@@ -83,16 +100,20 @@ export const OPTIONS = [
   o('ev-curd-flax', 'evening', 'veg', 'Curd with roasted flaxseed', [['Curd / dahi', 150, '1 bowl'], ['Flaxseed (alsi)', 8, '2 teaspoons']]),
   o('ev-popcorn', 'evening', 'veg', 'Plain popcorn with green tea', [['Popcorn, plain', 25, '2 handfuls, no butter'], ['Green tea', 200, '1 cup']]),
   o('ev-peanut-butter', 'evening', 'veg', 'Cucumber and carrot sticks with peanut butter', [['Mixed salad (cucumber, tomato, carrot)', 100, '1 bowl'], ['Peanut butter', 15, '1 tablespoon']]),
+  o('ev-j-paneer', 'evening', 'veg', 'Paneer cubes with tomato and cabbage', [['Paneer', 60, '5 to 6 cubes'], ['Tomato', 80, '1 tomato'], ['Cabbage', 50, '1 small bowl']]),
+  o('ev-j-chana', 'evening', 'veg', 'Boiled chana with tomato and lemon', [['Chana, cooked', 60, '3 to 4 tablespoons'], ['Tomato', 60, '1 small tomato'], ['Lemon', 5]]),
   o('ev-egg', 'evening', 'egg', 'Boiled egg with salad and green tea', [['Egg, whole (boiled)', 55, '1 egg'], ['Mixed salad (cucumber, tomato, carrot)', 80, '1 small bowl'], ['Green tea', 200, '1 cup']]),
   o('ev-tikka', 'evening', 'non_veg', 'Chicken tikka with salad', [['Chicken tikka, cooked', 80, '3 pieces'], ['Mixed salad (cucumber, tomato, carrot)', 100, '1 bowl']]),
 
   // Dinner
-  o('dn-roti-sabzi', 'dinner', 'veg', 'One small roti, mixed vegetables, moong dal and peanuts', [['Roti / chapati', 40, '1 small roti'], ['Mixed vegetable curry', 150, '1 bowl'], ['Moong dal, cooked', 100, '1 small bowl'], ['Peanuts', 15, 'a small handful']]),
+  o('dn-roti-sabzi', 'dinner', 'veg', 'One small roti, mixed vegetables, moong dal and peanuts', [['Roti / chapati', 40, '1 small roti'], ['Mixed vegetable curry', 120, '1 small bowl'], ['Moong dal, cooked', 100, '1 small bowl'], ['Peanuts', 15, 'a small handful']]),
   o('dn-dal-paneer', 'dinner', 'veg', 'Moong dal with paneer and sautéed broccoli', [['Moong dal, cooked', 250, '1 large bowl'], ['Paneer', 50, '4 cubes'], ['Broccoli, cooked', 100, '1 bowl']]),
   o('dn-paneer-tikka', 'dinner', 'veg', 'Paneer tikka with sautéed vegetables and one roti', [['Paneer tikka', 100, '4 to 5 pieces'], ['Capsicum', 80, '1 small'], ['Broccoli, cooked', 100, '1 bowl'], ['Roti / chapati', 50, '1 roti']]),
   o('dn-sprouts-stirfry', 'dinner', 'veg', 'Sprouts and vegetable stir-fry with soya and one small roti', [['Sprouts (moong/chana)', 100, '1 bowl'], ['Cabbage', 100, '1 bowl'], ['Carrot', 40, '1 small'], ['Roti / chapati', 40, '1 small roti'], ['Soya chunks, cooked', 60, '1 small bowl'], ['Peanuts', 15, 'a small handful']]),
   o('dn-pulao-soya', 'dinner', 'veg', 'Vegetable pulao with soya chunks and salad', [['Vegetable pulao', 130, '1 small bowl'], ['Soya chunks, cooked', 80, '1 small bowl'], ['Peanuts', 10, 'a small handful'], ['Mixed salad (cucumber, tomato, carrot)', 100, '1 bowl']]),
   o('dn-jowar', 'dinner', 'veg', 'Jowar roti with toor dal, lauki and paneer', [['Jowar roti', 40, '1 small roti'], ['Toor dal, cooked', 100, '1 small bowl'], ['Bottle gourd (lauki)', 150, '1 bowl'], ['Paneer', 60, '4 to 5 cubes'], ['Mixed salad (cucumber, tomato, carrot)', 80, '1 small bowl']]),
+  o('dn-j-roti-dal', 'dinner', 'veg', 'One roti, toor dal, lauki and cabbage with peanuts', [['Roti / chapati', 40, '1 small roti'], ['Toor dal, cooked', 110, '1 small bowl'], ['Bottle gourd (lauki)', 150, '1 bowl'], ['Cabbage', 80, '1 small bowl'], ['Peanuts', 15, 'a small handful']]),
+  o('dn-j-paneer-veg', 'dinner', 'veg', 'Paneer with broccoli and capsicum, and one roti', [['Paneer', 80, '6 cubes'], ['Broccoli, cooked', 100, '1 bowl'], ['Capsicum', 80, '1 small'], ['Roti / chapati', 40, '1 small roti']]),
   o('dn-egg-bhurji', 'dinner', 'egg', 'Egg bhurji with one roti and palak', [['Egg bhurji', 120, '2 eggs'], ['Roti / chapati', 40, '1 small roti'], ['Palak / spinach', 100, '1 bowl'], ['Mixed salad (cucumber, tomato, carrot)', 80, '1 small bowl']]),
   o('dn-chicken-veg', 'dinner', 'non_veg', 'Grilled chicken with sautéed vegetables and one roti', [['Chicken breast, cooked', 120, '1 medium piece'], ['Broccoli, cooked', 100, '1 bowl'], ['French beans', 100, '1 bowl'], ['Roti / chapati', 40, '1 small roti']]),
   o('dn-fish', 'dinner', 'non_veg', 'Fish curry with vegetables and one roti', [['Fish curry', 150, '1 bowl'], ['Roti / chapati', 50, '1 roti'], ['Cabbage', 100, '1 bowl'], ['Mixed salad (cucumber, tomato, carrot)', 100, '1 bowl']]),
