@@ -490,9 +490,15 @@ test('MED_90 includes one follow-up HbA1c test and a request is recorded once', 
   assert.equal(request.details.city, 'Mumbai');
   assert.equal(+new Date(request.details.targetDate), +member.planEndsAt - day);
   assert.equal((await api.requestLab(userId, '123 Sample Street', 'hba1c-follow-up-1')).id, request.id);
+  assert.equal((await api.requestLab(userId, '123 Sample Street', 'after-restart-key')).id, request.id);
   const final = await api.membershipView(userId, { includeGymBalance: false });
   assert.equal(final.lab_credits_remaining, 0);
   assert.equal(final.lab_booking_pending, true);
+  assert.equal((await patchRequest(request.id, { status: 'CANCELLED' })).status, 200);
+  assert.equal((await patchRequest(request.id, { status: 'CANCELLED' })).status, 200);
+  const cancelled = await api.membershipView(userId, { includeGymBalance: false });
+  assert.equal(cancelled.lab_credits_remaining, 1);
+  assert.equal(cancelled.lab_booking_available, true);
 });
 
 test('legacy keys still purchase and remain visible with v2 available', async () => {
