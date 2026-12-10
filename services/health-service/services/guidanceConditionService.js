@@ -1,5 +1,4 @@
 import prisma from '../db/prisma.js';
-import { clinicalRulesEnabled } from './ledger/clinicalAdjustments.js';
 import { recomputeTargets } from './ledger/targetService.js';
 import { warnFailure } from '../utils/logger.js';
 
@@ -65,9 +64,9 @@ export async function saveGuidanceCondition(userId, { answer, region, staff = fa
     if (!Object.keys(data).length) return conditionView(current);
     return conditionView(await tx.guidanceProfile.upsert({ where, create: { userId, ...data }, update: data }));
   }).then(async view => {
-    // A changed condition answer reshapes targets only when the provisional
-    // clinical rules are on. Never blocks or fails the save.
-    if (answer && clinicalRulesEnabled()) {
+    // A changed condition answer reshapes targets (clinicalAdjustments.js).
+    // Never blocks or fails the save.
+    if (answer) {
       await recomputeTargets({ prisma, userId }).catch(e => warnFailure?.('clinical target recompute', e));
     }
     return view;

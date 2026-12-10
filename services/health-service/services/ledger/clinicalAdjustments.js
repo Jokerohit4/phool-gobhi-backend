@@ -5,8 +5,8 @@
 // is a placeholder chosen to be conservative and to be replaced when a clinical
 // partner signs off. That is why:
 //
-//   * The whole thing is OFF unless CLINICAL_NUTRITION_RULES=on. Do not enable
-//     it in production before the numbers have been reviewed.
+//   * The rules are always on (product decision 2026-12), so the numbers MUST
+//     be reviewed by the clinical partner before public release.
 //   * All thresholds live in this one object, so a reviewer reads one place.
 //   * Each target row records what was applied (`inputs.clinical`), with
 //     RULES_VERSION, so a later retune never rewrites how an old target was made.
@@ -32,10 +32,6 @@ export const CLINICAL_PROVISIONAL = Object.freeze({
 });
 
 export const CONDITION_TYPES = Object.freeze(['diabetes', 'prediabetes']);
-
-export function clinicalRulesEnabled(env = process.env) {
-  return String(env.CLINICAL_NUTRITION_RULES || '').toLowerCase() === 'on';
-}
 
 /** Cap on a requested deficit (negative kcal), or null when none applies. */
 export function deficitCapKcal(clinical) {
@@ -74,10 +70,9 @@ export function shapeMacros({ kcal, proteinG, carbsG, fatG, fibreG }, clinical) 
 /**
  * Reads the two facts the rules need. Best effort: any failure means "no
  * condition", so a read problem can only make targets more general, never
- * block them. Returns null when the feature is off or nothing applies.
+ * block them. Returns null when no condition is stated.
  */
-export async function loadClinicalContext({ prisma, userId, env = process.env }) {
-  if (!clinicalRulesEnabled(env)) return null;
+export async function loadClinicalContext({ prisma, userId }) {
   try {
     const [guidance, profile] = await Promise.all([
       prisma.guidanceProfile?.findUnique({ where: { userId }, select: { hasCondition: true, conditionType: true } }),

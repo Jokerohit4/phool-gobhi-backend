@@ -89,8 +89,8 @@ export const MAX_HEIGHT_CM = 250;
 // the app never advises on a medicine, and a model improvising here is exactly
 // how that would start. (Decision 2026-12: a stated condition, and whether the
 // person takes medicines for it, MAY shape nutrition targets, but only through
-// ledger/clinicalAdjustments.js, which is provisional, off by default and needs
-// clinical sign-off before it is enabled. Medicines are never named or advised.)
+// ledger/clinicalAdjustments.js, which is provisional and needs clinical
+// sign-off before public release. Medicines are never named or advised.)
 export const MEDICATION_NOTE =
   'Some medicines affect exercise and diet — check with your doctor before big changes.';
 

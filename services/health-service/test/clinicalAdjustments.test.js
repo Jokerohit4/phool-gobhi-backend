@@ -2,15 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { computeTargets } from '../services/ledger/targetEngine.js';
 import {
-  clinicalRulesEnabled, loadClinicalContext, shapeMacros, deficitCapKcal, CLINICAL_PROVISIONAL,
+  loadClinicalContext, shapeMacros, deficitCapKcal, CLINICAL_PROVISIONAL,
 } from '../services/ledger/clinicalAdjustments.js';
 
 const body = { weightKg: 90, heightCm: 170, age: 45, sex: 'male', activity: 'light', hasWorkoutToday: false };
-
-test('rules are off unless explicitly switched on', () => {
-  assert.equal(clinicalRulesEnabled({}), false);
-  assert.equal(clinicalRulesEnabled({ CLINICAL_NUTRITION_RULES: 'on' }), true);
-});
 
 test('no clinical context leaves targets exactly as before', () => {
   const plain = computeTargets(['lose_fat'], body);
@@ -55,16 +50,15 @@ test('fibre is raised to the floor, other conditions change nothing', () => {
   assert.deepEqual(none.applied, []);
 });
 
-test('loading context needs the flag, a stated condition, and degrades to null', async () => {
+test('loading context needs a stated condition, and degrades to null', async () => {
   const prisma = {
     guidanceProfile: { findUnique: async () => ({ hasCondition: true, conditionType: 'diabetes' }) },
     healthProfile: { findUnique: async () => ({ medicationsStatus: 'has' }) },
   };
-  assert.equal(await loadClinicalContext({ prisma, userId: 1, env: {} }), null);
-  assert.deepEqual(await loadClinicalContext({ prisma, userId: 1, env: { CLINICAL_NUTRITION_RULES: 'on' } }),
+  assert.deepEqual(await loadClinicalContext({ prisma, userId: 1 }),
     { conditionType: 'diabetes', onMedication: true });
   const broken = { guidanceProfile: { findUnique: async () => { throw new Error('db'); } } };
-  assert.equal(await loadClinicalContext({ prisma: broken, userId: 1, env: { CLINICAL_NUTRITION_RULES: 'on' } }), null);
+  assert.equal(await loadClinicalContext({ prisma: broken, userId: 1 }), null);
   const no = { guidanceProfile: { findUnique: async () => ({ hasCondition: false }) } };
-  assert.equal(await loadClinicalContext({ prisma: no, userId: 1, env: { CLINICAL_NUTRITION_RULES: 'on' } }), null);
+  assert.equal(await loadClinicalContext({ prisma: no, userId: 1 }), null);
 });
