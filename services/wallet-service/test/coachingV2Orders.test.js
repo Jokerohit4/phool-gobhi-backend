@@ -472,6 +472,29 @@ test('region and offer hash are rechecked and v1 edits preserve published v2 set
   assert.equal(providerOrders.length, 0);
 });
 
+test('MED_90 includes one follow-up HbA1c test and a request is recorded once', async () => {
+  const order = await checkout('MED_90', { statedCondition: 'diabetes' }, 'Mumbai');
+  await settle(order);
+  const first = await api.membershipView(userId, { includeGymBalance: false });
+  assert.equal(first.lab_panels_included, 1);
+  assert.equal(first.lab_credits_remaining, 1);
+  assert.equal(first.lab_booking_available, false);
+  member.trialEndsAt = new Date(0);
+  // Exercise an active purchase from before the credit was recorded.
+  delete member.offerSnapshot.labCredits;
+  member.labCreditsRemaining = 0;
+  assert.equal((await api.membershipView(userId, { includeGymBalance: false })).lab_booking_available, true);
+  const request = await api.requestLab(userId, '123 Sample Street', 'hba1c-follow-up-1');
+  assert.equal(request.details.panel, 'RETEST');
+  assert.equal(request.details.test, 'HbA1c');
+  assert.equal(request.details.city, 'Mumbai');
+  assert.equal(+new Date(request.details.targetDate), +member.planEndsAt - day);
+  assert.equal((await api.requestLab(userId, '123 Sample Street', 'hba1c-follow-up-1')).id, request.id);
+  const final = await api.membershipView(userId, { includeGymBalance: false });
+  assert.equal(final.lab_credits_remaining, 0);
+  assert.equal(final.lab_booking_pending, true);
+});
+
 test('legacy keys still purchase and remain visible with v2 available', async () => {
   const legacy = coachingCatalog('Gurugram');
   for (const offer of [...legacy.plans, legacy.addon]) {

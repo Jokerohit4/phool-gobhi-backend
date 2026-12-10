@@ -5,7 +5,7 @@ import axios from 'axios';
 import prisma from '../db/prisma.js';
 import { googleIdTokenHeader } from '../utils/googleIdToken.js';
 import { track } from '../utils/analytics.js';
-import { membershipBenefits, trainerAddonOffer } from './coachingCatalog.js';
+import { includesHba1cRetest, membershipBenefits, trainerAddonOffer } from './coachingCatalog.js';
 import { loadCoachingOffer, loadCoachingOfferV2, loadTrainerAddon } from './coachingOfferService.js';
 import { getCoachingConfig } from './coachingConfigService.js';
 import { priceCoachingV2Order, V2_ADDON_BALANCES } from './coachingV2Order.js';
@@ -101,13 +101,15 @@ function queueGymFulfillment(tx, order, action, payload) {
 }
 
 async function activateV2Term(tx, order, startsAt, purchasedAt, now, hasExistingGym) {
-  const offer = order.offerSnapshot;
+  const snapshot = order.offerSnapshot;
+  const offer = includesHba1cRetest(snapshot) ? { ...snapshot, labCredits: 1 } : snapshot;
   const trialEndsAt = offer.refundPolicy === 'self_serve_72h' ? new Date(+purchasedAt + 72 * HOUR) : null;
   const planEndsAt = new Date(+startsAt + offer.durationDays * DAY);
   const planStatus = planEndsAt <= now ? 'EXPIRED' : trialEndsAt > now ? 'TRIAL_72H' : 'ACTIVE';
   const data = {
     offerSnapshot: offer, planType: order.product, planStatus, trialEndsAt, planEndsAt, purchasedAt,
-    activeOrderId: order.id, scheduledOrderId: null, hasExistingGym, freeDelightSessionsRemaining: 0, labCreditsRemaining: 0,
+    activeOrderId: order.id, scheduledOrderId: null, hasExistingGym, freeDelightSessionsRemaining: 0,
+    labCreditsRemaining: planStatus === 'EXPIRED' ? 0 : offer.labCredits ?? 0,
     gymPassStatus: offer.components.gym ? 'AWAITING_ASSIGNMENT' : 'NOT_INCLUDED',
     trainerSessionsRemaining: offer.components.trainer?.sessions ?? 0,
     nutritionistSessionsRemaining: offer.components.nutritionist?.sessions ?? 0,
@@ -144,7 +146,7 @@ async function refreshMembership(userId) {
     await locked(tx, userId);
     const now = new Date();
     const previous = await tx.coachingMembership.findUnique({ where: { userId } });
-    const member = await activateScheduledTerm(tx, previous, now);
+    const member = await restoreHba1cRetestCredit(tx, await activateScheduledTerm(tx, previous, now), now);
     const activated = member?.activeOrderId !== previous?.activeOrderId;
     if (!member || !['ACTIVE', 'TRIAL_72H'].includes(member.planStatus)) return { member, activated };
     const planStatus = member.planEndsAt <= now ? 'EXPIRED' : member.planStatus === 'TRIAL_72H' && member.trialEndsAt <= now ? 'ACTIVE' : member.planStatus;
@@ -235,12 +237,22 @@ export async function notifyCoachingFulfillment(userId) {
 }
 
 const includedLabPanels = member => member.offerSnapshot?.labCredits ?? 2;
-const isLabRetest = member => member.labCreditsRemaining < includedLabPanels(member);
+const isV2Retest = member => isV2(member?.offerSnapshot) && includesHba1cRetest(member.offerSnapshot);
+const isLabRetest = member => isV2Retest(member) || member.labCreditsRemaining < includedLabPanels(member);
 const canRequestIncludedLab = (member, now) =>
   hasGuidance(member, now) && membershipBenefits(member).doorstepLabs &&
-  !!member.trialEndsAt && now >= member.trialEndsAt && member.labCreditsRemaining > 0;
-const retestIsDue = (member, now) => !isLabRetest(member) ||
+  (member.trialEndsAt ? now >= member.trialEndsAt : isV2Retest(member)) &&
+  member.labCreditsRemaining > 0;
+const retestIsDue = (member, now) => isV2Retest(member) || !isLabRetest(member) ||
   (!!member.purchasedAt && now.getTime() >= member.purchasedAt.getTime() + 89 * DAY);
+
+// The original v2 checkout sold MED_90 with this benefit in the description.
+// Fill it once for still-active terms created before checkout issued the credit.
+async function restoreHba1cRetestCredit(tx, member, now) {
+  if (!isV2Retest(member) || !hasGuidance(member, now) || member.offerSnapshot.labCredits != null) return member;
+  const data = { offerSnapshot: { ...member.offerSnapshot, labCredits: 1 }, labCreditsRemaining: 1 };
+  return tx.coachingMembership.update({ where: { userId: member.userId }, data });
+}
 
 function pendingLabRequest(db, userId, member) {
   return db.coachingFulfillment.findFirst({
@@ -722,14 +734,25 @@ export async function requestLab(userId, address, idempotencyKey) {
     await locked(tx, userId);
     const prior = await tx.coachingFulfillment.findUnique({ where: { idempotencyKey: `lab:${userId}:${idempotencyKey}` } });
     if (prior) return prior;
-    const m = await tx.coachingMembership.findUnique({ where: { userId } });
-    if (!canRequestIncludedLab(m, now)) fail('An included panel is not available yet', 409);
+    const m = await restoreHba1cRetestCredit(tx, await currentMembership(tx, userId, now), now);
+    if (!m || !hasGuidance(m, now)) fail('An included panel is not available yet', 409);
     const existing = await pendingLabRequest(tx, userId, m);
     if (existing) return existing;
+    if (!canRequestIncludedLab(m, now)) fail('An included panel is not available yet', 409);
     // The second included panel is the re-test, not a second immediate baseline.
     if (!retestIsDue(m, now)) fail('Your second panel becomes available on Day 90', 409);
     await tx.coachingMembership.update({ where: { userId }, data: { labCreditsRemaining: { decrement: 1 } } });
-    return tx.coachingFulfillment.create({ data: { userId, kind: 'LAB', idempotencyKey: `lab:${userId}:${idempotencyKey}`, details: { address: address.trim(), panel: isLabRetest(m) ? 'RETEST' : 'BASELINE', membershipOrderId: m.activeOrderId } } });
+    const details = {
+      address: address.trim(),
+      panel: isLabRetest(m) ? 'RETEST' : 'BASELINE',
+      membershipOrderId: m.activeOrderId,
+      ...(isV2Retest(m) && {
+        test: 'HbA1c',
+        targetDate: new Date(+m.planEndsAt + (89 - m.offerSnapshot.durationDays) * DAY).toISOString(),
+        city: m.offerSnapshot.city,
+      }),
+    };
+    return tx.coachingFulfillment.create({ data: { userId, kind: 'LAB', idempotencyKey: `lab:${userId}:${idempotencyKey}`, details } });
   });
 }
 async function prepareSessionConsumption(userId, kind, key) {

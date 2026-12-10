@@ -96,7 +96,14 @@ export async function findExistingReport(userId, fileSha256) {
   });
 }
 
-export async function createReportService({ userId, storagePath, fileName, sizeBytes = null, mimeType = null, reportDate = null, fileSha256 = null, readConsentAt = null }) {
+export async function recordReportReadConsent({ reportId, userId, version }) {
+  await prisma.healthReport.updateMany({
+    where: { id: reportId, userId, readConsentVersion: null },
+    data: { readConsentAt: new Date(), readConsentVersion: version },
+  });
+}
+
+export async function createReportService({ userId, storagePath, fileName, sizeBytes = null, mimeType = null, reportDate = null, fileSha256 = null, readConsentAt = null, readConsentVersion = null }) {
   // Before the try, not inside it. A bad date from the upload form is a client
   // error and must not be laundered into the 500 below, which would tell a user
   // their upload failed rather than that they mistyped the date.
@@ -115,6 +122,7 @@ export async function createReportService({ userId, storagePath, fileName, sizeB
           mimeType: mimeType || 'application/pdf',
           fileSha256,
           readConsentAt,
+          ...(readConsentVersion && { readConsentVersion }),
         },
       });
       await recordReportCondition(tx, userId);

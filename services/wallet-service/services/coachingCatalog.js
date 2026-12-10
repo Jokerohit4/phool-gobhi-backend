@@ -8,10 +8,13 @@ export function coachingRegion(city) {
   if (typeof city !== 'string' || !city.trim() || city.length > 100) invalid('Choose the city where you want support');
   return ['gurugram', 'gurgaon'].includes(city.trim().toLowerCase().replace(/\s+/g, ' ')) ? 'GURUGRAM' : 'REST_INDIA';
 }
+export const includesHba1cRetest = offer =>
+  offer?.family === 'medical' && offer.key === 'MED_90';
+
 export function membershipBenefits(row) {
   const snapshot = row?.offerSnapshot || {}, local = !snapshot.region || snapshot.region === 'GURUGRAM';
   if (snapshot.schemaVersion === 2) {
-    return { gymAccess: local && snapshot.components.gym === 'unlimited', trainerFloorSessions: false, doorstepLabs: false };
+    return { gymAccess: local && snapshot.components.gym === 'unlimited', trainerFloorSessions: false, doorstepLabs: includesHba1cRetest(snapshot) };
   }
   const benefits = snapshot.benefits || {};
   return {
@@ -95,7 +98,11 @@ export function coachingCatalogV2(city, configuration) {
     schemaVersion: 2, region, city: region === 'GURUGRAM' ? 'Gurugram' : city.trim(),
     offers: offers.filter(item => item.enabled === true && inRegion(item)).map(item => {
       const { regionOverrides, ...offer } = item;
-      return render(item, { ...offer, components: regionOverrides?.[region]?.components ?? offer.components });
+      return render(item, {
+        ...offer,
+        components: regionOverrides?.[region]?.components ?? offer.components,
+        ...(includesHba1cRetest(offer) && { labCredits: 1 }),
+      });
     }),
     addons: addons.filter(item => item.enabled !== false && inRegion(item)).map(item => render(item, {
       ...item, ...(isPhysicalAddonKind(item.kind) && { requiresDelivery: true }),

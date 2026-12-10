@@ -37,7 +37,7 @@ export function defaultCoachingV2Config() {
       medical('MED_30', '30-Day Metabolic Guidance',
         'Start with a dated HbA1c baseline. Spend 30 days tracking Indian meals and strength workouts, and plan a follow-up around Day 90.', 30, 500000, 4),
       medical('MED_90', '90-Day Metabolic Guidance',
-        'Track Indian meals and strength workouts between your dated HbA1c baseline and a Day-90 follow-up HbA1c test, which is included.', 90, 1300000, 12),
+        'Track Indian meals and strength workouts between your dated baseline and one included follow-up HbA1c test around Day 90. Confirm test availability in your city before paying.', 90, 1300000, 12),
       wellness('WELL_GYM', 'Metabolic Strength Access',
         'Train across participating Gurugram gyms with one 30-day network membership.', 200000, { gym: 'unlimited' }),
       wellness('WELL_TRAINER_WEEKLY', 'Weekly Online Training', 'Four online trainer sessions.', 300000, { sessions: 4 }),

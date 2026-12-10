@@ -9,6 +9,7 @@ import {
   deleteReportService,
   findExistingReport,
   getReportSummaryService,
+  recordReportReadConsent,
 } from '../services/reportService.js';
 import { estimatePdfPages, matchesDeclaredType, MAX_REPORT_PAGES } from '../utils/reportFailure.js';
 import { isAllowedReportMimeType, saveDocument } from '../services/ledger/medicalDocumentStorage.js';
@@ -40,6 +41,11 @@ import { isAllowedReportMimeType, saveDocument } from '../services/ledger/medica
 export const uploadReport = async (req, res) => {
   try {
     const userId = req.userId;
+    const consentVersion = req.body?.readConsentVersion;
+    if (consentVersion !== undefined &&
+        (consentVersion !== 'web-health-vault-v1' || req.body.readConsent !== 'true')) {
+      return res.status(400).json({ error: 'Confirm permission to read your report' });
+    }
 
     if (!req.file) {
       return res.status(400).json({ error: 'No file received', code: 'NO_FILE' });
@@ -74,6 +80,7 @@ export const uploadReport = async (req, res) => {
     const fileSha256 = createHash('sha256').update(req.file.buffer).digest('hex');
     const existing = await findExistingReport(userId, fileSha256);
     if (existing) {
+      if (consentVersion) await recordReportReadConsent({ reportId: existing.id, userId, version: consentVersion });
       const summary = await getReportSummaryService({ reportId: existing.id, userId });
       return res.status(200).json({ data: summary });
     }
@@ -104,6 +111,7 @@ export const uploadReport = async (req, res) => {
       mimeType: req.file.mimetype,
       reportDate: req.body?.reportDate,
       fileSha256,
+      ...(consentVersion && { readConsentAt: new Date(), readConsentVersion: consentVersion }),
     });
 
     // Awaited, like the guidance upload. This used to start processing and

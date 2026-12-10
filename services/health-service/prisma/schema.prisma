@@ -2272,6 +2272,7 @@ model HealthReport {
   proposedReadings Json?
   confirmedReadings Json?
   readConsentAt DateTime?
+  readConsentVersion String?
   processingStartedAt DateTime?
   processingToken String?
   status      ReportStatus @default(PENDING)
