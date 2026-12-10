@@ -48,7 +48,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 2.58
   },
   {
    "code": "ASC002",
@@ -96,7 +97,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 3.62
   },
   {
    "code": "ASC003",
@@ -150,7 +152,8 @@
      "dietaryType": "veg",
      "code": "V504"
     }
-   ]
+   ],
+   "sugarG": 6.53
   },
   {
    "code": "ASC004",
@@ -204,7 +207,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 2.7
   },
   {
    "code": "ASC005",
@@ -276,7 +280,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 7.49
   },
   {
    "code": "ASC006",
@@ -372,7 +377,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 9.25
   },
   {
    "code": "ASC007",
@@ -468,7 +474,8 @@
      "dietaryType": "veg",
      "code": "V508"
     }
-   ]
+   ],
+   "sugarG": 5.88
   },
   {
    "code": "ASC008",
@@ -528,7 +535,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 5.47
   },
   {
    "code": "ASC009",
@@ -594,7 +602,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 5.38
   },
   {
    "code": "ASC010",
@@ -690,7 +699,8 @@
      "dietaryType": "veg",
      "code": "G540"
     }
-   ]
+   ],
+   "sugarG": 1.46
   },
   {
    "code": "ASC011",
@@ -762,7 +772,8 @@
      "dietaryType": "veg",
      "code": "H508"
     }
-   ]
+   ],
+   "sugarG": 5.52
   },
   {
    "code": "ASC012",
@@ -822,7 +833,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 5.21
   },
   {
    "code": "ASC014",
@@ -864,7 +876,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 9.01
   },
   {
    "code": "ASC015",
@@ -924,7 +937,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 11.18
   },
   {
    "code": "ASC016",
@@ -978,7 +992,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 7.96
   },
   {
    "code": "ASC017",
@@ -1032,7 +1047,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 7.15
   },
   {
    "code": "ASC018",
@@ -1080,7 +1096,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 7.6
   },
   {
    "code": "ASC019",
@@ -1128,7 +1145,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 7.08
   },
   {
    "code": "ASC020",
@@ -1182,7 +1200,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 8.06
   },
   {
    "code": "ASC021",
@@ -1230,7 +1249,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 6.51
   },
   {
    "code": "ASC022",
@@ -1284,7 +1304,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.84
   },
   {
    "code": "ASC023",
@@ -1350,7 +1371,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.38
   },
   {
    "code": "ASC024",
@@ -1410,7 +1432,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.86
   },
   {
    "code": "ASC025",
@@ -1470,7 +1493,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.64
   },
   {
    "code": "ASC026",
@@ -1536,7 +1560,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 4.1
   },
   {
    "code": "ASC027",
@@ -1602,7 +1627,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.85
   },
   {
    "code": "ASC028",
@@ -1662,7 +1688,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.6
   },
   {
    "code": "ASC029",
@@ -1728,7 +1755,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.82
   },
   {
    "code": "ASC030",
@@ -1830,7 +1858,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 4.05
   },
   {
    "code": "ASC031",
@@ -1920,7 +1949,8 @@
      "dietaryType": "unknown",
      "code": "O503"
     }
-   ]
+   ],
+   "sugarG": 2.01
   },
   {
    "code": "ASC032",
@@ -2010,7 +2040,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.08
   },
   {
    "code": "ASC033",
@@ -2070,7 +2101,8 @@
      "dietaryType": "veg",
      "code": "L507"
     }
-   ]
+   ],
+   "sugarG": 1.45
   },
   {
    "code": "ASC034",
@@ -2154,7 +2186,8 @@
      "dietaryType": "veg",
      "code": "L501"
     }
-   ]
+   ],
+   "sugarG": 5.3
   },
   {
    "code": "ASC035",
@@ -2226,7 +2259,8 @@
      "dietaryType": "non_veg",
      "code": "O503"
     }
-   ]
+   ],
+   "sugarG": 2.0
   },
   {
    "code": "ASC036",
@@ -2304,7 +2338,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.35
   },
   {
    "code": "ASC037",
@@ -2376,7 +2411,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 2.09
   },
   {
    "code": "ASC038",
@@ -2430,7 +2466,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 12.23
   },
   {
    "code": "ASC039",
@@ -2496,7 +2533,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.11
   },
   {
    "code": "ASC040",
@@ -2562,7 +2600,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.67
   },
   {
    "code": "ASC041",
@@ -2646,7 +2685,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 1.33
   },
   {
    "code": "ASC042",
@@ -2730,7 +2770,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 6.4
   },
   {
    "code": "ASC043",
@@ -2796,7 +2837,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.13
   },
   {
    "code": "ASC044",
@@ -2874,7 +2916,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 1.94
   },
   {
    "code": "ASC045",
@@ -2988,7 +3031,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 1.86
   },
   {
    "code": "ASC046",
@@ -3096,7 +3140,8 @@
      "dietaryType": "veg",
      "code": "G541"
     }
-   ]
+   ],
+   "sugarG": 1.46
   },
   {
    "code": "ASC047",
@@ -3150,7 +3195,8 @@
      "dietaryType": "veg",
      "code": "A510"
     }
-   ]
+   ],
+   "sugarG": 5.12
   },
   {
    "code": "ASC048",
@@ -3192,7 +3238,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 7.54
   },
   {
    "code": "ASC050",
@@ -3240,7 +3287,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 5.2
   },
   {
    "code": "ASC051",
@@ -3282,7 +3330,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 9.97
   },
   {
    "code": "ASC052",
@@ -3324,7 +3373,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 7.28
   },
   {
    "code": "ASC053",
@@ -3366,7 +3416,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 7.28
   },
   {
    "code": "ASC054",
@@ -3408,7 +3459,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 7.31
   },
   {
    "code": "ASC055",
@@ -3450,7 +3502,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 7.31
   },
   {
    "code": "ASC056",
@@ -3498,7 +3551,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.0
   },
   {
    "code": "ASC057",
@@ -3546,7 +3600,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.0
   },
   {
    "code": "ASC058",
@@ -3600,7 +3655,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.05
   },
   {
    "code": "ASC059",
@@ -3654,7 +3710,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.08
   },
   {
    "code": "ASC060",
@@ -3714,7 +3771,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.66
   },
   {
    "code": "ASC061",
@@ -3768,7 +3826,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.51
   },
   {
    "code": "ASC062",
@@ -3858,7 +3917,8 @@
      "dietaryType": "non_veg",
      "code": "O501"
     }
-   ]
+   ],
+   "sugarG": 1.57
   },
   {
    "code": "ASC063",
@@ -3912,7 +3972,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 3.32
   },
   {
    "code": "ASC064",
@@ -4014,7 +4075,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 2.2
   },
   {
    "code": "ASC065",
@@ -4122,7 +4184,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 2.09
   },
   {
    "code": "ASC066",
@@ -4206,7 +4269,8 @@
      "dietaryType": "veg",
      "code": "W504"
     }
-   ]
+   ],
+   "sugarG": 7.85
   },
   {
    "code": "ASC067",
@@ -4290,7 +4354,8 @@
      "dietaryType": "veg",
      "code": "H505"
     }
-   ]
+   ],
+   "sugarG": 16.47
   },
   {
    "code": "ASC068",
@@ -4362,7 +4427,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.14
   },
   {
    "code": "ASC069",
@@ -4440,7 +4506,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.44
   },
   {
    "code": "ASC070",
@@ -4500,7 +4567,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.2
   },
   {
    "code": "ASC079",
@@ -4590,7 +4658,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 1.44
   },
   {
    "code": "ASC080",
@@ -4686,7 +4755,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 1.06
   },
   {
    "code": "ASC081",
@@ -4764,7 +4834,8 @@
      "dietaryType": "non_veg",
      "code": "N500"
     }
-   ]
+   ],
+   "sugarG": 0.54
   },
   {
    "code": "ASC082",
@@ -4866,7 +4937,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 1.81
   },
   {
    "code": "ASC083",
@@ -4974,7 +5046,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 1.61
   },
   {
    "code": "ASC084",
@@ -5082,7 +5155,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 1.13
   },
   {
    "code": "ASC085",
@@ -5190,7 +5264,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 2.1
   },
   {
    "code": "ASC086",
@@ -5298,7 +5373,8 @@
      "dietaryType": "unknown",
      "code": "K506"
     }
-   ]
+   ],
+   "sugarG": 1.93
   },
   {
    "code": "ASC087",
@@ -5376,7 +5452,8 @@
      "dietaryType": "non_veg",
      "code": "K506"
     }
-   ]
+   ],
+   "sugarG": 0.27
   },
   {
    "code": "ASC088",
@@ -5472,7 +5549,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 1.01
   },
   {
    "code": "ASC089",
@@ -5556,7 +5634,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 0.6
   },
   {
    "code": "ASC090",
@@ -5652,7 +5731,8 @@
      "dietaryType": "non_veg",
      "code": "K506"
     }
-   ]
+   ],
+   "sugarG": 0.37
   },
   {
    "code": "ASC091",
@@ -5724,7 +5804,8 @@
      "dietaryType": "unknown",
      "code": "K506"
     }
-   ]
+   ],
+   "sugarG": 1.5
   },
   {
    "code": "ASC092",
@@ -5856,7 +5937,8 @@
      "dietaryType": "veg",
      "code": "G541"
     }
-   ]
+   ],
+   "sugarG": 0.66
   },
   {
    "code": "ASC093",
@@ -5994,7 +6076,8 @@
      "dietaryType": "veg",
      "code": "G541"
     }
-   ]
+   ],
+   "sugarG": 0.77
   },
   {
    "code": "ASC094",
@@ -6078,7 +6161,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 3.34
   },
   {
    "code": "ASC095",
@@ -6168,7 +6252,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 0.46
   },
   {
    "code": "ASC096",
@@ -6210,7 +6295,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 1.0
   },
   {
    "code": "ASC097",
@@ -6258,7 +6344,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.86
   },
   {
    "code": "ASC098",
@@ -6354,7 +6441,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 1.15
   },
   {
    "code": "ASC099",
@@ -6450,7 +6538,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 1.31
   },
   {
    "code": "ASC100",
@@ -6552,7 +6641,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 1.15
   },
   {
    "code": "ASC101",
@@ -6648,7 +6738,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 1.43
   },
   {
    "code": "ASC102",
@@ -6744,7 +6835,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 1.47
   },
   {
    "code": "ASC103",
@@ -6840,7 +6932,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 1.29
   },
   {
    "code": "ASC104",
@@ -6936,7 +7029,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.99
   },
   {
    "code": "ASC105",
@@ -7032,7 +7126,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 3.77
   },
   {
    "code": "ASC106",
@@ -7110,7 +7205,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.31
   },
   {
    "code": "ASC107",
@@ -7164,7 +7260,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.23
   },
   {
    "code": "ASC108",
@@ -7230,7 +7327,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.24
   },
   {
    "code": "ASC109",
@@ -7296,7 +7394,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.26
   },
   {
    "code": "ASC110",
@@ -7380,7 +7479,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.29
   },
   {
    "code": "ASC111",
@@ -7446,7 +7546,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.26
   },
   {
    "code": "ASC112",
@@ -7488,7 +7589,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.86
   },
   {
    "code": "ASC113",
@@ -7524,7 +7626,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.22
   },
   {
    "code": "ASC114",
@@ -7608,7 +7711,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.15
   },
   {
    "code": "ASC115",
@@ -7710,7 +7814,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.35
   },
   {
    "code": "ASC116",
@@ -7800,7 +7905,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.0
   },
   {
    "code": "ASC117",
@@ -7896,7 +8002,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.43
   },
   {
    "code": "ASC118",
@@ -7992,7 +8099,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.11
   },
   {
    "code": "ASC119",
@@ -8082,7 +8190,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.6
   },
   {
    "code": "ASC120",
@@ -8184,7 +8293,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.52
   },
   {
    "code": "ASC121",
@@ -8274,7 +8384,8 @@
      "dietaryType": "veg",
      "code": "B509"
     }
-   ]
+   ],
+   "sugarG": 2.48
   },
   {
    "code": "ASC122",
@@ -8418,7 +8529,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.39
   },
   {
    "code": "ASC123",
@@ -8580,7 +8692,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.14
   },
   {
    "code": "ASC124",
@@ -8658,7 +8771,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.78
   },
   {
    "code": "ASC125",
@@ -8748,7 +8862,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 24.8
   },
   {
    "code": "ASC126",
@@ -8844,7 +8959,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 3.91
   },
   {
    "code": "ASC127",
@@ -8964,7 +9080,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 11.65
   },
   {
    "code": "ASC128",
@@ -9042,7 +9159,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.26
   },
   {
    "code": "ASC129",
@@ -9144,7 +9262,8 @@
      "dietaryType": "veg",
      "code": "X501"
     }
-   ]
+   ],
+   "sugarG": 1.47
   },
   {
    "code": "ASC133",
@@ -9222,7 +9341,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 3.4
   },
   {
    "code": "ASC134",
@@ -9342,7 +9462,8 @@
      "dietaryType": "veg",
      "code": "X501"
     }
-   ]
+   ],
+   "sugarG": 1.97
   },
   {
    "code": "ASC135",
@@ -9480,7 +9601,8 @@
      "dietaryType": "veg",
      "code": "X501"
     }
-   ]
+   ],
+   "sugarG": 1.63
   },
   {
    "code": "ASC136",
@@ -9606,7 +9728,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.84
   },
   {
    "code": "ASC137",
@@ -9750,7 +9873,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.83
   },
   {
    "code": "ASC138",
@@ -9840,7 +9964,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 4.5
   },
   {
    "code": "ASC139",
@@ -9990,7 +10115,8 @@
      "dietaryType": "unknown",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 5.99
   },
   {
    "code": "ASC140",
@@ -10104,7 +10230,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.74
   },
   {
    "code": "ASC141",
@@ -10218,7 +10345,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.18
   },
   {
    "code": "ASC142",
@@ -10308,7 +10436,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 5.59
   },
   {
    "code": "ASC143",
@@ -10362,7 +10491,8 @@
      "dietaryType": "veg",
      "code": "K500"
     }
-   ]
+   ],
+   "sugarG": 0.69
   },
   {
    "code": "ASC144",
@@ -10410,7 +10540,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.28
   },
   {
    "code": "ASC146",
@@ -10530,7 +10661,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.33
   },
   {
    "code": "ASC147",
@@ -10620,7 +10752,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 4.37
   },
   {
    "code": "ASC148",
@@ -10710,7 +10843,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.8
   },
   {
    "code": "ASC149",
@@ -10830,7 +10964,8 @@
      "dietaryType": "veg",
      "code": "X512"
     }
-   ]
+   ],
+   "sugarG": 3.29
   },
   {
    "code": "ASC150",
@@ -10890,7 +11025,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.7
   },
   {
    "code": "ASC151",
@@ -10962,7 +11098,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.12
   },
   {
    "code": "ASC152",
@@ -11046,7 +11183,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.32
   },
   {
    "code": "ASC153",
@@ -11148,7 +11286,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.05
   },
   {
    "code": "ASC154",
@@ -11238,7 +11377,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.73
   },
   {
    "code": "ASC155",
@@ -11334,7 +11474,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.34
   },
   {
    "code": "ASC156",
@@ -11424,7 +11565,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.59
   },
   {
    "code": "ASC157",
@@ -11514,7 +11656,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.67
   },
   {
    "code": "ASC158",
@@ -11604,7 +11747,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.66
   },
   {
    "code": "ASC159",
@@ -11694,7 +11838,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.57
   },
   {
    "code": "ASC160",
@@ -11796,7 +11941,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.7
   },
   {
    "code": "ASC161",
@@ -11886,7 +12032,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.36
   },
   {
    "code": "ASC162",
@@ -11976,7 +12123,8 @@
      "dietaryType": "veg",
      "code": "B509"
     }
-   ]
+   ],
+   "sugarG": 4.78
   },
   {
    "code": "ASC163",
@@ -12066,7 +12214,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.51
   },
   {
    "code": "ASC164",
@@ -12156,7 +12305,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.66
   },
   {
    "code": "ASC165",
@@ -12246,7 +12396,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.49
   },
   {
    "code": "ASC167",
@@ -12390,7 +12541,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 3.31
   },
   {
    "code": "ASC168",
@@ -12534,7 +12686,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.88
   },
   {
    "code": "ASC169",
@@ -12672,7 +12825,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 4.75
   },
   {
    "code": "ASC170",
@@ -12744,7 +12898,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.57
   },
   {
    "code": "ASC171",
@@ -12828,7 +12983,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.44
   },
   {
    "code": "ASC172",
@@ -12912,7 +13068,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.54
   },
   {
    "code": "ASC173",
@@ -12996,7 +13153,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.97
   },
   {
    "code": "ASC174",
@@ -13068,7 +13226,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.11
   },
   {
    "code": "ASC175",
@@ -13146,7 +13305,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.54
   },
   {
    "code": "ASC177",
@@ -13230,7 +13390,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.82
   },
   {
    "code": "ASC178",
@@ -13296,7 +13457,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.33
   },
   {
    "code": "ASC179",
@@ -13392,7 +13554,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.06
   },
   {
    "code": "ASC180",
@@ -13488,7 +13651,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.71
   },
   {
    "code": "ASC181",
@@ -13590,7 +13754,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.36
   },
   {
    "code": "ASC182",
@@ -13686,7 +13851,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 4.4
   },
   {
    "code": "ASC183",
@@ -13782,7 +13948,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 3.82
   },
   {
    "code": "ASC184",
@@ -13854,7 +14021,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.48
   },
   {
    "code": "ASC185",
@@ -13944,7 +14112,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.96
   },
   {
    "code": "ASC186",
@@ -14022,7 +14191,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 1.21
   },
   {
    "code": "ASC187",
@@ -14094,7 +14264,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.92
   },
   {
    "code": "ASC189",
@@ -14190,7 +14361,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.68
   },
   {
    "code": "ASC190",
@@ -14292,7 +14464,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.86
   },
   {
    "code": "ASC191",
@@ -14394,7 +14567,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 3.89
   },
   {
    "code": "ASC192",
@@ -14496,7 +14670,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.82
   },
   {
    "code": "ASC193",
@@ -14592,7 +14767,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.98
   },
   {
    "code": "ASC194",
@@ -14694,7 +14870,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.92
   },
   {
    "code": "ASC195",
@@ -14790,7 +14967,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 6.29
   },
   {
    "code": "ASC196",
@@ -14886,7 +15064,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.09
   },
   {
    "code": "ASC197",
@@ -14976,7 +15155,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 3.73
   },
   {
    "code": "ASC198",
@@ -15102,7 +15282,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.88
   },
   {
    "code": "ASC199",
@@ -15240,7 +15421,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.82
   },
   {
    "code": "ASC200",
@@ -15366,7 +15548,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.98
   },
   {
    "code": "ASC201",
@@ -15504,7 +15687,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.88
   },
   {
    "code": "ASC202",
@@ -15636,7 +15820,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.3
   },
   {
    "code": "ASC203",
@@ -15768,7 +15953,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.83
   },
   {
    "code": "ASC204",
@@ -15906,7 +16092,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.89
   },
   {
    "code": "ASC205",
@@ -16044,7 +16231,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.82
   },
   {
    "code": "ASC206",
@@ -16182,7 +16370,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.16
   },
   {
    "code": "ASC207",
@@ -16320,7 +16509,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.19
   },
   {
    "code": "ASC208",
@@ -16416,7 +16606,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.56
   },
   {
    "code": "ASC209",
@@ -16512,7 +16703,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.71
   },
   {
    "code": "ASC210",
@@ -16662,7 +16854,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.09
   },
   {
    "code": "ASC211",
@@ -16728,7 +16921,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.66
   },
   {
    "code": "ASC212",
@@ -16830,7 +17024,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.78
   },
   {
    "code": "ASC213",
@@ -16914,7 +17109,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 2.2
   },
   {
    "code": "ASC214",
@@ -17064,7 +17260,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.71
   },
   {
    "code": "ASC215",
@@ -17160,7 +17357,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 2.55
   },
   {
    "code": "ASC216",
@@ -17256,7 +17454,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.79
   },
   {
    "code": "ASC217",
@@ -17358,7 +17557,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.75
   },
   {
    "code": "ASC218",
@@ -17466,7 +17666,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.59
   },
   {
    "code": "ASC219",
@@ -17592,7 +17793,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 3.83
   },
   {
    "code": "ASC220",
@@ -17682,7 +17884,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 3.56
   },
   {
    "code": "ASC221",
@@ -17802,7 +18005,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 5.01
   },
   {
    "code": "ASC222",
@@ -17940,7 +18144,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 7.49
   },
   {
    "code": "ASC223",
@@ -18048,7 +18253,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 6.0
   },
   {
    "code": "ASC224",
@@ -18180,7 +18386,8 @@
      "dietaryType": "veg",
      "code": "G541"
     }
-   ]
+   ],
+   "sugarG": 1.5
   },
   {
    "code": "ASC225",
@@ -18282,7 +18489,8 @@
      "dietaryType": "veg",
      "code": "H503"
     }
-   ]
+   ],
+   "sugarG": 1.84
   },
   {
    "code": "ASC226",
@@ -18390,7 +18598,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 5.54
   },
   {
    "code": "ASC227",
@@ -18528,7 +18737,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.66
   },
   {
    "code": "ASC228",
@@ -18672,7 +18882,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.42
   },
   {
    "code": "ASC229",
@@ -18798,7 +19009,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 1.82
   },
   {
    "code": "ASC230",
@@ -18966,7 +19178,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 2.14
   },
   {
    "code": "ASC231",
@@ -19110,7 +19323,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 2.13
   },
   {
    "code": "ASC232",
@@ -19212,7 +19426,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.13
   },
   {
    "code": "ASC233",
@@ -19314,7 +19529,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.12
   },
   {
    "code": "ASC234",
@@ -19428,7 +19644,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 2.9
   },
   {
    "code": "ASC236",
@@ -19524,7 +19741,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.42
   },
   {
    "code": "ASC237",
@@ -19632,7 +19850,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 0.31
   },
   {
    "code": "ASC238",
@@ -19758,7 +19977,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 0.3
   },
   {
    "code": "ASC239",
@@ -19842,7 +20062,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 1.7
   },
   {
    "code": "ASC240",
@@ -19986,7 +20207,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.79
   },
   {
    "code": "ASC241",
@@ -20089,7 +20311,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 1.58
   },
   {
    "code": "ASC242",
@@ -20203,7 +20426,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 2.37
   },
   {
    "code": "ASC243",
@@ -20281,7 +20505,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.24
   },
   {
    "code": "ASC244",
@@ -20431,7 +20656,8 @@
      "dietaryType": "veg",
      "code": "X501"
     }
-   ]
+   ],
+   "sugarG": 0.93
   },
   {
    "code": "ASC245",
@@ -20527,7 +20753,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.16
   },
   {
    "code": "ASC246",
@@ -20659,7 +20886,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.02
   },
   {
    "code": "ASC247",
@@ -20803,7 +21031,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.4
   },
   {
    "code": "ASC248",
@@ -20894,7 +21123,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.17
   },
   {
    "code": "ASC249",
@@ -21032,7 +21262,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.35
   },
   {
    "code": "ASC250",
@@ -21110,7 +21341,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 3.22
   },
   {
    "code": "ASC251",
@@ -21206,7 +21438,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.18
   },
   {
    "code": "ASC252",
@@ -21320,7 +21553,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 1.6
   },
   {
    "code": "ASC253",
@@ -21422,7 +21656,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 6.36
   },
   {
    "code": "ASC254",
@@ -21512,7 +21747,8 @@
      "dietaryType": "veg",
      "code": "L507"
     }
-   ]
+   ],
+   "sugarG": 1.66
   },
   {
    "code": "ASC255",
@@ -21614,7 +21850,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 2.6
   },
   {
    "code": "ASC256",
@@ -21680,7 +21917,8 @@
      "dietaryType": "veg",
      "code": "L507"
     }
-   ]
+   ],
+   "sugarG": 0.82
   },
   {
    "code": "ASC257",
@@ -21806,7 +22044,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 5.24
   },
   {
    "code": "ASC258",
@@ -21896,7 +22135,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.36
   },
   {
    "code": "ASC259",
@@ -21968,7 +22208,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.13
   },
   {
    "code": "ASC260",
@@ -22070,7 +22311,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.56
   },
   {
    "code": "ASC261",
@@ -22154,7 +22396,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.16
   },
   {
    "code": "ASC262",
@@ -22214,7 +22457,8 @@
      "dietaryType": "veg",
      "code": "X509"
     }
-   ]
+   ],
+   "sugarG": 3.94
   },
   {
    "code": "ASC263",
@@ -22286,7 +22530,8 @@
      "dietaryType": "veg",
      "code": "L507"
     }
-   ]
+   ],
+   "sugarG": 8.23
   },
   {
    "code": "ASC264",
@@ -22352,7 +22597,8 @@
      "dietaryType": "veg",
      "code": "L507"
     }
-   ]
+   ],
+   "sugarG": 3.62
   },
   {
    "code": "ASC265",
@@ -22460,7 +22706,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 9.78
   },
   {
    "code": "ASC269",
@@ -22526,7 +22773,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 5.98
   },
   {
    "code": "ASC270",
@@ -22586,7 +22834,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 7.11
   },
   {
    "code": "ASC271",
@@ -22646,7 +22895,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 5.59
   },
   {
    "code": "ASC272",
@@ -22706,7 +22956,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 5.25
   },
   {
    "code": "ASC273",
@@ -22766,7 +23017,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 5.22
   },
   {
    "code": "ASC274",
@@ -22832,7 +23084,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 4.93
   },
   {
    "code": "ASC275",
@@ -22892,7 +23145,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 7.48
   },
   {
    "code": "ASC276",
@@ -22952,7 +23206,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 5.08
   },
   {
    "code": "ASC277",
@@ -23024,7 +23279,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.88
   },
   {
    "code": "ASC278",
@@ -23072,7 +23328,8 @@
      "dietaryType": "veg",
      "code": "I504"
     }
-   ]
+   ],
+   "sugarG": 15.36
   },
   {
    "code": "ASC279",
@@ -23144,7 +23401,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.78
   },
   {
    "code": "ASC280",
@@ -23216,7 +23474,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.05
   },
   {
    "code": "ASC281",
@@ -23276,7 +23535,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 31.31
   },
   {
    "code": "ASC282",
@@ -23342,7 +23602,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 8.02
   },
   {
    "code": "ASC283",
@@ -23408,7 +23669,8 @@
      "dietaryType": "veg",
      "code": "H503"
     }
-   ]
+   ],
+   "sugarG": 11.54
   },
   {
    "code": "ASC285",
@@ -23468,7 +23730,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 12.79
   },
   {
    "code": "ASC286",
@@ -23522,7 +23785,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 12.88
   },
   {
    "code": "ASC287",
@@ -23576,7 +23840,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 9.87
   },
   {
    "code": "ASC288",
@@ -23630,7 +23895,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 9.28
   },
   {
    "code": "ASC289",
@@ -23684,7 +23950,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 9.63
   },
   {
    "code": "ASC290",
@@ -23738,7 +24005,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 8.49
   },
   {
    "code": "ASC291",
@@ -23798,7 +24066,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 7.92
   },
   {
    "code": "ASC292",
@@ -23846,7 +24115,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 10.79
   },
   {
    "code": "ASC293",
@@ -23912,7 +24182,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 13.98
   },
   {
    "code": "ASC294",
@@ -23972,7 +24243,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 27.21
   },
   {
    "code": "ASC295",
@@ -24050,7 +24322,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 16.85
   },
   {
    "code": "ASC296",
@@ -24104,7 +24377,8 @@
      "dietaryType": "veg",
      "code": "H505"
     }
-   ]
+   ],
+   "sugarG": 37.85
   },
   {
    "code": "ASC297",
@@ -24164,7 +24438,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 17.42
   },
   {
    "code": "ASC298",
@@ -24230,7 +24505,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 26.64
   },
   {
    "code": "ASC299",
@@ -24314,7 +24590,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 25.59
   },
   {
    "code": "ASC300",
@@ -24374,7 +24651,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 14.98
   },
   {
    "code": "ASC301",
@@ -24422,7 +24700,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 9.42
   },
   {
    "code": "ASC302",
@@ -24476,7 +24755,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 11.15
   },
   {
    "code": "ASC304",
@@ -24542,7 +24822,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 15.33
   },
   {
    "code": "ASC305",
@@ -24602,7 +24883,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 11.01
   },
   {
    "code": "ASC307",
@@ -24674,7 +24956,8 @@
      "dietaryType": "veg",
      "code": "H505"
     }
-   ]
+   ],
+   "sugarG": 14.03
   },
   {
    "code": "ASC308",
@@ -24758,7 +25041,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 14.52
   },
   {
    "code": "ASC309",
@@ -24836,7 +25120,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 11.67
   },
   {
    "code": "ASC310",
@@ -24908,7 +25193,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 12.31
   },
   {
    "code": "ASC311",
@@ -24986,7 +25272,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 12.86
   },
   {
    "code": "ASC312",
@@ -25070,7 +25357,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 12.69
   },
   {
    "code": "ASC313",
@@ -25142,7 +25430,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 13.45
   },
   {
    "code": "ASC314",
@@ -25202,7 +25491,8 @@
      "dietaryType": "unknown",
      "code": "K504"
     }
-   ]
+   ],
+   "sugarG": 10.56
   },
   {
    "code": "ASC315",
@@ -25298,7 +25588,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 10.3
   },
   {
    "code": "ASC316",
@@ -25364,7 +25655,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 8.89
   },
   {
    "code": "ASC317",
@@ -25430,7 +25722,8 @@
      "dietaryType": "veg",
      "code": "G552"
     }
-   ]
+   ],
+   "sugarG": 11.37
   },
   {
    "code": "ASC318",
@@ -25526,7 +25819,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 20.48
   },
   {
    "code": "ASC319",
@@ -25610,7 +25904,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 13.89
   },
   {
    "code": "ASC320",
@@ -25664,7 +25959,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 8.01
   },
   {
    "code": "ASC321",
@@ -25718,7 +26014,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 10.39
   },
   {
    "code": "ASC322",
@@ -25814,7 +26111,8 @@
      "dietaryType": "veg",
      "code": "G552"
     }
-   ]
+   ],
+   "sugarG": 26.53
   },
   {
    "code": "ASC323",
@@ -25880,7 +26178,8 @@
      "dietaryType": "veg",
      "code": "W504"
     }
-   ]
+   ],
+   "sugarG": 10.87
   },
   {
    "code": "ASC324",
@@ -25946,7 +26245,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 18.63
   },
   {
    "code": "ASC325",
@@ -26060,7 +26360,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 20.68
   },
   {
    "code": "ASC326",
@@ -26138,7 +26439,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 11.84
   },
   {
    "code": "ASC327",
@@ -26216,7 +26518,8 @@
      "dietaryType": "veg",
      "code": "W504"
     }
-   ]
+   ],
+   "sugarG": 11.77
   },
   {
    "code": "ASC328",
@@ -26318,7 +26621,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 22.16
   },
   {
    "code": "ASC329",
@@ -26402,7 +26706,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 31.18
   },
   {
    "code": "ASC330",
@@ -26468,7 +26773,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 15.46
   },
   {
    "code": "ASC331",
@@ -26534,7 +26840,8 @@
      "dietaryType": "veg",
      "code": "W505"
     }
-   ]
+   ],
+   "sugarG": 19.4
   },
   {
    "code": "ASC332",
@@ -26594,7 +26901,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 14.93
   },
   {
    "code": "ASC333",
@@ -26660,7 +26968,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 22.88
   },
   {
    "code": "ASC334",
@@ -26726,7 +27035,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 18.17
   },
   {
    "code": "ASC335",
@@ -26780,7 +27090,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 30.43
   },
   {
    "code": "ASC336",
@@ -26828,7 +27139,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 31.5
   },
   {
    "code": "ASC337",
@@ -26888,7 +27200,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 23.92
   },
   {
    "code": "ASC338",
@@ -26936,7 +27249,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 32.38
   },
   {
    "code": "ASC339",
@@ -26984,7 +27298,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 31.43
   },
   {
    "code": "ASC340",
@@ -27044,7 +27359,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 28.44
   },
   {
    "code": "ASC341",
@@ -27122,7 +27438,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 33.28
   },
   {
    "code": "ASC342",
@@ -27182,7 +27499,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 27.32
   },
   {
    "code": "ASC343",
@@ -27242,7 +27560,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 37.76
   },
   {
    "code": "ASC344",
@@ -27284,7 +27603,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 38.63
   },
   {
    "code": "ASC345",
@@ -27332,7 +27652,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 35.55
   },
   {
    "code": "ASC346",
@@ -27386,7 +27707,8 @@
      "dietaryType": "veg",
      "code": "H505"
     }
-   ]
+   ],
+   "sugarG": 8.9
   },
   {
    "code": "ASC347",
@@ -27458,7 +27780,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 6.08
   },
   {
    "code": "ASC348",
@@ -27530,7 +27853,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 24.12
   },
   {
    "code": "ASC349",
@@ -27602,7 +27926,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 11.77
   },
   {
    "code": "ASC350",
@@ -27668,7 +27993,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 34.7
   },
   {
    "code": "ASC351",
@@ -27758,7 +28084,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.22
   },
   {
    "code": "ASC352",
@@ -27848,7 +28175,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.88
   },
   {
    "code": "ASC353",
@@ -27938,7 +28266,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.23
   },
   {
    "code": "ASC354",
@@ -28046,7 +28375,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.38
   },
   {
    "code": "ASC355",
@@ -28136,7 +28466,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.2
   },
   {
    "code": "ASC356",
@@ -28226,7 +28557,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.25
   },
   {
    "code": "ASC357",
@@ -28316,7 +28648,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.19
   },
   {
    "code": "ASC358",
@@ -28406,7 +28739,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.46
   },
   {
    "code": "ASC359",
@@ -28520,7 +28854,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 1.08
   },
   {
    "code": "ASC360",
@@ -28670,7 +29005,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.27
   },
   {
    "code": "ASC361",
@@ -28790,7 +29126,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.29
   },
   {
    "code": "ASC362",
@@ -28886,7 +29223,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 0.5
   },
   {
    "code": "ASC363",
@@ -28982,7 +29320,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.69
   },
   {
    "code": "ASC364",
@@ -29042,7 +29381,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.29
   },
   {
    "code": "ASC365",
@@ -29144,7 +29484,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.34
   },
   {
    "code": "ASC366",
@@ -29252,7 +29593,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.35
   },
   {
    "code": "ASC367",
@@ -29348,7 +29690,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.27
   },
   {
    "code": "ASC368",
@@ -29444,7 +29787,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.51
   },
   {
    "code": "ASC369",
@@ -29558,7 +29902,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.29
   },
   {
    "code": "ASC370",
@@ -29642,7 +29987,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 1.02
   },
   {
    "code": "ASC371",
@@ -29732,7 +30078,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.16
   },
   {
    "code": "ASC372",
@@ -29804,7 +30151,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.53
   },
   {
    "code": "ASC375",
@@ -29925,7 +30273,8 @@
      "dietaryType": "veg",
      "code": "U508"
     }
-   ]
+   ],
+   "sugarG": 1.88
   },
   {
    "code": "ASC376",
@@ -30039,7 +30388,8 @@
      "dietaryType": "veg",
      "code": "X514"
     }
-   ]
+   ],
+   "sugarG": 3.42
   },
   {
    "code": "ASC377",
@@ -30129,7 +30479,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.74
   },
   {
    "code": "ASC378",
@@ -30201,7 +30552,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.24
   },
   {
    "code": "ASC379",
@@ -30285,7 +30637,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.19
   },
   {
    "code": "ASC380",
@@ -30381,7 +30734,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.23
   },
   {
    "code": "ASC381",
@@ -30489,7 +30843,8 @@
      "dietaryType": "veg",
      "code": "G548"
     }
-   ]
+   ],
+   "sugarG": 4.61
   },
   {
    "code": "ASC382",
@@ -30537,7 +30892,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 43.92
   },
   {
    "code": "ASC383",
@@ -30669,7 +31025,8 @@
      "dietaryType": "veg",
      "code": "G541"
     }
-   ]
+   ],
+   "sugarG": 0.6
   },
   {
    "code": "ASC384",
@@ -30747,7 +31104,8 @@
      "dietaryType": "veg",
      "code": "E514"
     }
-   ]
+   ],
+   "sugarG": 61.86
   },
   {
    "code": "ASC385",
@@ -30801,7 +31159,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.76
   },
   {
    "code": "ASC386",
@@ -30885,7 +31244,8 @@
      "dietaryType": "veg",
      "code": "B511"
     }
-   ]
+   ],
+   "sugarG": 3.79
   },
   {
    "code": "ASC387",
@@ -30963,7 +31323,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 15.88
   },
   {
    "code": "ASC395",
@@ -31047,7 +31408,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 9.31
   },
   {
    "code": "ASC396",
@@ -31131,7 +31493,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 10.68
   },
   {
    "code": "ASC397",
@@ -31191,7 +31554,8 @@
      "dietaryType": "veg",
      "code": "W504"
     }
-   ]
+   ],
+   "sugarG": 14.74
   },
   {
    "code": "ASC398",
@@ -31269,7 +31633,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 10.08
   },
   {
    "code": "ASC399",
@@ -31353,7 +31718,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 11.09
   },
   {
    "code": "ASC400",
@@ -31461,7 +31827,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 3.16
   },
   {
    "code": "ASC401",
@@ -31557,7 +31924,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 3.62
   },
   {
    "code": "ASC402",
@@ -31665,7 +32033,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 1.42
   },
   {
    "code": "ASC403",
@@ -31743,7 +32112,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 11.95
   },
   {
    "code": "ASC404",
@@ -31845,7 +32215,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 21.17
   },
   {
    "code": "ASC405",
@@ -31941,7 +32312,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 15.03
   },
   {
    "code": "ASC407",
@@ -32013,7 +32385,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 5.94
   },
   {
    "code": "ASC408",
@@ -32103,7 +32476,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 17.34
   },
   {
    "code": "ASC409",
@@ -32199,7 +32573,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.63
   },
   {
    "code": "ASC411",
@@ -32313,7 +32688,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 0.88
   },
   {
    "code": "ASC412",
@@ -32427,7 +32803,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 3.93
   },
   {
    "code": "ASC413",
@@ -32493,7 +32870,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.91
   },
   {
    "code": "ASC414",
@@ -32559,7 +32937,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.78
   },
   {
    "code": "ASC415",
@@ -32625,7 +33004,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.68
   },
   {
    "code": "ASC416",
@@ -32691,7 +33071,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.64
   },
   {
    "code": "ASC417",
@@ -32757,7 +33138,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 27.74
   },
   {
    "code": "ASC418",
@@ -32853,7 +33235,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 23.52
   },
   {
    "code": "ASC419",
@@ -32925,7 +33308,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 27.56
   },
   {
    "code": "ASC420",
@@ -32997,7 +33381,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 27.58
   },
   {
    "code": "ASC421",
@@ -33063,7 +33448,8 @@
      "dietaryType": "veg",
      "code": "G552"
     }
-   ]
+   ],
+   "sugarG": 28.38
   },
   {
    "code": "ASC422",
@@ -33159,7 +33545,8 @@
      "dietaryType": "veg",
      "code": "I510"
     }
-   ]
+   ],
+   "sugarG": 24.54
   },
   {
    "code": "ASC423",
@@ -33231,7 +33618,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 23.04
   },
   {
    "code": "ASC424",
@@ -33357,7 +33745,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 24.25
   },
   {
    "code": "ASC425",
@@ -33489,7 +33878,8 @@
      "dietaryType": "veg",
      "code": "I511"
     }
-   ]
+   ],
+   "sugarG": 27.45
   },
   {
    "code": "ASC426",
@@ -33573,7 +33963,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 32.43
   },
   {
    "code": "ASC427",
@@ -33651,7 +34042,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 27.7
   },
   {
    "code": "ASC429",
@@ -33711,7 +34103,8 @@
      "dietaryType": "veg",
      "code": "W504"
     }
-   ]
+   ],
+   "sugarG": 32.96
   },
   {
    "code": "ASC430",
@@ -33789,7 +34182,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 18.83
   },
   {
    "code": "ASC431",
@@ -33867,7 +34261,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 21.35
   },
   {
    "code": "ASC432",
@@ -33927,7 +34322,8 @@
      "dietaryType": "veg",
      "code": "W504"
     }
-   ]
+   ],
+   "sugarG": 28.55
   },
   {
    "code": "ASC433",
@@ -34005,7 +34401,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 16.16
   },
   {
    "code": "ASC439",
@@ -34101,7 +34498,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 22.58
   },
   {
    "code": "ASC440",
@@ -34173,7 +34571,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 30.29
   },
   {
    "code": "ASC441",
@@ -34233,7 +34632,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 21.77
   },
   {
    "code": "ASC442",
@@ -34299,7 +34699,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 24.16
   },
   {
    "code": "ASC443",
@@ -34365,7 +34766,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 20.76
   },
   {
    "code": "ASC444",
@@ -34425,7 +34827,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 7.22
   },
   {
    "code": "ASC445",
@@ -34491,7 +34894,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 21.26
   },
   {
    "code": "ASC446",
@@ -34551,7 +34955,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 23.25
   },
   {
    "code": "ASC447",
@@ -34629,7 +35034,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 22.42
   },
   {
    "code": "ASC448",
@@ -34719,7 +35125,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 6.82
   },
   {
    "code": "ASC449",
@@ -34791,7 +35198,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 26.69
   },
   {
    "code": "ASC450",
@@ -34881,7 +35289,8 @@
      "dietaryType": "veg",
      "code": "G550"
     }
-   ]
+   ],
+   "sugarG": 29.12
   },
   {
    "code": "ASC451",
@@ -34929,7 +35338,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 21.73
   },
   {
    "code": "ASC452",
@@ -34977,7 +35387,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 23.31
   },
   {
    "code": "ASC453",
@@ -35049,7 +35460,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 21.69
   },
   {
    "code": "ASC454",
@@ -35115,7 +35527,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 25.0
   },
   {
    "code": "ASC455",
@@ -35175,7 +35588,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 27.06
   },
   {
    "code": "ASC456",
@@ -35247,7 +35661,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.17
   },
   {
    "code": "ASC457",
@@ -35319,7 +35734,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.35
   },
   {
    "code": "ASC458",
@@ -35379,7 +35795,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.22
   },
   {
    "code": "ASC459",
@@ -35421,7 +35838,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 43.08
   },
   {
    "code": "ASC460",
@@ -35499,7 +35917,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.28
   },
   {
    "code": "ASC461",
@@ -35565,7 +35984,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.25
   },
   {
    "code": "ASC462",
@@ -35619,7 +36039,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.15
   },
   {
    "code": "ASC463",
@@ -35667,7 +36088,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 19.41
   },
   {
    "code": "ASC464",
@@ -35721,7 +36143,8 @@
      "dietaryType": "veg",
      "code": "T508"
     }
-   ]
+   ],
+   "sugarG": 7.15
   },
   {
    "code": "ASC465",
@@ -35775,7 +36198,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 31.12
   },
   {
    "code": "ASC466",
@@ -35835,7 +36259,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 12.12
   },
   {
    "code": "ASC467",
@@ -35883,7 +36308,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 24.73
   },
   {
    "code": "ASC468",
@@ -35955,7 +36381,8 @@
      "dietaryType": "veg",
      "code": "A510"
     }
-   ]
+   ],
+   "sugarG": 1.67
   },
   {
    "code": "ASC469",
@@ -36063,7 +36490,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.93
   },
   {
    "code": "ASC470",
@@ -36123,7 +36551,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 27.44
   },
   {
    "code": "ASC471",
@@ -36177,7 +36606,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 38.12
   },
   {
    "code": "ASC472",
@@ -36237,7 +36667,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.03
   },
   {
    "code": "ASC473",
@@ -36291,7 +36722,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.21
   },
   {
    "code": "ASC474",
@@ -36369,7 +36801,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 4.78
   },
   {
    "code": "BFP007",
@@ -36423,7 +36856,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 5.14
   },
   {
    "code": "BFP008",
@@ -36471,7 +36905,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 2.96
   },
   {
    "code": "BFP011",
@@ -36513,7 +36948,8 @@
      "dietaryType": "veg",
      "code": "V504"
     }
-   ]
+   ],
+   "sugarG": 8.86
   },
   {
    "code": "BFP013",
@@ -36567,7 +37003,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 11.91
   },
   {
    "code": "BFP015",
@@ -36621,7 +37058,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 9.94
   },
   {
    "code": "BFP019",
@@ -36663,7 +37101,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 8.61
   },
   {
    "code": "BFP024",
@@ -36777,7 +37216,8 @@
      "dietaryType": "veg",
      "code": "G540"
     }
-   ]
+   ],
+   "sugarG": 5.71
   },
   {
    "code": "BFP026",
@@ -36849,7 +37289,8 @@
      "dietaryType": "veg",
      "code": "V505"
     }
-   ]
+   ],
+   "sugarG": 12.08
   },
   {
    "code": "BFP027",
@@ -36915,7 +37356,8 @@
      "dietaryType": "veg",
      "code": "V505"
     }
-   ]
+   ],
+   "sugarG": 10.47
   },
   {
    "code": "BFP029",
@@ -36969,7 +37411,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.21
   },
   {
    "code": "BFP030",
@@ -37023,7 +37466,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.09
   },
   {
    "code": "BFP031",
@@ -37077,7 +37521,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.1
   },
   {
    "code": "BFP036",
@@ -37137,7 +37582,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 7.04
   },
   {
    "code": "BFP039",
@@ -37257,7 +37703,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.31
   },
   {
    "code": "BFP040",
@@ -37377,7 +37824,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.4
   },
   {
    "code": "BFP041",
@@ -37497,7 +37945,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.13
   },
   {
    "code": "BFP042",
@@ -37617,7 +38066,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.56
   },
   {
    "code": "BFP043",
@@ -37743,7 +38193,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.39
   },
   {
    "code": "BFP044",
@@ -37845,7 +38296,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.87
   },
   {
    "code": "BFP045",
@@ -37971,7 +38423,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.4
   },
   {
    "code": "BFP046",
@@ -38109,7 +38562,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.11
   },
   {
    "code": "BFP047",
@@ -38247,7 +38701,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 3.81
   },
   {
    "code": "BFP052",
@@ -38337,7 +38792,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.95
   },
   {
    "code": "BFP054",
@@ -38397,7 +38853,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.1
   },
   {
    "code": "BFP055",
@@ -38451,7 +38908,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.08
   },
   {
    "code": "BFP056",
@@ -38505,7 +38963,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.68
   },
   {
    "code": "BFP057",
@@ -38583,7 +39042,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.07
   },
   {
    "code": "BFP058",
@@ -38667,7 +39127,8 @@
      "dietaryType": "non_veg",
      "code": "O501"
     }
-   ]
+   ],
+   "sugarG": 1.03
   },
   {
    "code": "BFP059",
@@ -38715,7 +39176,8 @@
      "dietaryType": "non_veg",
      "code": "N500"
     }
-   ]
+   ],
+   "sugarG": 0.2
   },
   {
    "code": "BFP060",
@@ -38751,7 +39213,8 @@
      "dietaryType": "non_veg",
      "code": "N500"
     }
-   ]
+   ],
+   "sugarG": 0.0
   },
   {
    "code": "BFP062",
@@ -38799,7 +39262,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.24
   },
   {
    "code": "BFP065",
@@ -38883,7 +39347,8 @@
      "dietaryType": "non_veg",
      "code": "K506"
     }
-   ]
+   ],
+   "sugarG": 0.24
   },
   {
    "code": "BFP066",
@@ -38973,7 +39438,8 @@
      "dietaryType": "non_veg",
      "code": "K506"
     }
-   ]
+   ],
+   "sugarG": 0.83
   },
   {
    "code": "BFP067",
@@ -39063,7 +39529,8 @@
      "dietaryType": "non_veg",
      "code": "K506"
     }
-   ]
+   ],
+   "sugarG": 0.27
   },
   {
    "code": "BFP072",
@@ -39165,7 +39632,8 @@
      "dietaryType": "unknown",
      "code": "O500"
     }
-   ]
+   ],
+   "sugarG": 0.87
   },
   {
    "code": "BFP073",
@@ -39255,7 +39723,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 0.29
   },
   {
    "code": "BFP074",
@@ -39363,7 +39832,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 1.64
   },
   {
    "code": "BFP075",
@@ -39441,7 +39911,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 0.84
   },
   {
    "code": "BFP076",
@@ -39537,7 +40008,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 1.26
   },
   {
    "code": "BFP079",
@@ -39639,7 +40111,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 1.77
   },
   {
    "code": "BFP080",
@@ -39741,7 +40214,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 1.59
   },
   {
    "code": "BFP082",
@@ -39837,7 +40311,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 1.24
   },
   {
    "code": "BFP087",
@@ -39933,7 +40408,8 @@
      "dietaryType": "unknown",
      "code": "K506"
     }
-   ]
+   ],
+   "sugarG": 1.94
   },
   {
    "code": "BFP088",
@@ -39999,7 +40475,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.51
   },
   {
    "code": "BFP089",
@@ -40065,7 +40542,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.22
   },
   {
    "code": "BFP090",
@@ -40215,7 +40693,8 @@
      "dietaryType": "non_veg",
      "code": "N500"
     }
-   ]
+   ],
+   "sugarG": 1.43
   },
   {
    "code": "BFP091",
@@ -40371,7 +40850,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 4.85
   },
   {
    "code": "BFP108",
@@ -40473,7 +40953,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 2.71
   },
   {
    "code": "BFP110",
@@ -40545,7 +41026,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 2.44
   },
   {
    "code": "BFP114",
@@ -40611,7 +41093,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.41
   },
   {
    "code": "BFP115",
@@ -40671,7 +41154,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.35
   },
   {
    "code": "BFP116",
@@ -40743,7 +41227,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.54
   },
   {
    "code": "BFP117",
@@ -40809,7 +41294,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.48
   },
   {
    "code": "BFP118",
@@ -40905,7 +41391,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.5
   },
   {
    "code": "BFP122",
@@ -41049,7 +41536,8 @@
      "dietaryType": "unknown",
      "code": "O504"
     }
-   ]
+   ],
+   "sugarG": 1.38
   },
   {
    "code": "BFP124",
@@ -41151,7 +41639,8 @@
      "dietaryType": "non_veg",
      "code": "O500"
     }
-   ]
+   ],
+   "sugarG": 1.23
   },
   {
    "code": "BFP125",
@@ -41253,7 +41742,8 @@
      "dietaryType": "veg",
      "code": "X507"
     }
-   ]
+   ],
+   "sugarG": 3.48
   },
   {
    "code": "BFP127",
@@ -41379,7 +41869,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 1.29
   },
   {
    "code": "BFP132",
@@ -41505,7 +41996,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 4.36
   },
   {
    "code": "BFP133",
@@ -41571,7 +42063,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.17
   },
   {
    "code": "BFP134",
@@ -41631,7 +42124,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.64
   },
   {
    "code": "BFP136",
@@ -41727,7 +42221,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.3
   },
   {
    "code": "BFP137",
@@ -41835,7 +42330,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.59
   },
   {
    "code": "BFP138",
@@ -41937,7 +42433,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.99
   },
   {
    "code": "BFP141",
@@ -42147,7 +42644,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 1.0
   },
   {
    "code": "BFP142",
@@ -42357,7 +42855,8 @@
      "dietaryType": "non_veg",
      "code": "N500"
     }
-   ]
+   ],
+   "sugarG": 0.99
   },
   {
    "code": "BFP143",
@@ -42453,7 +42952,8 @@
      "dietaryType": "unknown",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 1.44
   },
   {
    "code": "BFP144",
@@ -42537,7 +43037,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.12
   },
   {
    "code": "BFP147",
@@ -42621,7 +43122,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 3.35
   },
   {
    "code": "BFP148",
@@ -42681,7 +43183,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.7
   },
   {
    "code": "BFP150",
@@ -42831,7 +43334,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.53
   },
   {
    "code": "BFP151",
@@ -42963,7 +43467,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 4.81
   },
   {
    "code": "BFP152",
@@ -43071,7 +43576,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.5
   },
   {
    "code": "BFP153",
@@ -43155,7 +43661,8 @@
      "dietaryType": "veg",
      "code": "G534"
     }
-   ]
+   ],
+   "sugarG": 4.16
   },
   {
    "code": "BFP154",
@@ -43233,7 +43740,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.68
   },
   {
    "code": "BFP155",
@@ -43341,7 +43849,8 @@
      "dietaryType": "unknown",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 1.41
   },
   {
    "code": "BFP157",
@@ -43461,7 +43970,8 @@
      "dietaryType": "non_veg",
      "code": "K506"
     }
-   ]
+   ],
+   "sugarG": 1.0
   },
   {
    "code": "BFP158",
@@ -43606,7 +44116,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 1.87
   },
   {
    "code": "BFP159",
@@ -43756,7 +44267,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 3.03
   },
   {
    "code": "BFP161",
@@ -43912,7 +44424,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 1.04
   },
   {
    "code": "BFP162",
@@ -44074,7 +44587,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.37
   },
   {
    "code": "BFP165",
@@ -44128,7 +44642,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.03
   },
   {
    "code": "BFP170",
@@ -44212,7 +44727,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.25
   },
   {
    "code": "BFP171",
@@ -44314,7 +44830,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 1.32
   },
   {
    "code": "BFP172",
@@ -44434,7 +44951,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.23
   },
   {
    "code": "BFP174",
@@ -44542,7 +45060,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.45
   },
   {
    "code": "BFP176",
@@ -44674,7 +45193,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.83
   },
   {
    "code": "BFP177",
@@ -44806,7 +45326,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.44
   },
   {
    "code": "BFP178",
@@ -44914,7 +45435,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.15
   },
   {
    "code": "BFP179",
@@ -45064,7 +45586,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.86
   },
   {
    "code": "BFP185",
@@ -45190,7 +45713,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.24
   },
   {
    "code": "BFP187",
@@ -45394,7 +45918,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 4.5
   },
   {
    "code": "BFP190",
@@ -45514,7 +46039,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 2.27
   },
   {
    "code": "BFP194",
@@ -45622,7 +46148,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.64
   },
   {
    "code": "BFP196",
@@ -45814,7 +46341,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 0.78
   },
   {
    "code": "BFP197",
@@ -45994,7 +46522,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 1.27
   },
   {
    "code": "BFP198",
@@ -46108,7 +46637,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 2.09
   },
   {
    "code": "BFP199",
@@ -46228,7 +46758,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.4
   },
   {
    "code": "BFP201",
@@ -46414,7 +46945,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 0.75
   },
   {
    "code": "BFP203",
@@ -46552,7 +47084,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 1.1
   },
   {
    "code": "BFP204",
@@ -46750,7 +47283,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 4.66
   },
   {
    "code": "BFP205",
@@ -46882,7 +47416,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.39
   },
   {
    "code": "BFP206",
@@ -47014,7 +47549,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.64
   },
   {
    "code": "BFP207",
@@ -47128,7 +47664,8 @@
      "dietaryType": "veg",
      "code": "T510"
     }
-   ]
+   ],
+   "sugarG": 1.44
   },
   {
    "code": "BFP208",
@@ -47218,7 +47755,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.0
   },
   {
    "code": "BFP210",
@@ -47404,7 +47942,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.65
   },
   {
    "code": "BFP212",
@@ -47458,7 +47997,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.05
   },
   {
    "code": "BFP214",
@@ -47596,7 +48136,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 2.86
   },
   {
    "code": "BFP216",
@@ -47692,7 +48233,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.93
   },
   {
    "code": "BFP217",
@@ -47782,7 +48324,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.11
   },
   {
    "code": "BFP218",
@@ -47848,7 +48391,8 @@
      "dietaryType": "veg",
      "code": "X506"
     }
-   ]
+   ],
+   "sugarG": 2.49
   },
   {
    "code": "BFP220",
@@ -48022,7 +48566,8 @@
      "dietaryType": "veg",
      "code": "X507"
     }
-   ]
+   ],
+   "sugarG": 1.95
   },
   {
    "code": "BFP221",
@@ -48160,7 +48705,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 0.89
   },
   {
    "code": "BFP222",
@@ -48358,7 +48904,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 3.32
   },
   {
    "code": "BFP223",
@@ -48502,7 +49049,8 @@
      "dietaryType": "veg",
      "code": "T510"
     }
-   ]
+   ],
+   "sugarG": 2.39
   },
   {
    "code": "BFP226",
@@ -48586,7 +49134,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.17
   },
   {
    "code": "BFP229",
@@ -48682,7 +49231,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.55
   },
   {
    "code": "BFP230",
@@ -48784,7 +49334,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 2.03
   },
   {
    "code": "BFP231",
@@ -48875,7 +49426,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.35
   },
   {
    "code": "BFP232",
@@ -48965,7 +49517,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.13
   },
   {
    "code": "BFP233",
@@ -49049,7 +49602,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.53
   },
   {
    "code": "BFP234",
@@ -49121,7 +49675,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.09
   },
   {
    "code": "BFP239",
@@ -49235,7 +49790,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.58
   },
   {
    "code": "BFP240",
@@ -49349,7 +49905,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.9
   },
   {
    "code": "BFP241",
@@ -49481,7 +50038,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.41
   },
   {
    "code": "BFP242",
@@ -49589,7 +50147,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.82
   },
   {
    "code": "BFP246",
@@ -49805,7 +50364,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.63
   },
   {
    "code": "BFP249",
@@ -49973,7 +50533,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.63
   },
   {
    "code": "BFP250",
@@ -50141,7 +50702,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 2.4
   },
   {
    "code": "BFP257",
@@ -50225,7 +50787,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.93
   },
   {
    "code": "BFP258",
@@ -50309,7 +50872,8 @@
      "dietaryType": "veg",
      "code": "T510"
     }
-   ]
+   ],
+   "sugarG": 1.07
   },
   {
    "code": "BFP259",
@@ -50387,7 +50951,8 @@
      "dietaryType": "veg",
      "code": "T510"
     }
-   ]
+   ],
+   "sugarG": 1.08
   },
   {
    "code": "BFP261",
@@ -50489,7 +51054,8 @@
      "dietaryType": "unknown",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 1.26
   },
   {
    "code": "BFP262",
@@ -50639,7 +51205,8 @@
      "dietaryType": "unknown",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 3.81
   },
   {
    "code": "BFP263",
@@ -50735,7 +51302,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.55
   },
   {
    "code": "BFP264",
@@ -50807,7 +51375,8 @@
      "dietaryType": "veg",
      "code": "G540"
     }
-   ]
+   ],
+   "sugarG": 0.81
   },
   {
    "code": "BFP266",
@@ -50891,7 +51460,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.57
   },
   {
    "code": "BFP269",
@@ -50957,7 +51527,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.42
   },
   {
    "code": "BFP270",
@@ -51041,7 +51612,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.26
   },
   {
    "code": "BFP272",
@@ -51119,7 +51691,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.7
   },
   {
    "code": "BFP273",
@@ -51203,7 +51776,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 1.95
   },
   {
    "code": "BFP274",
@@ -51317,7 +51891,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 3.55
   },
   {
    "code": "BFP275",
@@ -51431,7 +52006,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.8
   },
   {
    "code": "BFP276",
@@ -51539,7 +52115,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.47
   },
   {
    "code": "BFP277",
@@ -51659,7 +52236,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.79
   },
   {
    "code": "BFP278",
@@ -51761,7 +52339,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.86
   },
   {
    "code": "BFP279",
@@ -51821,7 +52400,8 @@
      "dietaryType": "veg",
      "code": "T510"
     }
-   ]
+   ],
+   "sugarG": 1.08
   },
   {
    "code": "BFP280",
@@ -52037,7 +52617,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.91
   },
   {
    "code": "BFP282",
@@ -52121,7 +52702,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.47
   },
   {
    "code": "BFP284",
@@ -52217,7 +52799,8 @@
      "dietaryType": "unknown",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 1.52
   },
   {
    "code": "BFP286",
@@ -52271,7 +52854,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.29
   },
   {
    "code": "BFP287",
@@ -52319,7 +52903,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.33
   },
   {
    "code": "BFP288",
@@ -52385,7 +52970,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.4
   },
   {
    "code": "BFP289",
@@ -52505,7 +53091,8 @@
      "dietaryType": "unknown",
      "code": "O501"
     }
-   ]
+   ],
+   "sugarG": 1.41
   },
   {
    "code": "BFP290",
@@ -52547,7 +53134,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.34
   },
   {
    "code": "BFP291",
@@ -52643,7 +53231,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.17
   },
   {
    "code": "BFP292",
@@ -52739,7 +53328,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.51
   },
   {
    "code": "BFP293",
@@ -52829,7 +53419,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 3.01
   },
   {
    "code": "BFP294",
@@ -52955,7 +53546,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.69
   },
   {
    "code": "BFP296",
@@ -53027,7 +53619,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.89
   },
   {
    "code": "BFP299",
@@ -53081,7 +53674,8 @@
      "dietaryType": "veg",
      "code": "X510"
     }
-   ]
+   ],
+   "sugarG": 1.97
   },
   {
    "code": "BFP300",
@@ -53165,7 +53759,8 @@
      "dietaryType": "veg",
      "code": "L507"
     }
-   ]
+   ],
+   "sugarG": 0.84
   },
   {
    "code": "BFP301",
@@ -53231,7 +53826,8 @@
      "dietaryType": "veg",
      "code": "X510"
     }
-   ]
+   ],
+   "sugarG": 1.9
   },
   {
    "code": "BFP302",
@@ -53291,7 +53887,8 @@
      "dietaryType": "veg",
      "code": "L507"
     }
-   ]
+   ],
+   "sugarG": 1.46
   },
   {
    "code": "BFP303",
@@ -53351,7 +53948,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.28
   },
   {
    "code": "BFP305",
@@ -53435,7 +54033,8 @@
      "dietaryType": "veg",
      "code": "L507"
     }
-   ]
+   ],
+   "sugarG": 1.21
   },
   {
    "code": "BFP306",
@@ -53525,7 +54124,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 2.86
   },
   {
    "code": "BFP307",
@@ -53621,7 +54221,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 3.21
   },
   {
    "code": "BFP308",
@@ -53705,7 +54306,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 14.38
   },
   {
    "code": "BFP310",
@@ -53771,7 +54373,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 3.01
   },
   {
    "code": "BFP312",
@@ -53843,7 +54446,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 3.68
   },
   {
    "code": "BFP313",
@@ -53903,7 +54507,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 7.57
   },
   {
    "code": "BFP316",
@@ -53981,7 +54586,8 @@
      "dietaryType": "veg",
      "code": "G540"
     }
-   ]
+   ],
+   "sugarG": 5.99
   },
   {
    "code": "BFP318",
@@ -54053,7 +54659,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 5.48
   },
   {
    "code": "BFP320",
@@ -54119,7 +54726,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 6.17
   },
   {
    "code": "BFP321",
@@ -54179,7 +54787,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 3.97
   },
   {
    "code": "BFP322",
@@ -54239,7 +54848,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 4.11
   },
   {
    "code": "BFP325",
@@ -54299,7 +54909,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 8.12
   },
   {
    "code": "BFP326",
@@ -54359,7 +54970,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 10.11
   },
   {
    "code": "BFP327",
@@ -54419,7 +55031,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 7.87
   },
   {
    "code": "BFP328",
@@ -54479,7 +55092,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 6.71
   },
   {
    "code": "BFP329",
@@ -54545,7 +55159,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 8.51
   },
   {
    "code": "BFP334",
@@ -54599,7 +55214,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 9.63
   },
   {
    "code": "BFP336",
@@ -54653,7 +55269,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 10.12
   },
   {
    "code": "BFP338",
@@ -54719,7 +55336,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 10.71
   },
   {
    "code": "BFP345",
@@ -54773,7 +55391,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 14.92
   },
   {
    "code": "BFP346",
@@ -54839,7 +55458,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 13.45
   },
   {
    "code": "BFP347",
@@ -54905,7 +55525,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 11.69
   },
   {
    "code": "BFP348",
@@ -54971,7 +55592,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 11.6
   },
   {
    "code": "BFP350",
@@ -55049,7 +55671,8 @@
      "dietaryType": "veg",
      "code": "I509"
     }
-   ]
+   ],
+   "sugarG": 16.08
   },
   {
    "code": "BFP351",
@@ -55145,7 +55768,8 @@
      "dietaryType": "veg",
      "code": "I509"
     }
-   ]
+   ],
+   "sugarG": 21.02
   },
   {
    "code": "BFP352",
@@ -55247,7 +55871,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 14.41
   },
   {
    "code": "BFP353",
@@ -55295,7 +55920,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 42.06
   },
   {
    "code": "BFP354",
@@ -55373,7 +55999,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 13.35
   },
   {
    "code": "BFP355",
@@ -55481,7 +56108,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 16.88
   },
   {
    "code": "BFP356",
@@ -55571,7 +56199,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 17.73
   },
   {
    "code": "BFP358",
@@ -55673,7 +56302,8 @@
      "dietaryType": "veg",
      "code": "W505"
     }
-   ]
+   ],
+   "sugarG": 13.35
   },
   {
    "code": "BFP359",
@@ -55787,7 +56417,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 14.19
   },
   {
    "code": "BFP361",
@@ -55841,7 +56472,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 5.66
   },
   {
    "code": "BFP362",
@@ -55919,7 +56551,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 10.51
   },
   {
    "code": "BFP363",
@@ -55985,7 +56618,8 @@
      "dietaryType": "veg",
      "code": "E513"
     }
-   ]
+   ],
+   "sugarG": 15.3
   },
   {
    "code": "BFP364",
@@ -56045,7 +56679,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 9.03
   },
   {
    "code": "BFP365",
@@ -56123,7 +56758,8 @@
      "dietaryType": "veg",
      "code": "I509"
     }
-   ]
+   ],
+   "sugarG": 8.99
   },
   {
    "code": "BFP366",
@@ -56189,7 +56825,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 13.88
   },
   {
    "code": "BFP367",
@@ -56255,7 +56892,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 14.42
   },
   {
    "code": "BFP368",
@@ -56321,7 +56959,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 14.99
   },
   {
    "code": "BFP369",
@@ -56393,7 +57032,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 14.49
   },
   {
    "code": "BFP370",
@@ -56471,7 +57111,8 @@
      "dietaryType": "veg",
      "code": "I509"
     }
-   ]
+   ],
+   "sugarG": 15.31
   },
   {
    "code": "BFP371",
@@ -56519,7 +57160,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 17.67
   },
   {
    "code": "BFP372",
@@ -56579,7 +57221,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 21.29
   },
   {
    "code": "BFP373",
@@ -56651,7 +57294,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 20.37
   },
   {
    "code": "BFP379",
@@ -56753,7 +57397,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 27.69
   },
   {
    "code": "BFP380",
@@ -56849,7 +57494,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 19.72
   },
   {
    "code": "BFP382",
@@ -56921,7 +57567,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 12.07
   },
   {
    "code": "BFP386",
@@ -56999,7 +57646,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 27.04
   },
   {
    "code": "BFP388",
@@ -57071,7 +57719,8 @@
      "dietaryType": "veg",
      "code": "L517"
     }
-   ]
+   ],
+   "sugarG": 27.84
   },
   {
    "code": "BFP389",
@@ -57143,7 +57792,8 @@
      "dietaryType": "veg",
      "code": "L517"
     }
-   ]
+   ],
+   "sugarG": 27.84
   },
   {
    "code": "BFP390",
@@ -57215,7 +57865,8 @@
      "dietaryType": "veg",
      "code": "L517"
     }
-   ]
+   ],
+   "sugarG": 27.84
   },
   {
    "code": "BFP391",
@@ -57293,7 +57944,8 @@
      "dietaryType": "veg",
      "code": "L517"
     }
-   ]
+   ],
+   "sugarG": 27.66
   },
   {
    "code": "BFP392",
@@ -57371,7 +58023,8 @@
      "dietaryType": "veg",
      "code": "L517"
     }
-   ]
+   ],
+   "sugarG": 25.4
   },
   {
    "code": "BFP393",
@@ -57461,7 +58114,8 @@
      "dietaryType": "veg",
      "code": "L517"
     }
-   ]
+   ],
+   "sugarG": 28.71
   },
   {
    "code": "BFP396",
@@ -57509,7 +58163,8 @@
      "dietaryType": "veg",
      "code": "I504"
     }
-   ]
+   ],
+   "sugarG": 35.6
   },
   {
    "code": "BFP397",
@@ -57563,7 +58218,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 11.98
   },
   {
    "code": "BFP401",
@@ -57635,7 +58291,8 @@
      "dietaryType": "veg",
      "code": "H505"
     }
-   ]
+   ],
+   "sugarG": 28.67
   },
   {
    "code": "BFP403",
@@ -57695,7 +58352,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 16.11
   },
   {
    "code": "BFP404",
@@ -57749,7 +58407,8 @@
      "dietaryType": "veg",
      "code": "I504"
     }
-   ]
+   ],
+   "sugarG": 33.37
   },
   {
    "code": "BFP406",
@@ -57821,7 +58480,8 @@
      "dietaryType": "veg",
      "code": "H505"
     }
-   ]
+   ],
+   "sugarG": 18.46
   },
   {
    "code": "BFP407",
@@ -57887,7 +58547,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 19.79
   },
   {
    "code": "BFP412",
@@ -57935,7 +58596,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 36.48
   },
   {
    "code": "BFP413",
@@ -57977,7 +58639,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 48.27
   },
   {
    "code": "BFP415",
@@ -58079,7 +58742,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 1.58
   },
   {
    "code": "BFP416",
@@ -58181,7 +58845,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.27
   },
   {
    "code": "BFP420",
@@ -58301,7 +58966,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.22
   },
   {
    "code": "BFP421",
@@ -58421,7 +59087,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.22
   },
   {
    "code": "BFP424",
@@ -58517,7 +59184,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 2.52
   },
   {
    "code": "BFP425",
@@ -58613,7 +59281,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.1
   },
   {
    "code": "BFP427",
@@ -58727,7 +59396,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.32
   },
   {
    "code": "BFP428",
@@ -58823,7 +59493,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.2
   },
   {
    "code": "BFP430",
@@ -58925,7 +59596,8 @@
      "dietaryType": "non_veg",
      "code": "O502"
     }
-   ]
+   ],
+   "sugarG": 0.31
   },
   {
    "code": "BFP431",
@@ -59057,7 +59729,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.74
   },
   {
    "code": "BFP436",
@@ -59105,7 +59778,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.16
   },
   {
    "code": "BFP437",
@@ -59171,7 +59845,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.7
   },
   {
    "code": "BFP439",
@@ -59273,7 +59948,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.36
   },
   {
    "code": "BFP440",
@@ -59399,7 +60075,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 6.86
   },
   {
    "code": "BFP442",
@@ -59483,7 +60160,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 6.31
   },
   {
    "code": "BFP443",
@@ -59573,7 +60251,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 5.48
   },
   {
    "code": "BFP444",
@@ -59663,7 +60342,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 5.5
   },
   {
    "code": "BFP445",
@@ -59717,7 +60397,8 @@
      "dietaryType": "veg",
      "code": "E515"
     }
-   ]
+   ],
+   "sugarG": 0.06
   },
   {
    "code": "BFP446",
@@ -59777,7 +60458,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 4.4
   },
   {
    "code": "BFP447",
@@ -59855,7 +60537,8 @@
      "dietaryType": "veg",
      "code": "E514"
     }
-   ]
+   ],
+   "sugarG": 19.04
   },
   {
    "code": "BFP448",
@@ -59915,7 +60598,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.16
   },
   {
    "code": "BFP450",
@@ -60011,7 +60695,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 10.41
   },
   {
    "code": "BFP451",
@@ -60083,7 +60768,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 7.83
   },
   {
    "code": "BFP452",
@@ -60161,7 +60847,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 5.42
   },
   {
    "code": "BFP453",
@@ -60251,7 +60938,8 @@
      "dietaryType": "veg",
      "code": "L507"
     }
-   ]
+   ],
+   "sugarG": 4.39
   },
   {
    "code": "BFP455",
@@ -60329,7 +61017,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.79
   },
   {
    "code": "BFP456",
@@ -60401,7 +61090,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.58
   },
   {
    "code": "BFP457",
@@ -60509,7 +61199,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.82
   },
   {
    "code": "BFP458",
@@ -60557,7 +61248,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.91
   },
   {
    "code": "BFP459",
@@ -60641,7 +61333,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.78
   },
   {
    "code": "BFP460",
@@ -60725,7 +61418,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 3.96
   },
   {
    "code": "BFP461",
@@ -60785,7 +61479,8 @@
      "dietaryType": "veg",
      "code": "L507"
     }
-   ]
+   ],
+   "sugarG": 1.77
   },
   {
    "code": "BFP463",
@@ -60839,7 +61534,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 2.7
   },
   {
    "code": "BFP466",
@@ -60911,7 +61607,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 4.66
   },
   {
    "code": "BFP467",
@@ -60977,7 +61674,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.9
   },
   {
    "code": "BFP468",
@@ -61061,7 +61759,8 @@
      "dietaryType": "veg",
      "code": "U506"
     }
-   ]
+   ],
+   "sugarG": 2.5
   },
   {
    "code": "BFP470",
@@ -61109,7 +61808,8 @@
      "dietaryType": "veg",
      "code": "L507"
     }
-   ]
+   ],
+   "sugarG": 3.24
   },
   {
    "code": "BFP471",
@@ -61181,7 +61881,8 @@
      "dietaryType": "veg",
      "code": "L507"
     }
-   ]
+   ],
+   "sugarG": 1.95
   },
   {
    "code": "BFP472",
@@ -61253,7 +61954,8 @@
      "dietaryType": "unknown",
      "code": "O500"
     }
-   ]
+   ],
+   "sugarG": 1.13
   },
   {
    "code": "BFP473",
@@ -61325,7 +62027,8 @@
      "dietaryType": "veg",
      "code": "X518"
     }
-   ]
+   ],
+   "sugarG": 2.48
   },
   {
    "code": "BFP476",
@@ -61385,7 +62088,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 25.0
   },
   {
    "code": "BFP478",
@@ -61463,7 +62167,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 18.83
   },
   {
    "code": "BFP479",
@@ -61517,7 +62222,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 26.13
   },
   {
    "code": "BFP480",
@@ -61553,7 +62259,8 @@
      "dietaryType": "veg",
      "code": "W504"
     }
-   ]
+   ],
+   "sugarG": 41.54
   },
   {
    "code": "BFP482",
@@ -61649,7 +62356,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 22.34
   },
   {
    "code": "BFP483",
@@ -61715,7 +62423,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 19.7
   },
   {
    "code": "BFP484",
@@ -61799,7 +62508,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 18.33
   },
   {
    "code": "BFP485",
@@ -61889,7 +62599,8 @@
      "dietaryType": "veg",
      "code": "I509"
     }
-   ]
+   ],
+   "sugarG": 21.97
   },
   {
    "code": "BFP489",
@@ -61961,7 +62672,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 25.84
   },
   {
    "code": "BFP491",
@@ -62057,7 +62769,8 @@
      "dietaryType": "veg",
      "code": "H505"
     }
-   ]
+   ],
+   "sugarG": 21.3
   },
   {
    "code": "BFP492",
@@ -62129,7 +62842,8 @@
      "dietaryType": "veg",
      "code": "W504"
     }
-   ]
+   ],
+   "sugarG": 28.18
   },
   {
    "code": "BFP495",
@@ -62201,7 +62915,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 34.2
   },
   {
    "code": "BFP496",
@@ -62261,7 +62976,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 37.87
   },
   {
    "code": "BFP498",
@@ -62315,7 +63031,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 59.88
   },
   {
    "code": "BFP499",
@@ -62357,7 +63074,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 71.64
   },
   {
    "code": "BFP500",
@@ -62405,7 +63123,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 59.82
   },
   {
    "code": "BFP502",
@@ -62471,7 +63190,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 22.19
   },
   {
    "code": "BFP505",
@@ -62555,7 +63275,8 @@
      "dietaryType": "veg",
      "code": "W504"
     }
-   ]
+   ],
+   "sugarG": 42.63
   },
   {
    "code": "BFP506",
@@ -62669,7 +63390,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 21.64
   },
   {
    "code": "BFP507",
@@ -62741,7 +63463,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 18.27
   },
   {
    "code": "BFP508",
@@ -62807,7 +63530,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 26.01
   },
   {
    "code": "BFP509",
@@ -62879,7 +63603,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 24.89
   },
   {
    "code": "BFP510",
@@ -62951,7 +63676,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 25.94
   },
   {
    "code": "BFP511",
@@ -63047,7 +63773,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 53.05
   },
   {
    "code": "BFP512",
@@ -63119,7 +63846,8 @@
      "dietaryType": "veg",
      "code": "G550"
     }
-   ]
+   ],
+   "sugarG": 24.77
   },
   {
    "code": "BFP513",
@@ -63197,7 +63925,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 34.72
   },
   {
    "code": "BFP516",
@@ -63275,7 +64004,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 29.76
   },
   {
    "code": "BFP517",
@@ -63353,7 +64083,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 30.37
   },
   {
    "code": "BFP518",
@@ -63431,7 +64162,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.79
   },
   {
    "code": "BFP519",
@@ -63521,7 +64253,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.44
   },
   {
    "code": "BFP521",
@@ -63581,7 +64314,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 6.22
   },
   {
    "code": "BFP522",
@@ -63677,7 +64411,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 9.52
   },
   {
    "code": "BFP523",
@@ -63767,7 +64502,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 25.27
   },
   {
    "code": "BFP527",
@@ -63863,7 +64599,8 @@
      "dietaryType": "veg",
      "code": "E513"
     }
-   ]
+   ],
+   "sugarG": 9.79
   },
   {
    "code": "BFP529",
@@ -63959,7 +64696,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 12.96
   },
   {
    "code": "BFP531",
@@ -64056,7 +64794,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 11.39
   },
   {
    "code": "BFP532",
@@ -64159,7 +64898,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 10.46
   },
   {
    "code": "BFP534",
@@ -64243,7 +64983,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 5.95
   },
   {
    "code": "BFP535",
@@ -64357,7 +65098,8 @@
      "dietaryType": "unknown",
      "code": "K506"
     }
-   ]
+   ],
+   "sugarG": 4.51
   },
   {
    "code": "BFP536",
@@ -64447,7 +65189,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 6.13
   },
   {
    "code": "BFP539",
@@ -64531,7 +65274,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.73
   },
   {
    "code": "BFP541",
@@ -64603,7 +65347,8 @@
      "dietaryType": "veg",
      "code": "W504"
     }
-   ]
+   ],
+   "sugarG": 7.12
   },
   {
    "code": "BFP542",
@@ -64699,7 +65444,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 2.74
   },
   {
    "code": "BFP544",
@@ -64807,7 +65553,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 4.04
   },
   {
    "code": "BFP545",
@@ -64927,7 +65674,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 1.49
   },
   {
    "code": "BFP546",
@@ -64981,7 +65729,8 @@
      "dietaryType": "veg",
      "code": "I001"
     }
-   ]
+   ],
+   "sugarG": 26.06
   },
   {
    "code": "BFP547",
@@ -65023,7 +65772,8 @@
      "dietaryType": "veg",
      "code": "I001"
     }
-   ]
+   ],
+   "sugarG": 25.89
   },
   {
    "code": "BFP548",
@@ -65083,7 +65833,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 10.68
   },
   {
    "code": "BFP549",
@@ -65137,7 +65888,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 6.59
   },
   {
    "code": "BFP550",
@@ -65191,7 +65943,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 6.61
   },
   {
    "code": "BFP552",
@@ -65251,7 +66004,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 8.84
   },
   {
    "code": "BFP553",
@@ -65299,7 +66053,8 @@
      "dietaryType": "veg",
      "code": "L002"
     }
-   ]
+   ],
+   "sugarG": 31.67
   },
   {
    "code": "BFP554",
@@ -65347,7 +66102,8 @@
      "dietaryType": "veg",
      "code": "I001"
     }
-   ]
+   ],
+   "sugarG": 26.54
   },
   {
    "code": "BFP555",
@@ -65401,7 +66157,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 13.84
   },
   {
    "code": "BFP556",
@@ -65461,7 +66218,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.21
   },
   {
    "code": "BFP557",
@@ -65521,7 +66279,8 @@
      "dietaryType": "veg",
      "code": "L520"
     }
-   ]
+   ],
+   "sugarG": 27.36
   },
   {
    "code": "BFP558",
@@ -65575,7 +66334,8 @@
      "dietaryType": "veg",
      "code": "A510"
     }
-   ]
+   ],
+   "sugarG": 0.92
   },
   {
    "code": "BFP559",
@@ -65635,7 +66395,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 7.69
   },
   {
    "code": "BFP560",
@@ -65689,7 +66450,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 11.5
   },
   {
    "code": "BFP561",
@@ -65743,7 +66505,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 43.38
   },
   {
    "code": "BFP563",
@@ -65797,7 +66560,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 30.66
   },
   {
    "code": "BFP564",
@@ -65857,7 +66621,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.16
   },
   {
    "code": "BFP565",
@@ -65917,7 +66682,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 29.73
   },
   {
    "code": "BFP566",
@@ -65977,7 +66743,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.35
   },
   {
    "code": "BFP568",
@@ -66055,7 +66822,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.87
   },
   {
    "code": "BFP569",
@@ -66115,7 +66883,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 45.47
   },
   {
    "code": "BFP570",
@@ -66169,7 +66938,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 1.45
   },
   {
    "code": "BFP571",
@@ -66229,7 +66999,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 15.94
   },
   {
    "code": "BFP573",
@@ -66331,7 +67102,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 2.58
   },
   {
    "code": "BFP574",
@@ -66391,7 +67163,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 21.08
   },
   {
    "code": "BFP575",
@@ -66451,7 +67224,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.58
   },
   {
    "code": "BFP576",
@@ -66541,7 +67315,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.26
   },
   {
    "code": "BFP577",
@@ -66601,7 +67376,8 @@
      "dietaryType": "veg",
      "code": "A510"
     }
-   ]
+   ],
+   "sugarG": 0.82
   },
   {
    "code": "BFP578",
@@ -66673,7 +67449,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.67
   },
   {
    "code": "BFP579",
@@ -66745,7 +67522,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 3.42
   },
   {
    "code": "BFP580",
@@ -66817,7 +67595,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.22
   },
   {
    "code": "BFP604",
@@ -66895,7 +67674,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.07
   },
   {
    "code": "BFP605",
@@ -66955,7 +67735,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.13
   },
   {
    "code": "BFP606",
@@ -67033,7 +67814,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.59
   },
   {
    "code": "BFP607",
@@ -67087,7 +67869,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 9.11
   },
   {
    "code": "BFP608",
@@ -67141,7 +67924,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 9.2
   },
   {
    "code": "BFP609",
@@ -67195,7 +67979,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 9.0
   },
   {
    "code": "OSR001",
@@ -67267,7 +68052,8 @@
      "dietaryType": "veg",
      "code": "G540"
     }
-   ]
+   ],
+   "sugarG": 5.75
   },
   {
    "code": "OSR002",
@@ -67315,7 +68101,8 @@
      "dietaryType": "veg",
      "code": "G540"
     }
-   ]
+   ],
+   "sugarG": 3.96
   },
   {
    "code": "OSR004",
@@ -67369,7 +68156,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 29.18
   },
   {
    "code": "OSR005",
@@ -67477,7 +68265,8 @@
      "dietaryType": "veg",
      "code": "H505"
     }
-   ]
+   ],
+   "sugarG": 8.21
   },
   {
    "code": "OSR006",
@@ -67525,7 +68314,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 5.46
   },
   {
    "code": "OSR007",
@@ -67591,7 +68381,8 @@
      "dietaryType": "veg",
      "code": "H506"
     }
-   ]
+   ],
+   "sugarG": 5.76
   },
   {
    "code": "OSR008",
@@ -67645,7 +68436,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 23.58
   },
   {
    "code": "OSR009",
@@ -67717,7 +68509,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 3.88
   },
   {
    "code": "OSR010",
@@ -67777,7 +68570,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 12.5
   },
   {
    "code": "OSR011",
@@ -67831,7 +68625,8 @@
      "dietaryType": "veg",
      "code": "H505"
     }
-   ]
+   ],
+   "sugarG": 12.57
   },
   {
    "code": "OSR012",
@@ -67921,7 +68716,8 @@
      "dietaryType": "veg",
      "code": "H505"
     }
-   ]
+   ],
+   "sugarG": 13.73
   },
   {
    "code": "OSR013",
@@ -68011,7 +68807,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 10.63
   },
   {
    "code": "OSR014",
@@ -68071,7 +68868,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 20.16
   },
   {
    "code": "OSR015",
@@ -68119,7 +68917,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 23.86
   },
   {
    "code": "OSR016",
@@ -68197,7 +68996,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 4.96
   },
   {
    "code": "OSR017",
@@ -68263,7 +69063,8 @@
      "dietaryType": "veg",
      "code": "I509"
     }
-   ]
+   ],
+   "sugarG": 14.62
   },
   {
    "code": "OSR018",
@@ -68329,7 +69130,8 @@
      "dietaryType": "veg",
      "code": "H505"
     }
-   ]
+   ],
+   "sugarG": 15.08
   },
   {
    "code": "OSR019",
@@ -68389,7 +69191,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 32.93
   },
   {
    "code": "OSR020",
@@ -68449,7 +69252,8 @@
      "dietaryType": "veg",
      "code": "H503"
     }
-   ]
+   ],
+   "sugarG": 9.8
   },
   {
    "code": "OSR021",
@@ -68497,7 +69301,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 19.92
   },
   {
    "code": "OSR022",
@@ -68569,7 +69374,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 30.65
   },
   {
    "code": "OSR023",
@@ -68641,7 +69447,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 15.89
   },
   {
    "code": "OSR024",
@@ -68701,7 +69508,8 @@
      "dietaryType": "veg",
      "code": "I504"
     }
-   ]
+   ],
+   "sugarG": 15.81
   },
   {
    "code": "OSR025",
@@ -68797,7 +69605,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 10.09
   },
   {
    "code": "OSR026",
@@ -68899,7 +69708,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 15.83
   },
   {
    "code": "OSR027",
@@ -68965,7 +69775,8 @@
      "dietaryType": "veg",
      "code": "G550"
     }
-   ]
+   ],
+   "sugarG": 1.21
   },
   {
    "code": "OSR028",
@@ -69019,7 +69830,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.81
   },
   {
    "code": "OSR029",
@@ -69115,7 +69927,8 @@
      "dietaryType": "veg",
      "code": "T504"
     }
-   ]
+   ],
+   "sugarG": 1.04
   },
   {
    "code": "OSR030",
@@ -69199,7 +70012,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 3.69
   },
   {
    "code": "OSR031",
@@ -69259,7 +70073,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 16.9
   },
   {
    "code": "OSR032",
@@ -69319,7 +70134,8 @@
      "dietaryType": "veg",
      "code": "L521"
     }
-   ]
+   ],
+   "sugarG": 3.44
   },
   {
    "code": "OSR033",
@@ -69397,7 +70213,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 23.47
   },
   {
    "code": "OSR034",
@@ -69469,7 +70286,8 @@
      "dietaryType": "veg",
      "code": "L521"
     }
-   ]
+   ],
+   "sugarG": 2.53
   },
   {
    "code": "OSR035",
@@ -69541,7 +70359,8 @@
      "dietaryType": "veg",
      "code": "W504"
     }
-   ]
+   ],
+   "sugarG": 40.86
   },
   {
    "code": "OSR036",
@@ -69637,7 +70456,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 31.62
   },
   {
    "code": "OSR037",
@@ -69697,7 +70517,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 14.45
   },
   {
    "code": "OSR038",
@@ -69787,7 +70608,8 @@
      "dietaryType": "veg",
      "code": "A513"
     }
-   ]
+   ],
+   "sugarG": 24.28
   },
   {
    "code": "OSR039",
@@ -69847,7 +70669,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 38.99
   },
   {
    "code": "OSR040",
@@ -69907,7 +70730,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 22.01
   },
   {
    "code": "OSR041",
@@ -69967,7 +70791,8 @@
      "dietaryType": "veg",
      "code": "L516"
     }
-   ]
+   ],
+   "sugarG": 22.06
   },
   {
    "code": "OSR042",
@@ -70057,7 +70882,8 @@
      "dietaryType": "veg",
      "code": "G552"
     }
-   ]
+   ],
+   "sugarG": 19.96
   },
   {
    "code": "OSR043",
@@ -70111,7 +70937,8 @@
      "dietaryType": "veg",
      "code": "D507"
     }
-   ]
+   ],
+   "sugarG": 32.27
   },
   {
    "code": "OSR045",
@@ -70177,7 +71004,8 @@
      "dietaryType": "veg",
      "code": "I511"
     }
-   ]
+   ],
+   "sugarG": 15.75
   },
   {
    "code": "OSR046",
@@ -70225,7 +71053,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 45.33
   },
   {
    "code": "OSR047",
@@ -70268,7 +71097,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 25.19
   },
   {
    "code": "OSR048",
@@ -70316,7 +71146,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 33.47
   },
   {
    "code": "OSR049",
@@ -70394,7 +71225,8 @@
      "dietaryType": "veg",
      "code": "E515"
     }
-   ]
+   ],
+   "sugarG": 0.36
   },
   {
    "code": "OSR050",
@@ -70466,7 +71298,8 @@
      "dietaryType": "veg",
      "code": "G539"
     }
-   ]
+   ],
+   "sugarG": 2.53
   },
   {
    "code": "OSR051",
@@ -70532,7 +71365,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 30.47
   },
   {
    "code": "OSR052",
@@ -70610,7 +71444,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.32
   },
   {
    "code": "OSR053",
@@ -70664,7 +71499,8 @@
      "dietaryType": "veg",
      "code": "T510"
     }
-   ]
+   ],
+   "sugarG": 0.29
   },
   {
    "code": "OSR054",
@@ -70742,7 +71578,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 36.46
   },
   {
    "code": "OSR055",
@@ -70790,7 +71627,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.02
   },
   {
    "code": "OSR056",
@@ -70838,7 +71676,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.76
   },
   {
    "code": "OSR057",
@@ -70898,7 +71737,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.77
   },
   {
    "code": "OSR058",
@@ -70988,7 +71828,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 2.08
   },
   {
    "code": "OSR059",
@@ -71096,7 +71937,8 @@
      "dietaryType": "veg",
      "code": "G532"
     }
-   ]
+   ],
+   "sugarG": 8.98
   },
   {
    "code": "OSR060",
@@ -71186,7 +72028,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.82
   },
   {
    "code": "OSR061",
@@ -71240,7 +72083,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 74.73
   },
   {
    "code": "OSR062",
@@ -71348,7 +72192,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.83
   },
   {
    "code": "OSR063",
@@ -71456,7 +72301,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.24
   },
   {
    "code": "OSR064",
@@ -71588,7 +72434,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.83
   },
   {
    "code": "OSR065",
@@ -71732,7 +72579,8 @@
      "dietaryType": "non_veg",
      "code": "K506"
     }
-   ]
+   ],
+   "sugarG": 0.9
   },
   {
    "code": "OSR066",
@@ -71858,7 +72706,8 @@
      "dietaryType": "veg",
      "code": "T510"
     }
-   ]
+   ],
+   "sugarG": 0.75
   },
   {
    "code": "OSR067",
@@ -71942,7 +72791,8 @@
      "dietaryType": "veg",
      "code": "G550"
     }
-   ]
+   ],
+   "sugarG": 0.16
   },
   {
    "code": "OSR068",
@@ -72038,7 +72888,8 @@
      "dietaryType": "veg",
      "code": "G555"
     }
-   ]
+   ],
+   "sugarG": 0.23
   },
   {
    "code": "OSR069",
@@ -72098,7 +72949,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 2.03
   },
   {
    "code": "OSR070",
@@ -72146,7 +72998,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.05
   },
   {
    "code": "OSR071",
@@ -72218,7 +73071,8 @@
      "dietaryType": "veg",
      "code": "L513"
     }
-   ]
+   ],
+   "sugarG": 0.1
   },
   {
    "code": "OSR072",
@@ -72290,7 +73144,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.41
   },
   {
    "code": "OSR073",
@@ -72368,7 +73223,8 @@
      "dietaryType": "veg",
      "code": "X517"
     }
-   ]
+   ],
+   "sugarG": 1.1
   },
   {
    "code": "OSR074",
@@ -72506,7 +73362,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 2.2
   },
   {
    "code": "OSR075",
@@ -72686,7 +73543,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 0.33
   },
   {
    "code": "OSR076",
@@ -72872,7 +73730,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.29
   },
   {
    "code": "OSR077",
@@ -73016,7 +73875,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.96
   },
   {
    "code": "OSR078",
@@ -73070,7 +73930,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.44
   },
   {
    "code": "OSR079",
@@ -73130,7 +73991,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.78
   },
   {
    "code": "OSR080",
@@ -73220,7 +74082,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 13.36
   },
   {
    "code": "OSR081",
@@ -73311,7 +74174,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 5.66
   },
   {
    "code": "OSR083",
@@ -73395,7 +74259,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 6.8
   },
   {
    "code": "OSR085",
@@ -73455,7 +74320,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 18.68
   },
   {
    "code": "OSR086",
@@ -73515,7 +74381,8 @@
      "dietaryType": "veg",
      "code": "L507"
     }
-   ]
+   ],
+   "sugarG": 0.96
   },
   {
    "code": "OSR087",
@@ -73635,7 +74502,8 @@
      "dietaryType": "veg",
      "code": "X515"
     }
-   ]
+   ],
+   "sugarG": 3.73
   },
   {
    "code": "OSR088",
@@ -73695,7 +74563,8 @@
      "dietaryType": "veg",
      "code": "L514"
     }
-   ]
+   ],
+   "sugarG": 4.21
   },
   {
    "code": "OSR089",
@@ -73755,7 +74624,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 7.01
   },
   {
    "code": "OSR090",
@@ -73809,7 +74679,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 7.07
   },
   {
    "code": "OSR091",
@@ -73863,7 +74734,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 7.49
   },
   {
    "code": "OSR092",
@@ -73935,7 +74807,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 3.31
   },
   {
    "code": "OSR093",
@@ -74043,7 +74916,8 @@
      "dietaryType": "veg",
      "code": "L501"
     }
-   ]
+   ],
+   "sugarG": 2.81
   },
   {
    "code": "OSR094",
@@ -74151,7 +75025,8 @@
      "dietaryType": "veg",
      "code": "G549"
     }
-   ]
+   ],
+   "sugarG": 1.84
   },
   {
    "code": "OSR095",
@@ -74253,7 +75128,8 @@
      "dietaryType": "veg",
      "code": "L501"
     }
-   ]
+   ],
+   "sugarG": 2.46
   },
   {
    "code": "OSR096",
@@ -74344,7 +75220,8 @@
      "dietaryType": "veg",
      "code": "G540"
     }
-   ]
+   ],
+   "sugarG": 22.85
   },
   {
    "code": "OSR097",
@@ -74453,7 +75330,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 1.48
   },
   {
    "code": "OSR098",
@@ -74531,7 +75409,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.92
   },
   {
    "code": "OSR099",
@@ -74645,7 +75524,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 1.03
   },
   {
    "code": "OSR100",
@@ -74741,7 +75621,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 1.87
   },
   {
    "code": "OSR101",
@@ -74855,7 +75736,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 1.04
   },
   {
    "code": "OSR102",
@@ -74927,7 +75809,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.88
   },
   {
    "code": "OSR103",
@@ -75017,7 +75900,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 2.9
   },
   {
    "code": "OSR104",
@@ -75131,7 +76015,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.98
   },
   {
    "code": "OSR105",
@@ -75185,7 +76070,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.33
   },
   {
    "code": "OSR106",
@@ -75245,7 +76131,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.64
   },
   {
    "code": "OSR107",
@@ -75359,7 +76246,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.69
   },
   {
    "code": "OSR108",
@@ -75677,7 +76565,8 @@
      "dietaryType": "veg",
      "code": "G540"
     }
-   ]
+   ],
+   "sugarG": 3.26
   },
   {
    "code": "OSR110",
@@ -75749,7 +76638,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 9.95
   },
   {
    "code": "OSR111",
@@ -75851,7 +76741,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 0.76
   },
   {
    "code": "OSR112",
@@ -76097,7 +76988,8 @@
      "dietaryType": "veg",
      "code": "U507"
     }
-   ]
+   ],
+   "sugarG": 2.06
   },
   {
    "code": "OSR113",
@@ -76181,7 +77073,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 0.17
   },
   {
    "code": "OSR114",
@@ -76505,7 +77398,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 3.41
   },
   {
    "code": "OSR115",
@@ -76643,7 +77537,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.85
   },
   {
    "code": "OSR116",
@@ -76775,7 +77670,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 0.95
   },
   {
    "code": "OSR118",
@@ -76865,7 +77761,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 11.48
   },
   {
    "code": "OSR119",
@@ -76907,7 +77804,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 4.37
   },
   {
    "code": "OSR120",
@@ -76973,7 +77871,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 25.79
   },
   {
    "code": "OSR121",
@@ -77057,7 +77956,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 15.36
   },
   {
    "code": "OSR122",
@@ -77147,7 +78047,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 23.96
   },
   {
    "code": "OSR123",
@@ -77213,7 +78114,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 18.86
   },
   {
    "code": "OSR124",
@@ -77333,7 +78235,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 24.76
   },
   {
    "code": "OSR125",
@@ -77435,7 +78338,8 @@
      "dietaryType": "veg",
      "code": "W505"
     }
-   ]
+   ],
+   "sugarG": 33.43
   },
   {
    "code": "OSR126",
@@ -77543,7 +78447,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 18.06
   },
   {
    "code": "OSR127",
@@ -77616,7 +78521,8 @@
      "dietaryType": "veg",
      "code": "I511"
     }
-   ]
+   ],
+   "sugarG": 28.08
   },
   {
    "code": "OSR128",
@@ -77706,7 +78612,8 @@
      "dietaryType": "non_veg",
      "code": "O501"
     }
-   ]
+   ],
+   "sugarG": 1.43
   },
   {
    "code": "OSR129",
@@ -77772,7 +78679,8 @@
      "dietaryType": "veg",
      "code": "L517"
     }
-   ]
+   ],
+   "sugarG": 5.87
   },
   {
    "code": "OSR130",
@@ -77850,7 +78758,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.39
   },
   {
    "code": "OSR131",
@@ -77934,7 +78843,8 @@
      "dietaryType": "veg",
      "code": "L514"
     }
-   ]
+   ],
+   "sugarG": 3.44
   },
   {
    "code": "OSR132",
@@ -78006,7 +78916,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.47
   },
   {
    "code": "OSR133",
@@ -78120,7 +79031,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.9
   },
   {
    "code": "OSR134",
@@ -78204,7 +79116,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.98
   },
   {
    "code": "OSR135",
@@ -78324,7 +79237,8 @@
      "dietaryType": "veg",
      "code": "A512"
     }
-   ]
+   ],
+   "sugarG": 1.79
   },
   {
    "code": "OSR136",
@@ -78456,7 +79370,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 1.45
   },
   {
    "code": "OSR137",
@@ -78582,7 +79497,8 @@
      "dietaryType": "veg",
      "code": "G551"
     }
-   ]
+   ],
+   "sugarG": 2.2
   },
   {
    "code": "OSR138",
@@ -78660,7 +79576,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.39
   },
   {
    "code": "OSR139",
@@ -78816,7 +79733,8 @@
      "dietaryType": "veg",
      "code": "L518"
     }
-   ]
+   ],
+   "sugarG": 0.8
   },
   {
    "code": "OSR141",
@@ -78978,7 +79896,8 @@
      "dietaryType": "veg",
      "code": "A512"
     }
-   ]
+   ],
+   "sugarG": 3.1
   },
   {
    "code": "OSR142",
@@ -79116,7 +80035,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.98
   },
   {
    "code": "OSR143",
@@ -79218,7 +80138,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.72
   },
   {
    "code": "OSR144",
@@ -79410,7 +80331,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.75
   },
   {
    "code": "OSR145",
@@ -79548,7 +80470,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 1.12
   },
   {
    "code": "OSR146",
@@ -79699,7 +80622,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.51
   },
   {
    "code": "OSR147",
@@ -79783,7 +80707,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.53
   },
   {
    "code": "OSR148",
@@ -79843,7 +80768,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.31
   },
   {
    "code": "OSR151",
@@ -79909,7 +80835,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.59
   },
   {
    "code": "OSR152",
@@ -80011,7 +80938,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.94
   },
   {
    "code": "OSR153",
@@ -80113,7 +81041,8 @@
      "dietaryType": "veg",
      "code": "G535"
     }
-   ]
+   ],
+   "sugarG": 0.51
   },
   {
    "code": "OSR154",
@@ -80191,7 +81120,8 @@
      "dietaryType": "veg",
      "code": "B507"
     }
-   ]
+   ],
+   "sugarG": 0.44
   },
   {
    "code": "OSR155",
@@ -80299,7 +81229,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 1.05
   },
   {
    "code": "OSR156",
@@ -80395,7 +81326,8 @@
      "dietaryType": "veg",
      "code": "B509"
     }
-   ]
+   ],
+   "sugarG": 2.65
   },
   {
    "code": "ASC071",
@@ -80432,7 +81364,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 4.58
   },
   {
    "code": "ASC072",
@@ -80469,7 +81402,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 4.32
   },
   {
    "code": "ASC073",
@@ -80506,7 +81440,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 3.9
   },
   {
    "code": "ASC074",
@@ -80555,7 +81490,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 4.53
   },
   {
    "code": "ASC075",
@@ -80604,7 +81540,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 3.19
   },
   {
    "code": "ASC076",
@@ -80647,7 +81584,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 3.86
   },
   {
    "code": "ASC077",
@@ -80690,7 +81628,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 4.22
   },
   {
    "code": "ASC078",
@@ -80733,7 +81672,8 @@
      "dietaryType": "veg",
      "code": "K507"
     }
-   ]
+   ],
+   "sugarG": 0.13
   },
   {
    "code": "ASC130",
@@ -80860,7 +81800,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 2.94
   },
   {
    "code": "ASC131",
@@ -80945,7 +81886,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.04
   },
   {
    "code": "ASC132",
@@ -81012,7 +81954,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 4.22
   },
   {
    "code": "ASC266",
@@ -81073,7 +82016,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 1.44
   },
   {
    "code": "ASC267",
@@ -81146,7 +82090,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.83
   },
   {
    "code": "ASC268",
@@ -81201,7 +82146,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 3.1
   },
   {
    "code": "ASC388",
@@ -81250,7 +82196,8 @@
      "dietaryType": "veg",
      "code": "X505"
     }
-   ]
+   ],
+   "sugarG": 7.12
   },
   {
    "code": "ASC394",
@@ -81299,7 +82246,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 3.18
   },
   {
    "code": "ASC406",
@@ -81354,7 +82302,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.5
   },
   {
    "code": "ASC410",
@@ -81403,7 +82352,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 0.81
   },
   {
    "code": "ASC428",
@@ -81446,7 +82396,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 26.33
   },
   {
    "code": "ASC434",
@@ -81483,7 +82434,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 85.35
   },
   {
    "code": "ASC436",
@@ -81526,7 +82478,8 @@
      "dietaryType": "veg",
      "code": "G544"
     }
-   ]
+   ],
+   "sugarG": 85.57
   },
   {
    "code": "ASC437",
@@ -81569,7 +82522,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 67.46
   },
   {
    "code": "ASC438",
@@ -81606,7 +82560,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 52.63
   },
   {
    "code": "ASC475",
@@ -81637,7 +82592,8 @@
      "dietaryType": "veg",
      "code": "B511"
     }
-   ]
+   ],
+   "sugarG": 1.52
   },
   {
    "code": "ASC476",
@@ -81674,7 +82630,8 @@
      "dietaryType": "veg",
      "code": "A510"
     }
-   ]
+   ],
+   "sugarG": 0.63
   },
   {
    "code": "ASC477",
@@ -81705,7 +82662,8 @@
      "dietaryType": "veg",
      "code": "B511"
     }
-   ]
+   ],
+   "sugarG": 1.31
   },
   {
    "code": "ASC479",
@@ -81736,7 +82694,8 @@
      "dietaryType": "veg",
      "code": "L002"
     }
-   ]
+   ],
+   "sugarG": 3.34
   },
   {
    "code": "ASC480",
@@ -81791,7 +82750,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 1.61
   },
   {
    "code": "ASC481",
@@ -81828,7 +82788,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 11.35
   },
   {
    "code": "ASC484",
@@ -81877,7 +82838,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 5.46
   },
   {
    "code": "ASC485",
@@ -81914,7 +82876,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 3.3
   },
   {
    "code": "ASC486",
@@ -81963,7 +82926,8 @@
      "dietaryType": "veg",
      "code": "A510"
     }
-   ]
+   ],
+   "sugarG": 12.23
   },
   {
    "code": "ASC487",
@@ -82024,7 +82988,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 3.71
   },
   {
    "code": "ASC489",
@@ -82079,7 +83044,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 24.68
   },
   {
    "code": "ASC490",
@@ -82134,7 +83100,8 @@
      "dietaryType": "veg",
      "code": "A510"
     }
-   ]
+   ],
+   "sugarG": 3.79
   },
   {
    "code": "ASC492",
@@ -82171,7 +83138,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 20.45
   },
   {
    "code": "ASC493",
@@ -82214,7 +83182,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 48.88
   },
   {
    "code": "ASC494",
@@ -82257,7 +83226,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 50.56
   },
   {
    "code": "ASC495",
@@ -82300,7 +83270,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 51.31
   },
   {
    "code": "ASC496",
@@ -82343,7 +83314,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 50.84
   },
   {
    "code": "ASC497",
@@ -82386,7 +83358,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 51.08
   },
   {
    "code": "ASC498",
@@ -82435,7 +83408,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 42.53
   },
   {
    "code": "ASC499",
@@ -82472,7 +83446,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 46.76
   },
   {
    "code": "ASC500",
@@ -82509,7 +83484,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 45.25
   },
   {
    "code": "ASC501",
@@ -82552,7 +83528,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 37.44
   },
   {
    "code": "ASC502",
@@ -82583,7 +83560,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 27.38
   },
   {
    "code": "ASC503",
@@ -82626,7 +83604,8 @@
      "dietaryType": "veg",
      "code": "I502"
     }
-   ]
+   ],
+   "sugarG": 25.09
   },
   {
    "code": "ASC504",
@@ -82663,7 +83642,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 44.83
   },
   {
    "code": "ASC505",
@@ -82712,7 +83692,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 28.61
   },
   {
    "code": "ASC506",
@@ -82749,7 +83730,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 47.99
   },
   {
    "code": "ASC507",
@@ -82816,7 +83798,8 @@
      "dietaryType": "veg",
      "code": "A512"
     }
-   ]
+   ],
+   "sugarG": 1.79
   },
   {
    "code": "ASC509",
@@ -82937,7 +83920,8 @@
      "dietaryType": "veg",
      "code": "T510"
     }
-   ]
+   ],
+   "sugarG": 2.77
   },
   {
    "code": "ASC511",
@@ -83004,7 +83988,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 14.63
   },
   {
    "code": "ASC512",
@@ -83077,7 +84062,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 43.9
   },
   {
    "code": "ASC513",
@@ -83150,7 +84136,8 @@
      "dietaryType": "veg",
      "code": "G538"
     }
-   ]
+   ],
+   "sugarG": 45.22
   },
   {
    "code": "ASC514",
@@ -83247,7 +84234,8 @@
      "dietaryType": "veg",
      "code": "G538"
     }
-   ]
+   ],
+   "sugarG": 5.69
   },
   {
    "code": "ASC515",
@@ -83290,7 +84278,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 2.32
   },
   {
    "code": "BFP001",
@@ -83345,7 +84334,8 @@
      "dietaryType": "veg",
      "code": "G518"
     }
-   ]
+   ],
+   "sugarG": 1.79
   },
   {
    "code": "BFP002",
@@ -83400,7 +84390,8 @@
      "dietaryType": "veg",
      "code": "G540"
     }
-   ]
+   ],
+   "sugarG": 0.79
   },
   {
    "code": "BFP003",
@@ -83503,7 +84494,8 @@
      "dietaryType": "veg",
      "code": "T510"
     }
-   ]
+   ],
+   "sugarG": 2.41
   },
   {
    "code": "BFP004",
@@ -83558,7 +84550,8 @@
      "dietaryType": "veg",
      "code": "G031"
     }
-   ]
+   ],
+   "sugarG": 1.91
   },
   {
    "code": "BFP005",
@@ -83619,7 +84612,8 @@
      "dietaryType": "veg",
      "code": "T507"
     }
-   ]
+   ],
+   "sugarG": 1.87
   },
   {
    "code": "BFP095",
@@ -83656,7 +84650,8 @@
      "dietaryType": "veg",
      "code": "G542"
     }
-   ]
+   ],
+   "sugarG": 2.18
   },
   {
    "code": "BFP096",
@@ -83735,7 +84730,8 @@
      "dietaryType": "veg",
      "code": "X507"
     }
-   ]
+   ],
+   "sugarG": 18.88
   },
   {
    "code": "BFP097",
@@ -83796,7 +84792,8 @@
      "dietaryType": "veg",
      "code": "T501"
     }
-   ]
+   ],
+   "sugarG": 4.63
   },
   {
    "code": "BFP163",
@@ -83845,7 +84842,8 @@
      "dietaryType": "veg",
      "code": "X501"
     }
-   ]
+   ],
+   "sugarG": 5.36
   },
   {
    "code": "BFP164",
@@ -83888,7 +84886,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 1.07
   },
   {
    "code": "BFP166",
@@ -83973,7 +84972,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.13
   },
   {
    "code": "BFP167",
@@ -84016,7 +85016,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 0.49
   },
   {
    "code": "BFP168",
@@ -84071,7 +85072,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 3.51
   },
   {
    "code": "BFP169",
@@ -84120,7 +85122,8 @@
      "dietaryType": "veg",
      "code": "T506"
     }
-   ]
+   ],
+   "sugarG": 1.14
   },
   {
    "code": "BFP360",
@@ -84169,7 +85172,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 17.65
   },
   {
    "code": "BFP583",
@@ -84206,7 +85210,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 38.18
   },
   {
    "code": "BFP585",
@@ -84243,7 +85248,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 37.29
   },
   {
    "code": "BFP589",
@@ -84286,7 +85292,8 @@
      "dietaryType": "veg",
      "code": "K505"
     }
-   ]
+   ],
+   "sugarG": 55.02
   },
   {
    "code": "BFP595",
@@ -84329,7 +85336,8 @@
      "dietaryType": "veg",
      "code": "G536"
     }
-   ]
+   ],
+   "sugarG": 1.0
   },
   {
    "code": "BFP597",
@@ -84384,7 +85392,8 @@
      "dietaryType": "veg",
      "code": "T510"
     }
-   ]
+   ],
+   "sugarG": 1.07
   },
   {
    "code": "BFP598",
@@ -84457,7 +85466,8 @@
      "dietaryType": "veg",
      "code": "T510"
     }
-   ]
+   ],
+   "sugarG": 4.31
   },
   {
    "code": "BFP599",
@@ -84512,7 +85522,8 @@
      "dietaryType": "veg",
      "code": "T510"
     }
-   ]
+   ],
+   "sugarG": 3.04
   },
   {
    "code": "BFP601",
@@ -84603,7 +85614,8 @@
      "dietaryType": "veg",
      "code": "T510"
     }
-   ]
+   ],
+   "sugarG": 30.02
   },
   {
    "code": "BFP602",
@@ -84700,7 +85712,8 @@
      "dietaryType": "veg",
      "code": "G528"
     }
-   ]
+   ],
+   "sugarG": 4.68
   },
   {
    "code": "OSR082",
@@ -84749,7 +85762,8 @@
      "dietaryType": "veg",
      "code": "A512"
     }
-   ]
+   ],
+   "sugarG": 1.4
   }
  ]
 }

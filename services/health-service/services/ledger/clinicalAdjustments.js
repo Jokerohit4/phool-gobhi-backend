@@ -23,9 +23,11 @@ export const CLINICAL_PROVISIONAL = Object.freeze({
   // the freed energy goes to fat (still capped by maxFatFraction).
   maxCarbFraction: { diabetes: 0.45, prediabetes: 0.45 },
   maxFatFraction: 0.35,
-  // Daily sugar limit as a share of total energy (4 kcal per gram). Counts the
-  // total sugars of logged foods that have sugar data; foods with unknown sugar
-  // are not counted, so the figure can only under-state intake.
+  // Daily FREE-sugar limit as a share of total energy (4 kcal per gram); the
+  // WHO guidance is under 10%. Counts the free sugars of logged foods that have
+  // sugar data; foods with unknown sugar are not counted, so the figure can
+  // only under-state intake. Sugars inside whole fruit, vegetables and milk are
+  // not free sugars, so they count here as zero; the carb share cap covers them.
   maxSugarFraction: { diabetes: 0.1, prediabetes: 0.1 },
   // Never set a limit below this, so a low-calorie target cannot produce an
   // unachievable one.

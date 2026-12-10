@@ -1682,8 +1682,10 @@ model FoodItem {
   carbsG          Decimal  @db.Decimal(8, 2)
   fatG            Decimal  @db.Decimal(8, 2)
   fibreG          Decimal  @db.Decimal(8, 2)
-  // Total sugars per 100 g. NULL = unknown (not zero); the catalogue was seeded
-  // without it. Filled by label scans, photo estimates and admin entry.
+  // FREE sugars per 100 g (WHO: added sugars plus sugars in honey, syrups and
+  // juices; not the sugars inside whole fruit, vegetables or milk). NULL =
+  // unknown, never zero. Sourced from INDB (freesugar_g); other rows are filled
+  // by label scans, photo estimates and admin entry.
   sugarG          Decimal? @db.Decimal(8, 2)
   // Key micronutrients per 100 g. Sparse on purpose — only the ones the
   // targets screen actually shows, so the column is not a nutrition database

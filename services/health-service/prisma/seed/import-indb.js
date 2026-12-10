@@ -62,6 +62,8 @@ function rowFor(food) {
     aliases,
     basis: 'as_served',
     kcal: food.kcal, proteinG: food.proteinG, carbsG: food.carbsG, fatG: food.fatG, fibreG: food.fibreG,
+    // Free sugars per 100 g (INDB freesugar_g); null when a release has none.
+    sugarG: food.sugarG ?? null,
     ironMg: food.ironMg, magnesiumMg: food.magnesiumMg, calciumMg: food.calciumMg, zincMg: food.zincMg,
     servings: food.servings.length ? food.servings : [{ label: '100 g', grams: 100 }],
     ...composition,

@@ -186,6 +186,10 @@ def main(indb_path, recipes_path, sizes_path):
             'primarySource': r['primarysource'],
             'kcal': num(r['energy_kcal']), 'proteinG': num(r['protein_g']), 'carbsG': num(r['carb_g']),
             'fatG': num(r['fat_g']), 'fibreG': num(r['fibre_g']),
+            # FREE sugars (WHO definition: added sugars plus sugars in honey, syrups
+            # and juices), not total sugars. Whole fruit, vegetables and milk
+            # contribute none, which is what a sugar limit should count.
+            'sugarG': num(r['freesugar_g']),
             'ironMg': num(r['iron_mg']), 'magnesiumMg': num(r['magnesium_mg']),
             'calciumMg': num(r['calcium_mg']), 'zincMg': num(r['zinc_mg']),
             'servings': [serving] if serving and serving['grams'] > 0 else [],
