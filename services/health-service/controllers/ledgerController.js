@@ -1,4 +1,6 @@
 import { recordRequestError } from '../utils/logger.js';
+import { allergenWarningsFor } from '../services/ledger/allergenWarnings.js';
+import { loadUserAllergies } from '../services/profileFacts.js';
 import { isoDayIST } from '../utils/sessionDay.js';
 import { lookupFood } from '../services/ledger/foodTextLookup.js';
 import { getSharingPreference, setSharingPreference, withdrawSharing, tryShareConfirmedPhoto } from '../services/ledger/photoSharingService.js';
@@ -192,7 +194,13 @@ export const searchFoods = handle(async (req) => {
     query: req.query.q,
     includeUnverified,
   });
-  return rows.map(serializeFood);
+  // The user's own allergy answers, as a warning on each result (never a
+  // filter). Best effort: a failed read just means no warnings.
+  const allergies = await loadUserAllergies({ prisma, userId: req.userId }).catch(() => []);
+  return rows.map((food) => ({
+    ...serializeFood(food),
+    allergenWarnings: allergenWarningsFor(food, allergies),
+  }));
 });
 
 // A food of the user's own, from the picker's empty state. Returned in the

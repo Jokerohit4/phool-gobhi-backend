@@ -41,6 +41,8 @@ import { isWellnessProfile } from '../../utils/persona.js';
 import { latestWeightKg, recomputeTargets, MISSING_REASONS } from './targetService.js';
 import { rebuildPlan } from '../plan/rebuildPlan.js';
 import { refreshWorkoutSlotsForProfile } from './starterPlanService.js';
+import { warnFailure } from '../../utils/logger.js';
+import { shareLedgerFactsToProfile } from '../profileFacts.js';
 
 /**
  * The user's own calendar day, used only as a fallback when a caller omits one.
@@ -591,6 +593,15 @@ export async function saveIntake({ prisma, userId, input = {}, localDate }) {
   const goal = existing
     ? await prisma.healthGoal.update({ where: { userId }, data })
     : await prisma.healthGoal.create({ data: { userId, startDate, ...data } });
+
+  // Height and diet are also health-profile answers. Carry the confirmed values
+  // across so the questionnaire does not show (and the goal plan does not read)
+  // an older copy. Best effort: the goal above is the write that matters.
+  try {
+    await shareLedgerFactsToProfile({ prisma, userId, heightCm: data.heightCm, diet: data.diet });
+  } catch (err) {
+    warnFailure('ledger_fact_share_failed', err);
+  }
 
   // The half of setup the wizard's last screen claims to have done (rule 3 in
   // the header). Deliberately a recompute and not a hand-built row: it refuses

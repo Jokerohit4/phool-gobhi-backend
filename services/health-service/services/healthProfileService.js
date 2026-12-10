@@ -25,6 +25,9 @@ import { hasHealthProfileConsentService, getHealthProfileConsentService } from '
 import { hasBiometricConsentService } from './biometricConsentService.js';
 import { upsertEntryService } from './biometricService.js';
 import { creditProfileQuestionCoin } from '../utils/notifyChallengeService.js';
+import { shareProfileFactsToGoal } from './profileFacts.js';
+import { recomputeTargets } from './ledger/targetService.js';
+import { warnFailure } from '../utils/logger.js';
 
 
 // Served with every read so the app renders chips from the server's sets —
@@ -163,6 +166,25 @@ export async function updateProfileService(userId, body) {
       create: { userId, heightCm: bodyNumbers.heightCm },
       update: { heightCm: bodyNumbers.heightCm },
     });
+  }
+
+  // The same facts live on the ledger's HealthGoal. Carry what the user just
+  // told or corrected across, so the health profile and the nutrition target
+  // cannot disagree (a corrected height used to be ignored once the ledger had
+  // its own copy). A failure here must not fail the profile save.
+  try {
+    const afterShare = await prisma.healthProfile.findUnique({ where: { userId } });
+    const shared = await shareProfileFactsToGoal({
+      prisma,
+      userId,
+      heightCm: bodyNumbers.heightCm,
+      dietType: data.dietType,
+      allergyStatus: data.allergyStatus,
+      allergies: data.allergies ?? afterShare?.allergies,
+    });
+    if (shared.changed.includes('heightCm')) await recomputeTargets({ prisma, userId });
+  } catch (err) {
+    warnFailure('profile_fact_share_failed', err);
   }
 
   const after = await prisma.healthProfile.findUnique({ where: { userId } });

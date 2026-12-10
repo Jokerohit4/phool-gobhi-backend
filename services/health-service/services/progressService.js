@@ -1,3 +1,4 @@
+import { hasDiabetesFocus } from '../utils/diabetesFocus.js';
 import prisma from '../db/prisma.js';
 import { equipmentFit } from './homeSetup.js';
 import { releaseExpiredRecoveryMode } from './cycleTrackingService.js';
@@ -508,5 +509,5 @@ export async function getMorningSummary(userId, { now = new Date(), trainingOnly
       completed: weekly.completedThisWeek, target: weekly.sessionsPerWeek, weekStart: weekly.weekStart,
     },
   });
-  return trainingOnly ? summary : { ...summary, hasPrediabetesGoal: goalPlan?.draft?.type === 'glucose' };
+  return trainingOnly ? summary : { ...summary, hasPrediabetesGoal: hasDiabetesFocus({ goalPlan, guidance }) };
 }
