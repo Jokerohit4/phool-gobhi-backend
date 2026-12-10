@@ -10,6 +10,7 @@ import {
   microAllowances,
   roundTo,
 } from './constants.js';
+import { CLINICAL_RULES_VERSION, deficitCapKcal, shapeMacros } from './clinicalAdjustments.js';
 
 // Mifflin-St Jeor. The equation chosen over Harris-Benedict because it was
 // derived on a wider age range and is the formula the sports-nutrition
@@ -229,7 +230,7 @@ export function splitMacrosForKcal({ kcal, proteinG, fatFraction = defaultFatFra
   };
 }
 
-export function computeTargets(goals, raw) {
+export function computeTargets(goals, raw, clinical = null) {
   const i = resolveInputs(raw);
 
   if (!i.ok) {
@@ -270,6 +271,14 @@ export function computeTargets(goals, raw) {
   }
 
   const adjustment = goalAdjustmentKcal(goalList, i.weightKg);
+  // Provisional condition rule: a person on medicines for a stated condition
+  // gets a smaller deficit. Only ever shrinks a deficit; see clinicalAdjustments.js.
+  const clinicalCap = deficitCapKcal(clinical);
+  const appliedClinical = [];
+  if (clinicalCap !== null && adjustment.value < -clinicalCap) {
+    adjustment.value = -clinicalCap;
+    appliedClinical.push('deficit_capped');
+  }
 
   let kcal = Math.round(maintenance + adjustment.value);
 
@@ -306,11 +315,14 @@ export function computeTargets(goals, raw) {
   // Fat as a fraction, clamped so a large protein target cannot push fat
   // below the level hormones need.
   const fatFraction = defaultFatFraction();
-  const { fatG, carbsG, fibreG } = splitMacrosForKcal({
+  const split = splitMacrosForKcal({
     kcal,
     proteinG,
     fatFraction,
   });
+  const shaped = shapeMacros({ kcal, proteinG, ...split }, clinical);
+  const { fatG, carbsG, fibreG } = shaped.macros;
+  appliedClinical.push(...shaped.applied);
 
   const waterAddend = i.hasWorkoutToday ? WATER_ML_WORKOUT_ADDEND : 0;
   const waterMl = i.weightKg * WATER_ML_PER_KG + waterAddend;
@@ -378,6 +390,18 @@ export function computeTargets(goals, raw) {
       waterBaseMl: Math.round(i.weightKg * WATER_ML_PER_KG),
       waterAddend,
       hasWorkoutToday: i.hasWorkoutToday,
+      // Present only when a stated condition shaped these numbers. Records
+      // the facts used and what changed; never a medicine name.
+      ...(clinical?.conditionType
+        ? {
+            clinical: {
+              rulesVersion: CLINICAL_RULES_VERSION,
+              conditionType: clinical.conditionType,
+              onMedication: Boolean(clinical.onMedication),
+              applied: appliedClinical,
+            },
+          }
+        : {}),
     },
   };
 }

@@ -36,6 +36,7 @@ import {
   MIN_USABLE_MEASURED_BURN_KCAL,
   SAFETY,
 } from './constants.js';
+import { loadClinicalContext } from './clinicalAdjustments.js';
 
 export const MISSING_REASONS = {
   weight: 'weight_not_logged',
@@ -358,7 +359,8 @@ export async function recomputeTargets({ prisma, userId, localDate, measured, ru
     return { written: false, skipped: 'user_edited', targetId: existing.id };
   }
 
-  const computed = computeTargets(resolved.goal.goals, resolved.inputs);
+  const clinical = await loadClinicalContext({ prisma, userId });
+  const computed = computeTargets(resolved.goal.goals, resolved.inputs, clinical);
   if (!computed.ok) {
     // Belt and braces: resolveInputs already checked, but the engine also
     // range-checks (an age of 8 is present but not usable) and its list is the
