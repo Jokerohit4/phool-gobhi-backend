@@ -46,3 +46,30 @@ test('only complete, plausible, sourced decisions are accepted', () => {
 test('a sheet without the expected columns is refused', () => {
   assert.throws(() => reviewDecisions('a,b\n1,2'), /missing columns/);
 });
+
+import { FOODS } from '../prisma/seed/foods.seed.js';
+
+test('the filled review sheet passes every rule against the starter foods', () => {
+  const sheet = readFileSync(new URL('../prisma/seed/indb/sugar-review.csv', import.meta.url), 'utf8');
+  const carbs = new Map(FOODS.map((f) => [f.name.toLowerCase(), f.carbsG]));
+  const { accepted, rejected } = reviewDecisions(sheet, carbs);
+  assert.deepEqual(rejected, []);
+  assert.equal(accepted.length, 130);
+  assert.ok(accepted.every((d) => d.source.length > 20));
+  const by = (n) => accepted.find((d) => d.name === n);
+  assert.equal(by('Sugar').value, 99.8);
+  assert.equal(by('Cream').value, 0);
+  assert.equal(by('Banana').value, 0);
+  // Unsafe to call sugar-free, so never zero-filled.
+  for (const n of ['Dates (khajur)', 'Raisins (kishmish)', 'Potato chips', 'Jalebi']) assert.equal(by(n), undefined, n);
+});
+
+test('every starter food is either covered by INDB, decided on the sheet, or deliberately unknown', () => {
+  const sheet = parseCsv(readFileSync(new URL('../prisma/seed/indb/sugar-review.csv', import.meta.url), 'utf8'));
+  const names = new Set(sheet.slice(1).map((r) => r[0]));
+  const matches = JSON.parse(readFileSync(new URL('../prisma/seed/indb/seed-matches.json', import.meta.url), 'utf8'));
+  delete matches._comment;
+  const paired = new Set(Object.values(matches).map((n) => n.toLowerCase()));
+  const loose = FOODS.filter((f) => !paired.has(f.name.toLowerCase()) && !names.has(f.name));
+  assert.deepEqual(loose.map((f) => f.name), []);
+});

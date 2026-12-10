@@ -1,5 +1,6 @@
 import { recordRequestError } from '../utils/logger.js';
 import { allergenWarningsFor } from '../services/ledger/allergenWarnings.js';
+import { adviceFor } from '../services/ledger/foodAdvice.js';
 import { loadUserAllergies } from '../services/profileFacts.js';
 import { isoDayIST } from '../utils/sessionDay.js';
 import { lookupFood } from '../services/ledger/foodTextLookup.js';
@@ -172,6 +173,8 @@ function serializeFood(f) {
     ...compositionForFood(f),
     isPersonal: f.createdByUserId != null,
     baseFoodItemId: f.baseFoodItemId ?? null,
+    // Eating tips as keys (e.g. fruit with fibre, not on an empty stomach).
+    advice: adviceFor(f),
     // Carried to the client so it can say "approximate, not verified" rather
     // than implying a precision the data does not have.
     verified: f.verified,
