@@ -99,16 +99,16 @@ Mutton curry,whole_food,ASC162 Chickpeas curry (Safed channa curry) = 4.78g,ASC1
 Sugar,needs_value,,,,filled,99.8,"USDA FoodData Central SR Legacy (public domain) 169655 Sugars, granulated: sugars; all free"
 Tea with milk and sugar,needs_value,,,,filled,2.58,INDB 2024.11 ASC001 Hot tea (Garam Chai) (same drink)
 Namkeen / mixed savoury,needs_value,,,,filled,0.53,"INDB 2024.11 OSR147 Sev (Omapodi/Karapusa) (Sev, savoury snack)"
-Potato chips,whole_food,ASC171 Potato cauliflower (Aloo gobhi) = 0.44g,ASC172 Potato capsicum (Shimla mirch aloo) = 0.54g,ASC175 Potato fenugreek (Aloo methi) = 0.54g,kept unknown: not safely sugar-free,,
+Potato chips,whole_food,ASC171 Potato cauliflower (Aloo gobhi) = 0.44g,ASC172 Potato capsicum (Shimla mirch aloo) = 0.54g,ASC175 Potato fenugreek (Aloo methi) = 0.54g,filled,0.3,"USDA FoodData Central SR Legacy (public domain) 169677 Snacks, potato chips, plain, salted: sugars 0.33 (flavoured chips run higher, up to 5.5 for barbecue)"
 Pakoda / bhaji,needs_value,OSR112 Pav bhaji = 2.06g,,,filled,0.38,INDB 2024.11 ASC354 Mixed vegetable pakora/pakoda (mixed vegetable pakora)
 Chana chaat,needs_value,OSR108 Khakhra chaat = 3.26g,,,filled,1.57,INDB 2024.11 ASC170 Sprouted moong dal chat (sprouted dal chat)
-"Momos, vegetable, steamed",needs_value,,,,no sourced analogue; left unknown,,
-"Momos, vegetable, fried",needs_value,ASC057 Fried Egg = 0g,ASC247 Fried fish (Indian style) (Tali hui machli) = 0.4g,BFP275 Yam fried (Zimikand/Suran fried) = 0.8g,no sourced analogue; left unknown,,
+"Momos, vegetable, steamed",needs_value,,,,filled,1.8,"USDA FoodData Central SR Legacy (public domain) 169779 Dumpling, potato- or cheese-filled, frozen: sugars 1.75 (analogue; dough and filling only)"
+"Momos, vegetable, fried",needs_value,ASC057 Fried Egg = 0g,ASC247 Fried fish (Indian style) (Tali hui machli) = 0.4g,BFP275 Yam fried (Zimikand/Suran fried) = 0.8g,filled,1.8,"USDA FoodData Central SR Legacy (public domain) 169779 Dumpling, potato- or cheese-filled, frozen: sugars 1.75 (analogue; frying adds no sugar)"
 Kachori,needs_value,ASC365 Khasta kachori = 0.34g,BFP118 Peas kachori (Matar kachori) = 0.5g,,filled,0.34,INDB 2024.11 ASC365 Khasta kachori (khasta kachori)
 "Spring roll, veg",needs_value,ASC383 Spring roll = 0.6g,ASC429 Swiss roll = 32.96g,OSR152 Bread roll = 0.94g,filled,0.6,INDB 2024.11 ASC383 Spring roll (spring roll)
 "Popcorn, plain",whole_food,ASC114 Plain pulao = 1.15g,ASC335 Plain burfi (Burfi) = 30.43g,BFP144 Plain khitchdi (Plain khichri/khichdi) = 0.12g,zero by definition,0,WHO free-sugars definition: unprocessed or single-ingredient food with no added sugar; intrinsic sugars are not free sugars
-Dates (khajur),whole_food,OSR085 Dates chutney (Khajoor ki chutney) = 18.68g,,,kept unknown: not safely sugar-free,,
-Raisins (kishmish),whole_food,,,,kept unknown: not safely sugar-free,,
+Dates (khajur),whole_food,OSR085 Dates chutney (Khajoor ki chutney) = 18.68g,,,filled,66.5,"USDA FoodData Central SR Legacy (public domain) 168191 Dates, medjool: sugars 66.47. Counted as free sugar on purpose: the WHO definition is ambiguous for dried fruit and a diabetic limit should not hide it"
+Raisins (kishmish),whole_food,,,,filled,65.2,"USDA FoodData Central SR Legacy (public domain) 168165 Raisins, dark, seedless: sugars 65.18. Counted as free sugar on purpose, same reasoning as dates"
 Walnuts,whole_food,,,,zero by definition,0,WHO free-sugars definition: unprocessed or single-ingredient food with no added sugar; intrinsic sugars are not free sugars
 Chia seeds,whole_food,,,,zero by definition,0,WHO free-sugars definition: unprocessed or single-ingredient food with no added sugar; intrinsic sugars are not free sugars
 Flaxseed (alsi),whole_food,,,,zero by definition,0,WHO free-sugars definition: unprocessed or single-ingredient food with no added sugar; intrinsic sugars are not free sugars
@@ -117,13 +117,13 @@ Jam,needs_value,ASC397 Jam tart = 14.74g,BFP480 Jam filling = 41.54g,ASC499 Appl
 Peanut butter,needs_value,ASC119 Peanut pulao = 1.6g,ASC242 Butter chicken = 2.37g,ASC270 Peanut raita (Mungfali ka raita) = 7.11g,filled,6.1,"USDA FoodData Central SR Legacy (public domain) 174266 Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program): sugars 10.49 minus about 90% peanut content x peanut sugars 4.9 (173806)"
 Dark chocolate,needs_value,ASC312 Chocolate souffle = 12.69g,ASC325 Chocolate pudding = 20.68g,ASC338 Chocolate burfi = 32.38g,filled,36.7,"USDA FoodData Central SR Legacy (public domain) 170272 Chocolate, dark, 60-69% cacao solids: 60-69% cacao, sugars; all free"
 "Biscuit, packaged",needs_value,ASC442 Chocolate biscuit = 24.16g,ASC443 Coconut biscuit (Nariyal ke biscuit) = 20.76g,ASC445 Peanut biscuit = 21.26g,filled,20.2,"USDA FoodData Central SR Legacy (public domain) 174950 Cookies, butter, commercially prepared, enriched: butter cookies sugars; stands in for Marie/Parle-G type biscuits"
-Jalebi,needs_value,,,,no sourced analogue; left unknown,,
+Jalebi,needs_value,,,,filled,27.0,"INDB 2024.11 BFP386 Gulab jamun with milk powder 27.04 (nearest syrup-soaked fried sweet; jalebi is likely higher, so treat as a lower bound)"
 "Ice cream, vanilla",needs_value,BFP347 Vanilla ice cream with egg = 11.69g,ASC304 Chocolate ice cream = 15.33g,ASC305 Mango ice cream = 11.01g,filled,21.2,"USDA FoodData Central SR Legacy (public domain) 167575 Ice creams, vanilla: sugars; upper bound, lactose not itemised"
-"Chapati, multigrain (store bought)",whole_food,ASC096 Chapati/Roti = 1g,,,kept unknown: not safely sugar-free,,
+"Chapati, multigrain (store bought)",whole_food,ASC096 Chapati/Roti = 1g,,,filled,2.4,"USDA FoodData Central SR Legacy (public domain) 174081 Tortillas, whole wheat, ready-to-bake: sugars 2.44 (commercial flatbread; shop-bought rotis often have added sugar)"
 "Coffee, with milk",needs_value,ASC002 Instant coffee = 3.62g,ASC003 Espreso coffee = 6.53g,ASC051 Cornflakes with milk = 9.97g,filled,3,INDB 2024.11 ASC002 Instant coffee (instant coffee with milk); capped at this row's carbohydrate 3 (analogue was 3.62)
 "Coffee, black",whole_food,ASC002 Instant coffee = 3.62g,ASC003 Espreso coffee = 6.53g,ASC453 Coffee biscuit = 21.69g,zero by definition,0,WHO free-sugars definition: unprocessed or single-ingredient food with no added sugar; intrinsic sugars are not free sugars
 Cold coffee,needs_value,BFP013 Cold coffee (with cream) = 11.91g,ASC002 Instant coffee = 3.62g,ASC003 Espreso coffee = 6.53g,filled,11.91,INDB 2024.11 BFP013 Cold coffee (with cream) (cold coffee with cream)
-"Maggi / instant noodles, cooked",needs_value,,,,no sourced analogue; left unknown,,
+"Maggi / instant noodles, cooked",needs_value,,,,filled,0.8,"USDA FoodData Central SR Legacy (public domain) 171177 Soup, ramen noodle, dry: sugars 1.98 per 100 g dry, scaled to this row by carbohydrate (cooked is diluted)"
 Vada pav,needs_value,ASC378 Masala vada = 0.24g,OSR112 Pav bhaji = 2.06g,,filled,1.88,"INDB 2024.11 ASC375 Vegetable burger (vegetable burger, similar bun)"
 "Sandwich, vegetable",needs_value,ASC024 Egg sandwich (Ande ka sandwich) = 1.86g,ASC025 Cucumber sandwich (Kheere ka sandwich) = 1.64g,ASC028 Chicken sandwich = 1.6g,filled,2.35,INDB 2024.11 ASC036 Vegetable and mayonnaise sandwich (vegetable and mayonnaise sandwich)
 Pani puri,needs_value,OSR114 Bhel puri = 3.41g,,,filled,3.41,"INDB 2024.11 OSR114 Bhel puri (bhel puri, similar sweet-sour chutney)"

@@ -54,14 +54,16 @@ test('the filled review sheet passes every rule against the starter foods', () =
   const carbs = new Map(FOODS.map((f) => [f.name.toLowerCase(), f.carbsG]));
   const { accepted, rejected } = reviewDecisions(sheet, carbs);
   assert.deepEqual(rejected, []);
-  assert.equal(accepted.length, 130);
+  assert.equal(accepted.length, 138);
   assert.ok(accepted.every((d) => d.source.length > 20));
   const by = (n) => accepted.find((d) => d.name === n);
   assert.equal(by('Sugar').value, 99.8);
   assert.equal(by('Cream').value, 0);
   assert.equal(by('Banana').value, 0);
-  // Unsafe to call sugar-free, so never zero-filled.
-  for (const n of ['Dates (khajur)', 'Raisins (kishmish)', 'Potato chips', 'Jalebi']) assert.equal(by(n), undefined, n);
+  // Dried fruit is counted as free sugar, never zero-filled.
+  assert.ok(by('Dates (khajur)').value > 60);
+  assert.ok(by('Raisins (kishmish)').value > 60);
+  assert.ok(by('Jalebi').value >= 25);
 });
 
 test('every starter food is either covered by INDB, decided on the sheet, or deliberately unknown', () => {
