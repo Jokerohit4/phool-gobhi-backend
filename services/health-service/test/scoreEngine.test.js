@@ -907,7 +907,7 @@ test('rulesVersion is v2 for all days', () => {
     closed: true,
     unlockedLayerKeys: [],
   });
-  assert.equal(day.rulesVersion, 'v2');
+  assert.equal(day.rulesVersion, 'v3');
 });
 
 const concernDay = (localDate, key = 'calories_off_target', extra = {}) => ({

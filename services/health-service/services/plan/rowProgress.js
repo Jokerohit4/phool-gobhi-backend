@@ -312,6 +312,7 @@ export async function resolveDay(prisma, { userId, localDate, onLayerKeys, loadT
     ...foodResult.totals,
     hasAnyFood: foodResult.logCount > 0,
     mealSlotsCovered: ['breakfast', 'lunch', 'dinner'].filter((slot) => foodResult.bySlot[slot]?.count > 0).length,
+    sugarUnknownLogs: foodResult.logs.filter((log) => !log.nutrients?.unknown && log.nutrients?.sugarG == null).length,
   };
   for (const key of Object.keys(scoringTarget?.micros ?? {})) {
     scoringTotals[key] = foodResult.logs.reduce((sum, log) =>
@@ -326,6 +327,7 @@ export async function resolveDay(prisma, { userId, localDate, onLayerKeys, loadT
 
       if (hasProteinTarget) foodPossible += ROW_POINTS.foodProtein;
       if (hasCalorieTarget) foodPossible += ROW_POINTS.foodCalories;
+      if (Number(nutritionTarget.sugarG) > 0) foodPossible += ROW_POINTS.foodSugar;
       foodPossible += ROW_POINTS.foodMeals;
 
       foodEarned = foodLines.filter((l) => l.key !== 'micros_met').reduce((sum, l) => sum + l.points, 0);

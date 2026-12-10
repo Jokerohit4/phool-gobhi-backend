@@ -20,8 +20,11 @@ export function normaliseFoodEstimate(value) {
     .filter((s) => s.label && validNumber(s.grams, 5000) && s.grams > 0)
     .slice(0, 8) : [];
   if (!servings.length) return null;
+  // Sugar is optional: unknown stays null and is never coerced to zero.
+  const sugarG = validNumber(value.sugarG, 100) && value.sugarG <= value.carbsG ? value.sugarG : null;
   return {
     kcal: value.kcal,
+    sugarG,
     ...Object.fromEntries(MACROS.map((key) => [key, value[key]])),
     ...Object.fromEntries(MICROS.map((key) => [key,
       validNumber(value[key], 10000) ? value[key] : null])),

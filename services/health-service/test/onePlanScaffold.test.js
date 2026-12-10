@@ -195,6 +195,7 @@ test('ROW_POINTS is exactly the POINTS values, not a second table', () => {
     doctor: POINTS.doctorItemDone,
     foodProtein: POINTS.proteinMet,
     foodCalories: POINTS.caloriesOnTarget,
+    foodSugar: POINTS.sugarWithinLimit,
     foodMeals: POINTS.allMealsLogged,
   });
 });

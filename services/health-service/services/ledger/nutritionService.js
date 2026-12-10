@@ -44,6 +44,9 @@ const SNAPSHOT_FIELDS = [
   'carbsG',
   'fatG',
   'fibreG',
+  // Unknown stays null in a log's snapshot (see computePortion), so a food
+  // with no sugar data is never counted as sugar-free.
+  'sugarG',
   'ironMg',
   'magnesiumMg',
   'calciumMg',
@@ -620,7 +623,7 @@ export function deltaFromTarget(totals, target) {
  */
 export function progressAgainstTarget(totals, target) {
   const out = {};
-  for (const field of ['kcal', 'proteinG', 'carbsG', 'fatG', 'fibreG']) {
+  for (const field of ['kcal', 'proteinG', 'carbsG', 'fatG', 'fibreG', 'sugarG']) {
     const goal = num(target?.[field]);
     const got = num(totals?.[field]);
     out[field] = goal > 0 ? Math.max(0, Math.min(1, roundTo(got / goal, 4))) : null;

@@ -23,6 +23,13 @@ export const CLINICAL_PROVISIONAL = Object.freeze({
   // the freed energy goes to fat (still capped by maxFatFraction).
   maxCarbFraction: { diabetes: 0.45, prediabetes: 0.45 },
   maxFatFraction: 0.35,
+  // Daily sugar limit as a share of total energy (4 kcal per gram). Counts the
+  // total sugars of logged foods that have sugar data; foods with unknown sugar
+  // are not counted, so the figure can only under-state intake.
+  maxSugarFraction: { diabetes: 0.1, prediabetes: 0.1 },
+  // Never set a limit below this, so a low-calorie target cannot produce an
+  // unachievable one.
+  minSugarLimitG: 25,
   // Fibre floor in grams a day, raised if the usual per-1000-kcal figure is lower.
   minFibreG: { diabetes: 25, prediabetes: 25 },
   // Largest daily deficit. Applies only to people who report taking medicines
@@ -65,6 +72,14 @@ export function shapeMacros({ kcal, proteinG, carbsG, fatG, fibreG }, clinical) 
     applied.push('fibre_raised');
   }
   return { macros: { carbsG: carbs, fatG: fat, fibreG: fibre }, applied };
+}
+
+/** Daily sugar limit in whole grams for a stated condition, or null. */
+export function sugarLimitG(kcal, clinical) {
+  const type = clinical?.conditionType;
+  if (!CONDITION_TYPES.includes(type) || !(kcal > 0)) return null;
+  const fromEnergy = Math.floor((kcal * CLINICAL_PROVISIONAL.maxSugarFraction[type]) / 4);
+  return Math.max(CLINICAL_PROVISIONAL.minSugarLimitG, fromEnergy);
 }
 
 /**

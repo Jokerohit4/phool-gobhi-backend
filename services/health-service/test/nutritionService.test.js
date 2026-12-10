@@ -839,7 +839,8 @@ test('emptyTotals starts every nutrient at zero', () => {
   const t = emptyTotals();
   assert.equal(t.kcal, 0);
   assert.equal(t.ironMg, 0);
-  assert.deepEqual(Object.keys(t).length, 9);
+  assert.deepEqual(Object.keys(t).length, 10);
+  assert.equal(t.sugarG, 0);
 });
 
 // --- write shape vs. the schema -----------------------------------------

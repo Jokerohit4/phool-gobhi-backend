@@ -62,3 +62,52 @@ test('loading context needs a stated condition, and degrades to null', async () 
   const no = { guidanceProfile: { findUnique: async () => ({ hasCondition: false }) } };
   assert.equal(await loadClinicalContext({ prisma: no, userId: 1 }), null);
 });
+
+import { sugarLimitG } from '../services/ledger/clinicalAdjustments.js';
+import { computeMisses, computeEarns } from '../services/ledger/scoreEngine.js';
+import { normaliseFoodEstimate } from '../services/ledger/foodPhotoCatalogue.js';
+import { computePortion } from '../services/ledger/nutritionService.js';
+
+test('a sugar limit exists only for a stated condition, with a floor', () => {
+  assert.equal(sugarLimitG(2000, null), null);
+  assert.equal(sugarLimitG(2000, { conditionType: 'diabetes' }), 50);
+  assert.equal(sugarLimitG(1000, { conditionType: 'prediabetes' }), 25);
+  const t = computeTargets(['general_health'], body, { conditionType: 'diabetes', onMedication: false });
+  assert.equal(t.targets.sugarG, sugarLimitG(t.targets.kcal, { conditionType: 'diabetes' }));
+  assert.ok(t.inputs.clinical.applied.includes('sugar_limit'));
+  assert.equal(computeTargets(['general_health'], body).targets.sugarG, null);
+});
+
+const sugarTargets = { kcal: 2000, proteinG: 100, sugarG: 50, micros: {} };
+const day = (over) => ({ hasAnyFood: true, mealSlotsCovered: 3, kcal: 2000, proteinG: 100, sugarUnknownLogs: 0, ...over });
+
+test('going over the sugar limit costs points, only when a limit exists', () => {
+  const over = computeMisses({ unlockedLayerKeys: null, targets: sugarTargets, totals: day({ sugarG: 70 }), planItems: [], localDate: '2026-12-10' });
+  assert.ok(over.some((l) => l.key === 'sugar_over_limit' && l.points < 0));
+  const under = computeMisses({ unlockedLayerKeys: null, targets: sugarTargets, totals: day({ sugarG: 30 }), planItems: [], localDate: '2026-12-10' });
+  assert.ok(!under.some((l) => l.key === 'sugar_over_limit'));
+  const noLimit = computeMisses({ unlockedLayerKeys: null, targets: { ...sugarTargets, sugarG: null }, totals: day({ sugarG: 500 }), planItems: [], localDate: '2026-12-10' });
+  assert.ok(!noLimit.some((l) => l.key === 'sugar_over_limit'));
+});
+
+test('staying within the limit earns only when every food has sugar data', () => {
+  const known = computeEarns({ targets: sugarTargets, totals: day({ sugarG: 30 }), planItems: [], localDate: '2026-12-10' });
+  assert.ok(known.some((l) => l.key === 'sugar_within_limit' && l.points > 0));
+  const partial = computeEarns({ targets: sugarTargets, totals: day({ sugarG: 0, sugarUnknownLogs: 2 }), planItems: [], localDate: '2026-12-10' });
+  assert.ok(!partial.some((l) => l.key === 'sugar_within_limit'));
+  const over = computeEarns({ targets: sugarTargets, totals: day({ sugarG: 70 }), planItems: [], localDate: '2026-12-10' });
+  assert.ok(!over.some((l) => l.key === 'sugar_within_limit'));
+});
+
+test('unknown sugar stays null in a portion, known sugar scales', () => {
+  const food = { kcal: 100, proteinG: 1, carbsG: 20, fatG: 1, fibreG: 1 };
+  assert.equal(computePortion(food, 200).sugarG, null);
+  assert.equal(computePortion({ ...food, sugarG: 12 }, 50).sugarG, 6);
+});
+
+test('a photo estimate keeps sugar only when plausible, else null', () => {
+  const base = { kcal: 200, proteinG: 5, carbsG: 30, fatG: 5, fibreG: 2, servings: [{ label: 'bowl', grams: 150 }] };
+  assert.equal(normaliseFoodEstimate({ ...base, sugarG: 8 }).sugarG, 8);
+  assert.equal(normaliseFoodEstimate({ ...base, sugarG: 40 }).sugarG, null);
+  assert.equal(normaliseFoodEstimate(base).sugarG, null);
+});

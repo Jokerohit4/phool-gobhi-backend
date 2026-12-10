@@ -154,6 +154,16 @@ export function computeMisses({
         });
       }
     }
+    // Counts only logged foods with sugar data, so it can under-state intake
+    // but never invent it.
+    if (Number(targets.sugarG) > 0 && Number(totals.sugarG) > Number(targets.sugarG)) {
+      lines.push({
+        key: 'sugar_over_limit',
+        label: `Sugar ${Math.round(totals.sugarG)} g (limit ${Math.round(targets.sugarG)} g)`,
+        kind: 'nutrition',
+        points: POINTS.sugarOverLimit,
+      });
+    }
     if (targets.kcal > 0) {
       const ratio = pct(totals.kcal || 0, targets.kcal);
       // A magnitude test, so under-eating and over-eating are handled by the
@@ -318,6 +328,19 @@ export function computeEarns({
         label: `Calories ${Math.round(totals.kcal)} (${Math.round(kcalRatio * 100)}%)`,
         kind: 'nutrition',
         points: POINTS.caloriesOnTarget,
+      });
+    }
+
+    // Within the sugar limit. Only when sugar is known for every food logged,
+    // so a day of foods with no sugar data earns nothing rather than a free
+    // reward. `sugarUnknownLogs` is set by the callers that build totals.
+    if (Number(targets.sugarG) > 0 && totals.hasAnyFood && totals.sugarUnknownLogs === 0 &&
+        Number(totals.sugarG || 0) <= Number(targets.sugarG)) {
+      lines.push({
+        key: 'sugar_within_limit',
+        label: `Sugar ${Math.round(totals.sugarG || 0)} g (limit ${Math.round(targets.sugarG)} g)`,
+        kind: 'nutrition',
+        points: POINTS.sugarWithinLimit,
       });
     }
 

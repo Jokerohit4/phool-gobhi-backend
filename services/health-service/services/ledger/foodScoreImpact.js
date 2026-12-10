@@ -4,7 +4,8 @@ import { computePortion } from './nutritionService.js';
 
 export function nutritionPoints(logs, target, localDate) {
   const totals = { hasAnyFood: logs.length > 0,
-    mealSlotsCovered: new Set(logs.filter(l => ['breakfast', 'lunch', 'dinner'].includes(l.slot)).map(l => l.slot)).size };
+    mealSlotsCovered: new Set(logs.filter(l => ['breakfast', 'lunch', 'dinner'].includes(l.slot)).map(l => l.slot)).size,
+    sugarUnknownLogs: logs.filter(l => !l.nutrients?.unknown && l.nutrients?.sugarG == null).length };
   for (const log of logs) {
     if (log.nutrients?.unknown) continue;
     for (const [key, value] of Object.entries(log.nutrients || {})) {

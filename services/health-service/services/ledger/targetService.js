@@ -380,6 +380,7 @@ export async function recomputeTargets({ prisma, userId, localDate, measured, ru
     carbsG: computed.targets.carbsG,
     fatG: computed.targets.fatG,
     fibreG: computed.targets.fibreG,
+    sugarG: computed.targets.sugarG ?? null,
     waterMl: computed.targets.waterMl,
     // The whole point of the inputs column: "Why these numbers?" reads this
     // and never re-derives, so a retune of the formula cannot retroactively

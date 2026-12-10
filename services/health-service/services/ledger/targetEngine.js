@@ -10,7 +10,7 @@ import {
   microAllowances,
   roundTo,
 } from './constants.js';
-import { CLINICAL_RULES_VERSION, deficitCapKcal, shapeMacros } from './clinicalAdjustments.js';
+import { CLINICAL_RULES_VERSION, deficitCapKcal, shapeMacros, sugarLimitG } from './clinicalAdjustments.js';
 
 // Mifflin-St Jeor. The equation chosen over Harris-Benedict because it was
 // derived on a wider age range and is the formula the sports-nutrition
@@ -323,6 +323,8 @@ export function computeTargets(goals, raw, clinical = null) {
   const shaped = shapeMacros({ kcal, proteinG, ...split }, clinical);
   const { fatG, carbsG, fibreG } = shaped.macros;
   appliedClinical.push(...shaped.applied);
+  const sugarG = sugarLimitG(kcal, clinical);
+  if (sugarG !== null) appliedClinical.push('sugar_limit');
 
   const waterAddend = i.hasWorkoutToday ? WATER_ML_WORKOUT_ADDEND : 0;
   const waterMl = i.weightKg * WATER_ML_PER_KG + waterAddend;
@@ -336,6 +338,7 @@ export function computeTargets(goals, raw, clinical = null) {
       carbsG,
       fatG,
       fibreG,
+      sugarG,
       waterMl: Math.round(waterMl),
       micros: microAllowances(i.sex, i.age),
     },

@@ -228,7 +228,7 @@ test('a missing food is created with full options and returned as an ordinary ca
   assert.equal(out.items[0].foodItemId, food.id);
   assert.deepEqual(out.items[0].servings, PHOTO_NUTRITION.servings);
   assert.deepEqual(out.items[0].per100g, { kcal: 180, proteinG: 6, carbsG: 25, fatG: 6,
-    fibreG: 3, ironMg: 2, magnesiumMg: 30, calciumMg: 40, zincMg: null });
+    fibreG: 3, sugarG: null, ironMg: 2, magnesiumMg: 30, calciumMg: 40, zincMg: null });
   assert.equal(out.items[0].nutritionVerified, false);
   for (const [key, value] of Object.entries(PHOTO_NUTRITION)) assert.deepEqual(food[key], value);
   assert.equal(food.source, 'estimate');

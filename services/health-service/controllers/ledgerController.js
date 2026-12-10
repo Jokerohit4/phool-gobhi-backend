@@ -181,6 +181,7 @@ function serializeFood(f) {
     carbsG: Number(f.carbsG),
     fatG: Number(f.fatG),
     fibreG: Number(f.fibreG),
+    sugarG: f.sugarG == null ? null : Number(f.sugarG),
     ironMg: f.ironMg == null ? null : Number(f.ironMg),
     magnesiumMg: f.magnesiumMg == null ? null : Number(f.magnesiumMg),
     calciumMg: f.calciumMg == null ? null : Number(f.calciumMg),
@@ -468,6 +469,7 @@ export const getDayTotals = handle(async (req) => {
         carbsG: Number(target.carbsG),
         fatG: Number(target.fatG),
         fibreG: Number(target.fibreG),
+        sugarG: target.sugarG == null ? null : Number(target.sugarG),
       }
     : null;
   return {
@@ -1026,6 +1028,7 @@ export const getTargets = handle(async (req) => {
     carbsG: Number(target.carbsG),
     fatG: Number(target.fatG),
     fibreG: Number(target.fibreG),
+    sugarG: target.sugarG == null ? null : Number(target.sugarG),
     waterMl: Number(target.waterMl),
   };
 });

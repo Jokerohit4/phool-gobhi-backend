@@ -87,7 +87,7 @@ const RESPONSE_SCHEMA = {
             properties: {
               ...Object.fromEntries(['kcal', 'proteinG', 'carbsG', 'fatG', 'fibreG']
                 .map((key) => [key, { type: 'NUMBER' }])),
-              ...Object.fromEntries(['ironMg', 'magnesiumMg', 'calciumMg', 'zincMg']
+              ...Object.fromEntries(['sugarG', 'ironMg', 'magnesiumMg', 'calciumMg', 'zincMg']
                 .map((key) => [key, { type: 'NUMBER', nullable: true }])),
               aliases: { type: 'ARRAY', items: { type: 'STRING' } },
               basis: { type: 'STRING', enum: ['raw', 'cooked', 'as_served'] },

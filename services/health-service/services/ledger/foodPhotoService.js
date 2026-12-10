@@ -324,7 +324,7 @@ export async function recognizePhoto(
     const nutrientRows = await prisma.foodItem.findMany({
       where: { id: { in: ids } },
       select: { id: true, kcal: true, proteinG: true, carbsG: true, fatG: true,
-        fibreG: true, ironMg: true, magnesiumMg: true, calciumMg: true, zincMg: true,
+        fibreG: true, sugarG: true, ironMg: true, magnesiumMg: true, calciumMg: true, zincMg: true,
         verified: true, servings: true, name: true, dietaryType: true, ingredients: true, ingredientsEstimated: true, nonVeg: true, veg: true },
     });
     const byId = new Map(nutrientRows.map((r) => [r.id, r]));
@@ -337,6 +337,7 @@ export async function recognizePhoto(
         carbsG: Number(r.carbsG),
         fatG: Number(r.fatG),
         fibreG: r.fibreG == null ? null : Number(r.fibreG),
+        sugarG: r.sugarG == null ? null : Number(r.sugarG),
         ironMg: r.ironMg == null ? null : Number(r.ironMg),
         magnesiumMg: r.magnesiumMg == null ? null : Number(r.magnesiumMg),
         calciumMg: r.calciumMg == null ? null : Number(r.calciumMg),

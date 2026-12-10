@@ -12,7 +12,7 @@
 // freezes closed days precisely so history is a record rather than a
 // recomputation; a version bump is how you stay honest about the fact that a
 // later retune does not apply backwards.
-export const RULES_VERSION = 'v2';
+export const RULES_VERSION = 'v3';
 
 // The cutover date for v2 rules. Days on or after this date use the new
 // rules (layer-aware scoring, easy-start pause, inactive pause). Frozen
@@ -94,6 +94,13 @@ export const POINTS = {
   proteinMet: 10,
   proteinShort: -5,
 
+  // Sugar, only for people whose target carries a sugar limit (a stated
+  // condition; see clinicalAdjustments.js). PROVISIONAL pending clinical
+  // review. Over the limit costs; staying within it earns only when every food
+  // logged that day has sugar data, so missing data can never be rewarded.
+  sugarWithinLimit: 5,
+  sugarOverLimit: -5,
+
   // Asymmetric thresholds on purpose: eating too little costs the same as
   // eating too much. The plan is explicit that this is intentional, and it is
   // also the single most important guard here — a calorie target that rewards
@@ -134,6 +141,7 @@ export const ROW_POINTS = {
   doctor: POINTS.doctorItemDone,
   foodProtein: POINTS.proteinMet,
   foodCalories: POINTS.caloriesOnTarget,
+  foodSugar: POINTS.sugarWithinLimit,
   foodMeals: POINTS.allMealsLogged,
 };
 
