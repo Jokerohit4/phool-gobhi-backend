@@ -11,6 +11,7 @@ mock.module('../services/reportService.js', { namedExports: {
   verifyExtractionService: capture('verify', { message: 'Verified' }),
   listReportsService: capture('list', []),
   findExistingReport: async () => null,
+  recordReportReadConsent: capture('consent', undefined),
   getReportSummaryService: capture('summary', { id: 42, fileName: 'demo.pdf', status: 'COMPLETED' }),
   deleteReportService: capture('delete', { deleted: true }),
 } });
@@ -49,6 +50,22 @@ test('upload ownership comes from auth, not a userId in the form', async () => {
   assert.equal(res.statusCode, 201);
   assert.equal(calls.find(([name]) => name === 'create')[1].userId, 7);
   assert.equal(calls.find(([name]) => name === 'store')[1].userId, 7);
+});
+
+test('a website report requires the current permission and records when it was granted', async () => {
+  calls.length = 0;
+  const { req, res } = request();
+  req.body.readConsentVersion = 'web-health-vault-v1';
+  await controller.uploadReport(req, res);
+  assert.equal(res.statusCode, 400);
+  assert.deepEqual(calls, []);
+
+  req.body.readConsent = 'true';
+  await controller.uploadReport(req, res);
+  assert.equal(res.statusCode, 201);
+  const storedReport = calls.find(([name]) => name === 'create')[1];
+  assert.equal(storedReport.readConsentVersion, 'web-health-vault-v1');
+  assert.ok(Number.isFinite(storedReport.readConsentAt?.getTime()));
 });
 
 test('verification uses the authenticated owner', async () => {
