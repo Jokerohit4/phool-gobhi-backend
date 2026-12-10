@@ -1,7 +1,10 @@
 import { recordRequestError } from '../utils/logger.js';
 import { allergenWarningsFor } from '../services/ledger/allergenWarnings.js';
 import { adviceForUser } from '../services/ledger/foodAdvice.js';
-import { loadClinicalContext } from '../services/ledger/clinicalAdjustments.js';
+import { loadClinicalContext, sugarLimitG } from '../services/ledger/clinicalAdjustments.js';
+import { buildDietDay } from '../services/diet/dietRoutine.js';
+import { currentNutritionTarget } from '../services/ledger/currentTarget.js';
+import { LIFESTYLE_GUIDE, LIFESTYLE_GUIDE_VERSION } from '../services/diet/lifestyleGuide.js';
 import { loadUserAllergies } from '../services/profileFacts.js';
 import { isoDayIST } from '../utils/sessionDay.js';
 import { lookupFood } from '../services/ledger/foodTextLookup.js';
@@ -1039,6 +1042,31 @@ export const getTargets = handle(async (req) => {
   };
 });
 
+
+// One day of the diet routine: several options per meal, filtered by the user's
+// diet and scaled to their calorie target. Allergies warn, they never hide.
+export const getDietRoutine = handle(async (req) => {
+  const day = typeof req.query.date === 'string' && req.query.date ? req.query.date : isoDayIST();
+  const [goal, profile, allergies, clinical, target] = await Promise.all([
+    prisma.healthGoal.findUnique({ where: { userId: req.userId }, select: { diet: true } }).catch(() => null),
+    prisma.healthProfile.findUnique({ where: { userId: req.userId }, select: { followsDiet: true, dietType: true } }).catch(() => null),
+    loadUserAllergies({ prisma, userId: req.userId }).catch(() => []),
+    loadClinicalContext({ prisma, userId: req.userId }),
+    currentNutritionTarget(prisma, req.userId, day).catch(() => null),
+  ]);
+  const dietType = goal?.diet ?? (profile?.followsDiet === false ? null : profile?.dietType) ?? null;
+  const targetKcal = target?.kcal == null ? null : Number(target.kcal);
+  const routine = buildDietDay({
+    day, dietType, targetKcal, allergies, clinical,
+    sugarLimitG: sugarLimitG(targetKcal, clinical),
+  });
+  if (!routine) throw Object.assign(new Error('Choose a valid date'), { status: 400 });
+  return routine;
+});
+
+// The written guidance that sits beside the routine. Static, so it carries no
+// personal data and needs no consent beyond being signed in.
+export const getLifestyleGuide = handle(async () => ({ version: LIFESTYLE_GUIDE_VERSION, sections: LIFESTYLE_GUIDE }));
 
 export const customizeFood = handle(async (req) => {
   const food = await createFoodVariant(prisma, {
