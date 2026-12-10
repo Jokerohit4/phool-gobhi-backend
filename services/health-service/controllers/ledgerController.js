@@ -1,6 +1,7 @@
 import { recordRequestError } from '../utils/logger.js';
 import { allergenWarningsFor } from '../services/ledger/allergenWarnings.js';
-import { adviceFor } from '../services/ledger/foodAdvice.js';
+import { adviceForUser } from '../services/ledger/foodAdvice.js';
+import { loadClinicalContext } from '../services/ledger/clinicalAdjustments.js';
 import { loadUserAllergies } from '../services/profileFacts.js';
 import { isoDayIST } from '../utils/sessionDay.js';
 import { lookupFood } from '../services/ledger/foodTextLookup.js';
@@ -173,8 +174,6 @@ function serializeFood(f) {
     ...compositionForFood(f),
     isPersonal: f.createdByUserId != null,
     baseFoodItemId: f.baseFoodItemId ?? null,
-    // Eating tips as keys (e.g. fruit with fibre, not on an empty stomach).
-    advice: adviceFor(f),
     // Carried to the client so it can say "approximate, not verified" rather
     // than implying a precision the data does not have.
     verified: f.verified,
@@ -201,9 +200,11 @@ export const searchFoods = handle(async (req) => {
   // The user's own allergy answers, as a warning on each result (never a
   // filter). Best effort: a failed read just means no warnings.
   const allergies = await loadUserAllergies({ prisma, userId: req.userId }).catch(() => []);
+  const clinical = await loadClinicalContext({ prisma, userId: req.userId });
   return rows.map((food) => ({
     ...serializeFood(food),
     allergenWarnings: allergenWarningsFor(food, allergies),
+    advice: adviceForUser(food, clinical),
   }));
 });
 
@@ -235,8 +236,10 @@ export const recentFoods = handle(async (req) => {
   const rows = await nutritionService.recentFoods(prisma, req.userId, {
     limit: num(req.query.limit) || 8,
   });
+  const clinical = await loadClinicalContext({ prisma, userId: req.userId });
   return rows.map(({ food, grams, servings, servingLabel }) => ({
     ...serializeFood(food),
+    advice: adviceForUser(food, clinical),
     lastGrams: grams == null ? null : Number(grams),
     lastServings: servings == null ? null : Number(servings),
     lastServingLabel: servingLabel || null,

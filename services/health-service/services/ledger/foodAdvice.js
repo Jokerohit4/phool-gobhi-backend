@@ -4,6 +4,10 @@
 // need the clinical partner's sign-off. The tips are about how to eat the food,
 // never about a medicine.
 //
+// Shown only to people with a diabetes or prediabetes condition on their
+// profile (see adviceForUser). The tips are about glycaemic response, so they
+// are not shown to everyone.
+//
 // Fruit: two tips, shown for every whole fruit.
 //   fruit_with_fibre          have it with something high in fibre (nuts, seeds,
 //                             oats, or as part of a meal). Fibre and protein
@@ -28,4 +32,11 @@ export function isWholeFruit(food) {
 
 export function adviceFor(food) {
   return isWholeFruit(food) ? ['fruit_with_fibre', 'fruit_not_empty_stomach'] : [];
+}
+
+// The tips a given user should see. `clinical` is the result of
+// loadClinicalContext: null unless the profile has a diabetes or prediabetes
+// condition, so everyone else gets nothing.
+export function adviceForUser(food, clinical) {
+  return clinical ? adviceFor(food) : [];
 }

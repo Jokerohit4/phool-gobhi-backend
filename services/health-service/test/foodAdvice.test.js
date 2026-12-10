@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FOODS } from '../prisma/seed/foods.seed.js';
-import { adviceFor, isWholeFruit } from '../services/ledger/foodAdvice.js';
+import { adviceFor, adviceForUser, isWholeFruit } from '../services/ledger/foodAdvice.js';
 
 test('whole fruits get both tips', () => {
   for (const name of ['Banana', 'Apple', 'Orange', 'Papaya', 'Guava', 'Mango', 'Pomegranate', 'Watermelon',
@@ -21,4 +21,12 @@ test('in the starter catalogue exactly the fruit rows are tagged', () => {
   const tagged = FOODS.filter(isWholeFruit).map((f) => f.name).sort();
   assert.deepEqual(tagged, ['Apple', 'Banana', 'Chikoo (sapodilla)', 'Dates (khajur)', 'Grapes', 'Guava', 'Jamun', 'Kiwi', 'Mango',
     'Orange', 'Papaya', 'Pineapple', 'Pomegranate', 'Raisins (kishmish)', 'Sitaphal (custard apple)', 'Watermelon']);
+});
+
+test('the tip is shown only to people with a diabetes or prediabetes condition', () => {
+  const apple = { name: 'Apple' };
+  assert.deepEqual(adviceForUser(apple, null), []);
+  assert.deepEqual(adviceForUser(apple, { conditionType: 'diabetes', onMedication: false }), ['fruit_with_fibre', 'fruit_not_empty_stomach']);
+  assert.deepEqual(adviceForUser(apple, { conditionType: 'prediabetes', onMedication: true }), ['fruit_with_fibre', 'fruit_not_empty_stomach']);
+  assert.deepEqual(adviceForUser({ name: 'Roti' }, { conditionType: 'diabetes' }), []);
 });
