@@ -2,7 +2,7 @@ import { recordRequestError } from '../utils/logger.js';
 import { allergenWarningsFor } from '../services/ledger/allergenWarnings.js';
 import { adviceForUser } from '../services/ledger/foodAdvice.js';
 import { loadClinicalContext, sugarLimitG } from '../services/ledger/clinicalAdjustments.js';
-import { buildDietDay, optionFoodNames } from '../services/diet/dietRoutine.js';
+import { buildDietDay, buildDietWeek, optionFoodNames } from '../services/diet/dietRoutine.js';
 import { localiseGuide, normaliseLang } from '../services/diet/dietText.js';
 import { currentNutritionTarget } from '../services/ledger/currentTarget.js';
 import { loadUserAllergies } from '../services/profileFacts.js';
@@ -1045,10 +1045,12 @@ export const getTargets = handle(async (req) => {
 
 // One day of the diet routine: several options per meal, filtered by the user's
 // diet and scaled to their calorie target. Allergies warn, they never hide.
-export const getDietRoutine = handle(async (req) => {
+// Everything the routine needs to know about this user, shared by the day and
+// the week endpoints so they can never disagree.
+async function dietInputs(req) {
   const day = typeof req.query.date === 'string' && req.query.date ? req.query.date : isoDayIST();
   const [goal, profile, allergies, clinical, target] = await Promise.all([
-    prisma.healthGoal.findUnique({ where: { userId: req.userId }, select: { diet: true } }).catch(() => null),
+    prisma.healthGoal.findUnique({ where: { userId: req.userId }, select: { diet: true, goals: true } }).catch(() => null),
     prisma.healthProfile.findUnique({ where: { userId: req.userId }, select: { followsDiet: true, dietType: true } }).catch(() => null),
     loadUserAllergies({ prisma, userId: req.userId }).catch(() => []),
     loadClinicalContext({ prisma, userId: req.userId }),
@@ -1064,14 +1066,27 @@ export const getDietRoutine = handle(async (req) => {
   const foodIds = new Map();
   for (const r of rows) if (!foodIds.has(r.name)) foodIds.set(r.name, r.id);
   const num = (v) => (v == null ? null : Number(v));
-  const routine = buildDietDay({
+  return {
     day, dietType, targetKcal, allergies, clinical, foodIds,
+    goals: goal?.goals ?? [],
     sugarLimitG: sugarLimitG(targetKcal, clinical),
     targets: target ? { kcal: num(target.kcal), proteinG: num(target.proteinG), carbsG: num(target.carbsG), fibreG: num(target.fibreG) } : null,
     lang: normaliseLang(req.query.lang ?? req.headers['accept-language']),
-  });
-  if (!routine) throw Object.assign(new Error('Choose a valid date'), { status: 400 });
+  };
+}
+
+const badDate = () => Object.assign(new Error('Choose a valid date'), { status: 400 });
+
+export const getDietRoutine = handle(async (req) => {
+  const routine = buildDietDay(await dietInputs(req));
+  if (!routine) throw badDate();
   return routine;
+});
+
+export const getDietWeek = handle(async (req) => {
+  const week = buildDietWeek(await dietInputs(req));
+  if (!week) throw badDate();
+  return week;
 });
 
 // The written guidance that sits beside the routine. Static, so it carries no

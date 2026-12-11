@@ -26,6 +26,10 @@ export default {
     pick_one: 'Har meal ke liye ek option chunein. Saare options khane zaroori nahi hain.',
     jain: 'Pyaaz, lehsun, aloo, gajar aur dusri jad wali sabziyon ke bina pakayein. Sirf wahi options dikhaye gaye hain jo inse bachte hain.',
     disclaimer: 'Yeh general khane ki guidance hai, medical advice nahi. Yeh kisi bhi dawai ko nahi badalti: dawai ke baare mein apne doctor ki baat maanein.',
+    goal_build_muscle: 'Aapka goal muscle banana hai, isliye ye options protein ki taraf jhuke hain. Har meal mein thoda protein lene ki koshish karein.',
+    goal_recomp: 'Aapka goal zyada muscle aur kam charbi hai, isliye ye options protein ki taraf jhuke hain. Har meal mein thoda protein lene ki koshish karein.',
+    goal_lose_fat: 'Aapka goal charbi ghatana hai, isliye ye options pet bharne wale, halke meals ki taraf jhuke hain. Jaldi result ke liye meal skip na karein.',
+    goal_endurance: 'Aapka goal endurance hai. Din bhar kaafi khayein taaki training ke liye energy rahe, aur mushkil session ke baad protein wala snack lein.',
   },
 
   options: {
@@ -91,6 +95,16 @@ export default {
     'dn-chicken-veg': 'Grilled chicken bhuni hui sabziyon aur ek roti ke saath',
     'dn-fish': 'Machhli ki curry sabziyon aur ek roti ke saath',
     'dn-chicken-curry': 'Chicken curry ke saath ek roti aur salad',
+  },
+
+  groups: {
+    vegetables: 'Sabziyan',
+    fruit: 'Fal',
+    grains_pulses: 'Anaaj, roti, dal aur dalhan',
+    protein_dairy: 'Dairy, ande aur meat',
+    nuts_seeds: 'Mewe aur beej',
+    dishes: 'Ghar par banane wale vyanjan',
+    other: 'Anya',
   },
 
   foods: {

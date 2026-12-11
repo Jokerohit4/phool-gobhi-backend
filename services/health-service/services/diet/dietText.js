@@ -6,6 +6,7 @@
 // before public release (same status as the routine catalogue's translations).
 
 import { LIFESTYLE_GUIDE, LIFESTYLE_GUIDE_VERSION } from './lifestyleGuide.js';
+import { GROUP_TITLES } from './shoppingList.js';
 import hi from './dietText.hi.js';
 import hinglish from './dietText.hinglish.js';
 
@@ -47,6 +48,20 @@ export function localiseDay(day, lang) {
       })),
     })),
   };
+}
+
+/** A shopping-list group with its title and food names in `lang`. */
+export function localiseGroup(group, lang) {
+  const t = TEXT[normaliseLang(lang)];
+  return {
+    ...group,
+    title: pick(t?.groups, group.key, GROUP_TITLES[group.key] ?? group.title),
+    items: group.items.map((i) => ({ ...i, name: pick(t?.foods, i.food, i.food) })),
+  };
+}
+
+export function localiseFood(food, lang) {
+  return pick(TEXT[normaliseLang(lang)]?.foods, food, food);
 }
 
 export function localiseGuide(lang) {

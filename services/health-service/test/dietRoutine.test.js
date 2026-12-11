@@ -193,6 +193,7 @@ test('the lifestyle guide is complete and never names a medicine', () => {
 test('the routes are wired with the right gates', () => {
   const routes = readFileSync(here('../routes/ledger.js'), 'utf8');
   assert.match(routes, /router\.get\('\/ledger\/diet-routine', \.\.\.nutrition, ledgerCtrl\.getDietRoutine\)/);
+  assert.match(routes, /router\.get\('\/ledger\/diet-routine\/week', \.\.\.nutrition, ledgerCtrl\.getDietWeek\)/);
   assert.match(routes, /router\.get\('\/ledger\/lifestyle-guide', \.\.\.nutrition, ledgerCtrl\.getLifestyleGuide\)/);
   const ctrl = readFileSync(here('../controllers/ledgerController.js'), 'utf8');
   assert.match(ctrl, /export const getDietRoutine = handle/);

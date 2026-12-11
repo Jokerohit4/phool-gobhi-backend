@@ -110,6 +110,7 @@ router.post('/ledger/foods/score-preview', ...nutrition, ledgerCtrl.previewFoodS
 router.get('/ledger/targets', ...nutrition, ledgerCtrl.getTargets);
 // The daily diet routine and the lifestyle guide beside it.
 router.get('/ledger/diet-routine', ...nutrition, ledgerCtrl.getDietRoutine);
+router.get('/ledger/diet-routine/week', ...nutrition, ledgerCtrl.getDietWeek);
 router.get('/ledger/lifestyle-guide', ...nutrition, ledgerCtrl.getLifestyleGuide);
 // GET, and not a second POST, because this reads. It was previously served by
 // calling the recompute endpoint, which turned a screen load into a write.

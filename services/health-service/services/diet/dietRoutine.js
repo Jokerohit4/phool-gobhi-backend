@@ -8,7 +8,8 @@
 import { FOODS } from '../../prisma/seed/foods.seed.js';
 import { allergenWarningsFor } from '../ledger/allergenWarnings.js';
 import { DAIRY, FRUITS, JAIN_EXCLUDED, OPTIONS, SLOTS } from './dietCatalogue.js';
-import { localiseDay } from './dietText.js';
+import { localiseDay, localiseFood, localiseGroup } from './dietText.js';
+import { aggregate } from './shoppingList.js';
 
 export const DIET_ROUTINE_VERSION = 'provisional-1';
 // The average day in the catalogue, in kcal. Portions scale by target / this.
@@ -111,8 +112,38 @@ export const LOG_SLOT = {
 export const NOTE_TEXT = {
   pick_one: 'Pick one option for each meal. You do not need to eat every option.',
   jain: 'Cook without onion, garlic, potato, carrot and other root vegetables. Only options that avoid them are shown.',
+  goal_build_muscle: 'Your goal is building muscle, so these options lean towards protein. Try to have some protein at every meal.',
+  goal_recomp: 'Your goal is more muscle and less fat, so these options lean towards protein. Try to have some protein at every meal.',
+  goal_lose_fat: 'Your goal is losing fat, so these options lean towards filling, lighter meals. Do not skip meals to speed it up.',
+  goal_endurance: 'Your goal is endurance. Eat enough through the day to fuel your training, and have a protein snack after a hard session.',
   disclaimer: 'This is general food guidance, not medical advice. It never changes any medicine: follow your doctor on that.',
 };
+
+// The first of the user's goals that shapes the choice of options. The other
+// goals (general health, a doctor's plan) leave the options as they are.
+const GOAL_NOTE = { build_muscle: 'goal_build_muscle', recomp: 'goal_recomp', lose_fat: 'goal_lose_fat', endurance: 'goal_endurance' };
+
+export function goalKeyFor(goals) {
+  return (goals ?? []).find((g) => GOAL_NOTE[g]) ?? null;
+}
+
+/**
+ * Orders a slot's options best-first for a goal. Muscle goals favour protein
+ * per calorie; fat loss favours the lowest calories per gram (volume). Other
+ * goals keep the catalogue order.
+ */
+export function rankForGoal(pool, goal) {
+  if (goal !== 'build_muscle' && goal !== 'recomp' && goal !== 'lose_fat') return pool;
+  const score = (o) => {
+    const t = optionTotals(o, 1);
+    if (goal === 'lose_fat') {
+      const grams = o.items.reduce((s, i) => s + i.grams, 0) || 1;
+      return -(t.kcal / grams);
+    }
+    return t.proteinG / (t.kcal || 1);
+  };
+  return pool.map((o, i) => ({ o, i, s: score(o) })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.o);
+}
 
 function render(option, scale, allergies, foodIds) {
   const near = Math.abs(scale - 1) <= 0.08;
@@ -146,16 +177,22 @@ function render(option, scale, allergies, foodIds) {
  */
 export function buildDietDay({
   day, dietType = null, targetKcal = null, allergies = [], clinical = null, sugarLimitG = null,
-  foodIds = new Map(), targets = null, lang = 'en',
+  foodIds = new Map(), targets = null, lang = 'en', goals = [],
 }) {
   const idx = dayIndexOf(day);
   if (idx == null) return null;
   const cls = dietClassFor(dietType);
   const scale = scaleFor(targetKcal);
   const info = DAYS[idx];
+  const goal = goalKeyFor(goals);
   const slots = SLOTS.map((slot) => {
-    const pool = OPTIONS.filter((o) => o.slot === slot.key && eligible(o, cls));
+    let pool = OPTIONS.filter((o) => o.slot === slot.key && eligible(o, cls));
     const take = Math.min(pool.length, slot.key === 'early_morning' ? 3 : OPTIONS_PER_SLOT);
+    // Lean towards the goal without losing variety: drop only the weakest third
+    // of a roomy pool, and never go below what a slot needs.
+    if (goal && slot.key !== 'early_morning' && pool.length > take * 2) {
+      pool = rankForGoal(pool, goal).slice(0, Math.max(take * 2, Math.ceil((pool.length * 2) / 3)));
+    }
     // Step through the pool by a number that shares no factor with its size, so
     // a different window of options turns up on each of the seven days.
     const step = coprimeStep(pool.length);
@@ -163,6 +200,7 @@ export function buildDietDay({
     for (let i = 0; i < take; i++) picked.push(pool[(idx * step + i) % pool.length]);
     return { ...slot, logSlot: LOG_SLOT[slot.key], options: picked.map((o) => render(o, scale, allergies, foodIds)) };
   });
+  const noteKeys = ['pick_one', ...(goal ? [GOAL_NOTE[goal]] : []), ...(cls === 'jain' ? ['jain'] : []), 'disclaimer'];
   const result = {
     version: DIET_ROUTINE_VERSION,
     day,
@@ -180,9 +218,49 @@ export function buildDietDay({
     // with a condition.
     targets,
     conditionAware: Boolean(clinical),
-    notes: ['pick_one', ...(cls === 'jain' ? ['jain'] : []), 'disclaimer'].map((k) => NOTE_TEXT[k]),
-    noteKeys: ['pick_one', ...(cls === 'jain' ? ['jain'] : []), 'disclaimer'],
+    goal,
+    notes: noteKeys.map((k) => NOTE_TEXT[k]),
+    noteKeys,
     slots,
   };
   return localiseDay(result, lang);
 }
+
+const DAY_MS = 86400000;
+const isoOf = (ms) => new Date(ms).toISOString().slice(0, 10);
+
+/**
+ * The Monday-to-Sunday week containing `day`: a compact overview (the first
+ * option of each meal is the suggested pick) plus a shopping list for those
+ * picks. Takes the same inputs as buildDietDay.
+ */
+export function buildDietWeek({ day, lang = 'en', ...rest }) {
+  const idx = dayIndexOf(day);
+  if (idx == null) return null;
+  const start = Date.parse(`${day}T00:00:00Z`) - idx * DAY_MS;
+  const english = Array.from({ length: 7 }, (_, i) => buildDietDay({ ...rest, day: isoOf(start + i * DAY_MS), lang: 'en' }));
+  const picks = english.flatMap((d) => d.slots.flatMap((s) => (s.options[0]?.items ?? []).map((i) => ({ food: i.food, grams: i.grams }))));
+  const groups = aggregate(picks).map((g) => localiseGroup(g, lang));
+  const days = english.map((d) => {
+    const local = localiseDay(d, lang);
+    return {
+      day: d.day,
+      dayIndex: d.dayIndex,
+      theme: local.theme,
+      focus: local.focus,
+      slots: local.slots.map((s) => ({
+        key: s.key,
+        title: s.title,
+        pick: s.options[0] ? { id: s.options[0].id, name: s.options[0].name, kcal: s.options[0].totals.kcal } : null,
+      })),
+    };
+  });
+  return {
+    version: DIET_ROUTINE_VERSION,
+    weekStart: isoOf(start),
+    days,
+    shoppingList: { basedOn: 'first_option', groups },
+  };
+}
+
+export { localiseFood };
