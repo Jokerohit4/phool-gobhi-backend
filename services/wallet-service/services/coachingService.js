@@ -29,6 +29,7 @@ const customerSessionFields = {
   createdAt: true, updatedAt: true,
 };
 const isV2 = offer => offer?.schemaVersion === 2;
+const refundDeadlineFromPayment = paidAt => paidAt ? new Date(+paidAt + 72 * HOUR) : null;
 export const GYM_ENTITLEMENT_SYNC = 'GYM_ENTITLEMENT_SYNC';
 const termOrderRef = id => `coaching-term-${id}`;
 const gymFulfillmentPaths = {
@@ -306,8 +307,18 @@ export async function membershipView(userId, { includeGymBalance = true, include
     gym_sessions_remaining: includeGymBalance && guided && v2 && row.offerSnapshot.region === 'GURUGRAM'
       ? await bookingGymAddonRemaining(userId) : 0,
     clearanceRequired: guided && v2 && row.offerSnapshot.family === 'medical' && await medicalClearanceRequired(userId),
-    scheduled_renewal: renewal ? { product: renewal.product, orderId: renewal.orderId, startsAt: renewal.termStartsAt, status: renewal.status } : null,
+    scheduled_renewal: renewal ? {
+      product: renewal.product,
+      orderId: renewal.orderId,
+      startsAt: renewal.termStartsAt,
+      status: renewal.status,
+      refundDeadline: renewal.offerSnapshot?.refundPolicy === 'self_serve_72h'
+        ? refundDeadlineFromPayment(renewal.fulfilledAt) : null,
+    } : null,
     fulfillment: await prisma.coachingFulfillment.findMany({ where: { userId, kind: { not: GYM_ENTITLEMENT_SYNC } }, orderBy: { createdAt: 'desc' }, take: 30 }),
+    lab_addons: await prisma.coachingFulfillment.findMany({
+      where: { userId, kind: 'LAB_ADDON' }, orderBy: { createdAt: 'desc' }, take: 30,
+    }),
     supplies: includeSupplies ? await loadSupplies(userId) : [],
   };
 }
@@ -705,7 +716,7 @@ export async function requestCoachingRefund(userId, orderId) {
     if (isV2(offer) && offer.refundPolicy !== 'self_serve_72h') fail('Please contact support for a refund on this plan.', 409);
     if (order.status === 'REFUNDED') return null;
     const purchasedAt = order.fulfilledAt ?? member?.purchasedAt;
-    const deadline = isV2(offer) && purchasedAt ? new Date(+purchasedAt + 72 * HOUR) : member?.trialEndsAt;
+    const deadline = isV2(offer) && purchasedAt ? refundDeadlineFromPayment(purchasedAt) : member?.trialEndsAt;
     if (!order.refundRequestedAt && (!deadline || now > deadline)) fail('The 72-hour guarantee window has ended');
     if (order.refundRequestedAt) return { order };
     await tx.coachingOrder.update({ where: { id: order.id }, data: { refundRequestedAt: now, status: 'REFUND_PENDING' } });

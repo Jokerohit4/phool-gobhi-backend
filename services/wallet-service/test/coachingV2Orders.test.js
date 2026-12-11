@@ -391,7 +391,10 @@ test('add-ons need a matching active family and region, keep trainer tiers and r
   ]);
   assert.equal(member.nutritionistSessionsRemaining, 1);
   await buy('ADDON_LAB_TEST', { quantity: 2 });
-  assert.deepEqual(records.find(row => row.kind === 'LAB_ADDON').details, {
+  const labs = (await api.membershipView(userId)).lab_addons;
+  assert.equal(labs.length, 1);
+  assert.equal(labs[0].status, 'REQUESTED');
+  assert.deepEqual(labs[0].details, {
     quantity: 2, region: 'GURUGRAM', availableAt: member.planEndsAt.toISOString(), membershipOrderId: member.activeOrderId,
   });
   const gymAddon = await buy('ADDON_GYM', { quantity: 2 });
@@ -565,6 +568,11 @@ test('wellness refund directs to support and a medical renewal refund preserves 
   await assert.rejects(api.requestCoachingRefund(userId), { status: 409, message: /contact support/ });
   t.mock.timers.setTime(+member.planEndsAt - 2 * day);
   const medical = await buy('MED_30', { statedCondition: 'diabetes' });
+  const scheduled = (await api.membershipView(userId)).scheduled_renewal;
+  assert.equal(scheduled.orderId, medical.orderId);
+  assert.equal(scheduled.status, 'SUCCESS');
+  assert.equal(+scheduled.refundDeadline, Date.now() + 3 * day);
+  assert.notEqual(+scheduled.refundDeadline, +scheduled.startsAt + 3 * day);
   await api.requestCoachingRefund(userId, medical.orderId);
   await api.requestCoachingRefund(userId, medical.orderId);
   assert.equal(refunds.length, 1);
