@@ -971,6 +971,9 @@ enum NudgeType {
   lifecycle
   // "Your follow-up HbA1c is due" around Day 90 (migration 20261208000000).
   hba1c_followup
+  // "Got a recent blood test?" for people with a stated condition and no report
+  // (migration 20261212000000).
+  report_ask
 
   @@schema("health")
 }

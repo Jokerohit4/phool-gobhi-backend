@@ -28,7 +28,7 @@ import { track } from '../utils/analytics.js';
 // Everything below exists to make these safe rather than clever. The
 // failure mode of a nudge bug is not a wrong pixel; it is a push
 // notification to a real person at three in the morning.
-export const NUDGE_TYPES = ['log', 'comeback', 'target', 'hba1c_followup'];
+export const NUDGE_TYPES = ['log', 'comeback', 'target', 'hba1c_followup', 'report_ask'];
 
 // hba1c_followup (2026-12-08): the website promises a Day 90 follow-up next to
 // the Day 0 result. Sent once, from Day 83 to Day 100 after the first saved
@@ -39,6 +39,21 @@ const HBA1C_FOLLOWUP_COOLDOWN_DAYS = 60;
 // Mirrors utils/hba1cComparison.js: a reading under 30 days after Day 0 is not
 // a follow-up, so it does not cancel the reminder.
 const HBA1C_FOLLOWUP_MIN_GAP_DAYS = 30;
+
+// report_ask (2026-12-12): someone who said they have a blood sugar, blood
+// pressure or thyroid concern and has not added a report is asked about one
+// around day 3 and again around day 14, then left alone. The labels are the
+// app's own answers (see lib/domain/onboarding/onboarding_path.dart). Its own
+// opt-out.
+export const REPORT_ASK_LABELS = [
+  'Blood sugar or diabetes concerns',
+  'Blood pressure or heart health concerns',
+  'Thyroid or other hormonal concerns',
+];
+export const REPORT_ASK_FROM_DAY = 3;
+export const REPORT_ASK_UNTIL_DAY = 21;
+// Two sends at most inside the window: day 3, then no sooner than 10 days later.
+const REPORT_ASK_COOLDOWN_DAYS = 10;
 
 // Lifecycle nudges (2026-11-23): the first-week gap. A new user who never did
 // a workout was eligible for none of the above. They are deliberately NOT
@@ -229,6 +244,13 @@ const COPY = {
     body: "Add the new number. We'll show you what moved.",
     route: 'hba1c_compare',
   },
+  // A question, no number and no verdict: the point is to make a report feel
+  // like an easy next step, not a task they are behind on.
+  report_ask: {
+    title: 'Got a recent blood test?',
+    body: 'Add it and your plan can get more specific. Only if you want to.',
+    route: 'open',
+  },
 };
 
 // Lifecycle copy. Several variants per type, picked deterministically from
@@ -339,6 +361,7 @@ export async function runNudgeSweepService(now = new Date(), { personaNudges = f
   // Before comeback and target: those recur, this one comes once per 90 days
   // and has a date attached, so it gets first claim on the weekly budget.
   results.hba1c_followup = 0;
+  results.report_ask = 0;
   for (const userId of await findHba1cFollowUpCandidatesService(now)) {
     const profile = await fetchUserProfileInternal(userId);
     if (!isWithinFreeTime(profile?.freeTimeWindow, now)) {
@@ -355,6 +378,21 @@ export async function runNudgeSweepService(now = new Date(), { personaNudges = f
     }
   }
 
+  for (const userId of await findReportAskCandidatesService(now)) {
+    const profile = await fetchUserProfileInternal(userId);
+    if (!isWithinFreeTime(profile?.freeTimeWindow, now)) {
+      results.deferred += 1;
+      continue;
+    }
+    const result = await sendService(userId, 'report_ask', now, {
+      sameTypeCooldownDays: REPORT_ASK_COOLDOWN_DAYS,
+    });
+    if (result.sent) {
+      results.report_ask += 1;
+    } else {
+      results.suppressed += 1;
+    }
+  }
 
   for (const userId of await findComebackCandidatesService(now)) {
     // Only the comeback nudge is timed to free time. The log nudge is a
@@ -425,7 +463,8 @@ export async function runNudgeSweepService(now = new Date(), { personaNudges = f
   results.deferred += lifecycle.deferred;
 
   results.sent =
-    results.log + results.comeback + results.target + results.hba1c_followup + morning +
+    results.log + results.comeback + results.target + results.hba1c_followup +
+    results.report_ask + morning +
     lifecycle.onboarding_resume + lifecycle.first_step +
     lifecycle.first_step_followup + lifecycle.comeback_soft;
   return results;
@@ -439,6 +478,29 @@ export function hba1cFollowUpDue({ first, last }, today) {
   const since = day(first, today);
   if (since < HBA1C_FOLLOWUP_FROM_DAY || since > HBA1C_FOLLOWUP_UNTIL_DAY) return false;
   return day(first, last) < HBA1C_FOLLOWUP_MIN_GAP_DAYS;
+}
+
+/// Pure: has this person been waiting between day 3 and day 21 since they
+/// first said they have a clinical concern, with no report on file?
+export function reportAskDue({ statedAt, hasReport }, now = new Date()) {
+  if (hasReport || !statedAt) return false;
+  const days = (now.getTime() - new Date(statedAt).getTime()) / DAY_MS;
+  return days >= REPORT_ASK_FROM_DAY && days < REPORT_ASK_UNTIL_DAY;
+}
+
+export async function findReportAskCandidatesService(now = new Date(), db = prisma) {
+  const rows = await db.healthCondition.groupBy({
+    by: ['userId'],
+    where: { source: 'user_stated', label: { in: REPORT_ASK_LABELS } },
+    _min: { createdAt: true },
+  });
+  const due = rows.filter((row) => reportAskDue({ statedAt: row._min.createdAt, hasReport: false }, now));
+  if (!due.length) return [];
+  const withReport = new Set((await db.healthReport.groupBy({
+    by: ['userId'],
+    where: { userId: { in: due.map((row) => row.userId) } },
+  })).map((row) => row.userId));
+  return due.map((row) => row.userId).filter((userId) => !withReport.has(userId));
 }
 
 export async function findHba1cFollowUpCandidatesService(now = new Date(), db = prisma) {

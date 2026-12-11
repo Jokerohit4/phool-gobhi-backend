@@ -39,6 +39,9 @@ let scoreBands = {};
 let scored = [];
 // Earliest/latest saved HbA1c per user, as biometricEntry.groupBy returns them.
 let hba1cGroups = [];
+// Earliest stated clinical concern per user, and users who already have a report.
+let reportAskGroups = [];
+let reportUsers = [];
 
 // Lifecycle feed: recent signups (as auth-service reports them), their
 // activity rows, and workout sessions; plus captured analytics events.
@@ -114,6 +117,8 @@ test('setup: mock prisma, FCM and the unlogged feed once', async (t) => {
           this.biometricEntry = {
             groupBy: async () => hba1cGroups,
           };
+          this.healthCondition = { groupBy: async () => reportAskGroups };
+          this.healthReport = { groupBy: async () => reportUsers };
           this.workoutSession = {
             groupBy: async ({ where }) => {
               // The lifecycle activity query is scoped by userId; the comeback
@@ -208,6 +213,8 @@ function reset() {
   scoreBands = {};
   scored = [];
   hba1cGroups = [];
+  reportAskGroups = [];
+  reportUsers = [];
   lifecycleCandidates = [];
   lifecycleActivity = [];
   lifecycleSessions = [];
@@ -603,6 +610,9 @@ test('every nudge type has copy, and the payload carries nothing but routing key
     hba1cGroups = type === 'hba1c_followup'
       ? [{ userId: 3, _min: { localDate: isoDay(-90) }, _max: { localDate: isoDay(-90) } }]
       : [];
+    reportAskGroups = type === 'report_ask'
+      ? [{ userId: 3, _min: { createdAt: daysAgo(4) } }]
+      : [];
     scoreBands = { 3: 'behind' };
 
     await nudge.runNudgeSweepService(middayIST);
@@ -878,8 +888,8 @@ test('one lifecycle opt-out row is accepted by settings and listed', async () =>
   reset();
   assert.deepEqual(await nudge.setOptOutService(1, 'lifecycle', true), ['lifecycle']);
   assert.ok(nudge.OPT_OUT_TYPES.includes('lifecycle'));
-  // The sendable types: the original three plus the HbA1c follow-up.
-  assert.deepEqual(nudge.NUDGE_TYPES, ['log', 'comeback', 'target', 'hba1c_followup']);
+  // The sendable types: the original three, the HbA1c follow-up and the report ask.
+  assert.deepEqual(nudge.NUDGE_TYPES, ['log', 'comeback', 'target', 'hba1c_followup', 'report_ask']);
 });
 
 test('overlapping sweeps reserve no more than one notification per user', async () => {
@@ -942,5 +952,52 @@ test('the HbA1c follow-up respects its own opt-out', async () => {
   optOuts = [{ userId: 21, type: 'hba1c_followup' }];
   const result = await nudge.runNudgeSweepService(middayIST);
   assert.equal(result.hba1c_followup, 0);
+  assert.equal(sent.length, 0);
+});
+
+test('the report ask is due from day 3 to day 21 and never with a report', () => {
+  const now = new Date('2026-12-20T05:00:00Z');
+  const ago = (days) => new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
+  assert.equal(nudge.reportAskDue({ statedAt: ago(2.9), hasReport: false }, now), false);
+  assert.equal(nudge.reportAskDue({ statedAt: ago(3), hasReport: false }, now), true);
+  assert.equal(nudge.reportAskDue({ statedAt: ago(20.9), hasReport: false }, now), true);
+  assert.equal(nudge.reportAskDue({ statedAt: ago(21), hasReport: false }, now), false);
+  assert.equal(nudge.reportAskDue({ statedAt: ago(10), hasReport: true }, now), false);
+  assert.equal(nudge.reportAskDue({ statedAt: null, hasReport: false }, now), false);
+});
+
+test('the sweep asks for a report once, then waits ten days, and skips people with one', async () => {
+  reset();
+  reportAskGroups = [
+    { userId: 31, _min: { createdAt: daysAgo(4) } },
+    { userId: 32, _min: { createdAt: daysAgo(4) } },
+    { userId: 33, _min: { createdAt: daysAgo(1) } },
+  ];
+  reportUsers = [{ userId: 32 }];
+  const result = await nudge.runNudgeSweepService(middayIST);
+  assert.equal(result.report_ask, 1);
+  assert.deepEqual(sent.map((s) => s.userId), [31]);
+  assert.equal(sent[0].payload.data.nudge, 'report_ask');
+  assert.doesNotMatch(sent[0].payload.body, /\d/);
+
+  // The next day is inside the ten-day gap.
+  sent = [];
+  const nextDay = new Date(middayIST.getTime() + 24 * 60 * 60 * 1000);
+  assert.equal((await nudge.runNudgeSweepService(nextDay)).report_ask, 0);
+  assert.equal(sent.length, 0);
+
+  // Eleven days on is the second and last ask.
+  const later = new Date(middayIST.getTime() + 11 * 24 * 60 * 60 * 1000);
+  // (User 33 stated their concern a day before, so their first ask is now due.)
+  await nudge.runNudgeSweepService(later);
+  assert.ok(sent.some((s) => s.userId === 31), 'the second ask went out');
+});
+
+test('the report ask respects its own opt-out', async () => {
+  reset();
+  reportAskGroups = [{ userId: 31, _min: { createdAt: daysAgo(4) } }];
+  optOuts = [{ userId: 31, type: 'report_ask' }];
+  const result = await nudge.runNudgeSweepService(middayIST);
+  assert.equal(result.report_ask, 0);
   assert.equal(sent.length, 0);
 });

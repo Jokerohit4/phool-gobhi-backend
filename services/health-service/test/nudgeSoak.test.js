@@ -45,6 +45,7 @@ let unloggedUsers = [];
 let healthTargets = [];
 // Earliest/latest saved HbA1c per user, as biometricEntry.groupBy returns them.
 let hba1cGroups = [];
+let reportAskGroups = [];
 let scoreBands = {};
 let profiles = {};
 let sendResult = true;
@@ -93,6 +94,8 @@ test('setup: mock prisma and FCM once', async (t) => {
             },
           };
           this.biometricEntry = { groupBy: async () => hba1cGroups };
+          this.healthCondition = { groupBy: async () => reportAskGroups };
+          this.healthReport = { groupBy: async () => [] };
           this.workoutSession = {
             groupBy: async () => groupedSessions,
             findMany: async () => [],
@@ -260,6 +263,15 @@ function makeWorld(rand, userCount) {
       const first = istDay(-(pinned ? 82 : 78 + Math.floor(rand() * 13)));
       hba1cGroups.push({ userId, _min: { localDate: first }, _max: { localDate: first } });
     }
+
+    // Report ask: a clinical concern stated 1-2 days before the soak, so day 3
+    // opens during it. Pinned user 2 always has one.
+    if ((pinned && i === 2) || (!pinned && rand() < 0.6)) {
+      reportAskGroups.push({
+        userId,
+        _min: { createdAt: new Date(START.getTime() - (1 + rand()) * DAY) },
+      });
+    }
   }
 
   return users;
@@ -289,6 +301,7 @@ function reset() {
   unloggedUsers = [];
   healthTargets = [];
   hba1cGroups = [];
+  reportAskGroups = [];
   scoreBands = {};
   profiles = {};
   sendResult = true;
