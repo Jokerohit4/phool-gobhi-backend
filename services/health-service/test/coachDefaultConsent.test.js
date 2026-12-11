@@ -20,26 +20,26 @@ mock.module('../services/plan/rebuildPlan.js', { namedExports: { rebuildPlan: as
 const svc = await import('../services/coachConsentService.js');
 const ON = { COACH_BASIC_DEFAULT_ON: 'true', NODE_ENV: 'development' };
 
-test('it is off unless explicitly enabled, and never in production', () => {
+test('it is off unless explicitly enabled for the environment', () => {
   assert.equal(svc.defaultBasicConsentEnabled({}), false);
   assert.equal(svc.defaultBasicConsentEnabled({ COACH_BASIC_DEFAULT_ON: 'false', NODE_ENV: 'development' }), false);
-  assert.equal(svc.defaultBasicConsentEnabled({ COACH_BASIC_DEFAULT_ON: 'true', NODE_ENV: 'production' }), false);
   assert.equal(svc.defaultBasicConsentEnabled(ON), true);
+  assert.equal(svc.defaultBasicConsentEnabled({ COACH_BASIC_DEFAULT_ON: 'true', NODE_ENV: 'production' }), true);
 });
 
-test('a user who was never asked gets basic recorded with the current policy version', async () => {
+test('a user who was never asked gets basic recorded as a default, not as agreement to the copy', async () => {
   rows.clear();
   assert.equal(await svc.ensureDefaultBasicConsent(1, ON), true);
   const row = rows.get(1);
   assert.deepEqual(row.scopes, ['basic']);
-  assert.equal(row.policyVersions.basic, svc.COACH_POLICY_VERSION);
+  assert.equal(row.policyVersions.basic, 'default');
+  assert.notEqual(row.policyVersions.basic, svc.COACH_POLICY_VERSION, 'never claims the user saw the copy');
   assert.equal(await svc.ensureDefaultBasicConsent(1, ON), false, 'idempotent');
 });
 
-test('nothing is created when it is off or in production', async () => {
+test('nothing is created when it is off', async () => {
   rows.clear();
   assert.equal(await svc.ensureDefaultBasicConsent(2, {}), false);
-  assert.equal(await svc.ensureDefaultBasicConsent(2, { COACH_BASIC_DEFAULT_ON: 'true', NODE_ENV: 'production' }), false);
   assert.equal(rows.size, 0);
 });
 
@@ -62,20 +62,14 @@ test('a concurrent create is treated as already done', async () => {
   assert.ok(calls.create > before);
 });
 
-test('the default policy version matches the coach consent version', async () => {
-  const d = await import('../services/coachConsentDefault.js');
-  assert.equal(d.DEFAULT_POLICY_VERSION, svc.COACH_POLICY_VERSION);
-});
-
-test('only the dev manifest turns it on', () => {
+test('the manifest enables it only for the health service', () => {
   const here = dirname(fileURLToPath(import.meta.url));
   const m = JSON.parse(readFileSync(join(here, '../../../deploy/services.json'), 'utf8'));
   for (const [name, svcDef] of Object.entries(m.services)) {
-    for (const [env, cfg] of Object.entries(svcDef.env ?? {})) {
+    for (const cfg of Object.values(svcDef.env ?? {})) {
       const v = cfg.plain?.COACH_BASIC_DEFAULT_ON;
-      if (env === 'prod') assert.equal(v, undefined, `${name} prod must not set it`);
-      if (env === 'dev' && name !== 'health-service') assert.equal(v, undefined, name);
+      if (name === 'health-service') assert.equal(v, 'true');
+      else assert.equal(v, undefined, name);
     }
   }
-  assert.equal(m.services['health-service'].env.dev.plain.COACH_BASIC_DEFAULT_ON, 'true');
 });
