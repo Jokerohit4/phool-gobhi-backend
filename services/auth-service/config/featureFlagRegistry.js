@@ -107,16 +107,6 @@ const featureDefinitions = [
     rationale: 'Allows an independent rollout of the first-log prompt.',
   },
   {
-    name: 'onboardingV2',
-    defaultEnabled: false,
-    deps: [],
-    clientKey: 'onboardingV2Enabled',
-    group: 'onboarding',
-    dataClass: 'none',
-    blastRadius: 'Order of onboarding steps: path question, report after the first score, offer after a readout or a week of logging',
-    rationale: 'Lets the two-path onboarding roll out and be compared with the current order.',
-  },
-  {
     name: 'planCoveredBooking',
     defaultEnabled: false,
     deps: [],
