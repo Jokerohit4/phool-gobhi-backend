@@ -1,5 +1,8 @@
 import prisma from '../db/prisma.js';
 import { rebuildPlan } from './plan/rebuildPlan.js';
+import { ensureDefaultBasicConsentWith } from './coachConsentDefault.js';
+
+export { defaultBasicConsentEnabled } from './coachConsentDefault.js';
 
 
 // Consent for Gobhi the Coach. Two scopes, deliberately separate from each
@@ -64,31 +67,8 @@ async function readRow(userId) {
   return prisma.coachConsent.findUnique({ where: { userId } });
 }
 
-/// Test and dev environments only: a user who has never been asked gets the
-/// `basic` scope recorded as granted, so the coach works without the consent
-/// screen. It is off unless COACH_BASIC_DEFAULT_ON=true AND the service is not
-/// running as production, because consent in production has to be an act by
-/// the user, against copy they were shown. Only "never asked" is defaulted: a
-/// row that exists, even a revoked one, is the user's own decision and is left
-/// alone.
-export function defaultBasicConsentEnabled(env = process.env) {
-  return env.COACH_BASIC_DEFAULT_ON === 'true' && env.NODE_ENV !== 'production';
-}
-
 export async function ensureDefaultBasicConsent(userId, env = process.env) {
-  if (!defaultBasicConsentEnabled(env)) return false;
-  if (await readRow(userId)) return false;
-  const now = new Date();
-  try {
-    await prisma.coachConsent.create({
-      data: { userId, scopes: [BASIC_SCOPE], policyVersions: { [BASIC_SCOPE]: COACH_POLICY_VERSION }, grantedAt: now },
-    });
-    return true;
-  } catch (err) {
-    // A concurrent request created the row first: that is the same outcome.
-    if (err?.code === 'P2002') return false;
-    throw err;
-  }
+  return ensureDefaultBasicConsentWith(prisma, userId, env);
 }
 
 /// The GET shape: the live scopes plus the timestamps that describe them, or

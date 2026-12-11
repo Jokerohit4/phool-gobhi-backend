@@ -62,6 +62,11 @@ test('a concurrent create is treated as already done', async () => {
   assert.ok(calls.create > before);
 });
 
+test('the default policy version matches the coach consent version', async () => {
+  const d = await import('../services/coachConsentDefault.js');
+  assert.equal(d.DEFAULT_POLICY_VERSION, svc.COACH_POLICY_VERSION);
+});
+
 test('only the dev manifest turns it on', () => {
   const here = dirname(fileURLToPath(import.meta.url));
   const m = JSON.parse(readFileSync(join(here, '../../../deploy/services.json'), 'utf8'));
