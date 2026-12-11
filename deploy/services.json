@@ -409,6 +409,7 @@
         "dev": {
           "plain": {
             "NODE_ENV": "development",
+            "COACH_BASIC_DEFAULT_ON": "true",
             "ANALYTICS_PROVIDER": "bigquery",
             "ANALYTICS_SERVICE_NAME": "health-service",
             "AUTH_SERVICE_URL": "https://auth-service-dev-pwixdiy6va-el.a.run.app",

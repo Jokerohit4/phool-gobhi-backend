@@ -1,6 +1,7 @@
 import { isoDayIST } from '../../utils/sessionDay.js';
 import { weekDays, weekStartOf } from '../../utils/sessionDay.js';
 import { PrismaClient } from '@prisma/client';
+import { ensureDefaultBasicConsent } from '../coachConsentService.js';
 import { resolveDay } from './rowProgress.js';
 import { applyEffort } from './dayEffort.js';
 import { makeTemplateLoader } from './templateLoader.js';
@@ -143,6 +144,7 @@ export async function buildToday(prisma, userId, { localDate } = {}) {
   // Check coach basic consent first — the gate must precede every other read
   // on this path (the journey compute has side effects, and nothing else may be
   // fetched for a user who never granted coach consent).
+  await ensureDefaultBasicConsent(userId);
   const coachConsent = await prisma.coachConsent.findUnique({ where: { userId } });
   if (!coachConsent || coachConsent.revokedAt || !coachConsent.scopes?.includes('basic')) {
     return {
@@ -270,6 +272,7 @@ export async function buildToday(prisma, userId, { localDate } = {}) {
  */
 export async function buildPlanDefinition(prisma, userId) {
   // Check coach basic consent
+  await ensureDefaultBasicConsent(userId);
   const coachConsent = await prisma.coachConsent.findUnique({ where: { userId } });
   if (!coachConsent || coachConsent.revokedAt || !coachConsent.scopes?.includes('basic')) {
     return {

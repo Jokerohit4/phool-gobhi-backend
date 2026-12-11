@@ -64,12 +64,40 @@ async function readRow(userId) {
   return prisma.coachConsent.findUnique({ where: { userId } });
 }
 
+/// Test and dev environments only: a user who has never been asked gets the
+/// `basic` scope recorded as granted, so the coach works without the consent
+/// screen. It is off unless COACH_BASIC_DEFAULT_ON=true AND the service is not
+/// running as production, because consent in production has to be an act by
+/// the user, against copy they were shown. Only "never asked" is defaulted: a
+/// row that exists, even a revoked one, is the user's own decision and is left
+/// alone.
+export function defaultBasicConsentEnabled(env = process.env) {
+  return env.COACH_BASIC_DEFAULT_ON === 'true' && env.NODE_ENV !== 'production';
+}
+
+export async function ensureDefaultBasicConsent(userId, env = process.env) {
+  if (!defaultBasicConsentEnabled(env)) return false;
+  if (await readRow(userId)) return false;
+  const now = new Date();
+  try {
+    await prisma.coachConsent.create({
+      data: { userId, scopes: [BASIC_SCOPE], policyVersions: { [BASIC_SCOPE]: COACH_POLICY_VERSION }, grantedAt: now },
+    });
+    return true;
+  } catch (err) {
+    // A concurrent request created the row first: that is the same outcome.
+    if (err?.code === 'P2002') return false;
+    throw err;
+  }
+}
+
 /// The GET shape: the live scopes plus the timestamps that describe them, or
 /// just `{scopes: []}` before the first grant. `revokedAt` is set only when
 /// NO scope is left — a user who granted basic, granted supplements, then
 /// withdrew supplements still has a live consent for basic, and a non-null
 /// revokedAt next to a non-empty scopes list would read as a contradiction.
 export async function getCoachConsentService(userId) {
+  await ensureDefaultBasicConsent(userId);
   const row = await readRow(userId);
   if (!row) return { scopes: [] };
   const revokedAt = row.revokedAt || null;
@@ -83,6 +111,7 @@ export async function getCoachConsentService(userId) {
 /// Whether a scope is live right now. The gate middleware reads this; fails
 /// closed on anything unusual (no row, revoked row, missing scope).
 export async function hasCoachScopeService(userId, scope) {
+  await ensureDefaultBasicConsent(userId);
   const row = await readRow(userId);
   if (!row || row.revokedAt) return false;
   return (row.scopes || []).includes(scope);
