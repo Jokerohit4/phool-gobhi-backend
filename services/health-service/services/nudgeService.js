@@ -49,6 +49,8 @@ export const REPORT_ASK_LABELS = [
   'Blood sugar or diabetes concerns',
   'Blood pressure or heart health concerns',
   'Thyroid or other hormonal concerns',
+  // Placeholder for a fatty-liver category; for now it only means "ask for a report".
+  'Fatty liver or other liver concerns',
 ];
 export const REPORT_ASK_FROM_DAY = 3;
 export const REPORT_ASK_UNTIL_DAY = 21;
