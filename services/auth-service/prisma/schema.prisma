@@ -321,6 +321,21 @@ model ContactMessage {
   @@schema("auth")
 }
 
+// A website journey a visitor chose before installing the app. Holds a salted
+// hash of their IP, never the IP, and is deleted after 48 hours (see
+// services/deferredLinkService.js).
+model DeferredLink {
+  id        Int       @id @default(autoincrement())
+  ipHash    String
+  platform  String
+  journey   String
+  createdAt DateTime  @default(now())
+  claimedAt DateTime?
+
+  @@index([ipHash, createdAt])
+  @@schema("auth")
+}
+
 enum PitchContactType {
   email
   phone

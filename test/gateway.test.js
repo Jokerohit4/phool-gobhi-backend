@@ -109,6 +109,21 @@ test('authMiddleware: strips client-supplied identity/internal headers unconditi
   assert.equal(req.headers['x-internal-key'], undefined);
 });
 
+test('deferred links: both routes are public POSTs', () => {
+  assert.equal(isPublicRoute('POST', '/api/auth/deferred-link'), true);
+  assert.equal(isPublicRoute('POST', '/api/auth/deferred-link/claim'), true);
+  assert.equal(isPublicRoute('GET', '/api/auth/deferred-link'), false);
+});
+
+test('authMiddleware: x-client-ip is the gateway\'s own view, never the caller\'s', () => {
+  const claim = { method: 'POST', path: '/api/auth/deferred-link/claim', ip: '203.0.113.9', headers: { 'x-client-ip': '1.2.3.4' } };
+  authMiddleware(claim, makeRes(), () => {});
+  assert.equal(claim.headers['x-client-ip'], '203.0.113.9');
+  const other = { method: 'POST', path: '/api/auth/contact', ip: '203.0.113.9', headers: { 'x-client-ip': '1.2.3.4' } };
+  authMiddleware(other, makeRes(), () => {});
+  assert.equal(other.headers['x-client-ip'], undefined);
+});
+
 test('authMiddleware: public route passes through with no token', () => {
   const req = { method: 'GET', path: '/api/gyms', headers: {} };
   const res = makeRes();

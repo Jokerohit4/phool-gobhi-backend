@@ -111,7 +111,7 @@ function timedProxy(target, upstreamService, mount, opts) {
 // Routes that do NOT require JWT verification
 const PUBLIC_ROUTES = [
   { method: 'GET', pattern: /^\/api\/buddy\/public\/[A-Fa-f0-9]{12}$/ },
-  { method: 'POST', pattern: /^\/api\/auth\/(signup|login|refresh-token|logout|send-otp|verify-otp|verify-firebase-token|google|pitch-access\/check|contact)$/ },
+  { method: 'POST', pattern: /^\/api\/auth\/(signup|login|refresh-token|logout|send-otp|verify-otp|verify-firebase-token|google|pitch-access\/check|contact|deferred-link|deferred-link\/claim)$/ },
   { method: 'GET', pattern: /^\/api\/auth\/otp-config$/ },
   { method: 'GET', pattern: /^\/api\/auth\/app-config(\?.*)?$/ },
   { method: 'GET', pattern: /^\/api\/auth\/launch-status(\?.*)?$/ },
@@ -152,6 +152,9 @@ export function authMiddleware(req, res, next) {
   delete req.headers['x-user-role'];
   delete req.headers['x-user-type'];
   delete req.headers['x-internal-key'];
+  // The address the gateway itself saw. Only the deferred-link claim reads it.
+  delete req.headers['x-client-ip'];
+  if (req.path === '/api/auth/deferred-link/claim') req.headers['x-client-ip'] = req.ip;
 
   if (isPublicRoute(req.method, req.path)) return next();
   const token = req.headers['authorization']?.split(' ')[1];

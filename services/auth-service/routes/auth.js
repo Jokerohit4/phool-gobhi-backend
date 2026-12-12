@@ -5,6 +5,7 @@ const router = Router();
 import { signup, login, deleteUser, exportMyData, refreshToken, logout, sendOtp, verifyOtp, verifyFirebaseToken, googleSignIn, getOtpConfig, getOtpConfigAdmin, updateOtpConfigAdmin, listOtpSkipAllowlist, addOtpSkipAllowlist, removeOtpSkipAllowlist, getAppConfig, getAppConfigAdmin, updateAppConfigAdmin, listAppConfigHistory, getFeatureFlagRegistry, getLaunchStatus, getLaunchGateAdmin, updateLaunchGateAdmin, getProfileCompletionBonusAdmin, updateProfileCompletionBonusAdmin, getMe, updateMe, getUserInternal, getUserByPhoneInternal, getUsersBatchInternal, runAttendanceSaasReengagementSweep, countGymJoinedUsersByMonthInternal, listAttendanceSaasMembers, listGymMembersForPartner, getBankAccount, updateBankAccount, getBankAccountAdmin, updateLeaderboardOptIn, listStaff, createStaff, updateStaffStatus, getAccountCohortsInternal, listUsersByCohort, setAccountCohort, setAccountCohortBulk, createTrainer, listTrainers, updateTrainerStatus } from '../controllers/authController.js';
 import { checkContact, listContacts, addContact, removeContact } from '../controllers/pitchAccessController.js';
 import { submitContact, listContact, updateContactRead } from '../controllers/contactController.js';
+import { postDeferredLink, claimDeferredLinkRoute } from '../controllers/deferredLinkController.js';
 import {
   listPublicJobOpenings,
   listAdminJobOpenings,
@@ -150,6 +151,10 @@ router.patch('/admin/users/:id/cohort', requireGobhi, setAccountCohort);
 router.post('/contact', submitContact);
 router.get('/admin/contact-messages', requireGobhi, listContact);
 router.patch('/admin/contact-messages/:id', requireGobhi, updateContactRead);
+
+// Website journey -> app install hand-off (see services/deferredLinkService.js)
+router.post('/deferred-link', postDeferredLink);
+router.post('/deferred-link/claim', claimDeferredLinkRoute);
 
 // Website /careers job listings — public read (active only), staff-managed
 router.get('/jobs', listPublicJobOpenings);
