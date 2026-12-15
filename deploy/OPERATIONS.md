@@ -69,21 +69,24 @@ was connected to successfully and the owned drill branch was deleted.
 
 ## Scheduler
 
-Local production warmups are installed with
-`powershell -NoProfile -File deploy/scripts/install_local_health_warmup.ps1`.
-Windows task `PhoolGobhi Production Health Warmup` runs every five minutes and
-at sign-in as the current Windows user, using the existing
-`officialrohitashwa@gmail.com` gcloud login. Seven private production backends
-receive authenticated `GET /health`; gateway already has cloud uptime checks.
-The task requires the user to be signed in and the machine awake and online.
-It runs hidden on battery too, but does not change power/sleep settings.
-The installed script, public endpoint configuration and bounded rotating logs
-live in `%LOCALAPPDATA%\PhoolGobhi\HealthWarmup`. Tokens are held in memory
-and never written to logs or configuration. Refresh the gcloud login if auth
-fails. No Cloud Scheduler resources or minimum instances are used for warmups.
-These checks can reduce cold starts but cannot guarantee instance retention;
+Production warm-ups run in Cloud Scheduler, not on a developer machine. Eight
+jobs named `warmup-<service>-prod` send `GET /health` every five minutes: the
+seven private backends (auth, gym, wallet, booking, buddy, challenge, health)
+with an OIDC token for `health-warmup-prod@phool-gobhi.iam.gserviceaccount.com`,
+which holds only `roles/run.invoker` on those services, and the public gateway
+without a token. `notification-service-prod` is excluded; it has its own tick
+job. Create or repair them with
+`node deploy/scripts/provision-warmup-jobs.cjs` (add `--dry-run` to preview);
+the script is idempotent and reads the service list from `services.json`. A new
+IAM binding can take a minute or two to apply, so a first manual run may return
+PERMISSION_DENIED. Check health with
+`gcloud scheduler jobs list --project=phool-gobhi --location=asia-south1 --filter="name~warmup-"`.
+These pings reduce cold starts but cannot guarantee instance retention or help
+during a traffic burst (several services are capped at one instance), and
 database-backed health routes can prevent Neon autosuspend and add costs.
-Pause with `Disable-ScheduledTask -TaskName 'PhoolGobhi Production Health Warmup'`.
+Pause one with `gcloud scheduler jobs pause warmup-<service>-prod`. The earlier
+local Windows task (`PhoolGobhi Production Health Warmup`) was removed on
+2026-12-15, together with its script and installer.
 
 `daily-partner-briefing` previously lacked Cloud Run authentication and failed
 with permission denied. It now uses OIDC as
