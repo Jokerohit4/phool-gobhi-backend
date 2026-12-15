@@ -15,13 +15,16 @@
 // review: update RULES_REVIEW_STATUS back to 'pending_clinician_review' until
 // it has one.
 import { readFileSync } from 'node:fs';
+import {
+  EXTRA_ZONES, EXTRA_MOVEMENTS, extraStressTags, isLimbToken, limbConflicts,
+} from './limbModel.js';
 
 export const RULES_REVIEW_STATUS = 'clinician_approved_2026-12-15';
 
 // Body zones (match PersonalisationProfile.injuryZones) ...
-export const BODY_ZONES = ['knee', 'shoulder', 'lower_back', 'wrist', 'neck', 'elbow'];
+export const BODY_ZONES = ['knee', 'shoulder', 'lower_back', 'wrist', 'neck', 'elbow', ...EXTRA_ZONES];
 // ... and movements the onboarding "Movements to avoid" chips map to.
-export const MOVEMENT_TAGS = ['impact', 'overhead', 'bend_twist', 'grip'];
+export const MOVEMENT_TAGS = ['impact', 'overhead', 'bend_twist', 'grip', ...EXTRA_MOVEMENTS];
 export const STRESS_TAGS = [...BODY_ZONES, ...MOVEMENT_TAGS];
 
 const words = (list) => new RegExp(`(?:^|[^a-z])(?:${list.join('|')})`, 'i');
@@ -113,6 +116,8 @@ export function stressTagsFor(exercise) {
   if ((exercise?.primaryMuscles || []).some((m) => ARM_MUSCLES.test(m)) && !/wrist|forearm/i.test(name)) tags.add('elbow');
   // Plyometrics and cardio jumps always count as impact.
   if (/plyo|jump/.test(name)) tags.add('impact');
+  // Zones and movements added for injury intake (limbModel.js; review pending).
+  for (const tag of extraStressTags(exercise)) tags.add(tag);
   return tags;
 }
 
@@ -139,5 +144,9 @@ export function externalSafeTagsFor(exercise) {
 export function conflictsWith(exercise, zones) {
   if (!zones?.length) return [];
   const tags = stressTagsFor(exercise);
-  return zones.filter((zone) => tags.has(zone));
+  // Limb tokens ('out:left_arm') are judged by what the exercise needs, not by tag.
+  return [
+    ...zones.filter((zone) => !isLimbToken(zone) && tags.has(zone)),
+    ...limbConflicts(exercise, zones),
+  ];
 }

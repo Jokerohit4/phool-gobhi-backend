@@ -346,7 +346,7 @@ export function seriesToCsv({ sessions, biometrics }) {
 // be deleting on request something we never showed on request - so keep the
 // two in step.
 export async function buildFullExportService(userId) {
-  const [goalPlan, consent, ledgerConsent, personalisation, weeklyGoal, activePlan, templates, customExercises, records, activity, biometrics, glucoseReadings, feedback, assistantConsent, assistantConversations, assistantMemories, cycleProfile, cyclePhases, cycleDayLogs, healthGoal, nutritionTarget, customFoods, foodLogs, savedMeals, planItems, planCompletions, snapshots, conditions, appointments, photoLogs, medicalDocuments, biometricConsent, healthProfile, medicationReminders, healthProfileConsent, foodRequests, waterLogs, supplementSchedules, supplementLogs, journeyProgress, coachConsent, moodCheckIns] =
+  const [goalPlan, consent, ledgerConsent, personalisation, weeklyGoal, activePlan, templates, customExercises, records, activity, biometrics, glucoseReadings, feedback, assistantConsent, assistantConversations, assistantMemories, cycleProfile, cyclePhases, cycleDayLogs, healthGoal, nutritionTarget, customFoods, foodLogs, savedMeals, planItems, planCompletions, snapshots, conditions, appointments, photoLogs, medicalDocuments, biometricConsent, healthProfile, medicationReminders, healthProfileConsent, foodRequests, waterLogs, supplementSchedules, supplementLogs, journeyProgress, coachConsent, moodCheckIns, injuries] =
     await Promise.all([
       prisma.goalPlan.findUnique({ where: { userId } }),
       prisma.healthConsent.findUnique({ where: { userId } }),
@@ -438,6 +438,7 @@ export async function buildFullExportService(userId) {
       prisma.journeyProgress.findUnique({ where: { userId } }),
       prisma.coachConsent.findUnique({ where: { userId } }),
       prisma.wellnessMoodCheckIn.findMany({ where: { userId }, orderBy: [{ localDate: 'asc' }, { createdAt: 'asc' }] }),
+      prisma.injuryRestriction.findMany({ where: { userId }, orderBy: { createdAt: 'asc' } }),
     ]);
 
   // Reuses the range builder with no range, so the session shape in a
@@ -872,6 +873,12 @@ export async function buildFullExportService(userId) {
       : null,
     // User-authored wellbeing reflections are sensitive personal data. They
     // are included in the account export and deleted alongside the account.
+    // Injuries and limitations the person entered, including their own words.
+    injuries: injuries.map((i) => ({
+      bodyPart: i.bodyPart, side: i.side, condition: i.condition, level: i.level, movements: i.movements,
+      redFlags: i.redFlags, seenDoctor: i.seenDoctor, expectedEndOn: i.expectedEndOn, note: i.note,
+      status: i.status, resolvedAt: i.resolvedAt, createdAt: i.createdAt,
+    })),
     wellnessMoodCheckIns: moodCheckIns.map((entry) => ({
       localDate: entry.localDate,
       slot: entry.slot,

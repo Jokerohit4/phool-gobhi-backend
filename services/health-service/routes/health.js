@@ -12,6 +12,7 @@ import * as activityCtrl from '../controllers/activityController.js';
 import * as progressCtrl from '../controllers/progressController.js';
 import * as biometricCtrl from '../controllers/biometricController.js';
 import * as personalisationCtrl from '../controllers/personalisationController.js';
+import * as injuryCtrl from '../controllers/injuryController.js';
 import * as suggestionFeedbackCtrl from '../controllers/suggestionFeedbackController.js';
 import * as exportCtrl from '../controllers/exportController.js';
 import * as insurerGradeCtrl from '../controllers/insurerGradeController.js';
@@ -394,6 +395,21 @@ router.put('/personalisation', ...personalisationGated, personalisationCtrl.upda
 // personalised mode requires a privacyVersion, switching back to neutral
 // never does.
 router.put('/personalisation/programming-mode', ...personalisationGated, personalisationCtrl.setProgrammingMode);
+
+// ---- Injuries (2026-12) --------------------------------------------------
+// What the person cannot do right now, in their words and then structured. Read
+// by the exercise rules in services/safety; the suggested routine is built only
+// from the reviewed exercise library. Register /injuries/options, /interpret and
+// /routine before /:id so they are not read as ids.
+router.get('/injuries/options', ...workoutGated, injuryCtrl.options);
+router.post('/injuries/interpret', ...workoutGated, injuryCtrl.interpret);
+router.get('/injuries/routine', ...workoutGated, injuryCtrl.routine);
+router.post('/injuries/routine/save', ...workoutGated, injuryCtrl.saveRoutine);
+router.get('/injuries', ...workoutGated, injuryCtrl.list);
+router.post('/injuries', ...workoutGated, injuryCtrl.create);
+router.put('/injuries/:id', ...workoutGated, injuryCtrl.update);
+router.post('/injuries/:id/resolve', ...workoutGated, injuryCtrl.resolve);
+router.delete('/injuries/:id', ...workoutGated, injuryCtrl.remove);
 
 // ---- Weekly recap (FR-13) -----------------------------------------------
 // Numbers only — the client renders the shareable card. No name/gym/photo in

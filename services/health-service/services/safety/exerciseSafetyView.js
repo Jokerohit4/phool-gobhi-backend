@@ -11,6 +11,8 @@ import { createTtlCache } from '../../utils/ttlCache.js';
 import {
   STRESS_TAGS, conflictsWith, externalSafeTagsFor,
 } from './exerciseStress.js';
+import { isLimbToken } from './limbModel.js';
+import { loadInjuryConstraints } from './injuryService.js';
 
 export const EXERCISE_POOL_TTL_MS = 10 * 60_000;
 const poolCache = createTtlCache({ ttlMs: EXERCISE_POOL_TTL_MS, maxEntries: 1 });
@@ -23,13 +25,15 @@ export const loadExercisePool = () => poolCache.get('pool', () => prisma.exercis
 
 /** Only values the rules understand, in the order the user chose them. */
 export function normaliseZones(list) {
-  return [...new Set((Array.isArray(list) ? list : []).filter((zone) => STRESS_TAGS.includes(zone)))];
+  return [...new Set((Array.isArray(list) ? list : []).filter((zone) => STRESS_TAGS.includes(zone) || isLimbToken(zone)))];
 }
 
 // When a muscle group has no exercise that avoids the user's zones (every arm
 // exercise loads the elbow), work a neighbouring group instead of leaving the
 // painful exercise in place.
-const FALLBACK_GROUPS = { arms: ['shoulders', 'core'] };
+const FALLBACK_GROUPS = {
+  arms: ['shoulders', 'core'], chest: ['core'], back: ['core', 'legs'], shoulders: ['core', 'legs'], legs: ['core'],
+};
 
 const overlap = (a = [], b = []) => {
   const set = new Set(a.map((x) => String(x).toLowerCase()));
@@ -119,7 +123,10 @@ export async function loadUserZones(userId) {
     const profile = await prisma.personalisationProfile.findUnique({
       where: { userId }, select: { injuryZones: true },
     });
-    return normaliseZones(profile?.injuryZones);
+    // The zones chosen at onboarding, plus whatever the person's active
+    // injuries add (zones, movements and limb restrictions).
+    const fromInjuries = await loadInjuryConstraints(userId);
+    return normaliseZones([...(profile?.injuryZones || []), ...fromInjuries]);
   } catch {
     return [];
   }

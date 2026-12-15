@@ -805,6 +805,32 @@ enum EnergyPattern {
   @@schema("health")
 }
 
+// An injury or limitation the person told us about (2026-12). The structured
+// version of "my left elbow is in a cast": which part, which side, how bad, how
+// long. Drives exercise choice only (see services/safety). Free text in `note`
+// is the person's own words, shown back to them and never sent elsewhere.
+// Resolved rows are kept so the person can see their history; DELETE removes.
+model InjuryRestriction {
+  id            Int       @id @default(autoincrement())
+  userId        Int
+  bodyPart      String
+  side          String    @default("na")
+  condition     String    @default("pain")
+  level         String    @default("easy")
+  movements     String[]
+  redFlags      String[]
+  seenDoctor    Boolean   @default(false)
+  expectedEndOn DateTime?
+  note          String?
+  status        String    @default("active")
+  resolvedAt    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([userId, status])
+  @@schema("health")
+}
+
 // FR-26 — "detailed but skippable". Every single field is nullable/defaulted
 // precisely because the PRD's P7 principle is that any of it can be skipped
 // forever without degrading the app: a null here means "not asked / declined"
