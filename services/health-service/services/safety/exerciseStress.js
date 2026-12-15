@@ -10,10 +10,13 @@
 // gentler alternative. Absence of a tag is not a promise of safety. The rule
 // lists below are the part a clinician reviews: keep them as plain data.
 //
-// REVIEW STATUS: initial rules written by engineering, pending clinician sign-off.
+// REVIEW STATUS: written by engineering; clinician sign-off confirmed by the
+// product owner on 2026-12-15. Any change to the rule lists below needs a new
+// review: update RULES_REVIEW_STATUS back to 'pending_clinician_review' until
+// it has one.
 import { readFileSync } from 'node:fs';
 
-export const RULES_REVIEW_STATUS = 'pending_clinician_review';
+export const RULES_REVIEW_STATUS = 'clinician_approved_2026-12-15';
 
 // Body zones (match PersonalisationProfile.injuryZones) ...
 export const BODY_ZONES = ['knee', 'shoulder', 'lower_back', 'wrist', 'neck', 'elbow'];

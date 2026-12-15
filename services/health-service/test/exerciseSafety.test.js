@@ -116,3 +116,10 @@ test('a catalogue routine is adapted for every zone without duplicates or leftov
     }
   }
 });
+
+test('the rule sets carry their review status, so an unreviewed edit is visible', async () => {
+  const { RULES_REVIEW_STATUS } = await import('../services/safety/exerciseStress.js');
+  const { FOOD_ALLERGENS_REVIEW_STATUS } = await import('../services/ledger/foodAllergens.js');
+  assert.match(RULES_REVIEW_STATUS, /^clinician_approved_\d{4}-\d{2}-\d{2}$/);
+  assert.match(FOOD_ALLERGENS_REVIEW_STATUS, /^approved_\d{4}-\d{2}-\d{2}$/);
+});

@@ -13,6 +13,7 @@ import { loadSuggestedRest } from './restSuggestionService.js';
 import { latestBiometricRows } from './biometricLatest.js';
 import { assertWorkoutExercisesVisible } from './workoutExerciseAccess.js';
 import { track } from '../utils/analytics.js';
+import { loadExercisePool, loadUserZones, personaliseTemplate } from './safety/exerciseSafetyView.js';
 
 const MAX_SECONDS = 86400;
 
@@ -218,19 +219,31 @@ export async function startSessionService(userId, templateId, attendance, client
   }
 }
 
+async function personaliseForUser(template, userId) {
+  const zones = await loadUserZones(userId);
+  if (!zones.length) return template;
+  const pool = await loadExercisePool().catch(() => null);
+  return pool ? personaliseTemplate(template, zones, pool) : template;
+}
+
 async function createSessionRow(createData, templateId, userId) {
   if (!templateId) {
     return prisma.workoutSession.create({ data: createData, include: includeFull });
   }
-  const template = await prisma.workoutTemplate.findUnique({
+  const stored = await prisma.workoutTemplate.findUnique({
     where: { id: templateId },
-    include: { exercises: { orderBy: { order: 'asc' } } },
+    include: { exercises: { include: { exercise: true }, orderBy: { order: 'asc' } } },
   });
-  if (!template || (template.userId !== userId && !template.isSystem)) {
+  if (!stored || (stored.userId !== userId && !stored.isSystem)) {
     const err = new Error('Template not found');
     err.status = 404;
     throw err;
   }
+  // A shipped routine starts as the gentler version the app showed (the same
+  // swaps as GET /templates). The user's own routines run exactly as written.
+  const template = stored.isSystem && stored.userId == null
+    ? await personaliseForUser(stored, userId)
+    : stored;
   const session = await prisma.workoutSession.create({
     data: {
       ...createData,

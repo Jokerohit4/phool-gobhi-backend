@@ -5,11 +5,13 @@
 // are not. This table fills that in for the dishes in the starter catalogue.
 // Keys are the allergen chips (COMMON_ALLERGENS in healthProfile.js).
 //
-// PROVISIONAL: these describe the usual home or street recipe, not a product
+// These describe the usual home or street recipe, not a product
 // label, and recipes vary. They are written to over-warn rather than
-// under-warn. A nutritionist must confirm them before public release, in the
-// same pass as the diet catalogue (dietCatalogue.js).
-export const FOOD_ALLERGENS_REVIEW_STATUS = 'pending_nutritionist_review';
+// under-warn. Sign-off confirmed by the product owner on 2026-12-15. Any new
+// entry needs a fresh review: set the status back to
+// 'pending_nutritionist_review' until it has one. (The diet catalogue itself,
+// dietCatalogue.js, is a separate review and is still provisional.)
+export const FOOD_ALLERGENS_REVIEW_STATUS = 'approved_2026-12-15';
 
 export const FOOD_ALLERGENS = {
   'Poha, cooked': ['peanuts', 'mustard'],

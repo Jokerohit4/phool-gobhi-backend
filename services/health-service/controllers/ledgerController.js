@@ -540,8 +540,25 @@ export const saveMeal = handle(async (req) => {
   return out;
 });
 
-export const listSavedMeals = handle(async (req) =>
-  nutritionService.listSavedMeals(prisma, req.userId),
+export const listSavedMeals = handle(async (req) => {
+  const meals = await nutritionService.listSavedMeals(prisma, req.userId);
+  // Warn, never hide: a saved meal is something the person eats. Best effort.
+  const allergies = await loadUserAllergies({ prisma, userId: req.userId }).catch(() => []);
+  if (!allergies.length) return meals;
+  return meals.map((meal) => {
+    const lines = (meal.lines || []).map((line) => ({
+      ...line, allergenWarnings: allergenWarningsFor({ name: line.name }, allergies),
+    }));
+    return {
+      ...meal,
+      lines,
+      allergenWarnings: [...new Set([
+        ...allergenWarningsFor({ name: meal.name }, allergies),
+        ...lines.flatMap((line) => line.allergenWarnings),
+      ])],
+    };
+  });
+}
 );
 
 export const logSavedMeal = handle(async (req) => {
@@ -927,7 +944,18 @@ export const recognizeFoodPhoto = handle(async (req) => {
     unmatched_count: out.unmatched.length,
   });
 
-  return out;
+  // Warn, never hide: the person logs what they ate, so a recognised food that
+  // may contain an allergen is flagged for review rather than dropped.
+  const allergies = await loadUserAllergies({ prisma, userId: req.userId }).catch(() => []);
+  if (!allergies.length) return out;
+  const warn = (item) => ({
+    ...item,
+    allergenWarnings: allergenWarningsFor(
+      { name: item.name, aliases: [item.proposedName].filter(Boolean) },
+      allergies,
+    ),
+  });
+  return { ...out, items: (out.items || []).map(warn), unmatched: (out.unmatched || []).map(warn) };
 });
 
 // The on-device matcher's storage half: claim a photo that never reaches the
