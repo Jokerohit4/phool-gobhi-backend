@@ -7,6 +7,7 @@ import { assertWorkoutExercisesVisible } from './workoutExerciseAccess.js';
 import { rebuildPlan } from './plan/rebuildPlan.js';
 import { getOnLayerKeys } from './plan/layerState.js';
 import { emitJourneyInvalidate } from '../utils/journeyCacheBus.js';
+import { loadExercisePool, normaliseZones, personaliseTemplate } from './safety/exerciseSafetyView.js';
 
 const includeExercises = {
   exercises: { include: { exercise: true }, orderBy: { order: 'asc' } },
@@ -84,12 +85,20 @@ export async function listTemplatesService(userId, { scope } = {}) {
     scope === 'mine' ? [] : loadSystemTemplates(),
     // Best-effort: a failed read costs the fit badge, never the list.
     (async () => prisma.personalisationProfile.findUnique({
-      where: { userId }, select: { homeEquipment: true, homeSetupAt: true },
+      where: { userId }, select: { homeEquipment: true, homeSetupAt: true, injuryZones: true },
     }))().catch(() => null),
   ]);
   const withFit = (t) => ({ ...t, equipmentFit: equipmentFit(t, profile) });
+  // Go-easy zones: shipped routines get gentler swaps; the user's own routines
+  // are only flagged, never rewritten.
+  const zones = normaliseZones(profile?.injuryZones);
+  const pool = zones.length ? await loadExercisePool().catch(() => null) : null;
+  const gentler = (t, swap) => (pool ? personaliseTemplate(t, zones, pool, { swap }) : t);
   return attachLastDone(
-    [...own.map(withFit), ...rankByFit(system, profile).map(withFit)],
+    [
+      ...own.map((t) => gentler(withFit(t), false)),
+      ...rankByFit(system, profile).map((t) => gentler(withFit(t), true)),
+    ],
     userId,
   );
 }

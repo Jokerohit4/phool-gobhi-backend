@@ -5,7 +5,7 @@ import { FOODS } from '../prisma/seed/foods.seed.js';
 import { parseCsv } from '../prisma/seed/indb/sugarReview.js';
 import { FRUIT_PARTNERS, FRUITS, OPTIONS, SLOTS } from '../services/diet/dietCatalogue.js';
 import {
-  BASELINE_KCAL, DAYS, buildDietDay, dayIndexOf, dietClassFor, eligible, isDairyFree, optionTotals, scaleFor,
+  BASELINE_KCAL, DAYS, buildDietDay, buildDietWeek, dayIndexOf, dietClassFor, eligible, isDairyFree, optionAllergenHits, optionTotals, scaleFor,
 } from '../services/diet/dietRoutine.js';
 import { LIFESTYLE_GUIDE } from '../services/diet/lifestyleGuide.js';
 
@@ -163,13 +163,35 @@ test('portions scale to the calorie target, within limits', () => {
   assert.equal(water.grams, 250);
 });
 
-test('allergies warn on the options that contain them and never hide any', () => {
+test('suggested options never include an allergen the user listed', () => {
+  const allergyCases = [['peanuts'], ['milk'], ['wheat_gluten'], ['egg'], ['tree_nuts'], ['soy'], ['mustard'], ['sesame'], ['dairy', 'nuts']];
+  for (const allergies of allergyCases) {
+    for (let d = 1; d <= 7; d++) {
+      const day = buildDietDay({ day: `2026-12-${String(d).padStart(2, '0')}`, dietType: 'non_vegetarian', allergies });
+      for (const option of day.slots.flatMap((s) => s.options)) {
+        assert.deepEqual(optionAllergenHits(OPTIONS.find((x) => x.id === option.id), allergies), [], `${option.id} for ${allergies}`);
+        assert.deepEqual(option.allergenWarnings, [], `${option.id} must not need a warning`);
+      }
+    }
+  }
+});
+
+test('a peanut allergy removes the peanut options but keeps the day full', () => {
   const day = buildDietDay({ day: '2026-12-07', dietType: 'vegetarian', allergies: ['peanuts'] });
-  const all = day.slots.flatMap((s) => s.options);
-  const warned = all.filter((o) => o.allergenWarnings.length);
-  assert.ok(warned.length > 0);
-  for (const o of warned) assert.ok(OPTIONS.find((x) => x.id === o.id).items.some((i) => /Peanut/i.test(i.food)));
+  const ids = day.slots.flatMap((s) => s.options).map((o) => o.id);
+  assert.ok(!ids.includes('bf-chilla'), 'the chilla option carries peanuts');
+  assert.ok(day.slots.filter((s) => s.options.length > 0).length >= 5, 'most meals still have options');
   assert.equal(buildDietDay({ day: '2026-12-07' }).slots.flatMap((s) => s.options).filter((o) => o.allergenWarnings.length).length, 0);
+});
+
+test('a slot with nothing safe says so instead of offering a risky option', () => {
+  const day = buildDietDay({ day: '2026-12-07', dietType: 'vegetarian', allergies: ['peanuts', 'tree_nuts', 'milk', 'wheat_gluten', 'egg', 'soy', 'mustard', 'sesame'] });
+  for (const slot of day.slots) {
+    if (slot.options.length === 0) assert.equal(slot.noSafeOptions, true, slot.key);
+  }
+  assert.ok(day.slots.some((s) => s.options.length > 0), 'the water and tea slot always has something');
+  const week = buildDietWeek({ day: '2026-12-07', dietType: 'vegetarian', allergies: ['milk', 'wheat_gluten', 'peanuts'] });
+  assert.equal(week.days.length, 7);
 });
 
 test('a bad date gives no day, and condition awareness follows the profile', () => {

@@ -1,0 +1,2125 @@
+{
+ "air bike": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "archer pull ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "archer push ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "arnold press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "assisted pull ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "back extension": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "balance dome crunch": [
+  "knee_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "balance dome glute bridge": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "balance dome plank": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "balance dome push up": [
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "balance dome single leg stand": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "balance dome squat": [
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "balance dome squat hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "balance dome stand": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "balance dome step up": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "band assisted pull ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "band pull apart": [
+  "shoulder_safe"
+ ],
+ "barbell ab rollout": [
+  "lower_back_safe"
+ ],
+ "barbell bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "barbell calf raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "barbell curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "barbell deadlift": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "barbell front raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "barbell glute bridge": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "barbell hip thrust": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "barbell lunge": [
+  "knee_safe"
+ ],
+ "barbell overhead press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "barbell pullover": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "barbell reverse lunge": [
+  "knee_safe"
+ ],
+ "barbell shrug": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "barbell upright row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "barbell zercher hold": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "bear plank hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "behind the back barbell shrug": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "behind the neck press": [
+  "knee_safe"
+ ],
+ "behind the neck pull up": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "bench decline plank hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "bench dips": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "bench hollow hold": [
+  "knee_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "bench pull": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "bent arm barbell pullover": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "bent knee copenhagen raises": [
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "bent over barbell row": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "bent over ez bar row": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "bicycle crunch": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "bird dog": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "bird dog hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "bodyweight calf raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "bodyweight good morning": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "bodyweight overhead press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "bodyweight reverse lunge": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "bodyweight squat": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "box squat": [
+  "knee_safe"
+ ],
+ "bulgarian split squat": [
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cable bent over row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cable chest press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cable crunch": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cable curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cable external rotation": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cable face pull": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cable fly": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cable front raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cable overhead tricep extension": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cable pallof press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cable pull through": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cable reverse fly": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cable tricep kickback": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cable tricep pushdown": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cable upright row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "cable wrist curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "calf raise hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cheat curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "chest dips": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "chest supported dumbbell row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "chest supported dumbbell shrug": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "chest supported machine row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "chest supported smith machine row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "chin tuck hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "chin ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "clamshell hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "clamshells": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "clap push ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "close grip bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "close grip dumbbell bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "close grip ez bar bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "close grip incline bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "close grip lat pulldown": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "close grip pull ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "close grip push ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "close stance leg press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "commando pull up": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "concentration curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "copenhagen plank": [
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "copenhagen plank raises": [
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "cross body hammer curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "crunches": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "cycling": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "dead bug": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dead bug hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dead hang": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "decline barbell bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "decline bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "decline crunch": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "decline dumbbell fly": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "decline ez bar bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "decline push up": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "deep squat hold": [
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "deficit deadlift": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "deficit push ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "diamond push ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "double kettlebell overhead press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "double kettlebell rear delt row": [
+  "knee_safe",
+  "no_axial_load"
+ ],
+ "double kettlebell row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dragon flag": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell bench pull": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell bicep curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell calf raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell curl and press": [
+  "knee_safe",
+  "no_axial_load"
+ ],
+ "dumbbell deadlift": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "dumbbell face pull": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell floor press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell fly": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell front raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell front squat": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell goblet squat": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell hammer curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell lateral raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell lunge": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell preacher curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell pullover": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell reverse curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell reverse fly": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell romanian deadlift": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "dumbbell shoulder press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "dumbbell shrug": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell skull crusher": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell split squat": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell step up to balance": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell sumo squat": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell tricep extension": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "dumbbell tricep kickback": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "elliptical trainer": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "ez bar bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "ez bar curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "ez bar lying triceps extension": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "ez bar reverse curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "ez bar shrug": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "ez bar spider curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "ez bar upright row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "fire hydrant": [
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "flexed arm hang": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "floor ez bar press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "floor press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "flutter kicks": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "front lever": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "glute bridge": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "glute bridge hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "goblet squat": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "good morning": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "hack squat": [
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "hack squat calf raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "handstand hold": [
+  "knee_safe",
+  "no_axial_load"
+ ],
+ "handstand push ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "hanging l sit": [
+  "knee_safe",
+  "no_axial_load"
+ ],
+ "hanging leg raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "hanging tuck hold": [
+  "knee_safe",
+  "no_axial_load"
+ ],
+ "heel to toe walk": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "heel touches": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "hex bar deadlift": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "high foot leg press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "high plank": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "hip adduction": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "horizontal leg press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "human flag": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "hyperextension bench hold": [
+  "knee_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "inchworm": [
+  "knee_safe",
+  "no_axial_load"
+ ],
+ "incline barbell bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "incline dumbbell curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "incline dumbbell fly": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "incline dumbbell press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "incline ez bar bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "incline hammer curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "incline plank hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "incline push up": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "incline treadmill walk": [
+  "knee_safe",
+  "lower_back_safe"
+ ],
+ "inverted row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "isometric neck lateral flexion": [
+  "shoulder_safe"
+ ],
+ "isometric split squat": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "kettlebell bottoms up hold": [
+  "shoulder_safe"
+ ],
+ "kettlebell curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "kettlebell curl iso hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "kettlebell deadlift": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "kettlebell farmer s walk": [
+  "knee_safe"
+ ],
+ "kettlebell halo": [
+  "shoulder_safe"
+ ],
+ "kettlebell lunge press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "kettlebell offset reverse lunge and press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "kettlebell overhead hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "kettlebell pistol squat": [
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "kettlebell rack hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "kettlebell rotational lunge": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "kettlebell russian twist": [
+  "knee_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "kettlebell single leg deadlift": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "kettlebell squat": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "kettlebell step up to balance": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "kettlebell swing": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "kettlebell tibialis raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "kettlebell turkish get ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "kettlebell windmills": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "knee push ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "kneeling cable row": [
+  "lower_back_safe"
+ ],
+ "l sit": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "lat pulldown": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "leg extension": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "leg press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "lunge": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "lying leg curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "lying tricep extension": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "machine assisted dips": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "machine back extension": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "machine bicep curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "machine calf raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "machine chest fly": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "machine chest press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "machine hip abduction": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "machine reverse fly": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "machine seated crunch": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "machine shoulder press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "machine triceps extension": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "mountain climbers": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "muscle ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "negative pull ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "neutral grip pull ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "nordic hamstring curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "one arm dumbbell preacher curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "one arm dumbbell shoulder press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "one arm kettlebell bicep curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "one arm kettlebell bottoms up press": [
+  "shoulder_safe"
+ ],
+ "one arm kettlebell floor glute bridge press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "one arm kettlebell floor press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "one arm kettlebell front squat": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "one arm kettlebell push press": [
+  "knee_safe"
+ ],
+ "one arm kettlebell row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "one arm kettlebell shoulder press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "one arm kettlebell swing": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "one arm seated cable row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "overhead tricep extension": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "pause deadlift": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "pause pull up": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "pause squat": [
+  "knee_safe"
+ ],
+ "paused bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "paused incline bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "paused overhead press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "pec deck": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "pendlay row": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "pike push ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "planche": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "planche lean": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "plank": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "plank knee tuck": [
+  "knee_safe",
+  "no_axial_load"
+ ],
+ "plate loaded donkey calf raise": [
+  "knee_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "plate loaded glute drive": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "plate loaded lateral raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "plate loaded seated dip machine": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "plate loaded shrug": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "preacher curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "preacher hammer curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "pseudo planche push ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "pull up": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "push press": [
+  "knee_safe"
+ ],
+ "push up": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "rear delt fly": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "renegade row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "reverse crunches": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "reverse curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "reverse grip bent over row": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "reverse grip lat pulldown": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "reverse lunge": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "reverse nordic curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "reverse plank": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "ring dead hang": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "ring dips": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "ring face pull": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "ring l sit": [
+  "knee_safe",
+  "no_axial_load"
+ ],
+ "ring plank": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "ring support hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "romanian deadlift": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "rowing machine": [
+  "no_axial_load"
+ ],
+ "russian twist": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "scapular pull ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "scissor kicks": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "seated cable row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "seated calf raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "seated dip machine": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "seated dumbbell curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "seated dumbbell lateral raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "seated dumbbell shoulder press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "seated dumbbell tricep extension": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "seated smith machine shoulder press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "shrimp squat": [
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "side lunge": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "side lying hip abduction": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "side lying hip abduction hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "side lying hip adduction": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "side lying hip adduction hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "side plank": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "side plank leg lift hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "side plank with leg lift": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "single arm chest supported dumbbell row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "single arm dumbbell bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "single arm dumbbell row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "single arm hammer curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "single arm machine shoulder press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "single arm plank": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "single arm plate loaded lateral raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "single arm tricep pushdown": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "single leg box squat": [
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "single leg extension": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "single leg hip thrust": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "single leg hip thrust hold": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "single leg lying leg curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "single leg press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "single leg rdl hold": [
+  "knee_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "single leg romanian deadlift": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "sit ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "six inch hold": [
+  "knee_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "skierg": [
+  "no_axial_load"
+ ],
+ "skull crusher": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "sled push": [
+  "knee_safe",
+  "no_axial_load"
+ ],
+ "smith machine bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "smith machine bent over row": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "smith machine bulgarian split squat": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "smith machine calf raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "smith machine decline bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "smith machine good morning": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "smith machine hip thrust": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "smith machine incline bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "smith machine reverse grip bent over row": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "smith machine reverse lunge": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "smith machine shoulder press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "smith machine shrug": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "smith machine split squat": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "smith machine upright row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "spider curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "spiderman push up": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "split squat": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "spoto press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "squat hold": [
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "squat pulse": [
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "stability ball hip bridge": [
+  "lower_back_safe"
+ ],
+ "standing calf raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "standing hip abduction": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "stationary bike": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "step up to balance": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "step ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "stiff leg deadlift": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "straight arm pulldown": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "straight bar cable front raise": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "straight bar dips": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "strict curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "sumo deadlift": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "superman": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "supported single leg stand": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "t bar row": [
+  "knee_safe",
+  "shoulder_safe"
+ ],
+ "tandem stance": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "thoracic bridge": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "thruster": [
+  "knee_safe"
+ ],
+ "triceps dip hold on bench": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "triceps dip hold on dip bars": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "trx plank": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "trx side plank": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "v bar lat pulldown": [
+  "lower_back_safe",
+  "shoulder_safe"
+ ],
+ "v sit": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "v ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "walking": [
+  "knee_safe",
+  "lower_back_safe"
+ ],
+ "walking lunge": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "wall push ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "wall sit": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "weighted dips": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "weighted pull up": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "weighted wall crunch": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "wide grip bench press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "wide grip pull ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load"
+ ],
+ "wide grip push ups": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "wide grip seated cable row": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "wide stance leg press": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "wrist roller": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ],
+ "zottman curl": [
+  "knee_safe",
+  "lower_back_safe",
+  "no_axial_load",
+  "shoulder_safe"
+ ]
+}

@@ -145,6 +145,22 @@ export function rankForGoal(pool, goal) {
   return pool.map((o, i) => ({ o, i, s: score(o) })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.o);
 }
 
+/**
+ * The allergies an option may touch, from every food in it. Suggestions are
+ * filtered on this (the food log only warns), so an option that might hurt
+ * someone is never offered. A food the catalogue does not know is skipped
+ * here: dietCatalogue tests guarantee every option item exists.
+ */
+export function optionAllergenHits(option, allergies) {
+  if (!allergies?.length) return [];
+  const hits = new Set();
+  for (const item of option.items) {
+    const food = FOOD_BY_NAME.get(item.food);
+    if (food) for (const hit of allergenWarningsFor(food, allergies)) hits.add(hit);
+  }
+  return [...hits];
+}
+
 function render(option, scale, allergies, foodIds) {
   const near = Math.abs(scale - 1) <= 0.08;
   const warnings = new Set();
@@ -187,6 +203,13 @@ export function buildDietDay({
   const goal = goalKeyFor(goals);
   const slots = SLOTS.map((slot) => {
     let pool = OPTIONS.filter((o) => o.slot === slot.key && eligible(o, cls));
+    // Allergens: leave out anything that may contain one. If that empties the
+    // slot, say so rather than offering the risky options with a warning.
+    const eligibleCount = pool.length;
+    if (allergies?.length) pool = pool.filter((o) => optionAllergenHits(o, allergies).length === 0);
+    if (!pool.length) {
+      return { ...slot, logSlot: LOG_SLOT[slot.key], options: [], noSafeOptions: eligibleCount > 0 };
+    }
     const take = Math.min(pool.length, slot.key === 'early_morning' ? 3 : OPTIONS_PER_SLOT);
     // Lean towards the goal without losing variety: drop only the weakest third
     // of a roomy pool, and never go below what a slot needs.

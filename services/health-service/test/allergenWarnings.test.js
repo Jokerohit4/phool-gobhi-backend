@@ -12,7 +12,31 @@ test('chip allergens match by what the food is called', () => {
 
 test("the user's own words match as a whole word", () => {
   assert.deepEqual(allergenWarningsFor(food('Mango lassi'), ['mango']), ['mango']);
-  assert.deepEqual(allergenWarningsFor(food('Mangoes'), ['mango']), []);
+  // A plural is the same food: for an allergy, over-warning beats missing it.
+  assert.deepEqual(allergenWarningsFor(food('Mangoes'), ['mango']), ['mango']);
+  assert.deepEqual(allergenWarningsFor(food('Mangosteen'), ['mango']), []);
+});
+
+test('everyday words map to the allergen chips', () => {
+  assert.deepEqual(allergenWarningsFor(food('Peanuts'), ['peanut']), ['peanut']);
+  assert.deepEqual(allergenWarningsFor(food('Paneer'), ['dairy']), ['dairy']);
+  assert.deepEqual(allergenWarningsFor(food('Paneer'), ['lactose']), ['lactose']);
+  assert.deepEqual(allergenWarningsFor(food('Roti / chapati'), ['gluten']), ['gluten']);
+  assert.deepEqual(allergenWarningsFor(food('Prawns, cooked'), ['seafood']), ['seafood']);
+  assert.deepEqual(allergenWarningsFor(food('Almonds'), ['nuts']), ['nuts']);
+  assert.deepEqual(allergenWarningsFor(food('Apple'), ['nuts']), []);
+});
+
+test('dishes whose recipe carries an allergen the name hides are caught', () => {
+  assert.deepEqual(allergenWarningsFor(food('Poha, cooked'), ['peanuts']), ['peanuts']);
+  assert.deepEqual(allergenWarningsFor(food('Khichdi'), ['milk']), ['milk']);
+  assert.deepEqual(allergenWarningsFor(food('Sambar'), ['mustard']), ['mustard']);
+  assert.deepEqual(allergenWarningsFor(food('Pav bhaji'), ['wheat_gluten']), ['wheat_gluten']);
+  assert.deepEqual(allergenWarningsFor(food('Poha, cooked'), ['egg']), []);
+});
+
+test('ingredient names count when a food has them', () => {
+  assert.deepEqual(allergenWarningsFor(food('House chutney', { ingredients: [{ name: 'roasted peanuts' }, 'salt'] }), ['peanuts']), ['peanuts']);
 });
 
 test('short keywords do not fire inside other words', () => {

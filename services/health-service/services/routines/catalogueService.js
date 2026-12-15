@@ -6,6 +6,7 @@ import { createTtlCache } from '../../utils/ttlCache.js';
 import { normaliseLang } from '../contentService.js';
 import { equipmentFit } from '../homeSetup.js';
 import { locationFit } from './locationFit.js';
+import { loadExercisePool, loadUserZones, normaliseZones, personaliseTemplate } from '../safety/exerciseSafetyView.js';
 
 export const includeExercises = {
   exercises: { include: { exercise: true }, orderBy: { order: 'asc' } },
@@ -56,10 +57,16 @@ export async function listCatalogueService(userId, langParam) {
     loadCatalogue(),
     // Best-effort: a failed read costs the fit badge, never the list.
     (async () => prisma.personalisationProfile.findUnique({
-      where: { userId }, select: { homeEquipment: true, homeSetupAt: true },
+      where: { userId }, select: { homeEquipment: true, homeSetupAt: true, injuryZones: true },
     }))().catch(() => null),
   ]);
-  return templates.map((t) => shapeCatalogueRoutine(t, lang, profile));
+  // Exercises that load a body part the user flagged are swapped for gentler
+  // ones; the response says which (`safetyAdjustments`).
+  const zones = normaliseZones(profile?.injuryZones);
+  const pool = zones.length ? await loadExercisePool().catch(() => null) : null;
+  return templates.map((t) => shapeCatalogueRoutine(
+    pool ? personaliseTemplate(t, zones, pool) : t, lang, profile,
+  ));
 }
 
 const httpError = (status, message) => Object.assign(new Error(message), { status });
@@ -88,7 +95,11 @@ export async function cloneTemplateService(userId, templateId, langParam) {
   });
   if (!source) throw httpError(404, 'Routine not found');
   const text = pickText(source, lang);
-  return prisma.workoutTemplate.create({
+  // The copy is made from the gentler view, so it is safe from the first set.
+  const zones = await loadUserZones(userId);
+  const pool = zones.length ? await loadExercisePool().catch(() => null) : null;
+  const personalised = pool ? personaliseTemplate(source, zones, pool) : source;
+  const created = await prisma.workoutTemplate.create({
     data: {
       userId,
       name: text.name,
@@ -98,7 +109,7 @@ export async function cloneTemplateService(userId, templateId, langParam) {
       level: source.level,
       estMinutes: source.estMinutes,
       exercises: {
-        create: source.exercises.map((e, i) => ({
+        create: personalised.exercises.map((e, i) => ({
           exerciseId: e.exerciseId,
           order: i,
           phase: e.phase,
@@ -116,4 +127,5 @@ export async function cloneTemplateService(userId, templateId, langParam) {
     },
     include: includeExercises,
   });
+  return personalised.safetyAdjustments ? { ...created, safetyAdjustments: personalised.safetyAdjustments } : created;
 }

@@ -11,7 +11,12 @@ import { fetchUserProfileInternal } from '../utils/fetchUserProfile.js';
 const EXPERIENCE_LEVELS = ['none', 'lt_1_year', 'one_to_three_years', 'over_three_years'];
 const ENERGY_PATTERNS = ['morning', 'afternoon', 'evening'];
 const PROGRAMMING_MODES = ['neutral', 'female_default', 'low_impact_recovery'];
-const INJURY_ZONES = ['knee', 'shoulder', 'lower_back', 'wrist', 'neck', 'elbow'];
+// Body zones, then movements the onboarding "Movements to avoid" chips map to.
+// Movements steer exercise choice only; they are not muscle groups to rest.
+const INJURY_ZONES = [
+  'knee', 'shoulder', 'lower_back', 'wrist', 'neck', 'elbow',
+  'impact', 'overhead', 'bend_twist', 'grip',
+];
 
 // Same posture as biometricService's METRIC_BOUNDS: reject typos and unit
 // mix-ups, never comment on the value itself.
