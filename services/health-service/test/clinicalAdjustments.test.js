@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { computeTargets } from '../services/ledger/targetEngine.js';
 import {
-  loadClinicalContext, shapeMacros, deficitCapKcal, CLINICAL_PROVISIONAL,
+  loadClinicalContext, shapeMacros, deficitCapKcal, CLINICAL_RULES,
 } from '../services/ledger/clinicalAdjustments.js';
 
 const body = { weightKg: 90, heightCm: 170, age: 45, sex: 'male', activity: 'light', hasWorkoutToday: false };
@@ -17,7 +17,7 @@ test('no clinical context leaves targets exactly as before', () => {
 test('a stated condition caps carbs by energy share and records it', () => {
   const plain = computeTargets(['general_health'], body);
   const shaped = computeTargets(['general_health'], body, { conditionType: 'diabetes', onMedication: false });
-  const cap = Math.floor((shaped.targets.kcal * CLINICAL_PROVISIONAL.maxCarbFraction.diabetes) / 4);
+  const cap = Math.floor((shaped.targets.kcal * CLINICAL_RULES.maxCarbFraction.diabetes) / 4);
   assert.ok(plain.targets.carbsG > cap, 'fixture should exceed the cap');
   assert.equal(shaped.targets.carbsG, cap);
   assert.ok(shaped.targets.fatG > plain.targets.fatG);

@@ -271,7 +271,7 @@ export function computeTargets(goals, raw, clinical = null) {
   }
 
   const adjustment = goalAdjustmentKcal(goalList, i.weightKg);
-  // Provisional condition rule: a person on medicines for a stated condition
+  // Condition rule: a person on medicines for a stated condition
   // gets a smaller deficit. Only ever shrinks a deficit; see clinicalAdjustments.js.
   const clinicalCap = deficitCapKcal(clinical);
   const appliedClinical = [];

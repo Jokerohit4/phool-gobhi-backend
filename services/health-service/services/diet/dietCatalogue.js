@@ -6,10 +6,11 @@
 // food exists, has a known sugar value, and that each option stays inside
 // limits for its slot.
 //
-// PROVISIONAL: written for people with diabetes or prediabetes (lower
-// carbohydrate, high fibre, protein with every meal, little free sugar). The
-// choices and portions need review by the clinical partner before public
-// release. Nothing here names or advises a medicine.
+// Written for people with diabetes or prediabetes (lower carbohydrate, high
+// fibre, protein with every meal, little free sugar). Review status: clinician
+// testing under way from 2026-12-15; anything they flag is fixed here and the
+// routine version in dietRoutine.js is bumped. Nothing here names or advises a
+// medicine.
 //
 // diet: 'veg' | 'egg' | 'non_veg'. A vegetarian sees veg only, an eggetarian
 // veg + egg, a non-vegetarian everything.

@@ -1,12 +1,13 @@
-// Condition-aware nutrition targets. PROVISIONAL: NOT CLINICALLY REVIEWED.
+// Condition-aware nutrition targets.
 //
 // A person who told the app they have diabetes or prediabetes gets targets
-// shaped for that, instead of the general-population split. Every number below
-// is a placeholder chosen to be conservative and to be replaced when a clinical
-// partner signs off. That is why:
+// shaped for that, instead of the general-population split. The numbers below
+// are deliberately conservative. Review status: clinician testing under way
+// from 2026-12-15; anything they flag is retuned here and CLINICAL_RULES_VERSION
+// is bumped. That is why:
 //
-//   * The rules are always on (product decision 2026-12), so the numbers MUST
-//     be reviewed by the clinical partner before public release.
+//   * The rules are always on (product decision 2026-12), so the numbers are
+//     kept in one place a reviewer can read.
 //   * All thresholds live in this one object, so a reviewer reads one place.
 //   * Each target row records what was applied (`inputs.clinical`), with
 //     RULES_VERSION, so a later retune never rewrites how an old target was made.
@@ -16,9 +17,9 @@
 // only as a reason to be MORE cautious about a calorie deficit. The fixed
 // "check with your doctor" note is the only medicine-related text.
 
-export const CLINICAL_RULES_VERSION = 'provisional-1';
+export const CLINICAL_RULES_VERSION = 'v1';
 
-export const CLINICAL_PROVISIONAL = Object.freeze({
+export const CLINICAL_RULES = Object.freeze({
   // Carbohydrate share of total energy. Targets above this are pulled down and
   // the freed energy goes to fat (still capped by maxFatFraction).
   maxCarbFraction: { diabetes: 0.45, prediabetes: 0.45 },
@@ -45,7 +46,7 @@ export const CONDITION_TYPES = Object.freeze(['diabetes', 'prediabetes']);
 /** Cap on a requested deficit (negative kcal), or null when none applies. */
 export function deficitCapKcal(clinical) {
   if (!clinical || !CONDITION_TYPES.includes(clinical.conditionType) || !clinical.onMedication) return null;
-  return CLINICAL_PROVISIONAL.maxDeficitKcalOnMedication[clinical.conditionType] ?? null;
+  return CLINICAL_RULES.maxDeficitKcalOnMedication[clinical.conditionType] ?? null;
 }
 
 /**
@@ -55,7 +56,7 @@ export function deficitCapKcal(clinical) {
 export function shapeMacros({ kcal, proteinG, carbsG, fatG, fibreG }, clinical) {
   const type = clinical?.conditionType;
   if (!CONDITION_TYPES.includes(type)) return { macros: { carbsG, fatG, fibreG }, applied: [] };
-  const rules = CLINICAL_PROVISIONAL;
+  const rules = CLINICAL_RULES;
   const applied = [];
   let carbs = carbsG;
   let fat = fatG;
@@ -80,8 +81,8 @@ export function shapeMacros({ kcal, proteinG, carbsG, fatG, fibreG }, clinical) 
 export function sugarLimitG(kcal, clinical) {
   const type = clinical?.conditionType;
   if (!CONDITION_TYPES.includes(type) || !(kcal > 0)) return null;
-  const fromEnergy = Math.floor((kcal * CLINICAL_PROVISIONAL.maxSugarFraction[type]) / 4);
-  return Math.max(CLINICAL_PROVISIONAL.minSugarLimitG, fromEnergy);
+  const fromEnergy = Math.floor((kcal * CLINICAL_RULES.maxSugarFraction[type]) / 4);
+  return Math.max(CLINICAL_RULES.minSugarLimitG, fromEnergy);
 }
 
 /**

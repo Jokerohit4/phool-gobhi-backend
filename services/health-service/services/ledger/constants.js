@@ -95,8 +95,7 @@ export const POINTS = {
   proteinShort: -5,
 
   // Sugar, only for people whose target carries a sugar limit (a stated
-  // condition; see clinicalAdjustments.js). PROVISIONAL pending clinical
-  // review. Over the limit costs; staying within it earns only when every food
+  // condition; see clinicalAdjustments.js). Over the limit costs; staying within it earns only when every food
   // logged that day has sugar data, so missing data can never be rewarded.
   sugarWithinLimit: 5,
   sugarOverLimit: -5,

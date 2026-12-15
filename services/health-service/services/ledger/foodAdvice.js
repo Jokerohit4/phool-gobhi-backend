@@ -1,8 +1,8 @@
 // Plain-language eating tips attached to a food, as keys the app translates.
 //
-// PROVISIONAL, like the other condition-aware rules: the wording and the rule
-// need the clinical partner's sign-off. The tips are about how to eat the food,
-// never about a medicine.
+// Review status, like the other condition-aware rules: clinician testing under
+// way from 2026-12-15. The tips are about how to eat the food, never about a
+// medicine.
 //
 // Shown only to people with a diabetes or prediabetes condition on their
 // profile (see adviceForUser). The tips are about glycaemic response, so they

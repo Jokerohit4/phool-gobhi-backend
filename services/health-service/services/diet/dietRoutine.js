@@ -3,7 +3,7 @@
 // Same content for everyone; what changes is WHICH options are shown (the
 // user's diet type), HOW MUCH (grams scaled to their calorie target) and the
 // warnings on each option (their allergies, warn-only like the food log).
-// PROVISIONAL, see dietCatalogue.js.
+// Review status: see dietCatalogue.js.
 
 import { FOODS } from '../../prisma/seed/foods.seed.js';
 import { allergenWarningsFor } from '../ledger/allergenWarnings.js';
@@ -11,7 +11,7 @@ import { DAIRY, FRUITS, JAIN_EXCLUDED, OPTIONS, SLOTS } from './dietCatalogue.js
 import { localiseDay, localiseFood, localiseGroup } from './dietText.js';
 import { aggregate } from './shoppingList.js';
 
-export const DIET_ROUTINE_VERSION = 'provisional-1';
+export const DIET_ROUTINE_VERSION = 'v1';
 // The average day in the catalogue, in kcal. Portions scale by target / this.
 export const BASELINE_KCAL = 1455;
 export const MIN_SCALE = 0.8;

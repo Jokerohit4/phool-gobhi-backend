@@ -9,8 +9,7 @@
 // label, and recipes vary. They are written to over-warn rather than
 // under-warn. Sign-off confirmed by the product owner on 2026-12-15. Any new
 // entry needs a fresh review: set the status back to
-// 'pending_nutritionist_review' until it has one. (The diet catalogue itself,
-// dietCatalogue.js, is a separate review and is still provisional.)
+// 'pending_nutritionist_review' until it has one.
 export const FOOD_ALLERGENS_REVIEW_STATUS = 'approved_2026-12-15';
 
 export const FOOD_ALLERGENS = {

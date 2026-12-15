@@ -1,10 +1,11 @@
 // The lifestyle guide: plain-language, detailed instructions that sit beside
-// the daily diet routine. PROVISIONAL like the rest: written for adults with
-// diabetes or prediabetes and for general wellness, and it needs the clinical
-// partner's review before public release. It never names or advises a
-// medicine, and it always points back to the user's own doctor.
+// the daily diet routine, written for adults with diabetes or prediabetes and
+// for general wellness. Review status: clinician testing under way from
+// 2026-12-15; anything they flag is fixed here and the version is bumped. It
+// never names or advises a medicine, and it always points back to the user's
+// own doctor.
 
-export const LIFESTYLE_GUIDE_VERSION = 'provisional-1';
+export const LIFESTYLE_GUIDE_VERSION = 'v1';
 
 export const LIFESTYLE_GUIDE = [
   {

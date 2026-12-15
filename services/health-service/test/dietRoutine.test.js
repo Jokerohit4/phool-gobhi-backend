@@ -73,7 +73,7 @@ test('each option stays inside its slot limits, with little free sugar', () => {
   }
 });
 
-test('the average day matches the provisional condition rules', () => {
+test('the average day matches the condition rules', () => {
   let kcal = 0, carbs = 0, fibre = 0;
   for (const s of SLOTS) {
     const pool = OPTIONS.filter((o) => o.slot === s.key).map((o) => optionTotals(o));
