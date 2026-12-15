@@ -153,10 +153,10 @@ export const saveSetup = async (req, res) => {
 // includeUnverified defaults TRUE on this route, and that is a deliberate
 // departure from the service default.
 //
-// The seeded catalogue is entirely unverified pending nutritionist sign-off, so
-// the service default would return an empty list to every user and the food log
-// would be unusable. The alternative - shipping only verified foods - means
-// shipping no foods. What makes this acceptable rather than a shortcut: the
+// Foods that have not been signed off yet (new seeds, lookups, photo foods) are
+// unverified, so the service default would hide them and the food log would be
+// missing foods people actually eat. The alternative - shipping only verified
+// foods - means shipping fewer foods. What makes this acceptable rather than a shortcut: the
 // rows are clearly labelled `source: 'estimate'` in the database, the response
 // carries that flag through to the client, and the numbers are never presented
 // as authoritative. Once a nutritionist signs the catalogue off this can

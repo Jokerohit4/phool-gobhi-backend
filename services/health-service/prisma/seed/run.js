@@ -6,8 +6,8 @@ import { compositionForFood } from '../../services/ledger/foodComposition.js';
 //
 // Writes the FOODS array from foods.seed.js into FoodItem. Every row lands as
 // `source: 'estimate'`, `verified: false` — see the header of foods.seed.js for
-// why, and for the review process that has to happen before any of it is
-// treated as authoritative.
+// why, and for the review process a new food goes through before it is treated
+// as authoritative.
 //
 // Idempotent on (name, basis), matched case-insensitively, because "Rice,
 // cooked (white)" and "rice, cooked (white)" are the same food and a re-run
@@ -139,7 +139,7 @@ async function seed() {
   console.log(
     `foods seeded: ${created} created, ${updated} updated, ${skipped} verified-and-untouched, ${FOODS.length} total`,
   );
-  console.log('all rows are source=estimate, verified=false pending nutritionist sign-off');
+  console.log('new rows land source=estimate, verified=false; the original catalogue was signed off on 2026-12-15 (migration 20261215000000_food_catalogue_signoff)');
 }
 
 seed()

@@ -7,16 +7,21 @@ import { FOOD_VARIANTS } from './food-variants.seed.js';
 // of the cooked, as-served form of each food, written to make the food log
 // usable while the real data is sourced and signed off.
 //
-// `source: 'estimate'` and `verified: false` on every row is the point, not an
-// oversight. Marking these 'ifct2017' would be a false provenance claim, and
-// it is the kind of claim nobody re-checks once it is in a database. The pair
-// of fields exists so the two things stay separable: a value that is
-// *traceable* is not the same as a value that is *authoritative*.
+// `source: 'estimate'` on every row is the point, not an oversight. Marking
+// these 'ifct2017' would be a false provenance claim, and it is the kind of
+// claim nobody re-checks once it is in a database. The pair of fields exists so
+// the two things stay separable: a value that is *traceable* is not the same as
+// a value that is *authoritative*.
 //
-// Until a nutritionist signs these off, food search returns them only when the
-// caller opts in with `includeUnverified`. A user who wants to log a katori of
-// something we do not carry can; nobody is silently scored against a number
-// nobody has checked.
+// REVIEW STATUS: the 180 foods below were checked and signed off on 2026-12-15
+// (confirmed by the product owner; migration 20261215000000_food_catalogue_signoff
+// sets verified = true and records that in verifiedBy). Their source stays
+// 'estimate': reviewed approximations, still not IFCT table values. A food added
+// to this file later is seeded unverified until it has been checked the same way.
+//
+// An unverified row is returned by food search only when the caller opts in with
+// `includeUnverified`, so nobody is silently scored against a number nobody has
+// checked.
 //
 // TO FINISH THIS PROPERLY:
 //   1. Replace `source: 'estimate'` with 'ifct2017' and the real values,

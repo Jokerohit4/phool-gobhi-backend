@@ -123,8 +123,8 @@ router.get(
 // ---- Food -----------------------------------------------------------------
 
 // includeUnverified defaults to true here. See the comment on searchFoods: the
-// catalogue ships unverified pending nutritionist sign-off, and the alternative
-// is a food log with nothing in it.
+// food log includes foods not yet signed off (new seeds, lookups, photo foods),
+// and the alternative is a food log missing foods people actually eat.
 router.get('/ledger/foods', ...nutrition, ledgerCtrl.searchFoods);
 router.post('/ledger/foods/lookup', ...nutrition, ledgerCtrl.lookupFoodByText);
 // The picker's opening list, before a query is typed. Registered before the
