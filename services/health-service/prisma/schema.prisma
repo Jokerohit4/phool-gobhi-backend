@@ -828,7 +828,7 @@ model PersonalisationProfile {
   // other weight field in this schema.
   setupWeightKg    Decimal?         @db.Decimal(8, 2)
   experienceLevel  ExperienceLevel?
-  // Free-form list from a fixed chip set (knee/shoulder/lower_back/wrist/…).
+  // Free-form list from a fixed chip set (knee/shoulder/lower_back/wrist/elbow/…).
   // Used only to bias volume/impact away from those zones — never rendered
   // back as anything diagnostic.
   injuryZones      String[]

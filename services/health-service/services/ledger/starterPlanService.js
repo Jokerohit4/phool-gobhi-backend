@@ -202,6 +202,7 @@ function injuryBias(template, profile) {
   const affectedGroups = new Set();
   for (const zone of profile.injuryZones) {
     if (zone === 'knee') ['legs', 'cardio'].forEach((x) => affectedGroups.add(x));
+    if (zone === 'elbow') ['arms', 'chest', 'back'].forEach((x) => affectedGroups.add(x));
     if (['shoulder', 'wrist', 'neck'].includes(zone)) ['shoulders', 'chest', 'arms'].forEach((x) => affectedGroups.add(x));
     if (zone === 'lower_back') ['back', 'core', 'legs'].forEach((x) => affectedGroups.add(x));
   }

@@ -153,6 +153,8 @@ const INJURY_ZONE_GROUPS = {
   shoulder: ['shoulders', 'chest'],
   lower_back: ['back', 'legs'],
   wrist: ['arms', 'chest'],
+  // Elbows take the load in every press (chest/arms) and every pull (back).
+  elbow: ['arms', 'chest', 'back'],
   neck: ['shoulders'],
 };
 
