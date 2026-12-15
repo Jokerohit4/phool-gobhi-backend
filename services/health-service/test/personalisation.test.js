@@ -99,6 +99,18 @@ test('an elbow zone limits pressing and pulling groups, not legs', async () => {
   assert.equal(status('legs'), 'ready', 'legs are untouched by an elbow limit');
 });
 
+test('hip and ankle zones limit the leg group, like the knee', async () => {
+  for (const zone of ['hip', 'ankle']) {
+    profile = { programmingMode: 'neutral', injuryZones: [zone] };
+    sessionExercises = [];
+    templates = [];
+    const result = await getMuscleReadinessService(1);
+    const status = (group) => result.readiness.find((r) => r.muscleGroup === group).status;
+    assert.equal(status('legs'), 'limited', `${zone} steers volume away from legs`);
+    assert.equal(status('arms'), 'ready', `${zone} leaves the arms alone`);
+  }
+});
+
 test('recovery mode stretches the window, so a recently-trained group stays recovering', async () => {
   // Chest trained 2 days ago: exactly at its neutral 2-day window (ready),
   // but under recovery mode's 1.5x window (3 days) it is not.

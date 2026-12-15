@@ -14,7 +14,7 @@ const PROGRAMMING_MODES = ['neutral', 'female_default', 'low_impact_recovery'];
 // Body zones, then movements the onboarding "Movements to avoid" chips map to.
 // Movements steer exercise choice only; they are not muscle groups to rest.
 const INJURY_ZONES = [
-  'knee', 'shoulder', 'lower_back', 'wrist', 'neck', 'elbow',
+  'knee', 'shoulder', 'lower_back', 'wrist', 'neck', 'elbow', 'hip', 'ankle',
   'impact', 'overhead', 'bend_twist', 'grip',
 ];
 

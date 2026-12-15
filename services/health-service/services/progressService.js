@@ -156,6 +156,8 @@ const INJURY_ZONE_GROUPS = {
   // Elbows take the load in every press (chest/arms) and every pull (back).
   elbow: ['arms', 'chest', 'back'],
   neck: ['shoulders'],
+  hip: ['legs'],
+  ankle: ['legs', 'cardio'],
 };
 
 // FR-25's female_default: the doc's stated bias is lower-body/hip-mobility
