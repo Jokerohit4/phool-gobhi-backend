@@ -747,6 +747,7 @@ export const closeScoreDay = handle(async (req) => {
 // anywhere on this path - see medicalDocumentStorage.js.
 
 const DOC_KINDS = ['prescription', 'lab_report', 'scan', 'other'];
+const MAX_DOCS_PER_INJURY = 20;
 
 export const createDoctorPlanNote = handle(async (req) => saveDoctorPlanNote({
   prisma, storage: medicalDocumentStorage, userId: req.userId,
@@ -791,6 +792,35 @@ export const uploadMedicalDocument = handle(async (req) => {
     }
   }
 
+  // Optional link to one of the caller's own injuries (a report or X-ray for
+  // it). Same rules as the appointment link: checked before any bytes are
+  // stored, scoped to userId, and capped so one injury cannot hold an unbounded
+  // pile of files.
+  let injuryId = null;
+  if (req.body?.injuryId !== undefined && req.body.injuryId !== '') {
+    injuryId = Number(req.body.injuryId);
+    if (!Number.isInteger(injuryId) || injuryId <= 0) {
+      const err = new Error('injuryId must be a positive integer');
+      err.status = 400;
+      throw err;
+    }
+    const injury = await prisma.injuryRestriction.findFirst({
+      where: { id: injuryId, userId: req.userId },
+      select: { id: true },
+    });
+    if (!injury) {
+      const err = new Error('No such injury');
+      err.status = 404;
+      throw err;
+    }
+    const attached = await prisma.medicalDocument.count({ where: { injuryId, userId: req.userId } });
+    if (attached >= MAX_DOCS_PER_INJURY) {
+      const err = new Error(`An injury can hold up to ${MAX_DOCS_PER_INJURY} files`);
+      err.status = 400;
+      throw err;
+    }
+  }
+
   const storagePath = await medicalDocumentStorage.saveDocument({
     buffer: req.file.buffer,
     mimeType: req.file.mimetype,
@@ -808,6 +838,7 @@ export const uploadMedicalDocument = handle(async (req) => {
       mimeType: req.file.mimetype,
       sizeBytes: req.file.size,
       appointmentId,
+      injuryId,
     },
   });
 
@@ -835,6 +866,16 @@ export const listMedicalDocuments = handle(async (req) => {
       throw err;
     }
     where.appointmentId = appointmentId;
+  }
+  // `?injuryId=` narrows the list to the files attached to one injury.
+  if (req.query?.injuryId !== undefined && req.query.injuryId !== '') {
+    const injuryId = Number(req.query.injuryId);
+    if (!Number.isInteger(injuryId) || injuryId <= 0) {
+      const err = new Error('injuryId must be a positive integer');
+      err.status = 400;
+      throw err;
+    }
+    where.injuryId = injuryId;
   }
   const docs = await prisma.medicalDocument.findMany({
     where,

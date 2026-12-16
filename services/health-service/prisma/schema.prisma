@@ -826,6 +826,9 @@ model InjuryRestriction {
   resolvedAt    DateTime?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
+  // Reports and X-rays the person attached to this injury. Deleting the injury
+  // keeps the files (they are still the person's records) and unlinks them.
+  documents     MedicalDocument[]
 
   @@index([userId, status])
   @@schema("health")
@@ -2081,11 +2084,15 @@ model MedicalDocument {
   // keeps the document (it is still the user's record) and just unlinks it.
   appointmentId Int?
   appointment   DoctorAppointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  // Set when the file was attached to an injury (a report, X-ray or scan).
+  injuryId      Int?
+  injury        InjuryRestriction? @relation(fields: [injuryId], references: [id], onDelete: SetNull)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
   @@index([userId])
   @@index([appointmentId])
+  @@index([injuryId])
   @@schema("health")
 }
 
