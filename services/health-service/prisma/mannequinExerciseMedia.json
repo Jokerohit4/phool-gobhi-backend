@@ -1,0 +1,354 @@
+{
+  "Running": {
+    "equipment": "other",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/c9bc8c4da8738d418b4803c2b0e853c2c54b6c19fbbb4d38be16c633b2bcfc22.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/ec59a0083e53948c4834c0535ece5a54830eb1231d7e1f8a72e74104fe092bdf.jpg",
+    "bytes": 361843,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Jogging": {
+    "equipment": "other",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/20d5de55be6560acc51473fc1770012e239953a4079a3ce4540964c74c01b263.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/6b4375ca0ec38a6dc39cd12a3f9b667b8117ff578f4cf01aada6b4993ebcf73d.jpg",
+    "bytes": 435591,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Brisk Walking": {
+    "equipment": "other",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/7fccb993519d60946eb1ed8188ee0ece73dfe46214e51f2a2a19cbd9b31abb81.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/c9c691282bbcaf7da2860aa526066a35206805c0d72be2a1eeb2f230a0993690.jpg",
+    "bytes": 432189,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Hiking": {
+    "equipment": "other",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/d62edaa7fea17e0a8ade01853a25d1598ea009d564d88c8d83abd0a44f3189a4.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/b417fe93f2e1747e7d08f8b58ebac5cca233ec11248c26662b898d9d5fececaf.jpg",
+    "bytes": 602584,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "March in Place": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/7f6cde55eb058b01dd5606f45a6010362750b954b5c59616da177678bc5f1736.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/347199140ae411e0066c4bacca084050f0657f32a1cc51744f730f5666cf0c14.jpg",
+    "bytes": 375913,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "High Knees": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/b30cedb9e391c1e49baf1b6d03495738a743bacc2f43fbb16ac5046b06a8ff0b.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/3cb6309e1b584c24cd784c60d250391553ae1d17148a3b6f20bb98e2dd9b25f5.jpg",
+    "bytes": 332698,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Fast Feet": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/e062f14ceb518070011f8bdea9a600c28f32242e7ccb951678c1df27c9d24861.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/e29f2a558a7abc5bddfd8b2936299919d7ac866975bbfc7c22f907f8e99c5c59.jpg",
+    "bytes": 146931,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Standing Knee Drive": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/1cc717154facad0e4d3f1f8c5b18ad9555a9b166c32688c9f05efb43b9afb98c.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/a862d710440811847ba99a9d40b18973d05e710ad61bbe48891a325cc1878e15.jpg",
+    "bytes": 595236,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Butt Kick": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/534a3271103c77d6c15d20bb11cb8aaeb5535c6396ffc50f86d568668d877ce9.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/68b545443b32ae9fd7760a020452c69d66baaaddded61af415a49e19f6b50b6e.jpg",
+    "bytes": 288572,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Reverse Lunge": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/5dea1086c1b29216de2cf5e866ed4f16187283f13778c156fa7172dbcc12d2d8.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/fa94a89062b20cd65cf46d8ab141542cae6aa948791f7c894bc499548d03f83d.jpg",
+    "bytes": 814765,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Step Jack": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/6a07386c13221fdce70f0453b2bf8020853bdacdae9adf727700929929619aa8.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/e47e6e96dcc051740d00417002490795f8dbd9b1d7ce571aafdb9116905898bc.jpg",
+    "bytes": 930419,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Low-Impact Skater": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/5d18ac4284de09466aae7a9af210287c7df76ae4f359054f9896e572bd6b6a14.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/53fceb180a5550a985f54da2c356e119857c0d3d991bcb667358ecb3d28c29f2.jpg",
+    "bytes": 981371,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Aerobic Dance": {
+    "equipment": "other",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/4d6b017d5cdbbd15b37d43ad8d36b3d59844264d34c7d1c910f82f1fb3921384.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/05aea7c3fa3e7fba59fb4471628ae109de53571c44ee536c199d021390a81aaa.jpg",
+    "bytes": 1234234,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Step-up": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/df9b78f54ae6acf250944211aee2bc309a76b67542c6a7ecb3de84f91790f48c.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/978edbb19246ae8e6e48b4db3a3684efea60612e55ff40d83e2cbf11754da8fd.jpg",
+    "bytes": 776915,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Step Aerobics": {
+    "equipment": "other",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/98ef68c2d58e15cd555741d8380d806573449dea511ecade2357ba596b33b87a.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/ac7ce7465f447851ab2266be039f661f50ba9547517827c858b0fed71b46efa9.jpg",
+    "bytes": 776475,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Outdoor Cycling": {
+    "equipment": "other",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/6add052c870ffeda501166de4adcf326aa22cec2d621bc61e8e79b321a84718e.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/4ee487a5cbeb443058102b761ac9018d066fc428ad510a67d325170f0a002aee.jpg",
+    "bytes": 455470,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Swimming": {
+    "equipment": "other",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/c151411238abd35f81b61cafa8f59b8f7587ce2e6aca9b484450d470c5c7e888.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/5bd930958d75a44b17ca4a93e2f0ca13410b873fe962e1d037a8a466f2cafe42.jpg",
+    "bytes": 840831,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Shadow Boxing": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/5a6e92fb61996e807a3f8405bb677bddf895b76a0ab04fa9d28506471c2cc117.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/29c5a6b4621b247cb2ccd4d608ad6649154448da5fe4583fe970ba76ce9fb3cc.jpg",
+    "bytes": 771849,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Bayesian Cable Curl": {
+    "equipment": "cable",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/752876dcedbc8d6394a870f01fe2000f062bb506327eceb6da74a2418d696399.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/070479703397fadd96ace11f63eaab5ad27c992779a397bf16079d904a9fd43f.jpg",
+    "bytes": 288351,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Single-Arm Cable Shoulder Press": {
+    "equipment": "cable",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/57fca04aeadb99d5e529485cb29fe7100be7abcd1697b16671d6b2013eea7524.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/4a4e90f3b42920a0823aaed25265a25d7acad1ee01f179c5451f2c298e45405c.jpg",
+    "bytes": 329503,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Leaning Lateral Raise": {
+    "equipment": "dumbbell",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/bac93745b83a98d49682d882c3eede05cf9b0e9211b9bdd26926f8c10dd5194a.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/cbdc09652d2e2c8894f21dbebb4d7db52d2c552bbef296340b9f157c45f3af75.jpg",
+    "bytes": 247504,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Wall Angel": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/797db7d6c2c3c0f131ed92d70cc64e0dcbab58b415869de92cc330c234d2c6e7.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/757b9a76f9a61c7057975df537a045d7a4c2592de7b21e34502fae7959d32613.jpg",
+    "bytes": 521478,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Wall Slide": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/846faa7c8d6d5cf802e775778d108b27aa7bc1f3b541baa9644bdece7ca8222d.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/3536401285d55a632385d135a711b30d463aae2da529b6f9f72884aee87635ab.jpg",
+    "bytes": 291941,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Prone T Raise": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/3125bb05c08c5207a3219a1b215dbeeffbb77cb165c8ec157e147b7b22c187d0.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/f28b7015c49845b82cd4a03ba82010064661be90e6eba7a5623dda9c1fa923d0.jpg",
+    "bytes": 702940,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Seated Knee Tuck": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/c079de10f7cca94cb0480af710dda6e555acf7f80e526a0e14bfd6ab998ecf56.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/702012e24190959b4f85ed9d600cf64bfedb37e109c915d9a23abaf67d0af88d.jpg",
+    "bytes": 798380,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Dumbbell Dead Bug": {
+    "equipment": "dumbbell",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/f1275e953ae72d606d749383599c634255c13d90eb286eddea8abce4a4badf58.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/2398d77b77ab23732096ba22859d8ca95dc9403e27d2c1ada3ea1886a1a71659.jpg",
+    "bytes": 553072,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Dumbbell Thruster": {
+    "equipment": "dumbbell",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/409cfe2d31ac466af63d51f8cf235da44c19ded3f4386dcb97e38f055a1056d4.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/2cd24b4b3d351b5c96603d249a8ad372f45e3a8b71a50da884b1ace1a71ae303.jpg",
+    "bytes": 778783,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Dumbbell Devil Press": {
+    "equipment": "dumbbell",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/ffc980ace7ec9c2dc3e5a787eec9a1210c1d327b13c018a20dff551aa0027fbe.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/53ccae3378d413bc5093f1f632eb920327dbd9ebb8349b3ba6a7202e452d007a.jpg",
+    "bytes": 1356017,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Suitcase Carry": {
+    "equipment": "dumbbell",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/3b581540b664e245753a2570f0ecd26ec88a00e2b78764a5f605a38e02d1268d.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/a1e8aceaa22c4a2720d3bd275d57db9d7cfac42c67e6abc9069cef7ead065552.jpg",
+    "bytes": 647971,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Kettlebell Halo with Overhead Extension": {
+    "equipment": "kettlebell",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/c7e75212d070386750eb14fe3e9f5deb513452693f70522ddbfe43ecbb9714a5.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/68412e666e847a55b03d309ed5e26fed94a12024012a2375512ff98e79ae54d9.jpg",
+    "bytes": 580643,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Standing Hamstring Stretch": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/e16fa41cffc0e4b531ef6e38ff6072a3b4778affaab11aaac95e46fa20c85756.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/9e2d7d8ad897077e7ad23b7727526d3cdf7ec0c632318af29e126a9971c18e82.jpg",
+    "bytes": 954594,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Tibialis Raise": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/fec5c942fe3a66a709452593545e1d5e368314110e3a3c16e6dccd1c52446c82.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/61354142e581a2802137c5730188d0fb00b354f4240ed2a2fc1ffb628176d612.jpg",
+    "bytes": 117922,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Ankle Mobility Rock": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/6ba565835effb53b17ca67a454e27d5d7a8de6596298ea62af0b39131857e0d2.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/dcea9e3058cb2ea7736243bd0b24084e26693f632b1f03b56b3026ed9b2098d0.jpg",
+    "bytes": 896343,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Thoracic Rotation": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/a2bb3a0d821626c5b0dfa0bd9c477176437136fb3290b0cc6f0d4911ba0acd2b.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/15dba6d48b51ac56779025db03346009dc2f060f5279820130236a224c408776.jpg",
+    "bytes": 1014348,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Wrist Flexor Stretch": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/39e45267ece3bffefc0af8685bc58daa178d12772f5596981a2632dd7d37aede.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/9c8baab2efa118c74cf19c91e45952efcba8cea9f284e5990bdafc6ad488cd4b.jpg",
+    "bytes": 284143,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Figure Four Stretch": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/f191d6e2e13e8dd4a607f25a31f0343f6486961cc4609a1e506f8c7775bcec61.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/d24ba9313b0a07e107862d41b77048d385a9a30d8483c050a15a4d1be582170e.jpg",
+    "bytes": 753751,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Hollow Hold": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/e5e1c642ebd063bb98fd6ba48ac4acc6b6bbf32fb53796e682ec2ee924bebfaf.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/b62be26803ad97fae425c027cf24ba83221c0c2d43aac6bf61a50019e111bd81.jpg",
+    "bytes": 266677,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Deep Squat Hold": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/9589c0986f98a1d5dede58c8b4b83e7e4361a544fe7cf533fe735df977995b2c.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/3b25e218552a978f4898d8c5cc7e8510b269072b4b94588aec3df9150e37f22e.jpg",
+    "bytes": 1260060,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Stability Ball Rollout": {
+    "equipment": "other",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/7e0ddfe311980ec2e0aab5075877283a51c5a58a9f15c689e638468647072174.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/f4a0dc9302e803cd3d1597a0ed1cb66e64cdb11e2e4aa0ab3ea39981be6f30d2.jpg",
+    "bytes": 829078,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Medicine Ball Russian Twist": {
+    "equipment": "other",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/6386d51599e416b438f197ce075b6512016d0216b3ce7336bb2bbdf702d9a336.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/b3559d069ac1d497647336ceb983318941b4bcf0868f669476017723bd45bd22.jpg",
+    "bytes": 1041869,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Dumbbell Squeeze Press": {
+    "equipment": "dumbbell",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/6b50b34e7e94bb603536297e91aee50cbb91ced2d2eb9d74b622bba6ec1d5e6a.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/695a06f79f4edffeb3c3c5744d7dbd7da3f4878de76f48dcc2a22aab3e7649ea.jpg",
+    "bytes": 463197,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Machine Low Row": {
+    "equipment": "machine",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/6b02f37443424f8165d42804bdc3e108fb3184ec5b3f0feab6d3f68552dd3810.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/0bdd7518a68a5ae2df44b2c8caaea7b58a61a73e72692a7d5dfee1d8a116e5c0.jpg",
+    "bytes": 738311,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Machine Hip Thrust": {
+    "equipment": "machine",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/d5c59ba0fefb74d4ab0d3467779dc64294d4ab7e696dd6968f03c3918fe7c64f.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/c624d42c916d3581567db82054b06eca0170aa990165a79523b2915f756fd8c1.jpg",
+    "bytes": 743207,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  },
+  "Yoga Flow": {
+    "equipment": "bodyweight",
+    "gifUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/1c33e0ba242244e3c1e2328c28b00e37bb857c7eb997b78e91066b922e03f963.gif",
+    "imageUrl": "https://storage.googleapis.com/phool-gobhi-exercise-media-dev/mannequin/fc544ba929f0df22508abb8a2dbee83b46c621070414f847eab4e193b73107d1.jpg",
+    "bytes": 1214077,
+    "attribution": "Phool Gobhi original 3D demonstration.",
+    "rights": "phool_gobhi_original"
+  }
+}

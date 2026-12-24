@@ -31,9 +31,6 @@ test('every public catalogue exercise resolves a GIF and photo while reference t
       assert.ok(result.sourceMetadata.poseSequence.frameCount >= 1);
     }
   }
-  const schematic = withExerciseSource({ name: 'March in Place', equipment: 'bodyweight' });
-  assert.equal(schematic.demoGifKind, 'schematic_pose_sequence');
-  assert.match(schematic.mediaAttribution, /original schematic/);
   const hold = withExerciseSource({ name: 'High Plank', equipment: 'bodyweight' });
   assert.equal(hold.demoGifKind, 'hold_reference');
   assert.equal(hold.sourceMetadata.poseSequence.frameCount, 1);
@@ -52,4 +49,20 @@ test('real motion wins over pose references; private and equipment variants rema
   const upgraded = withExerciseSource({ name: 'Cat-Cow', equipment: 'bodyweight', createdByUserId: null,
     demoGifUrl: pose['Overhead Press'].gifUrl });
   assert.match(upgraded.demoGifUrl, /\/references\/753723\//, 'a newly available real motion asset replaces a stored pose fallback');
+});
+
+test('our 3D animations replace every flat schematic, including a stored one', () => {
+  const own = JSON.parse(readFileSync(new URL('../prisma/mannequinExerciseMedia.json', import.meta.url), 'utf8'));
+  const schematics = Object.entries(pose).filter(([, row]) => row.kind === 'schematic_pose_sequence');
+  assert.deepEqual(Object.keys(own).sort(), schematics.map(([name]) => name).sort());
+  const row = pose['March in Place'];
+  const result = withExerciseSource({ name: 'March in Place', equipment: 'bodyweight',
+    demoGifUrl: row.gifUrl, demoImageUrl: row.previewImageUrl, sourceImageUrls: [row.previewImageUrl] });
+  assert.equal(result.demoGifUrl, own['March in Place'].gifUrl);
+  assert.equal(result.demoGifKind, 'motion');
+  assert.equal(result.demoImageUrl, own['March in Place'].imageUrl);
+  assert.deepEqual(result.sourceImageUrls, [own['March in Place'].imageUrl]);
+  const coach = withExerciseSource({ name: 'March in Place', equipment: 'bodyweight',
+    demoGifUrl: 'https://example.test/coach-motion.gif' });
+  assert.equal(coach.demoGifUrl, 'https://example.test/coach-motion.gif');
 });
