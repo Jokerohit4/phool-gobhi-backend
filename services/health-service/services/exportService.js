@@ -457,6 +457,10 @@ export async function buildFullExportService(userId) {
     guidance: {
       profile: await prisma.guidanceProfile.findUnique({ where: { userId } }),
       requests: await prisma.guidanceRequest.findMany({ where: { userId } }),
+      coachNotes: await prisma.coachNote.findMany({
+        where: { userId },
+        select: { kind: true, channel: true, eventDate: true, reason: true, note: true, createdAt: true },
+      }),
       reportReadings: await prisma.healthReport.findMany({
         where: { userId },
         orderBy: { createdAt: 'asc' },
@@ -812,6 +816,7 @@ export async function buildFullExportService(userId) {
           spectaclesType: healthProfile.spectaclesType,
           hometown: healthProfile.hometown,
           medicationsStatus: healthProfile.medicationsStatus,
+          familyDiabetes: healthProfile.familyDiabetes,
           coinKeys: healthProfile.coinKeys,
           basicsAnsweredAt: healthProfile.basicsAnsweredAt,
           createdAt: healthProfile.createdAt,

@@ -103,9 +103,9 @@ test('medication times must be HH:MM and are de-duplicated and sorted', () => {
 // --- coins --------------------------------------------------------------------
 
 test('every question is coin-eligible and completion counts all of them', () => {
-  assert.equal(QUESTION_KEYS.length, 17);
+  assert.equal(QUESTION_KEYS.length, 18);
   for (const k of BASICS_KEYS) assert.ok(QUESTION_KEYS.includes(k));
-  assert.deepEqual(completion([]), { answered: 0, total: 17, percent: 0 });
+  assert.deepEqual(completion([]), { answered: 0, total: 18, percent: 0 });
   assert.equal(completion(QUESTION_KEYS).percent, 100);
 });
 

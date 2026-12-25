@@ -621,6 +621,7 @@ enum BiometricMetric {
   ldl
   hdl
   triglycerides
+  waist_cm
 
   @@schema("health")
 }
@@ -2255,6 +2256,7 @@ model HealthProfile {
   // MedicationReminder; this records the answer so "I take nothing" is
   // distinguishable from "never asked".
   medicationsStatus String?
+  familyDiabetes String?
   // Question keys whose one-time coin has been credited. The coin ledger's
   // idempotency key already makes a second credit impossible; this copy is so
   // the app can show "already earned" without a cross-service call.
@@ -2674,5 +2676,20 @@ model GuidanceRequest {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@index([userId, createdAt])
+  @@schema("health")
+}
+
+model CoachNote {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  kind      String
+  channel   String
+  eventDate String
+  reason    String?
+  note      String?
+  createdBy Int
+  createdAt DateTime @default(now())
+
+  @@index([userId, eventDate])
   @@schema("health")
 }

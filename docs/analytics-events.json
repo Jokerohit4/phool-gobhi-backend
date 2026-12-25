@@ -1528,6 +1528,14 @@
     "since": "2026-11-23",
     "notes": "the app received a push (foreground handler or background/data handler). props notification_id and push_type (both from the push's data payload), app_state (foreground|background|terminated|unknown), seconds_since_sent (optional, from data.sent_at). The OS delivers a visible notification without running app code, so this undercounts delivery; an open implies delivery"
   },
+  "push_token_failed": {
+    "source": "client",
+    "apps": [
+      "phool_gobhi"
+    ],
+    "since": "2026-12-26",
+    "notes": "customer app could not put a push token on the server; once per launch per stage and reason. props stage (get_token|upload), reason (error code or type; never the message or token)"
+  },
   "push_opened": {
     "source": "client",
     "apps": [

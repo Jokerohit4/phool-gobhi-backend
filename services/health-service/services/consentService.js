@@ -197,6 +197,7 @@ export async function deleteAllDataService(userId) {
     // reclaims it.
     prisma.healthReport.deleteMany({ where: { userId } }),
     prisma.guidanceRequest.deleteMany({ where: { userId } }),
+    prisma.coachNote.deleteMany({ where: { userId } }),
     prisma.guidanceProfile.deleteMany({ where: { userId } }),
     // Coach journey (Gobhi the Coach, 2026-10): water and supplement habits
     // are a behavioural record of what someone consumed each day, the

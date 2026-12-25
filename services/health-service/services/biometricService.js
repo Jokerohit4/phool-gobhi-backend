@@ -24,6 +24,7 @@ export const METRIC_UNITS = {
   ldl: 'mg/dL',
   hdl: 'mg/dL',
   triglycerides: 'mg/dL',
+  waist_cm: 'cm',
 };
 
 // Sanity bounds, not medical judgement — these reject typos and unit
@@ -47,6 +48,7 @@ export const METRIC_BOUNDS = {
   ldl: [20, 400],
   hdl: [10, 200],
   triglycerides: [10, 1000],
+  waist_cm: [35, 250],
 };
 
 // Metrics that only ever arrive MEASURED (HealthKit / Health Connect, via the
@@ -255,7 +257,9 @@ export async function listEntriesService(userId, { metric, metrics, from, to } =
   return prisma.biometricEntry.findMany({
     where: {
       userId,
-      ...(wanted ? { metric: { in: wanted } } : {}),
+      // Waist only when asked for by name: older app builds read any metric
+      // they do not know as a weight.
+      ...(wanted ? { metric: { in: wanted } } : { metric: { not: 'waist_cm' } }),
       ...(from || to
         ? { localDate: { ...(from ? { gte: from } : {}), ...(to ? { lte: to } : {}) } }
         : {}),

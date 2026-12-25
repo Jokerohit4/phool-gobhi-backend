@@ -14,7 +14,8 @@
 export async function latestBiometricRows(prisma, userId, { select } = {}) {
   const newest = await prisma.biometricEntry.groupBy({
     by: ['metric'],
-    where: { userId },
+    // Older app builds read a metric they do not know as a weight.
+    where: { userId, metric: { not: 'waist_cm' } },
     _max: { localDate: true },
   });
   const pairs = newest.filter((g) => g._max?.localDate != null);

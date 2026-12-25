@@ -3,6 +3,7 @@ import { Router } from 'express';
 import axios from 'axios';
 import prisma from '../db/prisma.js';
 import { requireAuth, requireRole, requireInternal } from '../middleware/requireAuth.js';
+import { parseCoachNote } from '../utils/coachNote.js';
 import { requireFeatureFlag } from '../middleware/requireFeatureFlag.js';
 import { uploadMedicalDocumentMiddleware } from '../middleware/medicalUpload.js';
 import { saveDocument, signedDocumentUrl, deleteObjects } from '../services/ledger/medicalDocumentStorage.js';
@@ -252,6 +253,18 @@ router.put('/guidance/internal/:userId/condition', requireInternal, run(req =>
   saveGuidanceCondition(profileUserId(req.params.userId), checkoutCondition(req.body ?? {}))));
 router.put('/guidance/admin/:userId/condition', requireRole('gobhi'), run(req =>
   saveGuidanceCondition(profileUserId(req.params.userId), { answer: conditionAnswer(req.body ?? {}), staff: true })));
+router.get('/guidance/admin/:userId/notes', requireRole('gobhi'), run(async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const userId = profileUserId(req.params.userId);
+  const [notes, waist, profile] = await Promise.all([
+    prisma.coachNote.findMany({ where: { userId }, orderBy: [{ eventDate: 'desc' }, { id: 'desc' }], take: 200 }),
+    prisma.biometricEntry.findMany({ where: { userId, metric: 'waist_cm' }, orderBy: { localDate: 'desc' }, take: 30, select: { localDate: true, value: true } }),
+    prisma.healthProfile.findUnique({ where: { userId }, select: { familyDiabetes: true } }),
+  ]);
+  return { notes, waist: waist.map(w => ({ localDate: w.localDate, cm: Number(w.value) })), familyDiabetes: profile?.familyDiabetes ?? null };
+}));
+router.post('/guidance/admin/:userId/notes', requireRole('gobhi'), run(async req =>
+  prisma.coachNote.create({ data: { ...parseCoachNote(req.body ?? {}), userId: profileUserId(req.params.userId), createdBy: req.userId } })));
 router.get('/guidance/admin', requireRole('gobhi'), run(async () => ({ profiles: await prisma.guidanceProfile.findMany({ orderBy: { updatedAt: 'desc' }, take: 200 }), requests: await prisma.guidanceRequest.findMany({ orderBy: { createdAt: 'desc' }, take: 200 }) })));
 router.get('/guidance/admin/reports', requireRole('gobhi'), run(async (req, res) => {
   res.set('Cache-Control', 'no-store');
