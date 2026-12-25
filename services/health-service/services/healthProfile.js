@@ -24,6 +24,8 @@ export const USE_SCALE = ['never', 'occasionally', 'weekly', 'daily', 'prefer_no
 
 export const ALLERGY_STATUSES = ['none', 'has', 'prefer_not'];
 export const MEDICATION_STATUSES = ['none', 'has', 'prefer_not'];
+// Whether a parent, brother or sister has had diabetes.
+export const FAMILY_HISTORY = ['yes', 'no', 'unsure', 'prefer_not'];
 
 // Chips the app offers for allergies. The stored value is the chip key OR the
 // user's own words — allergies are free text by design (HealthGoal.allergies
@@ -97,7 +99,7 @@ export const MEDICATION_NOTE =
 // Answers that need HealthProfileConsent before they can be STORED. A
 // "prefer not to say" is never sensitive — it discloses nothing. "None" and
 // "never" are: they are still facts about someone's health.
-const SENSITIVE_FIELDS = ['allergyStatus', 'allergies', 'drinking', 'smoking', 'greens', 'otherSubstances', 'medicationsStatus'];
+const SENSITIVE_FIELDS = ['allergyStatus', 'allergies', 'drinking', 'smoking', 'greens', 'otherSubstances', 'medicationsStatus', 'familyDiabetes'];
 const MAX_PERSONAL_ISSUES = 20;
 const MAX_PERSONAL_ISSUE_CHARS = 500;
 
@@ -123,6 +125,7 @@ export const QUESTION_KEYS = [
   'medications',
   'greens',
   'otherSubstances',
+  'familyHistory',
 ];
 
 // The five that must be answered at signup.
@@ -151,6 +154,7 @@ export const FIELD_CONSUMERS = {
   spectaclesType: 'documented future purpose: eye-care partner offers',
   hometown: 'coach (life context)',
   medicationsStatus: 'coach (acknowledges reminders exist, never advises); app reminders',
+  familyDiabetes: 'coach; diabetes risk baseline',
   coinKeys: 'coin idempotency display',
   basicsAnsweredAt: 'signup gate (resume prompt)',
 };
@@ -260,6 +264,7 @@ export function validateProfilePatch(body = {}) {
     ['healthSpend', HEALTH_SPEND],
     ['spectaclesType', SPECTACLES_TYPES],
     ['medicationsStatus', MEDICATION_STATUSES],
+    ['familyDiabetes', FAMILY_HISTORY],
   ];
   for (const [field, allowed] of enumFields) {
     if (has(body[field])) {
@@ -333,6 +338,7 @@ export function answeredKeys(profile, { hasWeight = false, hasHeight = false } =
   add('spectacles', p.wearsSpectacles != null);
   add('hometown', p.hometown != null && p.hometown !== '');
   add('medications', p.medicationsStatus != null);
+  add('familyHistory', p.familyDiabetes != null);
   add('greens', p.greens != null);
   add('otherSubstances', p.otherSubstances != null);
   add('personalIssues', (p.personalIssues || []).length > 0);
