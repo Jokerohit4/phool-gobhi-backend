@@ -39,6 +39,8 @@ import { uploadHealthReportMiddleware } from '../middleware/medicalUpload.js';
 import { uploadWorkoutPhotoMiddleware } from '../middleware/workoutPhotoUpload.js';
 // Adults-only on every consent GRANT (never on revoke/delete) — see requireAdult.
 import { requireAdult } from '../middleware/requireAdult.js';
+import { uploadBodyScanMiddleware } from '../middleware/bodyScanUpload.js';
+import * as bodyScanCtrl from '../controllers/bodyScanController.js';
 import * as recapCtrl from '../controllers/recapController.js';
 import * as retentionCtrl from '../controllers/retentionController.js';
 import * as adminCtrl from '../controllers/adminController.js';
@@ -364,6 +366,18 @@ router.get('/biometrics', ...metricsGated, biometricCtrl.listEntries);
 // Must precede the :metric route below so "latest" isn't parsed as a metric.
 router.get('/biometrics/latest', ...metricsGated, biometricCtrl.getLatest);
 router.delete('/biometrics/:metric/:localDate', ...metricsGated, biometricCtrl.deleteEntry);
+
+// ---- Body scan ------------------------------------------------------------
+// Sends a front and a side photo to Gemini and returns its estimate. Nothing is
+// stored. Adults only on every call, not just on a consent grant, because the
+// photos themselves leave the service; checked before the bytes are read.
+router.post(
+  '/body-scan/analyse',
+  ...metricsGated,
+  requireAdult,
+  uploadBodyScanMiddleware,
+  bodyScanCtrl.analyse,
+);
 
 // ---- Glucose readings (CGM / glucometer sync) ----------------------------
 // A reading every few minutes, so NOT BiometricEntry (one value per day). On the
