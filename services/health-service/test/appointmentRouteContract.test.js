@@ -194,26 +194,29 @@ test('the appointment screen does not claim to contact the clinic', { skip: skip
   }
 });
 
-test('the appointment screen is reachable and gates itself on the vault', { skip: skipApp }, () => {
-  const routesPath = join(appRepo, 'lib', 'presentation', 'routes', 'app_routes.dart');
-  if (!existsSync(routesPath)) return;
+test('every appointment route needs medical-records consent', () => {
+  const lines = routesSource.split('\n').filter((line) => line.includes("'/ledger/appointments"));
 
-  const routes = readDartLibrary(routesPath);
+  assert.ok(lines.length > 0, 'no appointment routes found');
+  for (const line of lines) {
+    assert.match(line, /\.\.\.medical,/, `not gated on medical records: ${line.trim()}`);
+  }
+});
+
+test('the appointment screen is reachable and asks for consent', { skip: skipApp }, () => {
+  const routes = readDartLibrary(join(appRepo, 'lib', 'presentation', 'routes', 'app_routes.dart'));
 
   assert.match(
     routes,
-    /static const String healthAppointments\s*=/,
-    'the appointments screen has no named route, so the medical-documents entry ' +
-      'point can only reach it by hardcoding a path',
+    /case AppRoutes\.healthAppointments:/,
+    'the appointments screen has no route, so the medical-documents entry point cannot open it',
   );
 
-  // The screen holds medical data, so it belongs to the same gated route set as
-  // the rest of the ledger. Outside that set it would render behind no consent
-  // check at all.
+  // The app no longer hides health screens behind a rollout flag, so the
+  // server's consent refusal is the gate and the screen has to answer it.
   assert.match(
-    routes,
-    /_ledgerRoutes[\s\S]{0,4000}healthAppointments/,
-    'healthAppointments is not in the ledger route set, so it is not covered by ' +
-      'the consent and feature-flag gates that set carries',
+    readDartLibrary(screenSourcePath),
+    /state\.requiresConsent\) return _consentRequired/,
+    'the screen no longer offers medical-records consent when the server refuses',
   );
 });
