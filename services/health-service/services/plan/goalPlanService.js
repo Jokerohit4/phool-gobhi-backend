@@ -73,6 +73,20 @@ export function normalizeGoalDraft(input) {
   if (priority && !PRIORITIES.has(priority)) fail(400, 'Choose a training priority');
   const weightLossKg = type === 'weight' ? input.weightLossKg ?? null : null;
   if (weightLossKg != null && (!Number.isFinite(weightLossKg) || weightLossKg <= 0 || weightLossKg > 350)) fail(400, 'Check the weight goal');
+  // What a target weight added to steps and walking, so it can be taken back off.
+  const boost = type === 'weight' ? input.weightBoost ?? null : null;
+  const weightBoost = boost && {
+    steps: integer(boost.steps, 0, 2000, 'Added steps'),
+    walkMinutes: integer(boost.walkMinutes, 0, 15, 'Added walking minutes'),
+    // Present while the calories are the target's: what to put back without it.
+    ...(boost.before === undefined ? {} : {
+      before: boost.before && {
+        kcal: integer(boost.before.kcal, 1200, 4500, 'Calories'),
+        protein: integer(boost.before.protein, 1, 400, 'Protein'),
+        fat: integer(boost.before.fat, 1, 250, 'Fat'),
+      },
+    }),
+  };
   const habits = input.habits ?? [];
   if (!Array.isArray(habits) || habits.length > 32 || habits.some((habit) => !GOAL_HABITS.has(habit))) fail(400, 'Check the plan habits');
   const { window, mealCount, diet } = input;
@@ -88,6 +102,7 @@ export function normalizeGoalDraft(input) {
     sleepMinutes: integer(input.sleepMinutes, 240, 720, 'Sleep'),
     nutrition, walkDays, workouts, reviewDate, targetWeight, priority,
     ...(weightLossKg == null ? {} : { weightLossKg }),
+    ...(weightBoost ? { weightBoost } : {}),
     ...(habits.length ? { habits: [...new Set(habits)] } : {}),
     ...(window == null ? {} : { window }),
     ...(mealCount == null ? {} : { mealCount }),

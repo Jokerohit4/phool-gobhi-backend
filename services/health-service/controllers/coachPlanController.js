@@ -19,6 +19,9 @@ import { hasHealthProfileConsentService } from '../services/healthProfileConsent
 import { suggestGoalPlan } from '../services/plan/goalPlanPersonalisation.js';
 import { goalPlanHealthSelect, goalPlanProfile, readOnboardingInputs } from '../services/plan/goalPlanOnboardingInputs.js';
 import { goalActivitySources, readGoalActivity } from '../services/plan/goalPlanActivity.js';
+import { weightPlan } from '../services/plan/goalPlanWeight.js';
+import { getSetupState } from '../services/ledger/ledgerIntakeService.js';
+import { activeDoctorPlan } from '../services/ledger/doctorPlan.js';
 
 
 function handle(fn) {
@@ -170,6 +173,42 @@ export const previewGoalPlan = handle(async (req, res) => {
   await validateGoalNutrition(req.userId, draft, current);
   const today = isoDayIST();
   res.json(goalPlanView({ ...prepareGoalPlan(draft, current, today), revision: current?.revision ?? 0 }, today));
+});
+
+const ACTIVITY_BY_FREQUENCY = { one_two: 'light', three_four: 'moderate', five_plus: 'moderate' };
+
+// What a target weight should change. The app applies the answer to its draft,
+// so the person still sees and can edit every number before saving.
+export const postGoalPlanWeight = handle(async (req, res) => {
+  const { userId } = req;
+  const targetWeightKg = req.body?.targetWeight;
+  if (!Number.isFinite(targetWeightKg) || targetWeightKg <= 0 || targetWeightKg > 1000) {
+    return res.status(400).json({ error: 'Check the weight goal' });
+  }
+  const today = isoDayIST();
+  const [biometric, declined, concern, doctor, account] = await Promise.all([
+    hasBiometricConsentService(userId),
+    prisma.healthProfile.findUnique({ where: { userId }, select: { weightDeclined: true } }),
+    prisma.healthCondition.findFirst({ where: { userId, source: 'user_stated' }, select: { id: true } }),
+    activeDoctorPlan(prisma, userId, today),
+    fetchUserProfileInternal(userId),
+  ]);
+  const { prefill } = await getSetupState({
+    prisma, userId, localDate: today, fetchProfile: async () => account,
+  });
+  const saved = await currentNutritionTarget(prisma, userId);
+  res.json(weightPlan({
+    targetWeightKg,
+    minKcal: saved ? prescriptionService.boundsFor(saved).kcal.min : 0,
+    weightKg: biometric && !declined?.weightDeclined && prefill.weightKg != null ? Number(prefill.weightKg) : null,
+    heightCm: prefill.heightCm,
+    age: prefill.age,
+    sex: prefill.sex,
+    activity: prefill.activity ?? ACTIVITY_BY_FREQUENCY[account?.weeklyFrequencyIntent] ?? 'light',
+    hasConcern: Boolean(concern),
+    hasDoctorCalories: doctor?.targets?.kcal != null,
+    today,
+  }));
 });
 
 export const putGoalPlan = handle(async (req, res) => {
