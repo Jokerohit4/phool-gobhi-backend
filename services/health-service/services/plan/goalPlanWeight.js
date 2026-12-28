@@ -38,3 +38,19 @@ export function weightPlan({
     reachBy: dayString(addDays(dayToDate(today), days)),
   };
 }
+
+// Food targets for a suggested plan when the person has not saved any. Returns
+// null unless every input is known, for under-18s, and never cuts calories for
+// someone already at the lowest healthy weight.
+export function estimateNutrition(type, { weightKg, heightCm, age, sex, activity }) {
+  if (!Number.isFinite(weightKg) || !Number.isFinite(heightCm) || heightCm <= 0 || !(age >= 18)) return null;
+  const underweight = weightKg / (heightCm / 100) ** 2 < MIN_BMI;
+  const goal = type === 'appearance' ? 'build_muscle'
+    : type === 'weight' && !underweight ? 'lose_fat' : 'general_health';
+  const result = computeTargets([goal], { weightKg, heightCm, age, sex, activity });
+  if (!result.ok) return null;
+  const { kcal, proteinG: protein, fatG: fat } = result.targets;
+  const usable = kcal >= 1200 && kcal <= 4500 && protein <= 400 && fat >= 1 && fat <= 250 &&
+    protein * 4 + fat * 9 <= kcal;
+  return usable ? { kcal, protein, fat } : null;
+}

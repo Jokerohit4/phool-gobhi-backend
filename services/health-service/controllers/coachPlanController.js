@@ -19,7 +19,7 @@ import { hasHealthProfileConsentService } from '../services/healthProfileConsent
 import { suggestGoalPlan } from '../services/plan/goalPlanPersonalisation.js';
 import { goalPlanHealthSelect, goalPlanProfile, readOnboardingInputs } from '../services/plan/goalPlanOnboardingInputs.js';
 import { goalActivitySources, readGoalActivity } from '../services/plan/goalPlanActivity.js';
-import { weightPlan } from '../services/plan/goalPlanWeight.js';
+import { estimateNutrition, weightPlan } from '../services/plan/goalPlanWeight.js';
 import { getSetupState } from '../services/ledger/ledgerIntakeService.js';
 import { activeDoctorPlan } from '../services/ledger/doctorPlan.js';
 
@@ -130,7 +130,10 @@ export const getGoalPlan = handle(async (req, res) => {
       };
     }),
   };
+  const bodyInputs = !seed.nutrition && weight?.value != null && uses('age')
+    ? await estimateInputs(userId, today, profile, Number(weight.value)) : null;
   const personalisation = profile || onboarding ? suggestGoalPlan({
+    estimate: bodyInputs ? (type) => estimateNutrition(type, bodyInputs) : undefined,
     profile: goalPlanProfile(profile, onboarding), health: health ?? {}, quitReason: journey?.quitReason, seed, today,
     body: { weightKg: weight?.value == null ? null : Number(weight.value) },
     sensitive: { allergyStatus: allergy?.allergyStatus, hasIssue: Boolean(concern) },
@@ -142,6 +145,24 @@ export const getGoalPlan = handle(async (req, res) => {
     ...(onboarding ? { onboardingInputsApplied: true } : {}),
   });
 });
+
+// The facts a food estimate needs. A doctor's calorie target rules one out.
+async function estimateInputs(userId, today, profile, weightKg) {
+  try {
+    const [doctor, { prefill }] = await Promise.all([
+      activeDoctorPlan(prisma, userId, today),
+      getSetupState({ prisma, userId, localDate: today, fetchProfile: async () => profile }),
+    ]);
+    if (doctor?.targets?.kcal != null) return null;
+    return {
+      weightKg, heightCm: prefill.heightCm, age: prefill.age, sex: prefill.sex,
+      activity: prefill.activity ?? ACTIVITY_BY_FREQUENCY[profile?.weeklyFrequencyIntent] ?? 'light',
+    };
+  } catch {
+    // The rest of the suggested plan still stands without food targets.
+    return null;
+  }
+}
 
 async function withGoalActivity(userId, response) {
   const { plan, today } = response;

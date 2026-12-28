@@ -62,7 +62,7 @@ function starter(location, focus, sets, alternate) {
 
 export function suggestGoalPlan({
   profile = {}, health = {}, body = {}, sensitive = {}, quitReason, seed = {}, today,
-  hasConfirmedReport = false, includeWellnessGoals = false,
+  hasConfirmedReport = false, includeWellnessGoals = false, estimate,
 }) {
   const wellness = profile.workoutIntent === 'wellness_only' ||
     (!profile.workoutIntent && profile.appMode === 'wellness_tracker');
@@ -163,6 +163,9 @@ export function suggestGoalPlan({
     Number.isInteger(nutrition.protein) && nutrition.protein >= 1 && nutrition.protein <= 400 &&
     Number.isInteger(nutrition.fat) && nutrition.fat >= 1 && nutrition.fat <= 250 &&
     nutrition.protein * 4 + nutrition.fat * 9 <= nutrition.kcal;
+  // Someone's saved target comes first; an estimate only fills the gap, and
+  // neither is suggested to a person who needs to be careful.
+  const estimated = !validNutrition && !cautious && !sensitive.hasIssue ? estimate?.(type) ?? null : null;
   return {
     primary: primary ?? null,
     draft: {
@@ -170,7 +173,7 @@ export function suggestGoalPlan({
       walkMinutes: cautious || short || dayPattern === 'mostly_seated' ? 10 : walkingFocus ? 20 : 15,
       waterMl: bounded(seed.waterMl, 500, 4500) ?? 2000,
       sleepMinutes: sleepTargets[profile.wellnessSleepPattern] ?? bounded(seed.sleepMinutes, 240, 720) ?? 420,
-      workouts, nutrition: validNutrition ? nutrition : null, targetWeight, weightLossKg,
+      workouts, nutrition: validNutrition ? nutrition : estimated, targetWeight, weightLossKg,
       priority: type === 'appearance' ? 'strength' : null,
       habits: [...habits].slice(0, 32), window,
       mealCount: bounded(health.mealsPerDay, 1, 8), diet,
@@ -183,6 +186,7 @@ export function suggestGoalPlan({
       clinicianContext: Boolean(sensitive.hasIssue || motivations.includes('doctor_suggested') || quitReason === 'injury'),
       allergyContext: sensitive.allergyStatus === 'has',
       hasConfirmedReport,
+      ...(estimated ? { nutritionEstimated: true } : {}),
     },
   };
 }
