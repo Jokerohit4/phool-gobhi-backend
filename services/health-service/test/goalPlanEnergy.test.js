@@ -114,3 +114,22 @@ test('Sunday is 0 for the app, and a missing session is not accepted', () => {
   assert.deepEqual(activity.workouts.map((workout) => workout.weekday), [0, 2]);
   assert.equal(boundActivity({ workouts: [session(1)] }, draft, { workoutDays: 4 }), null);
 });
+
+test('a failed or unusable answer moves on to the next provider', async () => {
+  const model = energyModel({ weightKg: 80, heightCm: 175, age: 30, sex: 'male' });
+  const draft = { type: 'weight', steps: 5000, walkDays: [1], walkMinutes: 20, waterMl: 2000, sleepMinutes: 420, workouts: [] };
+  const good = { kcal: 2000, proteinG: 100, fatG: 60, reason: 'ok', workouts: [] };
+  const asked = [];
+  const provider = (name, reply) => ({ name, limitMs: 20000, ask: async () => {
+    asked.push(name);
+    if (reply instanceof Error) throw reply;
+    return reply;
+  } });
+  const input = { context: {}, draft, model, weightKg: 80, workoutDays: 0 };
+  const plan = await generatePlan(input, { providers: [provider('gemini', new Error('returned 503')), provider('groq', good)] });
+  assert.equal(plan.nutrition.protein, 100);
+  assert.deepEqual(asked, ['gemini', 'groq']);
+  let reason;
+  assert.equal(await generatePlan(input, { providers: [provider('groq', {})], onFailure: (r) => { reason = r; } }), null);
+  assert.equal(reason, 'invalid');
+});

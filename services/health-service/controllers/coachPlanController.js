@@ -324,9 +324,10 @@ async function applyEnergy(userId, facts, personalisation, { lang, savedFood, do
       draft.nutrition = { kcal, protein, fat: Math.round((kcal * 0.25) / 9) };
     }
   }
-  if (noCut) draft.noCut = true;
-  const status = plan ? 'tailored' : !facts.concerns.length ? null
-    : isTailoringConfigured() && !blocksCalorieCut(facts.concerns) ? 'unavailable' : 'no_cut';
+  // No model answered: hold for now, but do not mark the plan as held for good.
+  const unanswered = !plan && !mustHold && facts.concerns.length > 0 && isTailoringConfigured();
+  if (noCut && !unanswered) draft.noCut = true;
+  const status = plan ? 'tailored' : unanswered ? 'unavailable' : facts.concerns.length ? 'no_cut' : null;
   return planInsights(userId, facts, draft, lang, { noCut, status, reason: plan?.reason ?? null });
 }
 
