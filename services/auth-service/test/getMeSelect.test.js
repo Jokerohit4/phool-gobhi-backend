@@ -120,6 +120,8 @@ test('internal goal plan lookup returns onboarding preferences without unrelated
   assert.equal(res.body.weightLossTargetKg, 7);
   assert.deepEqual(res.body.goalPreferences, ['weight_loss/walking']);
   assert.equal(res.body.trainingTenure, 'one_to_3_years');
+  // Calories and food targets cannot be worked out without it.
+  assert.equal(selectSeen.gender, true);
   for (const field of ['phone', 'email', 'fcmToken', 'passwordHash', 'profileImageUrl', 'referralCode']) {
     assert.equal(field in selectSeen, false);
     assert.equal(field in res.body, false);

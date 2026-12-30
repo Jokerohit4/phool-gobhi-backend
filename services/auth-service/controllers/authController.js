@@ -868,6 +868,7 @@ const getMe = async (req, res) => {
 // check, on a customer's first completed session, whether to fire the
 // referral wallet credit.
 const GOAL_PLAN_PROFILE_SELECT = Object.freeze({
+  gender: true,
   dateOfBirth: true,
   fitnessGoals: true,
   goalPreferences: true,
