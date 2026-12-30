@@ -45,3 +45,12 @@ test('a saved weight plan remembers how much it added', () => {
   assert.equal(withCalories(null), null);
   assert.throws(() => normalizeGoalDraft({ ...draft, weightBoost: { steps: 9000, walkMinutes: 5 } }));
 });
+
+test('a plan already shaped around the person gets a pace, not a refusal', () => {
+  const nutrition = { kcal: 1900, protein: 90, fat: 55 };
+  const answer = plan({ maintenanceKcal: 2300, plannedNutrition: nutrition });
+  assert.equal(answer.status, 'ok');
+  assert.deepEqual(answer.nutrition, nutrition);
+  assert.equal(answer.boost.steps, 0);
+  assert.equal(plan({ maintenanceKcal: 1900, plannedNutrition: nutrition }).status, 'no_safe_deficit');
+});

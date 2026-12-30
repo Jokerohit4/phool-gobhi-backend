@@ -12,7 +12,7 @@ test('setup', async (t) => {
     exports: { default: {
       biometricConsent: { findUnique: async () => (consented ? { policyVersion: BIOMETRIC } : null) },
       healthProfile: { findUnique: none },
-      healthCondition: { findFirst: async () => concern },
+      healthCondition: { findFirst: async () => concern, findMany: async () => (concern ? [{ label: "thyroid", ...concern }] : []) },
       healthGoal: { findUnique: none },
       personalisationProfile: { findUnique: async () => ({ heightCm: 175 }) },
       biometricEntry: { findFirst: async () => ({ value: 86 }), findMany: async () => [{ value: 86 }] },

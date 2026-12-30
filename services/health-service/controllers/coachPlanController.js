@@ -301,6 +301,8 @@ async function applyEnergy(userId, facts, personalisation, { lang, savedFood, do
   }
   if (plan) Object.assign(draft, plan.activity);
   const noCut = mustHold || (plan ? plan.noCut : facts.concerns.length > 0);
+  // The model accounted for the concern, so nothing is waiting on a review.
+  if (plan && !noCut) delete context.nutritionForReview;
   if (ours && model) {
     if (plan) draft.nutrition = plan.nutrition;
     else {
@@ -391,7 +393,7 @@ export const postGoalPlanWeight = handle(async (req, res) => {
   const [biometric, declined, concern, doctor, account] = await Promise.all([
     hasBiometricConsentService(userId),
     prisma.healthProfile.findUnique({ where: { userId }, select: { weightDeclined: true } }),
-    prisma.healthCondition.findFirst({ where: { userId, source: 'user_stated' }, select: { id: true } }),
+    prisma.healthCondition.findMany({ where: { userId, source: 'user_stated' }, select: { label: true } }),
     activeDoctorPlan(prisma, userId, today),
     fetchUserProfileInternal(userId),
   ]);
@@ -404,7 +406,11 @@ export const postGoalPlanWeight = handle(async (req, res) => {
     job: req.body?.draft?.job,
   });
   const draft = req.body?.draft ? normalizeGoalDraft(req.body.draft) : null;
+  // A concern only stops the pace when nothing has accounted for it.
+  const labels = (concern ?? []).map((condition) => condition.label);
+  const accounted = Boolean(draft?.nutrition) && !draft.noCut && isTailoringConfigured() && !blocksCalorieCut(labels);
   res.json(weightPlan({
+    plannedNutrition: accounted && labels.length ? draft.nutrition : undefined,
     maintenanceKcal: model && draft ? burnKcal(model, draft) : undefined,
     targetWeightKg,
     minKcal: saved ? prescriptionService.boundsFor(saved).kcal.min : 0,
@@ -413,7 +419,7 @@ export const postGoalPlanWeight = handle(async (req, res) => {
     age: prefill.age,
     sex: prefill.sex,
     activity: prefill.activity ?? ACTIVITY_BY_FREQUENCY[account?.weeklyFrequencyIntent] ?? 'light',
-    hasConcern: Boolean(concern),
+    hasConcern: draft?.noCut === true || (labels.length > 0 && !accounted),
     hasDoctorCalories: doctor?.targets?.kcal != null,
     today,
   }));

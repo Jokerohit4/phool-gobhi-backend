@@ -112,7 +112,7 @@ export function boundActivity(answer, draft, { workoutDays, careful }) {
   };
 }
 
-export async function generatePlan(input, { ask = askGemini, timeoutMs = 25000 } = {}) {
+export async function generatePlan(input, { ask = askGemini, timeoutMs = 40000 } = {}) {
   const { context, draft, model, weightKg, workoutDays, careful, noCut, lang } = input;
   try {
     const answer = await ask({

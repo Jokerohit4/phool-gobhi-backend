@@ -10,7 +10,7 @@ const KCAL_PER_KG = 7700;
 
 export function weightPlan({
   targetWeightKg, weightKg, heightCm, age, sex, activity,
-  hasConcern = false, hasDoctorCalories = false, minKcal = 0, today, maintenanceKcal,
+  hasConcern = false, hasDoctorCalories = false, minKcal = 0, today, maintenanceKcal, plannedNutrition,
 }) {
   const none = (status) => ({ status });
   if (!Number.isFinite(weightKg) || weightKg <= 0) return none('needs_details');
@@ -19,6 +19,20 @@ export function weightPlan({
   if (targetWeightKg / (heightCm / 100) ** 2 < MIN_BMI) return none('underweight');
   if (hasConcern || (Number.isFinite(age) && age < 18)) return none('needs_review');
   if (hasDoctorCalories) return none('doctor_plan');
+  // The plan's own calories were already shaped around the person, so the
+  // target weight only needs a pace and a date.
+  if (plannedNutrition && maintenanceKcal) {
+    const planned = maintenanceKcal - plannedNutrition.kcal;
+    if (planned < 50) return none('no_safe_deficit');
+    const perWeek = (planned * 7) / KCAL_PER_KG;
+    return {
+      status: 'ok',
+      nutrition: plannedNutrition,
+      boost: { steps: 0, walkMinutes: 0 },
+      weeklyLossKg: Math.round(perWeek * 100) / 100,
+      reachBy: dayString(addDays(dayToDate(today), Math.ceil((weightKg - targetWeightKg) / perWeek) * 7)),
+    };
+  }
 
   const result = computeTargets(['lose_fat'], { weightKg, heightCm, age, sex, activity });
   if (!result.ok) return none('needs_details');
