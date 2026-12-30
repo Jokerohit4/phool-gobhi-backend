@@ -3,3 +3,4 @@ node_modules/
 .git
 *.log
 services/*/node_modules/
+gha-creds-*.json

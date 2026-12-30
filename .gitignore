@@ -4,3 +4,4 @@ scripts/.analytics.env
 .DS_Store
 __pycache__/
 *.pyc
+gha-creds-*.json
