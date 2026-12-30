@@ -16,7 +16,7 @@ import { fetchUserProfileInternal } from '../utils/fetchUserProfile.js';
 import { hasCoachScopeService } from '../services/coachConsentService.js';
 import { hasBiometricConsentService } from '../services/biometricConsentService.js';
 import { hasHealthProfileConsentService } from '../services/healthProfileConsentService.js';
-import { placeStarters, suggestGoalPlan } from '../services/plan/goalPlanPersonalisation.js';
+import { placeStarters, suggestGoalPlan, trainingAnswers } from '../services/plan/goalPlanPersonalisation.js';
 import { blocksCalorieCut, burnKcal, energyModel, holdingKcal, jobFor, underweight, MAX_KCAL } from '../services/plan/goalPlanEnergy.js';
 import { isTailoringConfigured, tailorNutrition } from '../services/plan/goalPlanTailor.js';
 import { micros, safeAllergies, sampleDays, todaySoFar } from '../services/plan/goalPlanInsights.js';
@@ -192,6 +192,7 @@ async function bodyFacts(userId, today, knownProfile, uses = () => true) {
       job: jobFor({ occupation: health?.occupation, dayPattern: profile?.wellnessDayPattern }),
       diet: health?.followsDiet === false ? null : health?.dietType ?? null,
       concerns: (conditions ?? []).map((condition) => condition.label),
+      training: trainingAnswers(profile),
       foodConsent: nutrition.granted && !nutrition.needsReconsent,
     };
   } catch (error) {
@@ -210,8 +211,14 @@ async function planInsights(userId, facts, draft, lang, extra = {}) {
   const model = energyModel({ ...facts, job: draft.job ?? facts.job });
   const noCut = extra.noCut ?? mustNotCut(facts, draft, false);
   const allergies = await safeAllergies(prisma, userId);
+  // Without these there is nothing to show, so say which ones are wanted.
+  const missing = model ? [] : [['weight', facts.weightKg], ['height', facts.heightCm], ['age', facts.age], ['sex', facts.sex]]
+    .filter(([, value]) => !value).map(([name]) => name);
+  if (missing.length) console.log('goal plan energy unavailable, missing:', missing.join(','));
   return {
     energy: model,
+    missing,
+    training: facts.training,
     noCut,
     status: extra.status ?? (noCut && facts.concerns.length ? 'no_cut' : null),
     reason: extra.reason ?? null,

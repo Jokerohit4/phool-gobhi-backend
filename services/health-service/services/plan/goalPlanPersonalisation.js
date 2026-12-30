@@ -71,6 +71,21 @@ export function placeStarters(sets = 2) {
 // Concerns where hard sessions could hurt: these get short, supported movement.
 const NEEDS_GENTLE = /heart|cardiac|chest pain|angina|stroke|surg|operation|injur|fracture|slip.?disc|sciatica|back pain|knee|arthritis|joint|pregnan|breast.?feed|postpartum|dizz|faint|दिल|घुटन|कमर|गर्भ|सर्जरी|चोट|ghutn|kamar|chot|garbh/i;
 
+/** What the person already told us about training, so the screen need not ask. */
+export function trainingAnswers(profile) {
+  const raw = profile?.trainingLocationPref;
+  const place = ['gym', 'fitness_centre'].includes(raw) ||
+      (!raw && (profile?.linkedGymId || profile?.homeUnclaimedGymId)) ? 'gym'
+    : raw === 'sports' ? 'sports' : raw === 'other' ? 'outdoors' : raw ? 'home' : null;
+  return {
+    place,
+    days: frequencies[profile?.weeklyFrequencyIntent] ?? null,
+    // They said they do not want workouts, so switching them on is news.
+    declined: profile?.workoutIntent === 'wellness_only' ||
+      (!profile?.workoutIntent && profile?.appMode === 'wellness_tracker'),
+  };
+}
+
 export function suggestGoalPlan({
   profile = {}, health = {}, body = {}, sensitive = {}, quitReason, seed = {}, today,
   hasConfirmedReport = false, includeWellnessGoals = false, estimate, doctorSetsFood = false,
