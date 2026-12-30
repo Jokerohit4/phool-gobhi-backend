@@ -1111,6 +1111,234 @@
     "since": "2026-10-15",
     "notes": "the user tapped a plan item done on the Today card. props row_kind (PlanItemKind), layer (layerKey). MANUAL ticks only \u2014 auto-satisfied completions (how='auto') were deleted in the one-plan migration (UB5) and the generator no longer writes them, so this is the honest count of things the user chose to do. Server-side, because the tick goes through the plan API, not a client-only log"
   },
+  "goal_plan_screen_opened": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "The plan screen was opened. Props source (onboarding|today|route). Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_screen_closed": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "The plan screen was left. Props seconds, saved, view (loading|details|no_plan|plan|error). Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_loaded": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "The screen finished loading. Props ms, view (details|plan|legacy), existing_plan. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_load_failed": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "Loading the plan failed. Props ms, kind, status. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_details_shown": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "The missing-answers form was shown. Props fields, count. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_details_answered": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "A question got its first complete answer. Props field (never the answer). Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_details_blocked": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "Build was tapped with questions unanswered. Props fields, count. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_details_submitted": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "The answers were sent. Props ok, seconds, count. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_skipped": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "Skip was tapped on the missing-answers form. Props count. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_resumed": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "The person came back from the no-plan screen to the questions. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_deferred": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "Left without saving via the bottom button during onboarding. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_section_opened": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "A part of the plan was opened. Props section. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_section_closed": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "A part was closed. Props section, action (done|cancel), changed (setting names only), rebalanced. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_walking_toggled": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "Props on. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_workouts_toggled": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "Props on, outcome (removed|restored|asked|prefilled). Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_place_selected": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "Where they train. Props place. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_workout_days_selected": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "Props days. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_job_selected": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "What their day looks like. Props job. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_goal_type_selected": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "Props goal (glucose is reported as other). Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_makeup_selected": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "How a change should be made up. Props make_up. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_burn_viewed": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "The calorie burn breakdown was opened. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_meal_sample_changed": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "Another sample day was asked for. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_days_opened": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "The day-by-day page was opened. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_suggestion_applied": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "An activity suggestion was applied or undone. Props undo. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_photo_action": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "Reference photo. Props action (added|removed). The photo stays on the device. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_weight_result": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "A target weight was answered. Props result (pace|no_pace|unavailable). Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_preview_failed": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "The plan preview could not be refreshed. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_save_tapped": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "Save was tapped. Props existing_plan, onboarding. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_save_result": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "Props ok, ms, conflict, status. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_today_shown": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "The home card was shown once. Props has_plan. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_edit_tapped": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "The plan was opened from the home card. Props has_plan. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_task_toggled": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "A task was ticked. Props task (generic kind), done, ok. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_task_opened": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "A task's log screen was opened. Props task (generic kind). Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_day_browsed": {
+    "source": "client",
+    "app": "phool_gobhi",
+    "since": "2026-12-30",
+    "notes": "Another day was viewed on the home card. Props direction. Screen events also carry flow_id and source. No health values."
+  },
+  "goal_plan_generated": {
+    "source": "server",
+    "service": "health-service",
+    "since": "2026-12-30",
+    "notes": "A plan was requested from the model. Props outcome (ai|fallback), ms, reason (timeout|error|invalid|not_configured|no_model). No health values."
+  },
+  "goal_plan_details_missing": {
+    "source": "server",
+    "service": "health-service",
+    "since": "2026-12-30",
+    "notes": "A plan was asked for before every answer was known. Props fields (question names), count. No health values."
+  },
+  "goal_plan_weight_checked": {
+    "source": "server",
+    "service": "health-service",
+    "since": "2026-12-30",
+    "notes": "A target weight was checked. Props result (pace|no_pace). No health values."
+  },
+  "goal_plan_task_recorded": {
+    "source": "server",
+    "service": "health-service",
+    "since": "2026-12-30",
+    "notes": "A task was ticked or unticked. Props task (generic kind), done. No health values."
+  },
   "goal_plan_reviewed": {
     "source": "client",
     "app": "phool_gobhi",

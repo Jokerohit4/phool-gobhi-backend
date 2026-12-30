@@ -72,6 +72,19 @@ test('a concern that must not be cut holds the calories and save enforces it', a
   assert.equal(fine.statusCode, undefined, JSON.stringify(fine.body));
 });
 
+test('more activity with the same food is still a cut', async () => {
+  conditions = [{ label: 'breastfeeding' }];
+  const { body } = await call(controller.getGoalPlan, { query: { suggest: '1', insights: '1' } });
+  const draft = { ...body.personalisation.draft, title: 'Goal' };
+  existing = { userId: 42, draft, revision: 1, schedule: [], history: [], completions: {} };
+  const same = await call(controller.previewGoalPlan, { body: { draft } });
+  assert.doesNotMatch(same.body.error ?? '', /do not cut calories/);
+  const more = await call(controller.previewGoalPlan, { body: { draft: { ...draft, walking: true, steps: 20000 } } });
+  assert.equal(more.statusCode, 400, JSON.stringify(more.body));
+  assert.match(more.body.error, /do not cut calories/);
+  existing = null;
+});
+
 test('older apps ask for nothing extra', async () => {
   const { body } = await call(controller.getGoalPlan, { query: { suggest: '1' } });
   assert.equal(body.insights, undefined);

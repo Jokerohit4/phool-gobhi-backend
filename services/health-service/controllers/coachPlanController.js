@@ -80,6 +80,7 @@ export const getGoalPlan = handle(async (req, res) => {
   if (full) {
     const missing = await detailsStillNeeded(userId, isoDayIST());
     if (missing.length) {
+      track('goal_plan_details_missing', userId, { fields: missing, count: missing.length });
       return res.json({ ...goalPlanView(null, isoDayIST()), missing, ...(inputs ? { onboardingInputsApplied: true } : {}) });
     }
   }
@@ -177,6 +178,10 @@ export const getGoalPlan = handle(async (req, res) => {
     ...(inputs ? { onboardingInputsApplied: true } : {}),
   });
 });
+
+// A task key without the parts that could say something about health.
+const goalTaskKind = (key) => key.startsWith('workout-') ? 'workout'
+  : key.startsWith('habit-') ? 'habit' : key === 'meals' ? 'food' : key;
 
 async function detailsStillNeeded(userId, today) {
   const profile = await fetchUserProfileInternal(userId, { purpose: 'goal_plan', required: true });
@@ -281,6 +286,8 @@ async function applyEnergy(userId, facts, personalisation, { lang, savedFood, do
   const ours = !savedFood && !doctorSetsFood && draft.nutrition && facts.age >= 18;
   const mustHold = draft.noCut === true || facts.age < 18 || underweight(facts) || blocksCalorieCut(facts.concerns);
   let plan = null;
+  const started = Date.now();
+  let failure = !model ? 'no_model' : !isTailoringConfigured() ? 'not_configured' : null;
   if (model && isTailoringConfigured()) {
     const [health, biometric, nutrition] = await Promise.all([
       hasHealthProfileConsentService(userId),
@@ -296,9 +303,12 @@ async function applyEnergy(userId, facts, personalisation, { lang, savedFood, do
       }),
       draft, model, weightKg: facts.weightKg, workoutDays,
       careful: facts.concerns.length > 0 || facts.age >= 65, noCut: mustHold, lang,
-    });
+    }, { onFailure: (reason) => { failure = reason; } });
     console.log('goal plan model', plan ? 'used' : 'unavailable');
   }
+  track('goal_plan_generated', userId, {
+    outcome: plan ? 'ai' : 'fallback', ms: Date.now() - started, ...(plan ? {} : { reason: failure ?? 'error' }),
+  });
   if (plan) Object.assign(draft, plan.activity);
   const noCut = mustHold || (plan ? plan.noCut : facts.concerns.length > 0);
   // The model accounted for the concern, so nothing is waiting on a review.
@@ -346,12 +356,20 @@ async function withGoalActivity(userId, response) {
   return { ...view, sources };
 }
 
+// The parts of a plan that change what it burns.
+const activityKey = (draft) => JSON.stringify([
+  draft?.job ?? null, draft?.walking === false ? 0 : draft?.steps,
+  (draft?.workouts ?? []).reduce((sum, workout) => sum + workout.minutes, 0),
+]);
+
 async function validateGoalNutrition(userId, draft, current) {
   if (!draft.nutrition) return;
   // Once someone is marked no-cut, a save cannot quietly drop the mark.
   if (current?.draft?.noCut) draft.noCut = true;
   const { kcal } = draft.nutrition;
-  if (kcal === current?.draft?.nutrition?.kcal) return;
+  // Unchanged food is only still safe while the plan burns the same.
+  const sameKcal = kcal === current?.draft?.nutrition?.kcal;
+  if (sameKcal && activityKey(draft) === activityKey(current.draft)) return;
   const consent = await getNutritionConsentService(userId);
   const agreed = consent.granted && !consent.needsReconsent;
   const target = agreed ? await currentNutritionTarget(prisma, userId) : null;
@@ -359,12 +377,15 @@ async function validateGoalNutrition(userId, draft, current) {
   const facts = await bodyFacts(userId, isoDayIST());
   if (facts && mustNotCut(facts, draft, false)) {
     const model = energyModel({ ...facts, job: draft.job ?? facts.job });
+    // Past the most food we can plan, holding calories would still be a cut.
+    if (model && burnKcal(model, draft) > MAX_KCAL) {
+      throw Object.assign(new Error('This much activity burns more than we can plan food for. Lower the walking or workout targets'), { status: 400 });
+    }
     if (model && kcal < holdingKcal(model, draft)) {
       throw Object.assign(new Error(`We do not cut calories in your case. The lowest here is ${holdingKcal(model, draft)} kcal`), { status: 400 });
     }
   }
-  if (!agreed) return;
-  if (!target) return;
+  if (sameKcal || !agreed || !target) return;
   const { min, max } = prescriptionService.boundsFor(target).kcal;
   if (kcal < min || kcal > max) {
     throw Object.assign(new Error(`Calories must be between ${min} and ${max} for this plan`), { status: 400 });
@@ -390,17 +411,22 @@ export const postGoalPlanWeight = handle(async (req, res) => {
     return res.status(400).json({ error: 'Check the weight goal' });
   }
   const today = isoDayIST();
-  const [biometric, declined, concern, doctor, account] = await Promise.all([
+  const [biometric, healthConsent, nutritionConsent] = await Promise.all([
     hasBiometricConsentService(userId),
+    hasHealthProfileConsentService(userId),
+    getNutritionConsentService(userId),
+  ]);
+  const [declined, concern, doctor, account] = await Promise.all([
     prisma.healthProfile.findUnique({ where: { userId }, select: { weightDeclined: true } }),
-    prisma.healthCondition.findMany({ where: { userId, source: 'user_stated' }, select: { label: true } }),
+    healthConsent ? prisma.healthCondition.findMany({ where: { userId, source: 'user_stated' }, select: { label: true } }) : [],
     activeDoctorPlan(prisma, userId, today),
     fetchUserProfileInternal(userId),
   ]);
   const { prefill } = await getSetupState({
     prisma, userId, localDate: today, fetchProfile: async () => account,
   });
-  const saved = await currentNutritionTarget(prisma, userId);
+  const saved = nutritionConsent.granted && !nutritionConsent.needsReconsent
+    ? await currentNutritionTarget(prisma, userId) : null;
   const model = energyModel({
     weightKg: Number(prefill.weightKg), heightCm: Number(prefill.heightCm), age: Number(prefill.age), sex: prefill.sex,
     job: req.body?.draft?.job,
@@ -409,7 +435,7 @@ export const postGoalPlanWeight = handle(async (req, res) => {
   // A concern only stops the pace when nothing has accounted for it.
   const labels = (concern ?? []).map((condition) => condition.label);
   const accounted = Boolean(draft?.nutrition) && !draft.noCut && isTailoringConfigured() && !blocksCalorieCut(labels);
-  res.json(weightPlan({
+  const answer = !healthConsent ? { status: 'needs_details' } : weightPlan({
     plannedNutrition: accounted && labels.length ? draft.nutrition : undefined,
     maintenanceKcal: model && draft ? burnKcal(model, draft) : undefined,
     targetWeightKg,
@@ -422,7 +448,10 @@ export const postGoalPlanWeight = handle(async (req, res) => {
     hasConcern: draft?.noCut === true || (labels.length > 0 && !accounted),
     hasDoctorCalories: doctor?.targets?.kcal != null,
     today,
-  }));
+  });
+  // Which kind of answer, not why: the reason can describe their health.
+  track('goal_plan_weight_checked', userId, { result: answer.status === 'ok' ? 'pace' : 'no_pace' });
+  res.json(answer);
 });
 
 export const putGoalPlan = handle(async (req, res) => {
@@ -444,6 +473,8 @@ export const putGoalPlan = handle(async (req, res) => {
 
 export const putGoalPlanTask = handle(async (req, res) => {
   const saved = await recordGoalTask(prisma, req.userId, req.body || {});
+  const { key, done } = req.body;
+  track('goal_plan_task_recorded', req.userId, { task: goalTaskKind(key), done });
   res.json(await withGoalActivity(req.userId, saved));
 });
 

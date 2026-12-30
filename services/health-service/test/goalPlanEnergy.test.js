@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { blocksCalorieCut, burnKcal, energyModel, holdingKcal, jobFor } from '../services/plan/goalPlanEnergy.js';
 import { missingDetails } from '../services/plan/goalPlanContext.js';
-import { boundTargets, generatePlan } from '../services/plan/goalPlanTailor.js';
+import { boundActivity, boundTargets, generatePlan } from '../services/plan/goalPlanTailor.js';
 import { normalizeGoalDraft, buildGoalSchedule, goalPlanView } from '../services/plan/goalPlanService.js';
 import { micros, sampleDays, todaySoFar } from '../services/plan/goalPlanInsights.js';
 
@@ -103,4 +103,14 @@ test('nothing is planned until every detail is there', () => {
   assert.deepEqual(missingDetails(all), []);
   assert.deepEqual(missingDetails({ ...all, weightKg: null, healthAnswered: false, days: null }), ['weight', 'days', 'health']);
   assert.deepEqual(missingDetails({ ...all, wantsWorkouts: false, place: null, days: null }), []);
+});
+
+test('Sunday is 0 for the app, and a missing session is not accepted', () => {
+  const move = { name: 'Squat', sets: 2, reps: 8 };
+  const session = (weekday) => ({ weekday, title: 'Legs', minutes: 30, exercises: [move] });
+  const draft = { steps: 5000, walkDays: [1], walkMinutes: 20, waterMl: 2000, sleepMinutes: 420 };
+  const activity = boundActivity({ walkDays: [7, 1], workouts: [session(7), session(2)] }, draft, { workoutDays: 2 });
+  assert.deepEqual(activity.walkDays, [0, 1]);
+  assert.deepEqual(activity.workouts.map((workout) => workout.weekday), [0, 2]);
+  assert.equal(boundActivity({ workouts: [session(1)] }, draft, { workoutDays: 4 }), null);
 });
