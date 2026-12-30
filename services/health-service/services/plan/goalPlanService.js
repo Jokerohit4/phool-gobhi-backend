@@ -1,11 +1,13 @@
 import { addDays, dayString, dayToDate, isoDayIST } from '../../utils/sessionDay.js';
 import { isDeepStrictEqual } from 'node:util';
 import { GOAL_DIETS, GOAL_HABITS, GOAL_WINDOWS } from './goalPlanPersonalisation.js';
+import { JOBS } from './goalPlanEnergy.js';
 
 export const MIN_GOAL_DAYS = 7;
 export const MAX_GOAL_DAYS = 30;
 const TYPES = new Set(['routine', 'weight', 'glucose', 'appearance']);
 const PRIORITIES = new Set(['strength', 'posture', 'conditioning']);
+const PLACES = new Set(['gym', 'home', 'outdoors', 'sports']);
 
 function fail(status, message) {
   throw Object.assign(new Error(message), { status });
@@ -89,7 +91,9 @@ export function normalizeGoalDraft(input) {
   };
   const habits = input.habits ?? [];
   if (!Array.isArray(habits) || habits.length > 32 || habits.some((habit) => !GOAL_HABITS.has(habit))) fail(400, 'Check the plan habits');
-  const { window, mealCount, diet } = input;
+  const { window, mealCount, diet, job, place, noCut } = input;
+  if (job != null && !JOBS[job]) fail(400, 'Check what your day looks like');
+  if (place != null && !PLACES.has(place)) fail(400, 'Check where you work out');
   if (window != null && !GOAL_WINDOWS.has(window)) fail(400, 'Check the activity time');
   if (diet != null && !GOAL_DIETS.has(diet)) fail(400, 'Check the food preference');
   if (mealCount != null) integer(mealCount, 1, 8, 'Meals per day');
@@ -107,6 +111,11 @@ export function normalizeGoalDraft(input) {
     ...(window == null ? {} : { window }),
     ...(mealCount == null ? {} : { mealCount }),
     ...(diet == null ? {} : { diet }),
+    ...(job == null ? {} : { job }),
+    ...(place == null ? {} : { place }),
+    // Only the off switch is stored, so older plans keep walking.
+    ...(input.walking === false ? { walking: false } : {}),
+    ...(noCut === true ? { noCut: true } : {}),
   };
 }
 
@@ -128,8 +137,12 @@ export function buildGoalSchedule(draft, startDate) {
     const day = addDays(dayToDate(startDate), index);
     const weekday = day.getUTCDay();
     const position = index / (draft.days - 1);
-    const tasks = [{ key: 'steps', amount: index === draft.days - 1 ? draft.steps : ramp(draft.steps, 0.8, position, 50), points: 10 }];
-    if (draft.walkDays.includes(weekday)) {
+    // Start from what their day already involves, when we know it.
+    const usual = JOBS[draft.job]?.steps;
+    const share = usual ? Math.min(usual, draft.steps) / draft.steps : 0.8;
+    const tasks = draft.walking === false ? []
+      : [{ key: 'steps', amount: index === draft.days - 1 ? draft.steps : ramp(draft.steps, share, position, 50), points: 10 }];
+    if (draft.walking !== false && draft.walkDays.includes(weekday)) {
       tasks.push({ key: 'walk', amount: ramp(draft.walkMinutes, 0.7, position), points: 10, ...activityTime });
     }
     draft.workouts.forEach((workout) => {
@@ -164,7 +177,8 @@ export function goalPlanView(row, today = isoDayIST(), automatic = {}) {
     completions[date] = [...new Set([...(completions[date] ?? []), ...keys])];
   }
   const milestoneKind = row.draft.type === 'appearance' ? 'workouts'
-    : schedule.some(day => day.tasks.some(task => task.key.startsWith('habit-'))) ? 'habits' : 'walks';
+    : schedule.some(day => day.tasks.some(task => task.key.startsWith('habit-'))) ? 'habits'
+    : row.draft.walking === false ? 'workouts' : 'walks';
   const goalTask = (task) => milestoneKind === 'workouts' ? task.key.startsWith('workout-')
     : milestoneKind === 'habits' ? task.key.startsWith('habit-') : task.key === 'walk';
   const goalDays = schedule.map((day) => ({ date: day.date, tasks: day.tasks.filter(goalTask) }))

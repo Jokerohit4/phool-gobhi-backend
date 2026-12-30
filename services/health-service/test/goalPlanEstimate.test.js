@@ -31,8 +31,23 @@ test('the suggestion uses the estimate only when nothing is saved', () => {
   assert.equal(kept.context.nutritionEstimated, undefined);
 });
 
-test('a shared health concern or an injury gets no estimate', () => {
-  const estimate = () => assert.fail('must not estimate');
-  assert.equal(suggestGoalPlan({ profile, today, estimate, sensitive: { hasIssue: true } }).draft.nutrition, null);
-  assert.equal(suggestGoalPlan({ profile, today, estimate, quitReason: 'injury' }).draft.nutrition, null);
+test('someone who needs care gets numbers without a calorie cut, marked for review', () => {
+  const estimate = (type) => estimateNutrition(type, adult);
+  for (const extra of [{ sensitive: { hasIssue: true } }, { quitReason: 'injury' }]) {
+    const plan = suggestGoalPlan({ profile, today, estimate, ...extra });
+    assert.equal(plan.draft.nutrition.kcal, estimateNutrition('routine', adult).kcal);
+    assert.equal(plan.context.nutritionForReview, true);
+  }
+});
+
+test('without the details an adult gets the general reference', () => {
+  const plan = suggestGoalPlan({ profile, today });
+  assert.deepEqual(plan.draft.nutrition, { kcal: 2000, protein: 60, fat: 65 });
+  assert.equal(plan.context.nutritionGeneral, true);
+});
+
+test('no food numbers of ours for under-18s or over a doctor\'s target', () => {
+  const young = { ...profile, dateOfBirth: '2012-01-01' };
+  assert.equal(suggestGoalPlan({ profile: young, today }).draft.nutrition, null);
+  assert.equal(suggestGoalPlan({ profile, today, doctorSetsFood: true }).draft.nutrition, null);
 });

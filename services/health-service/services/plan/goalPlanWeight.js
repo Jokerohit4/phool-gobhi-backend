@@ -10,7 +10,7 @@ const KCAL_PER_KG = 7700;
 
 export function weightPlan({
   targetWeightKg, weightKg, heightCm, age, sex, activity,
-  hasConcern = false, hasDoctorCalories = false, minKcal = 0, today,
+  hasConcern = false, hasDoctorCalories = false, minKcal = 0, today, maintenanceKcal,
 }) {
   const none = (status) => ({ status });
   if (!Number.isFinite(weightKg) || weightKg <= 0) return none('needs_details');
@@ -23,10 +23,15 @@ export function weightPlan({
   const result = computeTargets(['lose_fat'], { weightKg, heightCm, age, sex, activity });
   if (!result.ok) return none('needs_details');
   const { proteinG: protein, fatG: fat } = result.targets;
+  // What the plan itself burns, when known, so the two screens agree.
+  const maintenance = maintenanceKcal ?? result.inputs.maintenanceKcal;
+  const target = maintenanceKcal
+    ? Math.max(maintenance + result.inputs.goalAdjustmentKcal, result.inputs.bmrKcal, sex === 'male' ? 1500 : 1200)
+    : result.targets.kcal;
   // Never below what the plan preview will accept for their saved food target.
-  const kcal = Math.max(result.targets.kcal, minKcal);
+  const kcal = Math.round(Math.max(target, minKcal));
   // A floor (BMR or the minimum for their sex) can leave no real deficit.
-  const deficit = result.inputs.maintenanceKcal - kcal;
+  const deficit = maintenance - kcal;
   if (deficit < 50 || kcal > 4500) return none('no_safe_deficit');
   const weeklyLossKg = (deficit * 7) / KCAL_PER_KG;
   const days = Math.ceil((weightKg - targetWeightKg) / weeklyLossKg) * 7;

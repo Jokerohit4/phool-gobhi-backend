@@ -20,6 +20,8 @@ export const GOAL_WINDOWS = new Set(['morning', 'afternoon', 'evening', 'late_ni
 export const GOAL_DIETS = new Set(['vegetarian', 'eggetarian', 'non_vegetarian', 'vegan', 'jain', 'high_protein', 'keto', 'intermittent_fasting', 'other']);
 const frequencies = { one_two: 2, three_four: 3, five_plus: 5 };
 const stepTargets = { mostly_seated: 4000, mixed: 5500, mostly_on_feet: 6500, variable_schedule: 4500 };
+// A common reference for adults, used only when we lack the details to do better.
+const GENERAL_NUTRITION = { kcal: 2000, protein: 60, fat: 65 };
 const sleepTargets = { under_five: 360, five_to_six: 390, six_to_seven: 420, seven_to_nine: 480, over_nine: 480, varies: 420 };
 const mealFocus = new Set(['portions', 'protein', 'food_variety', 'meal_planning', 'regular_meals', 'meal_rhythm', 'food_patterns', 'fibre']);
 const mobilityFocus = new Set(['mobility', 'balance', 'yoga']);
@@ -60,9 +62,15 @@ function starter(location, focus, sets, alternate) {
   };
 }
 
+/** The starter session for each place someone can say they train. */
+export function placeStarters(sets = 2) {
+  const places = { gym: ['gym', 'strength'], home: ['home', 'strength'], outdoors: ['elsewhere', 'strength'], sports: ['sports', 'sport'] };
+  return Object.fromEntries(Object.entries(places).map(([key, [location, focus]]) => [key, starter(location, focus, sets, false)]));
+}
+
 export function suggestGoalPlan({
   profile = {}, health = {}, body = {}, sensitive = {}, quitReason, seed = {}, today,
-  hasConfirmedReport = false, includeWellnessGoals = false, estimate,
+  hasConfirmedReport = false, includeWellnessGoals = false, estimate, doctorSetsFood = false,
 }) {
   const wellness = profile.workoutIntent === 'wellness_only' ||
     (!profile.workoutIntent && profile.appMode === 'wellness_tracker');
@@ -159,13 +167,17 @@ export function suggestGoalPlan({
   const targetWeight = weightLossKg && Number.isFinite(body.weightKg) && body.weightKg - weightLossKg >= 20
     ? Math.round((body.weightKg - weightLossKg) * 10) / 10 : null;
   const nutrition = seed.nutrition;
-  const validNutrition = !cautious && Number.isInteger(nutrition?.kcal) && nutrition.kcal >= 1200 && nutrition.kcal <= 4500 &&
+  const validNutrition = Number.isInteger(nutrition?.kcal) && nutrition.kcal >= 1200 && nutrition.kcal <= 4500 &&
     Number.isInteger(nutrition.protein) && nutrition.protein >= 1 && nutrition.protein <= 400 &&
     Number.isInteger(nutrition.fat) && nutrition.fat >= 1 && nutrition.fat <= 250 &&
     nutrition.protein * 4 + nutrition.fat * 9 <= nutrition.kcal;
-  // Someone's saved target comes first; an estimate only fills the gap, and
-  // neither is suggested to a person who needs to be careful.
-  const estimated = !validNutrition && !cautious && !sensitive.hasIssue ? estimate?.(type) ?? null : null;
+  // Every adult's plan carries food targets; our clinicians review them. Someone
+  // who needs care gets numbers that hold their weight, never a calorie cut.
+  // A saved target comes first, then an estimate, then a general reference.
+  const careful = cautious || Boolean(sensitive.hasIssue);
+  const fill = !validNutrition && !doctorSetsFood && !(age < 18);
+  const estimated = fill ? estimate?.(careful ? 'routine' : type) ?? null : null;
+  const general = fill && !estimated ? GENERAL_NUTRITION : null;
   return {
     primary: primary ?? null,
     draft: {
@@ -173,7 +185,7 @@ export function suggestGoalPlan({
       walkMinutes: cautious || short || dayPattern === 'mostly_seated' ? 10 : walkingFocus ? 20 : 15,
       waterMl: bounded(seed.waterMl, 500, 4500) ?? 2000,
       sleepMinutes: sleepTargets[profile.wellnessSleepPattern] ?? bounded(seed.sleepMinutes, 240, 720) ?? 420,
-      workouts, nutrition: validNutrition ? nutrition : estimated, targetWeight, weightLossKg,
+      workouts, nutrition: validNutrition ? nutrition : estimated ?? general, targetWeight, weightLossKg,
       priority: type === 'appearance' ? 'strength' : null,
       habits: [...habits].slice(0, 32), window,
       mealCount: bounded(health.mealsPerDay, 1, 8), diet,
@@ -187,6 +199,8 @@ export function suggestGoalPlan({
       allergyContext: sensitive.allergyStatus === 'has',
       hasConfirmedReport,
       ...(estimated ? { nutritionEstimated: true } : {}),
+      ...(general ? { nutritionGeneral: true } : {}),
+      ...((estimated || general) && careful ? { nutritionForReview: true } : {}),
     },
   };
 }
