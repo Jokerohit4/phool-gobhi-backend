@@ -19,8 +19,10 @@ const connectDB = async () => {
     client.release();
     console.log('PostgreSQL connected (health-service)');
   } catch (err) {
+    // Never exit here. Cloud Run throttles an idle instance's CPU, so this
+    // startup check can drop mid-handshake; exiting then killed the request that
+    // woke the instance. The pool connects again when a query needs it.
     console.error('PostgreSQL connection error:', err.message);
-    process.exit(1);
   }
 };
 
