@@ -53,8 +53,10 @@ test('weight amount, other location, time constraints and food answers influence
   assert.equal(draft.type, 'weight');
   assert.equal(draft.targetWeight, 83.5);
   assert.equal(draft.weightLossKg, 8.5);
-  assert.deepEqual(draft.workouts, []);
-  assert.deepEqual(draft.walkDays, []);
+  // A concern still gets a plan, shorter and lighter.
+  assert.ok(draft.workouts.length >= 1 && draft.workouts.length <= 3);
+  assert.ok(draft.workouts.every((workout) => workout.minutes <= 20));
+  assert.ok(draft.walkDays.length > 0);
   assert.equal(context.location, 'gym');
   assert.equal(draft.window, 'evening');
   assert.equal(draft.diet, 'jain');
@@ -112,4 +114,16 @@ test('the explicit primary wins and impossible weight-loss requests cannot be re
   const { draft } = suggest({ profile: { ...profile, goalPreferences: ['primary/weight_loss'] }, body: { weightKg: 60 } });
   assert.equal(draft.targetWeight, null);
   assert.equal(draft.weightLossKg, null);
+});
+
+test('a concern where effort could harm gets supported movement only', () => {
+  for (const label of ['heart condition', 'knee pain', 'pregnant', 'कमर दर्द']) {
+    const { draft } = suggestGoalPlan({
+      today: '2026-12-30', profile: { trainingLocationPref: 'gym', weeklyFrequencyIntent: 'five_plus', experienceLevel: 'experienced', fitnessGoals: ['muscle_gain'] },
+      sensitive: { hasIssue: true, concerns: [label] },
+    });
+    assert.equal(draft.workouts.length, 3, label);
+    assert.ok(draft.workouts.every((workout) => workout.title === 'Mobility and balance' && workout.minutes === 15), label);
+    assert.ok(draft.steps <= 4000 && draft.walkDays.length === 3, label);
+  }
 });

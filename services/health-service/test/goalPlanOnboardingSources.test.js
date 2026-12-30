@@ -39,7 +39,7 @@ test('setup goal plan controller with consent and profile sources', async (t) =>
           weightDeclined, occupation: 'desk', dietType: 'vegetarian',
         }).filter(([key]) => select[key]));
       }) },
-      healthCondition: { findFirst: read('concern', () => ({ id: 1 })) },
+      healthCondition: { findMany: read('concern', () => [{ label: 'thyroid' }]) },
       prescription: { findUnique: read('prescription', null) },
       biometricEntry: { findFirst: read('weight', { value: 86 }) },
       journeyProgress: { findUnique: read('quit', { quitReason: 'alone' }) },

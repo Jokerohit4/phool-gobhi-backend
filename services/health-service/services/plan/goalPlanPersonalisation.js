@@ -68,6 +68,9 @@ export function placeStarters(sets = 2) {
   return Object.fromEntries(Object.entries(places).map(([key, [location, focus]]) => [key, starter(location, focus, sets, false)]));
 }
 
+// Concerns where hard sessions could hurt: these get short, supported movement.
+const NEEDS_GENTLE = /heart|cardiac|chest pain|angina|stroke|surg|operation|injur|fracture|slip.?disc|sciatica|back pain|knee|arthritis|joint|pregnan|breast.?feed|postpartum|dizz|faint|दिल|घुटन|कमर|गर्भ|सर्जरी|चोट|ghutn|kamar|chot|garbh/i;
+
 export function suggestGoalPlan({
   profile = {}, health = {}, body = {}, sensitive = {}, quitReason, seed = {}, today,
   hasConfirmedReport = false, includeWellnessGoals = false, estimate, doctorSetsFood = false,
@@ -122,27 +125,30 @@ export function suggestGoalPlan({
   const sports = wellness ? [] : (profile.sportsPlayed ?? []).filter((key) => key !== 'other');
   const sport = location === 'sports' || goals.includes('sports_training');
   if (sport || sports.length) habits.add('practice');
-  const mobility = cautious ||
+  const gentle = (sensitive.concerns ?? []).some((label) => NEEDS_GENTLE.test(String(label)));
+  const mobility = cautious || gentle ||
     ([...habits].some((key) => mobilityFocus.has(key)) && !goals.includes('muscle_gain') && !habits.has('strength'));
   const workoutFocus = mobility ? 'mobility' : sport ? 'sport' : 'strength';
 
   const knownFrequency = frequencies[profile.weeklyFrequencyIntent];
-  // A free-text concern can describe a restriction on any movement. Until it
-  // has been reviewed, avoid suggesting exercises the person may be unable to do.
-  const requiresActivityReview = Boolean(sensitive.hasIssue);
-  const workoutCount = wellness || requiresActivityReview ? 0 : cautious ? Math.min(2, knownFrequency ?? 2)
+  // A health concern shapes the plan rather than emptying it: fewer, shorter
+  // sessions, and only supported movement where effort could do harm.
+  const concern = Boolean(sensitive.hasIssue);
+  const workoutCount = wellness ? 0 : cautious || gentle ? Math.min(gentle && !cautious ? 3 : 2, knownFrequency ?? 2)
+    : concern ? Math.min(3, knownFrequency ?? 3)
     : knownFrequency ?? (experienced ? 3 : 2);
-  const sessionMinutes = cautious || short ? 15
+  const usualMinutes = cautious || short || gentle ? 15
     : gettingBack || profile.trainingTenure === 'under_3_months' ? 20
     : experienced ? profile.trainingTenure === 'over_3_years' ? 40 : 35
     : 25;
-  const compatibleSlots = location === 'gym' && workoutFocus === 'strength' && experienced && !short
+  const sessionMinutes = concern ? Math.min(20, usualMinutes) : usualMinutes;
+  const compatibleSlots = !concern && location === 'gym' && workoutFocus === 'strength' && experienced && !short
     ? (seed.workouts ?? []).filter((slot) => slot.title && slot.exercises?.length) : [];
   const used = new Set();
   const workouts = weekdays(today, workoutCount, 1).map((weekday, index) => {
     const existing = compatibleSlots.find((slot) => slot.weekday === weekday && !used.has(slot.id));
     if (existing) used.add(existing.id);
-    const template = existing ?? starter(location, workoutFocus, cautious || gettingBack || short ? 1 : experienced ? 3 : 2,
+    const template = existing ?? starter(location, workoutFocus, cautious || gentle || gettingBack || short ? 1 : concern ? 2 : experienced ? 3 : 2,
       quitReason === 'boredom' && index % 2 === 1);
     return {
       id: `personal-${index}`, title: template.title, weekday,
@@ -156,8 +162,8 @@ export function suggestGoalPlan({
     ({ desk: 'mostly_seated', on_feet: 'mostly_on_feet', shifts: 'variable_schedule' })[health.occupation];
   const walkingFocus = habits.has('walking') || goals.includes('daily_movement') || habits.has('endurance') || habits.has('activity');
   let steps = stepTargets[dayPattern] ?? bounded(seed.steps, 500, 25000) ?? (experienced ? 6500 : 5000);
-  if (cautious) steps = Math.min(steps, 4000);
-  const walkCount = requiresActivityReview ? 0 : cautious ? 2 : walkingFocus ? 4 : wellness && dayPattern === 'variable_schedule' ? 2 : 3;
+  if (cautious || gentle) steps = Math.min(steps, 4000);
+  const walkCount = cautious ? 2 : gentle ? 3 : walkingFocus ? 4 : wellness && dayPattern === 'variable_schedule' ? 2 : 3;
   const window = GOAL_WINDOWS.has(profile.freeTimeWindow) ? profile.freeTimeWindow
     : occupied || dayPattern === 'variable_schedule' ? 'flexible'
     : habits.has('afternoon') ? 'afternoon' : habits.has('mornings') ? 'morning' : null;
@@ -182,7 +188,7 @@ export function suggestGoalPlan({
     primary: primary ?? null,
     draft: {
       type, days: 10, steps, walkDays: weekdays(today, walkCount),
-      walkMinutes: cautious || short || dayPattern === 'mostly_seated' ? 10 : walkingFocus ? 20 : 15,
+      walkMinutes: cautious || gentle || short || dayPattern === 'mostly_seated' ? 10 : walkingFocus ? 20 : 15,
       waterMl: bounded(seed.waterMl, 500, 4500) ?? 2000,
       sleepMinutes: sleepTargets[profile.wellnessSleepPattern] ?? bounded(seed.sleepMinutes, 240, 720) ?? 420,
       workouts, nutrition: validNutrition ? nutrition : estimated ?? general, targetWeight, weightLossKg,

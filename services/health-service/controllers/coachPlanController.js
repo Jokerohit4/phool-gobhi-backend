@@ -101,7 +101,7 @@ export const getGoalPlan = handle(async (req, res) => {
     }) : null,
     basic && uses('returnBarrier') ? prisma.journeyProgress.findUnique({ where: { userId }, select: { quitReason: true } }) : null,
     healthProfileConsent && uses('allergies') ? prisma.healthProfile.findUnique({ where: { userId }, select: { allergyStatus: true } }) : null,
-    healthProfileConsent && uses('healthConcerns') ? prisma.healthCondition.findFirst({ where: { userId, source: 'user_stated' }, select: { id: true } }) : null,
+    healthProfileConsent && uses('healthConcerns') ? prisma.healthCondition.findMany({ where: { userId, source: 'user_stated' }, select: { label: true } }) : [],
     medicalConsent?.granted && !medicalConsent.needsReconsent
       ? prisma.guidanceProfile.findUnique({ where: { userId }, select: { confirmedAt: true } })
       : null,
@@ -150,7 +150,10 @@ export const getGoalPlan = handle(async (req, res) => {
     estimate: bodyInputs ? (type) => estimateNutrition(type, bodyInputs) : undefined,
     profile: goalPlanProfile(profile, onboarding), health: health ?? {}, quitReason: journey?.quitReason, seed, today,
     body: { weightKg: weight?.value == null ? null : Number(weight.value) },
-    sensitive: { allergyStatus: allergy?.allergyStatus, hasIssue: Boolean(concern) },
+    sensitive: {
+      allergyStatus: allergy?.allergyStatus, hasIssue: Boolean(concern?.length),
+      concerns: (concern ?? []).map((condition) => condition.label),
+    },
     hasConfirmedReport: Boolean(guidance?.confirmedAt),
     includeWellnessGoals: onboarding?.has('wellnessGoals') === true,
   }) : null;
