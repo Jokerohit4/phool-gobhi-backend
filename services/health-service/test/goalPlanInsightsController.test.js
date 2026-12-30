@@ -20,13 +20,14 @@ test('setup the plan controller with a full profile', async (t) => {
       dailyActivityMetric: one(null), planItem: one(null),
       healthProfileConsent: { findUnique: async () => ({ policyVersion: versions.profile }) },
       biometricConsent: { findUnique: async () => ({ policyVersion: versions.biometric }) },
-      healthProfile: one({ occupation: 'on_feet', dietType: 'vegetarian' }),
-      healthCondition: { findFirst: async () => (conditions.length ? { id: 1 } : null), findMany: async () => conditions },
+      healthProfile: one({ occupation: 'on_feet', dietType: 'vegetarian', allergyStatus: 'none' }),
+      personalisationProfile: one({ heightCm: 170 }),
+      healthCondition: { findFirst: async () => ({ id: 1 }), findMany: async () => conditions },
       biometricEntry: one({ value: 70 }),
     } },
   });
   t.mock.module('../utils/fetchUserProfile.js', {
-    exports: { fetchUserProfileInternal: async () => ({ fitnessGoals: ['weight_loss'], dateOfBirth: '1996-01-01', gender: 'male' }) },
+    exports: { fetchUserProfileInternal: async () => ({ fitnessGoals: ['weight_loss'], dateOfBirth: '1996-01-01', gender: 'male', trainingLocationPref: 'gym', weeklyFrequencyIntent: 'three_four' }) },
   });
   t.mock.module('../services/ledger/ledgerIntakeService.js', {
     exports: { getSetupState: async () => ({ prefill: { heightCm: 170, age: 30, sex: 'male' } }) },

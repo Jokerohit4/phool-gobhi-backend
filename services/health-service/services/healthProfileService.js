@@ -145,8 +145,11 @@ export async function updateProfileService(userId, body) {
   });
   if (personalIssues !== undefined) {
     await prisma.$transaction(async (tx) => {
-      await tx.healthCondition.deleteMany({ where: { userId, source: 'user_stated' } });
-      if (personalIssues.length) {
+      await tx.healthCondition.deleteMany({ where: { userId, source: { in: ['user_stated', 'declared_none'] } } });
+      if (!personalIssues.length) {
+        // "None" is an answer. Every other read asks for 'user_stated' only.
+        await tx.healthCondition.createMany({ data: [{ userId, label: 'none', source: 'declared_none' }] });
+      } else {
         await tx.healthCondition.createMany({
           data: personalIssues.map((label) => ({ userId, label, source: 'user_stated' })),
         });

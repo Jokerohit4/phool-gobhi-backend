@@ -25,6 +25,7 @@ export const underweight = ({ weightKg, heightCm }) =>
   weightKg > 0 && heightCm > 0 && weightKg / (heightCm / 100) ** 2 < MIN_BMI;
 
 export function jobFor({ occupation, dayPattern } = {}) {
+  if (occupation === 'field') return 'field';
   if (dayPattern === 'mostly_on_feet' || occupation === 'on_feet') return 'feet';
   return 'desk';
 }

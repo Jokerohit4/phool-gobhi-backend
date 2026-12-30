@@ -16,9 +16,11 @@ import { fetchUserProfileInternal } from '../utils/fetchUserProfile.js';
 import { hasCoachScopeService } from '../services/coachConsentService.js';
 import { hasBiometricConsentService } from '../services/biometricConsentService.js';
 import { hasHealthProfileConsentService } from '../services/healthProfileConsentService.js';
+import { getDayTotals } from '../services/ledger/nutritionService.js';
+import { gatherContext, missingDetails } from '../services/plan/goalPlanContext.js';
 import { placeStarters, suggestGoalPlan, trainingAnswers } from '../services/plan/goalPlanPersonalisation.js';
 import { blocksCalorieCut, burnKcal, energyModel, holdingKcal, jobFor, underweight, MAX_KCAL } from '../services/plan/goalPlanEnergy.js';
-import { isTailoringConfigured, tailorNutrition } from '../services/plan/goalPlanTailor.js';
+import { generatePlan, isTailoringConfigured } from '../services/plan/goalPlanTailor.js';
 import { micros, safeAllergies, sampleDays, todaySoFar } from '../services/plan/goalPlanInsights.js';
 import { normaliseLang } from '../services/diet/dietText.js';
 import { goalPlanHealthSelect, goalPlanProfile, readOnboardingInputs } from '../services/plan/goalPlanOnboardingInputs.js';
@@ -72,7 +74,16 @@ export const getGoalPlan = handle(async (req, res) => {
     return res.json({ ...view, insights: await planInsights(userId, facts, current.draft, lang) });
   }
   if (req.query.suggest !== '1') return res.json(goalPlanView(null));
-  const onboarding = readOnboardingInputs(req.query.onboardingInputs);
+  const inputs = readOnboardingInputs(req.query.onboardingInputs);
+  // The newer screen builds from everything we hold, and only once it has all it needs.
+  const full = req.query.insights === '1';
+  if (full) {
+    const missing = await detailsStillNeeded(userId, isoDayIST());
+    if (missing.length) {
+      return res.json({ ...goalPlanView(null, isoDayIST()), missing, ...(inputs ? { onboardingInputsApplied: true } : {}) });
+    }
+  }
+  const onboarding = full ? null : inputs;
   const uses = (input) => !onboarding || onboarding.has(input);
   const healthSelect = goalPlanHealthSelect(onboarding);
   const usesPrescription = ['trainingHistory', 'trainingLocation', 'fitnessGoals', 'workoutFrequency'].every(uses);
@@ -158,14 +169,42 @@ export const getGoalPlan = handle(async (req, res) => {
     includeWellnessGoals: onboarding?.has('wellnessGoals') === true,
   }) : null;
   // Only the newer plan screen asks for these; older builds change nothing.
-  const facts = personalisation && req.query.insights === '1' ? await bodyFacts(userId, today, profile, uses) : null;
+  const facts = personalisation && full ? await bodyFacts(userId, today, profile, uses) : null;
   const insights = personalisation
-    ? await applyEnergy(userId, facts, personalisation, { lang, savedFood: Boolean(seed.nutrition), doctorSetsFood }) : null;
+    ? await applyEnergy(userId, facts, personalisation, { lang, savedFood: Boolean(seed.nutrition), doctorSetsFood, profile }) : null;
   res.json({
     ...goalPlanView(null, today), seed, personalisation, ...(insights ? { insights } : {}),
-    ...(onboarding ? { onboardingInputsApplied: true } : {}),
+    ...(inputs ? { onboardingInputsApplied: true } : {}),
   });
 });
+
+async function detailsStillNeeded(userId, today) {
+  const profile = await fetchUserProfileInternal(userId, { purpose: 'goal_plan', required: true });
+  const [biometric, consent, health, personal, goal, weight, answered] = await Promise.all([
+    hasBiometricConsentService(userId),
+    hasHealthProfileConsentService(userId),
+    prisma.healthProfile.findUnique({ where: { userId } }),
+    prisma.personalisationProfile.findUnique({ where: { userId }, select: { heightCm: true } }),
+    prisma.healthGoal.findUnique({ where: { userId }, select: { heightCm: true } }),
+    prisma.biometricEntry.findFirst({
+      where: { userId, metric: 'weight', unit: 'kg', source: 'manual', localDate: { lte: today } }, select: { id: true },
+    }),
+    // A condition, or their word that there is none.
+    prisma.healthCondition.findFirst({
+      where: { userId, source: { in: ['user_stated', 'declared_none'] } }, select: { id: true },
+    }),
+  ]);
+  const training = trainingAnswers(profile ?? {});
+  const wantsWorkouts = !training.declined && profile?.currentlyWorksOut !== false;
+  return missingDetails({
+    profile: profile ?? {},
+    health: consent ? health : { ...health, allergyStatus: null },
+    heightCm: goal?.heightCm ?? personal?.heightCm ?? null,
+    weightKg: biometric && weight ? true : null,
+    healthAnswered: consent && Boolean(answered),
+    wantsWorkouts, place: training.place, days: training.days,
+  });
+}
 
 // What the energy model and the no-cut rule need. Each sensitive read sits
 // behind its consent, and a missing answer only leaves that part out.
@@ -230,9 +269,9 @@ async function planInsights(userId, facts, draft, lang, extra = {}) {
   };
 }
 
-// Shapes a fresh suggestion around what it burns, and around a health concern
-// where a model can safely help. A saved or doctor's target is never touched.
-async function applyEnergy(userId, facts, personalisation, { lang, savedFood, doctorSetsFood }) {
+// Shapes a fresh suggestion around everything known about the person. A saved
+// or doctor's food target is never touched.
+async function applyEnergy(userId, facts, personalisation, { lang, savedFood, doctorSetsFood, profile }) {
   if (!facts) return null;
   const { draft, context } = personalisation;
   draft.job = facts.job;
@@ -240,17 +279,30 @@ async function applyEnergy(userId, facts, personalisation, { lang, savedFood, do
   if (place) draft.place = place;
   const model = energyModel(facts);
   const ours = !savedFood && !doctorSetsFood && draft.nutrition && facts.age >= 18;
-  let tailored = null;
-  if (ours && model && facts.concerns.length && !underweight(facts) && !blocksCalorieCut(facts.concerns) && isTailoringConfigured()) {
-    tailored = await tailorNutrition({
-      model, maintenanceKcal: holdingKcal(model, draft), concerns: facts.concerns, age: facts.age, sex: facts.sex,
-      heightCm: facts.heightCm, weightKg: facts.weightKg, goal: draft.type, diet: facts.diet, lang,
+  const mustHold = draft.noCut === true || facts.age < 18 || underweight(facts) || blocksCalorieCut(facts.concerns);
+  let plan = null;
+  if (model && isTailoringConfigured()) {
+    const [health, biometric, nutrition] = await Promise.all([
+      hasHealthProfileConsentService(userId),
+      hasBiometricConsentService(userId),
+      getNutritionConsentService(userId),
+    ]);
+    const workoutDays = facts.training.declined ? 0 : facts.training.days ?? draft.workouts.length;
+    plan = await generatePlan({
+      context: await gatherContext(prisma, userId, {
+        profile: { ...profile, age: facts.age },
+        consents: { health, biometric, nutrition: nutrition.granted && !nutrition.needsReconsent },
+        food: () => getDayTotals(prisma, userId, facts.today),
+      }),
+      draft, model, weightKg: facts.weightKg, workoutDays,
+      careful: facts.concerns.length > 0 || facts.age >= 65, noCut: mustHold, lang,
     });
+    console.log('goal plan model', plan ? 'used' : 'unavailable');
   }
-  const noCut = tailored ? tailored.noCut : mustNotCut(facts, draft, false) ||
-    facts.concerns.length > 0 || context.nutritionForReview === true;
+  if (plan) Object.assign(draft, plan.activity);
+  const noCut = mustHold || (plan ? plan.noCut : facts.concerns.length > 0);
   if (ours && model) {
-    if (tailored) draft.nutrition = tailored.nutrition;
+    if (plan) draft.nutrition = plan.nutrition;
     else {
       const hold = holdingKcal(model, draft);
       const cut = draft.type === 'weight' && !noCut ? Math.min(400, model.maxDeficitKcal) : 0;
@@ -261,8 +313,9 @@ async function applyEnergy(userId, facts, personalisation, { lang, savedFood, do
     }
   }
   if (noCut) draft.noCut = true;
-  const status = !facts.concerns.length ? null : tailored ? 'tailored' : noCut && isTailoringConfigured() && !blocksCalorieCut(facts.concerns) ? 'unavailable' : 'no_cut';
-  return planInsights(userId, facts, draft, lang, { noCut, status, reason: tailored?.reason ?? null });
+  const status = plan ? 'tailored' : !facts.concerns.length ? null
+    : isTailoringConfigured() && !blocksCalorieCut(facts.concerns) ? 'unavailable' : 'no_cut';
+  return planInsights(userId, facts, draft, lang, { noCut, status, reason: plan?.reason ?? null });
 }
 
 // The facts a food estimate needs.

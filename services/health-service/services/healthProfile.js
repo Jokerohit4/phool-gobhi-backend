@@ -259,7 +259,8 @@ export function validateProfilePatch(body = {}) {
   if (data.followsDiet === false) data.dietType = null;
   const enumFields = [
     ['whoCooks', WHO_COOKS],
-    ['occupation', OCCUPATIONS],
+    // 'field' comes from the plan's questions; older screens do not offer it.
+    ['occupation', [...OCCUPATIONS, 'field']],
     ['workingHours', WORKING_HOURS],
     ['healthSpend', HEALTH_SPEND],
     ['spectaclesType', SPECTACLES_TYPES],

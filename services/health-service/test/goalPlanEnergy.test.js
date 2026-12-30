@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { blocksCalorieCut, burnKcal, energyModel, holdingKcal, jobFor } from '../services/plan/goalPlanEnergy.js';
-import { boundTargets, tailorNutrition } from '../services/plan/goalPlanTailor.js';
+import { missingDetails } from '../services/plan/goalPlanContext.js';
+import { boundTargets, generatePlan } from '../services/plan/goalPlanTailor.js';
 import { normalizeGoalDraft, buildGoalSchedule, goalPlanView } from '../services/plan/goalPlanService.js';
 import { micros, sampleDays, todaySoFar } from '../services/plan/goalPlanInsights.js';
 
@@ -43,14 +44,32 @@ test('the limits decide what a model may propose', () => {
   assert.equal(boundTargets({ kcal: 'lots' }, facts), null);
 });
 
-test('the model gets no name or id, and a failure returns nothing', async () => {
+const answer = {
+  kcal: 2000, proteinG: 90, fatG: 60, reason: 'ok', noCut: false,
+  steps: 99000, walkDays: [1, 1, 9, 3], walkMinutes: 30, waterMl: 2500, sleepMinutes: 480,
+  workouts: [1, 3, 5].map((weekday) => ({
+    weekday, title: 'Gym', minutes: 500, exercises: [{ name: 'Leg press', sets: 20, reps: 100 }, { name: '' }],
+  })),
+};
+
+test('the model sees everything given and its plan is held inside limits', async () => {
   const model = energyModel(person);
   let sent;
-  const input = { model, maintenanceKcal: 2200, concerns: ['thyroid'], ...person, goal: 'weight', lang: 'en', userId: 42, name: 'x' };
-  const answer = await tailorNutrition(input, { ask: async (facts) => { sent = facts; return { kcal: 2000, proteinG: 90, fatG: 60, reason: 'ok', noCut: false }; } });
-  assert.equal(answer.nutrition.kcal, 2000);
-  assert.deepEqual(Object.keys(sent).filter((key) => ['userId', 'name', 'id'].includes(key)), []);
-  assert.equal(await tailorNutrition(input, { ask: async () => { throw new Error('down'); } }), null);
+  const input = {
+    context: { conditions: ['thyroid'], healthProfile: { smoking: 'daily' } }, draft: { ...draft, type: 'weight' },
+    model, weightKg: person.weightKg, workoutDays: 2, careful: true, noCut: false, lang: 'en',
+  };
+  const plan = await generatePlan(input, { ask: async (facts) => { sent = facts; return answer; } });
+  assert.deepEqual(sent.conditions, ['thyroid']);
+  assert.equal(sent.healthProfile.smoking, 'daily');
+  assert.equal(plan.activity.steps, 8000);
+  assert.deepEqual(plan.activity.walkDays, [1, 3]);
+  assert.equal(plan.activity.workouts.length, 2);
+  assert.deepEqual(plan.activity.workouts[0].exercises, [{ name: 'Leg press', sets: 5, reps: 25 }]);
+  assert.equal(plan.activity.workouts[0].minutes, 45);
+  normalizeGoalDraft({ ...draft, ...plan.activity, nutrition: plan.nutrition });
+  assert.equal(await generatePlan(input, { ask: async () => ({ ...answer, workouts: [] }) }), null);
+  assert.equal(await generatePlan(input, { ask: async () => { throw new Error('down'); } }), null);
 });
 
 test('walking can be switched off and the job sets where steps start', () => {
@@ -73,4 +92,15 @@ test('micros follow sex and the sample day leaves allergens out', async () => {
   assert.ok(days.flat().every((meal) => !/peanut/i.test(meal.name)));
   const none = await todaySoFar({}, 1, '2026-12-30', { restKcal: 1600, includeFood: true });
   assert.deepEqual(none, { eaten: null, burned: null });
+});
+
+test('nothing is planned until every detail is there', () => {
+  const all = {
+    profile: { gender: 'female', dateOfBirth: '1996-01-01', currentlyWorksOut: true },
+    health: { occupation: 'desk', dietType: 'jain', allergyStatus: 'none' },
+    heightCm: 165, weightKg: 60, healthAnswered: true, wantsWorkouts: true, place: 'home', days: 3,
+  };
+  assert.deepEqual(missingDetails(all), []);
+  assert.deepEqual(missingDetails({ ...all, weightKg: null, healthAnswered: false, days: null }), ['weight', 'days', 'health']);
+  assert.deepEqual(missingDetails({ ...all, wantsWorkouts: false, place: null, days: null }), []);
 });
