@@ -312,8 +312,9 @@ async function reviewHold(userId, current, facts, lang) {
   if (!mustHold && !plan) return current;
   const { holdPending, ...draft } = current.draft;
   if (mustHold || plan.noCut) draft.noCut = true;
-  await prisma.goalPlan.updateMany({ where: { userId, revision: current.revision }, data: { draft } });
-  return { ...current, draft };
+  const saved = await prisma.goalPlan.updateMany({ where: { userId, revision: current.revision }, data: { draft } });
+  // Changed meanwhile: leave it, and review again on the next open.
+  return saved.count ? { ...current, draft } : current;
 }
 
 // Shapes a fresh suggestion around everything known about the person. A saved
@@ -407,10 +408,14 @@ const activityKey = (draft) => JSON.stringify([
 ]);
 
 async function validateGoalNutrition(userId, draft, current) {
+  // On a saved plan the server's hold is the true one. An editor cannot drop
+  // it, nor bring back one that a review has since lifted.
+  if (current) {
+    delete draft.holdPending;
+    if (current.draft?.noCut) draft.noCut = true;
+    else if (current.draft?.holdPending) draft.holdPending = true;
+  }
   if (!draft.nutrition) return;
-  // Once someone is marked no-cut, a save cannot quietly drop the mark.
-  if (current?.draft?.noCut) draft.noCut = true;
-  else if (current?.draft?.holdPending) draft.holdPending = true;
   const { kcal } = draft.nutrition;
   // Unchanged food is only still safe while the plan burns the same.
   const sameKcal = kcal === current?.draft?.nutrition?.kcal;

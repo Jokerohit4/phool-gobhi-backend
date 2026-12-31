@@ -140,4 +140,8 @@ test('when no model answers, the hold is enforced and waits for a review', async
   assert.equal(reviewed.body.insights.noCut, false, JSON.stringify(reviewed.body));
   assert.equal(existing.draft.holdPending, undefined);
   assert.equal(reviewed.body.plan.draft.holdPending, undefined);
+  // An editor opened before the review still carries the flag.
+  const stale = await call(controller.previewGoalPlan, { body: { draft: { ...draft, title: 'Renamed' } } });
+  assert.equal(stale.statusCode, undefined, JSON.stringify(stale.body));
+  assert.equal(stale.body.plan.draft.holdPending, undefined);
 });
