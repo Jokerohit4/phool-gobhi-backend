@@ -75,13 +75,16 @@ test('gym access, training history and sport choice produce different exercises 
   const gym = suggest({ profile }).draft;
   assert.equal(gym.workouts.length, 5);
   assert.equal(gym.workouts[0].minutes, 40);
-  assert.equal(gym.workouts[0].exercises[0].sets, 3);
+  assert.equal(gym.workouts[0].exercises[1].sets, 3);
 
   const renewal = suggest({ profile: { ...profile, homeUnclaimedGymId: 1, gymSubscriptionEndDate: '2026-12-02' } });
   assert.equal(renewal.context.gymRenewal, true);
-  assert.match(renewal.draft.workouts[0].title, /Home/);
+  assert.equal(renewal.context.location, 'home');
+  assert.equal(renewal.draft.workouts[0].title, 'Push and core');
   const home = suggest({ profile: { ...profile, trainingLocationPref: 'home', trainingTenure: 'under_3_months' } }).draft;
-  assert.match(home.workouts[0].title, /Home/);
+  assert.equal(home.workouts[0].title, 'Push and core');
+  assert.equal(new Set(gym.workouts.map((workout) => workout.title)).size, 5);
+  assert.ok(gym.workouts.every((workout) => workout.exercises.some((move) => move.seconds && move.seconds < 300)));
   assert.equal(home.workouts[0].minutes, 20);
   const sports = suggest({ profile: {
     ...profile, fitnessGoals: ['sports_training'], trainingLocationPref: 'sports',
@@ -123,7 +126,7 @@ test('a concern where effort could harm gets supported movement only', () => {
       sensitive: { hasIssue: true, concerns: [label] },
     });
     assert.equal(draft.workouts.length, 3, label);
-    assert.ok(draft.workouts.every((workout) => workout.title === 'Mobility and balance' && workout.minutes === 15), label);
+    assert.ok(draft.workouts.every((workout) => workout.title.startsWith('Gentle') && workout.minutes === 15), label);
     assert.ok(draft.steps <= 4000 && draft.walkDays.length === 3, label);
   }
 });

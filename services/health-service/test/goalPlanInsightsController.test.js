@@ -125,7 +125,7 @@ test('when no model answers, the hold is enforced and waits for a review', async
   let up = false;
   t.mock.method(globalThis, 'fetch', async () => ({ ok: up, status: up ? 200 : 503, json: async () => ({ choices: [{ message: { content: JSON.stringify({
     kcal: 2000, proteinG: 90, fatG: 60, reason: 'ok', noCut: false,
-    workouts: [1, 2, 3, 4, 5, 6].map((weekday) => ({ weekday, title: 'Walk', minutes: 20, exercises: [{ name: 'Squat', sets: 2, reps: 8 }] })),
+    workouts: [1, 2, 3, 4, 5, 6].map((weekday) => ({ weekday, title: 'Walk', minutes: 20, exercises: [{ name: `Squat ${weekday}`, sets: 2, reps: 8 }] })),
   }) } }] }) }));
   const open = () => call(controller.getGoalPlan, { query: { suggest: '1', insights: '1' } });
   const { body } = await open();
@@ -189,4 +189,14 @@ test('a review that lands between the check and the write is not undone either',
   assert.equal(existing.draft.title, 'Renamed');
   assert.equal(existing.draft.holdPending, undefined);
   existing = null;
+});
+
+test('a new week is written for a chosen place, and junk is refused', async () => {
+  existing = null;
+  const bad = await call(controller.postGoalPlanWorkouts, { body: { place: 'moon', days: 3 } });
+  assert.equal(bad.statusCode, 400);
+  const { body } = await call(controller.getGoalPlan, { query: { suggest: '1', insights: '1' } });
+  const written = await call(controller.postGoalPlanWorkouts, { body: { draft: { ...body.personalisation.draft, title: 'Goal' }, place: 'home', days: 4 } });
+  assert.equal(written.statusCode, undefined, JSON.stringify(written.body));
+  assert.ok(written.body.workouts === null || written.body.workouts.length === 4);
 });

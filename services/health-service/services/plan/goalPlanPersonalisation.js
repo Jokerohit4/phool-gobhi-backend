@@ -1,3 +1,4 @@
+import { splitSessions } from './goalPlanSplits.js';
 import { addDays, dayString, dayToDate } from '../../utils/sessionDay.js';
 import { fitnessGoalsFromBroughtHere } from '../../utils/goalVocabulary.js';
 
@@ -69,7 +70,7 @@ export function placeStarters(sets = 2) {
 }
 
 // Concerns where hard sessions could hurt: these get short, supported movement.
-const NEEDS_GENTLE = /heart|cardiac|chest pain|angina|stroke|surg|operation|injur|fracture|slip.?disc|sciatica|back pain|knee|arthritis|joint|pregnan|breast.?feed|postpartum|dizz|faint|दिल|घुटन|कमर|गर्भ|सर्जरी|चोट|ghutn|kamar|chot|garbh/i;
+export const NEEDS_GENTLE = /heart|cardiac|chest pain|angina|stroke|surg|operation|injur|fracture|slip.?disc|sciatica|back pain|knee|arthritis|joint|pregnan|breast.?feed|postpartum|dizz|faint|दिल|घुटन|कमर|गर्भ|सर्जरी|चोट|ghutn|kamar|chot|garbh/i;
 
 /** What the person already told us about training, so the screen need not ask. */
 export function trainingAnswers(profile) {
@@ -160,16 +161,20 @@ export function suggestGoalPlan({
   const compatibleSlots = !concern && location === 'gym' && workoutFocus === 'strength' && experienced && !short
     ? (seed.workouts ?? []).filter((slot) => slot.title && slot.exercises?.length) : [];
   const used = new Set();
+  const week = splitSessions(location === 'elsewhere' ? 'outdoors' : workoutFocus === 'sport' ? 'sports' : location, 5, {
+    gentle: cautious || gentle || workoutFocus === 'mobility',
+    sets: gettingBack || short ? 1 : concern || !experienced ? 2 : 3,
+  });
   const workouts = weekdays(today, workoutCount, 1).map((weekday, index) => {
     const existing = compatibleSlots.find((slot) => slot.weekday === weekday && !used.has(slot.id));
     if (existing) used.add(existing.id);
-    const template = existing ?? starter(location, workoutFocus, cautious || gentle || gettingBack || short ? 1 : concern ? 2 : experienced ? 3 : 2,
-      quitReason === 'boredom' && index % 2 === 1);
+    const template = existing ?? week[index % week.length];
     return {
       id: `personal-${index}`, title: template.title, weekday,
       ...(workoutFocus === 'sport' && sports.length ? { sport: sports[index % sports.length] } : {}),
       minutes: existing ? Math.min(existing.minutes, sessionMinutes) : sessionMinutes,
-      exercises: template.exercises,
+      // A short session keeps the warm-up and three moves.
+      exercises: existing || sessionMinutes > 15 ? template.exercises : template.exercises.slice(0, 4),
     };
   });
 
@@ -209,7 +214,7 @@ export function suggestGoalPlan({
       workouts, nutrition: validNutrition ? nutrition : estimated ?? general, targetWeight, weightLossKg,
       priority: type === 'appearance' ? 'strength' : null,
       habits: [...habits].slice(0, 32), window,
-      mealCount: bounded(health.mealsPerDay, 1, 8), diet,
+      mealCount: bounded(health.mealsPerDay, 2, 5) ?? 3, diet,
     },
     // Return general safety/context flags for this review only. Never copy
     // allergies, medication names, raw concern text or the date of birth into the plan.

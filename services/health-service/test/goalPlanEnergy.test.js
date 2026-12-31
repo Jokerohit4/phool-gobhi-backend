@@ -4,7 +4,7 @@ import { blocksCalorieCut, burnKcal, energyModel, holdingKcal, jobFor } from '..
 import { missingDetails } from '../services/plan/goalPlanContext.js';
 import { boundActivity, boundTargets, generatePlan } from '../services/plan/goalPlanTailor.js';
 import { normalizeGoalDraft, buildGoalSchedule, goalPlanView } from '../services/plan/goalPlanService.js';
-import { micros, sampleDays, todaySoFar } from '../services/plan/goalPlanInsights.js';
+import { mealsByCount, micros, sampleDays, todaySoFar } from '../services/plan/goalPlanInsights.js';
 
 const person = { weightKg: 70, heightCm: 170, age: 30, sex: 'male' };
 const draft = { type: 'weight', title: 'Goal', days: 10, steps: 4000, walkDays: [1, 3], walkMinutes: 20, waterMl: 2000, sleepMinutes: 420, workouts: [], nutrition: null };
@@ -48,7 +48,7 @@ const answer = {
   kcal: 2000, proteinG: 90, fatG: 60, reason: 'ok', noCut: false,
   steps: 99000, walkDays: [1, 1, 9, 3], walkMinutes: 30, waterMl: 2500, sleepMinutes: 480,
   workouts: [1, 3, 5].map((weekday) => ({
-    weekday, title: 'Gym', minutes: 500, exercises: [{ name: 'Leg press', sets: 20, reps: 100 }, { name: '' }],
+    weekday, title: 'Gym', minutes: 500, exercises: [{ name: `Leg press ${weekday}`, sets: 20, reps: 100 }, { name: '' }],
   })),
 };
 
@@ -65,7 +65,7 @@ test('the model sees everything given and its plan is held inside limits', async
   assert.equal(plan.activity.steps, 8000);
   assert.deepEqual(plan.activity.walkDays, [1, 3]);
   assert.equal(plan.activity.workouts.length, 2);
-  assert.deepEqual(plan.activity.workouts[0].exercises, [{ name: 'Leg press', sets: 5, reps: 25 }]);
+  assert.deepEqual(plan.activity.workouts[0].exercises, [{ name: 'Leg press 1', sets: 5, reps: 25 }]);
   assert.equal(plan.activity.workouts[0].minutes, 45);
   normalizeGoalDraft({ ...draft, ...plan.activity, nutrition: plan.nutrition });
   assert.equal(await generatePlan(input, { ask: async () => ({ ...answer, workouts: [] }) }), null);
@@ -107,12 +107,15 @@ test('nothing is planned until every detail is there', () => {
 
 test('Sunday is 0 for the app, and a missing session is not accepted', () => {
   const move = { name: 'Squat', sets: 2, reps: 8 };
-  const session = (weekday) => ({ weekday, title: 'Legs', minutes: 30, exercises: [move] });
+  const session = (weekday) => ({ weekday, title: 'Legs', minutes: 30, exercises: [{ ...move, name: `Squat ${weekday}` }] });
   const draft = { steps: 5000, walkDays: [1], walkMinutes: 20, waterMl: 2000, sleepMinutes: 420 };
   const activity = boundActivity({ walkDays: [7, 1], workouts: [session(7), session(2)] }, draft, { workoutDays: 2 });
   assert.deepEqual(activity.walkDays, [0, 1]);
   assert.deepEqual(activity.workouts.map((workout) => workout.weekday), [0, 2]);
   assert.equal(boundActivity({ workouts: [session(1)] }, draft, { workoutDays: 4 }), null);
+  // The same session copied across the week is not a plan.
+  const copies = [1, 3].map((weekday) => ({ weekday, title: 'Legs', minutes: 30, exercises: [move] }));
+  assert.equal(boundActivity({ workouts: copies }, draft, { workoutDays: 2 }), null);
 });
 
 test('a failed or unusable answer moves on to the next provider', async () => {
@@ -140,4 +143,10 @@ test('calories never pass what the app can save', () => {
   const body = { model, maintenanceKcal: 4700, weightKg: 130, goal: 'routine' };
   assert.equal(boundTargets(answer, body).nutrition.kcal, 4500);
   assert.equal(boundTargets({ ...answer, noCut: true }, body), null);
+});
+
+test('meals are laid out for two to five a day', () => {
+  const byCount = mealsByCount({ today: '2026-12-31', diet: 'vegetarian', kcal: 2000, allergies: [], lang: 'en' });
+  for (const count of [2, 3, 4, 5]) assert.equal(byCount[count][0].length, count, String(count));
+  assert.ok(byCount[2][0][0].kcal > byCount[5][0][0].kcal);
 });

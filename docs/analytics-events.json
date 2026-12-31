@@ -1321,6 +1321,12 @@
     "since": "2026-12-30",
     "notes": "A plan was requested from the model. Props outcome (ai|fallback), ms, reason (timeout|error|invalid|not_configured|no_model). No health values."
   },
+  "goal_plan_workouts_written": {
+    "source": "server",
+    "service": "health-service",
+    "since": "2026-12-31",
+    "notes": "A week was rewritten for a new place or number of days. Props outcome (ai|fallback), ms, days, place. No health values."
+  },
   "goal_plan_details_missing": {
     "source": "server",
     "service": "health-service",

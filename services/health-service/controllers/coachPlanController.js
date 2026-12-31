@@ -18,10 +18,11 @@ import { hasBiometricConsentService } from '../services/biometricConsentService.
 import { hasHealthProfileConsentService } from '../services/healthProfileConsentService.js';
 import { getDayTotals } from '../services/ledger/nutritionService.js';
 import { gatherContext, missingDetails } from '../services/plan/goalPlanContext.js';
-import { placeStarters, suggestGoalPlan, trainingAnswers } from '../services/plan/goalPlanPersonalisation.js';
+import { allSplits, splitSessions } from '../services/plan/goalPlanSplits.js';
+import { NEEDS_GENTLE, placeStarters, suggestGoalPlan, trainingAnswers } from '../services/plan/goalPlanPersonalisation.js';
 import { blocksCalorieCut, burnKcal, energyModel, holdingKcal, jobFor, underweight, MAX_KCAL } from '../services/plan/goalPlanEnergy.js';
 import { generatePlan, isTailoringConfigured } from '../services/plan/goalPlanTailor.js';
-import { micros, safeAllergies, sampleDays, todaySoFar } from '../services/plan/goalPlanInsights.js';
+import { mealsByCount, micros, safeAllergies, sampleDays, todaySoFar } from '../services/plan/goalPlanInsights.js';
 import { normaliseLang } from '../services/diet/dietText.js';
 import { goalPlanHealthSelect, goalPlanProfile, readOnboardingInputs } from '../services/plan/goalPlanOnboardingInputs.js';
 import { goalActivitySources, readGoalActivity } from '../services/plan/goalPlanActivity.js';
@@ -275,9 +276,20 @@ async function planInsights(userId, facts, draft, lang, extra = {}) {
     meals: allergies && draft.nutrition
       ? sampleDays({ today: facts.today, diet: draft.diet ?? facts.diet, kcal: draft.nutrition.kcal, allergies, lang }) : [],
     today: await todaySoFar(prisma, userId, facts.today, { restKcal: model?.restKcal, includeFood: facts.foodConsent }),
+    mealsByCount: allergies && draft.nutrition
+      ? mealsByCount({ today: facts.today, diet: draft.diet ?? facts.diet, kcal: draft.nutrition.kcal, allergies, lang }) : {},
+    // Older builds read one session per place; newer ones a different one per day.
     starters: placeStarters(),
+    splits: isGentle(facts)
+      ? Object.fromEntries(Object.keys(allSplits()).map((place) => [place, splitSessions(place, 5, { gentle: true })]))
+      : allSplits(),
   };
 }
+
+const isGentle = (facts) => facts.concerns.some((label) => NEEDS_GENTLE.test(String(label)));
+
+// Without a model, water follows body weight.
+const waterFor = (weightKg) => Math.min(3500, Math.max(1500, Math.round((weightKg * 35) / 100) * 100));
 
 // One request for a plan, with everything the person has agreed to share.
 async function askModel(userId, { facts, draft, model, profile, workoutDays, mustHold, lang, onFailure }) {
@@ -342,6 +354,7 @@ async function applyEnergy(userId, facts, personalisation, { lang, savedFood, do
     outcome: plan ? 'ai' : 'fallback', ms: Date.now() - started, ...(plan ? {} : { reason: failure ?? 'error' }),
   });
   if (plan) Object.assign(draft, plan.activity);
+  else if (!savedFood && facts.weightKg) draft.waterMl = waterFor(facts.weightKg);
   const noCut = mustHold || (plan ? plan.noCut : facts.concerns.length > 0);
   // The model accounted for the concern, so nothing is waiting on a review.
   if (plan && !noCut) delete context.nutritionForReview;
@@ -455,6 +468,33 @@ export const previewGoalPlan = handle(async (req, res) => {
   await validateGoalNutrition(req.userId, draft, current);
   const today = isoDayIST();
   res.json(goalPlanView({ ...prepareGoalPlan(draft, current, today), revision: current?.revision ?? 0 }, today));
+});
+
+// A new week for a new place or number of days. Nothing is saved; without a
+// model the app falls back to the built-in split.
+export const postGoalPlanWorkouts = handle(async (req, res) => {
+  const { userId } = req;
+  const { place, days } = req.body ?? {};
+  if (!['gym', 'home', 'outdoors', 'sports'].includes(place) || !Number.isInteger(days) || days < 1 || days > 7) {
+    return res.status(400).json({ error: 'Choose where you train and how many days' });
+  }
+  const draft = { ...normalizeGoalDraft(req.body?.draft), place };
+  const facts = await bodyFacts(userId, isoDayIST());
+  const model = facts && energyModel({ ...facts, job: draft.job ?? facts.job });
+  if (!model || !isTailoringConfigured()) return res.json({ workouts: null });
+  const profile = await fetchUserProfileInternal(userId, { purpose: 'goal_plan' });
+  const started = Date.now();
+  const plan = await askModel(userId, {
+    facts, draft, model, workoutDays: days, lang: normaliseLang(req.body?.lang),
+    mustHold: mustNotCut(facts, draft, true),
+    // What they just chose replaces what the profile still says.
+    profile: {
+      ...profile, trainingLocationPref: place === 'outdoors' ? 'other' : place,
+      weeklyFrequencyIntent: days <= 2 ? 'one_two' : days <= 4 ? 'three_four' : 'five_plus',
+    },
+  });
+  track('goal_plan_workouts_written', userId, { outcome: plan ? 'ai' : 'fallback', ms: Date.now() - started, days, place });
+  res.json({ workouts: plan?.activity.workouts ?? null });
 });
 
 const ACTIVITY_BY_FREQUENCY = { one_two: 'light', three_four: 'moderate', five_plus: 'moderate' };
