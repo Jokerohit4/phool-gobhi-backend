@@ -511,11 +511,24 @@ export const postGoalPlanWeight = handle(async (req, res) => {
   res.json(answer);
 });
 
+// The check and the write use one read of the plan. If it changed in between,
+// both are done again, so a review that ran meanwhile is not undone.
+async function checkAndSave(userId, body) {
+  for (let attempt = 0; ; attempt++) {
+    const draft = normalizeGoalDraft(body?.draft);
+    const current = await prisma.goalPlan.findUnique({ where: { userId } });
+    await validateGoalNutrition(userId, draft, current);
+    try {
+      return { current, saved: await saveGoalPlan(prisma, userId, { draft, revision: body?.revision }, isoDayIST(), current) };
+    } catch (error) {
+      // A real conflict fails the revision check again on the second go.
+      if (error.status !== 409 || attempt) throw error;
+    }
+  }
+}
+
 export const putGoalPlan = handle(async (req, res) => {
-  const draft = normalizeGoalDraft(req.body?.draft);
-  const current = await prisma.goalPlan.findUnique({ where: { userId: req.userId } });
-  await validateGoalNutrition(req.userId, draft, current);
-  const saved = await saveGoalPlan(prisma, req.userId, { draft, revision: req.body?.revision });
+  const { current, saved } = await checkAndSave(req.userId, req.body);
   if (saved.plan.revision !== current?.revision) {
     if (!current) {
       track('goal_plan_saved', req.userId, {});

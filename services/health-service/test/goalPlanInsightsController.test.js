@@ -4,6 +4,8 @@ import test from 'node:test';
 let controller;
 let conditions = [];
 let existing = null;
+let duringWrite = null;
+let afterRead = null;
 let target = null;
 let ledger = null;
 
@@ -15,7 +17,14 @@ test('setup the plan controller with a full profile', async (t) => {
   const one = (value) => ({ findUnique: async () => value, findFirst: async () => value, findMany: async () => [] });
   t.mock.module('../db/prisma.js', {
     exports: { default: {
-      goalPlan: { findUnique: async () => existing, updateMany: async ({ data }) => { existing = { ...existing, ...data }; return { count: 1 }; } },
+      goalPlan: { findUnique: async () => { const row = existing; afterRead?.(); afterRead = null; return row; }, updateMany: async ({ where, data }) => {
+        duringWrite?.();
+        duringWrite = null;
+        if (where.updatedAt !== undefined && where.updatedAt !== existing.updatedAt) return { count: 0 };
+        const revision = data.revision ? existing.revision + data.revision.increment : existing.revision;
+        existing = { ...existing, ...data, revision };
+        return { count: 1 };
+      } },
       healthConsent: one(null), coachConsent: one(null), ledgerConsent: { findUnique: async () => ledger },
       exerciseRecord: one(null), nutritionTarget: { findUnique: async () => target, findFirst: async () => target, findMany: async () => [] }, healthGoal: one(null),
       prescription: one(null), journeyProgress: one(null), guidanceProfile: one(null),
@@ -144,4 +153,40 @@ test('when no model answers, the hold is enforced and waits for a review', async
   const stale = await call(controller.previewGoalPlan, { body: { draft: { ...draft, title: 'Renamed' } } });
   assert.equal(stale.statusCode, undefined, JSON.stringify(stale.body));
   assert.equal(stale.body.plan.draft.holdPending, undefined);
+});
+
+test('a review that lands during a save is not undone by it', async () => {
+  conditions = [{ label: 'thyroid' }];
+  const { body } = await call(controller.getGoalPlan, { query: { suggest: '1', insights: '1' } });
+  const draft = { ...body.personalisation.draft, title: 'Goal' };
+  delete draft.noCut;
+  const held = { ...draft, holdPending: true };
+  existing = { userId: 42, draft: held, revision: 1, updatedAt: 1, startDate: '2026-12-31', schedule: [{ date: '2026-12-31', tasks: [] }], history: [], completions: {} };
+  duringWrite = () => {
+    const { holdPending, ...lifted } = existing.draft;
+    existing = { ...existing, draft: lifted, updatedAt: 2 };
+  };
+  const saved = await call(controller.putGoalPlan, { body: { draft: { ...held, title: 'Renamed' }, revision: 1 } });
+  assert.equal(saved.statusCode, undefined, JSON.stringify(saved.body));
+  assert.equal(existing.draft.title, 'Renamed');
+  assert.equal(existing.draft.holdPending, undefined);
+  existing = null;
+});
+
+test('a review that lands between the check and the write is not undone either', async () => {
+  conditions = [{ label: 'thyroid' }];
+  const { body } = await call(controller.getGoalPlan, { query: { suggest: '1', insights: '1' } });
+  const draft = { ...body.personalisation.draft, title: 'Goal' };
+  delete draft.noCut;
+  const held = { ...draft, holdPending: true };
+  existing = { userId: 42, draft: held, revision: 1, updatedAt: 1, startDate: '2026-12-31', schedule: [{ date: '2026-12-31', tasks: [] }], history: [], completions: {} };
+  afterRead = () => {
+    const { holdPending, ...lifted } = existing.draft;
+    existing = { ...existing, draft: lifted, updatedAt: 2 };
+  };
+  const saved = await call(controller.putGoalPlan, { body: { draft: { ...held, title: 'Renamed' }, revision: 1 } });
+  assert.equal(saved.statusCode, undefined, JSON.stringify(saved.body));
+  assert.equal(existing.draft.title, 'Renamed');
+  assert.equal(existing.draft.holdPending, undefined);
+  existing = null;
 });

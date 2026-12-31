@@ -240,9 +240,10 @@ export function prepareGoalPlan(draft, current, today = isoDayIST()) {
   return { startDate, draft, schedule: [...history, ...protectedSchedule], completions };
 }
 
-export async function saveGoalPlan(prisma, userId, input, today = isoDayIST()) {
+// `read` is the row the caller has already checked the draft against.
+export async function saveGoalPlan(prisma, userId, input, today = isoDayIST(), read) {
   const draft = normalizeGoalDraft(input.draft);
-  const current = await prisma.goalPlan.findUnique({ where: { userId } });
+  const current = read !== undefined ? read : await prisma.goalPlan.findUnique({ where: { userId } });
   const sameDraft = current && current.schedule.at(-1).date >= today && isDeepStrictEqual(current.draft, draft);
   if (sameDraft) return goalPlanView(current, today);
   if ((current?.revision ?? 0) !== input.revision) {
@@ -260,7 +261,11 @@ export async function saveGoalPlan(prisma, userId, input, today = isoDayIST()) {
       fail(409, 'Your plan changed. Reload it and try again.');
     }
   }
-  const result = await prisma.goalPlan.updateMany({ where: { userId, revision: input.revision }, data: { ...write, revision: { increment: 1 } } });
+  // updatedAt as well: a hold review rewrites the draft without a new revision.
+  const result = await prisma.goalPlan.updateMany({
+    where: { userId, revision: input.revision, updatedAt: current.updatedAt },
+    data: { ...write, revision: { increment: 1 } },
+  });
   if (!result.count) fail(409, 'Your plan changed. Reload it and try again.');
   return goalPlanView({ ...current, ...write, revision: current.revision + 1 }, today);
 }
