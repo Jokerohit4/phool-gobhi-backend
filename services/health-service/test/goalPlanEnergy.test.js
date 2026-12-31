@@ -133,3 +133,11 @@ test('a failed or unusable answer moves on to the next provider', async () => {
   assert.equal(await generatePlan(input, { providers: [provider('groq', {})], onFailure: (r) => { reason = r; } }), null);
   assert.equal(reason, 'invalid');
 });
+
+test('calories never pass what the app can save', () => {
+  const model = { floorKcal: 2000, maxDeficitKcal: 900 };
+  const answer = { kcal: 4810, proteinG: 150, fatG: 120 };
+  const body = { model, maintenanceKcal: 4700, weightKg: 130, goal: 'routine' };
+  assert.equal(boundTargets(answer, body).nutrition.kcal, 4500);
+  assert.equal(boundTargets({ ...answer, noCut: true }, body), null);
+});

@@ -91,7 +91,7 @@ export function normalizeGoalDraft(input) {
   };
   const habits = input.habits ?? [];
   if (!Array.isArray(habits) || habits.length > 32 || habits.some((habit) => !GOAL_HABITS.has(habit))) fail(400, 'Check the plan habits');
-  const { window, mealCount, diet, job, place, noCut } = input;
+  const { window, mealCount, diet, job, place, noCut, holdPending } = input;
   if (job != null && !JOBS[job]) fail(400, 'Check what your day looks like');
   if (place != null && !PLACES.has(place)) fail(400, 'Check where you work out');
   if (window != null && !GOAL_WINDOWS.has(window)) fail(400, 'Check the activity time');
@@ -116,6 +116,8 @@ export function normalizeGoalDraft(input) {
     // Only the off switch is stored, so older plans keep walking.
     ...(input.walking === false ? { walking: false } : {}),
     ...(noCut === true ? { noCut: true } : {}),
+    // Held only until a model has looked at the concern.
+    ...(holdPending === true && noCut !== true ? { holdPending: true } : {}),
   };
 }
 

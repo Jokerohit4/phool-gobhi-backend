@@ -49,7 +49,7 @@ test('gathers weight, height, age and sex from what is already saved', async () 
   concern = null;
   // Without consent to read conditions, no pace is promised.
   healthAgreed = false;
-  assert.equal((await call(75)).body.status, 'needs_details');
+  assert.equal((await call(75)).body.status, 'needs_consent');
   healthAgreed = true;
   consented = false;
   assert.equal((await call(75)).body.status, 'needs_details');

@@ -63,8 +63,11 @@ export function boundTargets(answer, { model, maintenanceKcal, weightKg, goal })
   const lowest = goal === 'weight' && !answer.noCut
     ? Math.max(model.floorKcal, maintenanceKcal - Math.min(MAX_CUT, model.maxDeficitKcal))
     : maintenanceKcal;
+  // No food number we can carry would hold their weight.
+  if (answer.noCut && lowest > MAX_KCAL) return null;
+  const floor = Math.min(MAX_KCAL, Math.ceil(lowest / 10) * 10);
   const kcal = clamp(Math.round(answer.kcal / 10) * 10,
-    Math.ceil(lowest / 10) * 10, Math.max(Math.ceil(lowest / 10) * 10, Math.min(MAX_KCAL, maintenanceKcal + MAX_SURPLUS)));
+    floor, Math.max(floor, Math.min(MAX_KCAL, maintenanceKcal + MAX_SURPLUS)));
   const protein = clamp(Math.round(answer.proteinG), Math.round(weightKg * 0.8), Math.round(weightKg * 1.8));
   const fat = clamp(Math.round(answer.fatG), Math.round((kcal * 0.2) / 9), Math.floor((kcal * 0.35) / 9));
   const reason = typeof answer.reason === 'string' ? answer.reason.trim().slice(0, 240) : '';

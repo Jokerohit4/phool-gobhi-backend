@@ -68,10 +68,15 @@ export const getGoalPlan = handle(async (req, res) => {
   const current = await prisma.goalPlan.findUnique({ where: { userId } });
   const lang = normaliseLang(req.query.lang ?? req.headers?.['accept-language']);
   if (current) {
-    const view = await withGoalActivity(userId, goalPlanView(current));
+    let view = await withGoalActivity(userId, goalPlanView(current));
     if (req.query.insights !== '1') return res.json(view);
     const facts = await bodyFacts(userId, view.today);
-    return res.json({ ...view, insights: await planInsights(userId, facts, current.draft, lang) });
+    let row = current;
+    if (facts && current.draft.holdPending) {
+      row = await reviewHold(userId, current, facts, lang);
+      if (row !== current) view = await withGoalActivity(userId, goalPlanView(row));
+    }
+    return res.json({ ...view, insights: await planInsights(userId, facts, row.draft, lang) });
   }
   if (req.query.suggest !== '1') return res.json(goalPlanView(null));
   const inputs = readOnboardingInputs(req.query.onboardingInputs);
@@ -246,7 +251,7 @@ async function bodyFacts(userId, today, knownProfile, uses = () => true) {
 }
 
 function mustNotCut(facts, draft, tailored) {
-  return draft?.noCut === true || facts.age < 18 || underweight(facts) || blocksCalorieCut(facts.concerns) ||
+  return draft?.noCut === true || draft?.holdPending === true || facts.age < 18 || underweight(facts) || blocksCalorieCut(facts.concerns) ||
     (facts.concerns.length > 0 && !tailored && !isTailoringConfigured());
 }
 
@@ -264,7 +269,7 @@ async function planInsights(userId, facts, draft, lang, extra = {}) {
     missing,
     training: facts.training,
     noCut,
-    status: extra.status ?? (noCut && facts.concerns.length ? 'no_cut' : null),
+    status: extra.status ?? (draft.holdPending ? 'unavailable' : noCut && facts.concerns.length ? 'no_cut' : null),
     reason: extra.reason ?? null,
     micros: facts.sex ? micros({ sex: facts.sex, age: facts.age, kcal: draft.nutrition?.kcal }) : null,
     meals: allergies && draft.nutrition
@@ -272,6 +277,43 @@ async function planInsights(userId, facts, draft, lang, extra = {}) {
     today: await todaySoFar(prisma, userId, facts.today, { restKcal: model?.restKcal, includeFood: facts.foodConsent }),
     starters: placeStarters(),
   };
+}
+
+// One request for a plan, with everything the person has agreed to share.
+async function askModel(userId, { facts, draft, model, profile, workoutDays, mustHold, lang, onFailure }) {
+  const [health, biometric, nutrition] = await Promise.all([
+    hasHealthProfileConsentService(userId),
+    hasBiometricConsentService(userId),
+    getNutritionConsentService(userId),
+  ]);
+  const plan = await generatePlan({
+    context: await gatherContext(prisma, userId, {
+      profile: { ...profile, age: facts.age },
+      consents: { health, biometric, nutrition: nutrition.granted && !nutrition.needsReconsent },
+      food: () => getDayTotals(prisma, userId, facts.today),
+    }),
+    draft, model, weightKg: facts.weightKg, workoutDays,
+    careful: facts.concerns.length > 0 || facts.age >= 65, noCut: mustHold, lang,
+  }, { onFailure });
+  console.log('goal plan model', plan ? 'used' : 'unavailable');
+  return plan;
+}
+
+// A saved hold that was only waiting for a model: ask again, and either lift it
+// or make it lasting. The person's own numbers are left as they are.
+async function reviewHold(userId, current, facts, lang) {
+  const model = energyModel({ ...facts, job: current.draft.job ?? facts.job });
+  if (!model || !isTailoringConfigured()) return current;
+  const profile = await fetchUserProfileInternal(userId, { purpose: 'goal_plan' });
+  const mustHold = facts.age < 18 || underweight(facts) || blocksCalorieCut(facts.concerns);
+  const plan = mustHold ? null : await askModel(userId, {
+    facts, draft: current.draft, model, profile, workoutDays: current.draft.workouts.length, mustHold, lang,
+  });
+  if (!mustHold && !plan) return current;
+  const { holdPending, ...draft } = current.draft;
+  if (mustHold || plan.noCut) draft.noCut = true;
+  await prisma.goalPlan.updateMany({ where: { userId, revision: current.revision }, data: { draft } });
+  return { ...current, draft };
 }
 
 // Shapes a fresh suggestion around everything known about the person. A saved
@@ -289,22 +331,11 @@ async function applyEnergy(userId, facts, personalisation, { lang, savedFood, do
   const started = Date.now();
   let failure = !model ? 'no_model' : !isTailoringConfigured() ? 'not_configured' : null;
   if (model && isTailoringConfigured()) {
-    const [health, biometric, nutrition] = await Promise.all([
-      hasHealthProfileConsentService(userId),
-      hasBiometricConsentService(userId),
-      getNutritionConsentService(userId),
-    ]);
     const workoutDays = facts.training.declined ? 0 : facts.training.days ?? draft.workouts.length;
-    plan = await generatePlan({
-      context: await gatherContext(prisma, userId, {
-        profile: { ...profile, age: facts.age },
-        consents: { health, biometric, nutrition: nutrition.granted && !nutrition.needsReconsent },
-        food: () => getDayTotals(prisma, userId, facts.today),
-      }),
-      draft, model, weightKg: facts.weightKg, workoutDays,
-      careful: facts.concerns.length > 0 || facts.age >= 65, noCut: mustHold, lang,
-    }, { onFailure: (reason) => { failure = reason; } });
-    console.log('goal plan model', plan ? 'used' : 'unavailable');
+    plan = await askModel(userId, {
+      facts, draft, model, profile, workoutDays, mustHold, lang,
+      onFailure: (reason) => { failure = reason; },
+    });
   }
   track('goal_plan_generated', userId, {
     outcome: plan ? 'ai' : 'fallback', ms: Date.now() - started, ...(plan ? {} : { reason: failure ?? 'error' }),
@@ -326,7 +357,19 @@ async function applyEnergy(userId, facts, personalisation, { lang, savedFood, do
   }
   // No model answered: hold for now, but do not mark the plan as held for good.
   const unanswered = !plan && !mustHold && facts.concerns.length > 0 && isTailoringConfigured();
-  if (noCut && !unanswered) draft.noCut = true;
+  // A saved target can sit below what this plan burns.
+  if (noCut && model && draft.nutrition && !doctorSetsFood) {
+    const doctor = savedFood ? await activeDoctorPlan(prisma, userId, facts.today).catch(() => null) : null;
+    if (doctor?.targets?.kcal == null) {
+      // Past the most food we can plan, no number would hold their weight.
+      if (burnKcal(model, draft) > MAX_KCAL) draft.nutrition = null;
+      else if (draft.nutrition.kcal < holdingKcal(model, draft)) {
+        draft.nutrition = { ...draft.nutrition, kcal: holdingKcal(model, draft) };
+      }
+    }
+  }
+  if (unanswered) draft.holdPending = true;
+  else if (noCut) draft.noCut = true;
   const status = plan ? 'tailored' : unanswered ? 'unavailable' : facts.concerns.length ? 'no_cut' : null;
   return planInsights(userId, facts, draft, lang, { noCut, status, reason: plan?.reason ?? null });
 }
@@ -367,14 +410,19 @@ async function validateGoalNutrition(userId, draft, current) {
   if (!draft.nutrition) return;
   // Once someone is marked no-cut, a save cannot quietly drop the mark.
   if (current?.draft?.noCut) draft.noCut = true;
+  else if (current?.draft?.holdPending) draft.holdPending = true;
   const { kcal } = draft.nutrition;
   // Unchanged food is only still safe while the plan burns the same.
   const sameKcal = kcal === current?.draft?.nutrition?.kcal;
   if (sameKcal && activityKey(draft) === activityKey(current.draft)) return;
+  // Only a doctor's own number stands without the check below. A saved
+  // formula target can itself be a deficit.
+  const doctor = await activeDoctorPlan(prisma, userId, isoDayIST()).catch(() => null);
+  if (doctor?.targets?.kcal === kcal) return;
   const consent = await getNutritionConsentService(userId);
   const agreed = consent.granted && !consent.needsReconsent;
   const target = agreed ? await currentNutritionTarget(prisma, userId) : null;
-  if (target && kcal === Number(target.kcal)) return;
+  let held = 0;
   const facts = await bodyFacts(userId, isoDayIST());
   if (facts && mustNotCut(facts, draft, false)) {
     const model = energyModel({ ...facts, job: draft.job ?? facts.job });
@@ -382,14 +430,17 @@ async function validateGoalNutrition(userId, draft, current) {
     if (model && burnKcal(model, draft) > MAX_KCAL) {
       throw Object.assign(new Error('This much activity burns more than we can plan food for. Lower the walking or workout targets'), { status: 400 });
     }
-    if (model && kcal < holdingKcal(model, draft)) {
+    held = model ? holdingKcal(model, draft) : 0;
+    if (model && kcal < held) {
       throw Object.assign(new Error(`We do not cut calories in your case. The lowest here is ${holdingKcal(model, draft)} kcal`), { status: 400 });
     }
   }
-  if (sameKcal || !agreed || !target) return;
+  if (sameKcal || !target || kcal === Number(target.kcal)) return;
   const { min, max } = prescriptionService.boundsFor(target).kcal;
-  if (kcal < min || kcal > max) {
-    throw Object.assign(new Error(`Calories must be between ${min} and ${max} for this plan`), { status: 400 });
+  // Holding calories can need more than the saved target's usual range.
+  const most = Math.max(max, held);
+  if (kcal < min || kcal > most) {
+    throw Object.assign(new Error(`Calories must be between ${min} and ${most} for this plan`), { status: 400 });
   }
 }
 
@@ -435,8 +486,8 @@ export const postGoalPlanWeight = handle(async (req, res) => {
   const draft = req.body?.draft ? normalizeGoalDraft(req.body.draft) : null;
   // A concern only stops the pace when nothing has accounted for it.
   const labels = (concern ?? []).map((condition) => condition.label);
-  const accounted = Boolean(draft?.nutrition) && !draft.noCut && isTailoringConfigured() && !blocksCalorieCut(labels);
-  const answer = !healthConsent ? { status: 'needs_details' } : weightPlan({
+  const accounted = Boolean(draft?.nutrition) && !draft.noCut && !draft.holdPending && isTailoringConfigured() && !blocksCalorieCut(labels);
+  const answer = !healthConsent ? { status: 'needs_consent' } : weightPlan({
     plannedNutrition: accounted && labels.length ? draft.nutrition : undefined,
     maintenanceKcal: model && draft ? burnKcal(model, draft) : undefined,
     targetWeightKg,
@@ -446,7 +497,7 @@ export const postGoalPlanWeight = handle(async (req, res) => {
     age: prefill.age,
     sex: prefill.sex,
     activity: prefill.activity ?? ACTIVITY_BY_FREQUENCY[account?.weeklyFrequencyIntent] ?? 'light',
-    hasConcern: draft?.noCut === true || (labels.length > 0 && !accounted),
+    hasConcern: draft?.noCut === true || draft?.holdPending === true || (labels.length > 0 && !accounted),
     hasDoctorCalories: doctor?.targets?.kcal != null,
     today,
   });

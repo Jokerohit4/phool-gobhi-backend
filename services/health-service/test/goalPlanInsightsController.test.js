@@ -4,6 +4,8 @@ import test from 'node:test';
 let controller;
 let conditions = [];
 let existing = null;
+let target = null;
+let ledger = null;
 
 
 
@@ -13,9 +15,9 @@ test('setup the plan controller with a full profile', async (t) => {
   const one = (value) => ({ findUnique: async () => value, findFirst: async () => value, findMany: async () => [] });
   t.mock.module('../db/prisma.js', {
     exports: { default: {
-      goalPlan: { findUnique: async () => existing },
-      healthConsent: one(null), coachConsent: one(null), ledgerConsent: one(null),
-      exerciseRecord: one(null), nutritionTarget: one(null), healthGoal: one(null),
+      goalPlan: { findUnique: async () => existing, updateMany: async ({ data }) => { existing = { ...existing, ...data }; return { count: 1 }; } },
+      healthConsent: one(null), coachConsent: one(null), ledgerConsent: { findUnique: async () => ledger },
+      exerciseRecord: one(null), nutritionTarget: { findUnique: async () => target, findFirst: async () => target, findMany: async () => [] }, healthGoal: one(null),
       prescription: one(null), journeyProgress: one(null), guidanceProfile: one(null),
       dailyActivityMetric: one(null), planItem: one(null),
       healthProfileConsent: { findUnique: async () => ({ policyVersion: versions.profile }) },
@@ -76,7 +78,7 @@ test('more activity with the same food is still a cut', async () => {
   conditions = [{ label: 'breastfeeding' }];
   const { body } = await call(controller.getGoalPlan, { query: { suggest: '1', insights: '1' } });
   const draft = { ...body.personalisation.draft, title: 'Goal' };
-  existing = { userId: 42, draft, revision: 1, schedule: [], history: [], completions: {} };
+  existing = { userId: 42, draft, revision: 1, startDate: '2026-12-31', schedule: [], history: [], completions: {} };
   const same = await call(controller.previewGoalPlan, { body: { draft } });
   assert.doesNotMatch(same.body.error ?? '', /do not cut calories/);
   const more = await call(controller.previewGoalPlan, { body: { draft: { ...draft, walking: true, steps: 20000 } } });
@@ -89,4 +91,53 @@ test('older apps ask for nothing extra', async () => {
   const { body } = await call(controller.getGoalPlan, { query: { suggest: '1' } });
   assert.equal(body.insights, undefined);
   assert.equal(body.personalisation.draft.job, undefined);
+});
+
+test('a saved formula target does not stand in for the no-cut check', async () => {
+  conditions = [{ label: 'breastfeeding' }];
+  const { body } = await call(controller.getGoalPlan, { query: { suggest: '1', insights: '1' } });
+  const draft = { ...body.personalisation.draft, title: 'Goal' };
+  ledger = { userId: 42, scopes: ['nutrition'], grantedAt: new Date(), scopeVersions: { nutrition: '2026-09-27' } };
+  target = { kcal: 1500, proteinG: 60, fatG: 50, carbsG: 200, goals: [], effectiveFrom: '2026-01-01' };
+  const refused = await call(controller.previewGoalPlan, {
+    body: { draft: { ...draft, nutrition: { kcal: 1500, protein: 60, fat: 50 } } },
+  });
+  assert.equal(refused.statusCode, 400, JSON.stringify(refused.body));
+  assert.match(refused.body.error, /do not cut calories/);
+  ledger = null;
+  target = null;
+});
+
+test('when no model answers, the hold is enforced and waits for a review', async (t) => {
+  conditions = [{ label: 'thyroid' }];
+  const env = { ...process.env };
+  Object.assign(process.env, { GOAL_PLAN_AI: 'on', ASSISTANT_PROVIDER_BASE_URL: 'http://model.test', ASSISTANT_PROVIDER_API_KEY: 'k', ASSISTANT_PROVIDER_MODEL: 'm' });
+  t.after(() => { process.env = env; existing = null; });
+  let up = false;
+  t.mock.method(globalThis, 'fetch', async () => ({ ok: up, status: up ? 200 : 503, json: async () => ({ choices: [{ message: { content: JSON.stringify({
+    kcal: 2000, proteinG: 90, fatG: 60, reason: 'ok', noCut: false,
+    workouts: [1, 2, 3, 4, 5, 6].map((weekday) => ({ weekday, title: 'Walk', minutes: 20, exercises: [{ name: 'Squat', sets: 2, reps: 8 }] })),
+  }) } }] }) }));
+  const open = () => call(controller.getGoalPlan, { query: { suggest: '1', insights: '1' } });
+  const { body } = await open();
+  const draft = { ...body.personalisation.draft, title: 'Goal' };
+  assert.equal(draft.holdPending, true, JSON.stringify(body.insights));
+  assert.equal(draft.noCut, undefined);
+  assert.equal(body.insights.status, 'unavailable');
+  const low = { ...draft, nutrition: { kcal: 1500, protein: 60, fat: 50 } };
+  const refused = await call(controller.previewGoalPlan, { body: { draft: low } });
+  assert.equal(refused.statusCode, 400, JSON.stringify(refused.body));
+
+  existing = { userId: 42, draft, revision: 1, startDate: '2026-12-31', schedule: [{ date: '2026-12-31', tasks: [] }], history: [], completions: {} };
+  const stillDown = await open();
+  assert.equal(stillDown.body.insights.noCut, true, JSON.stringify(stillDown.body));
+  const stripped = { ...low };
+  delete stripped.holdPending;
+  assert.equal((await call(controller.previewGoalPlan, { body: { draft: stripped } })).statusCode, 400);
+
+  up = true;
+  const reviewed = await open();
+  assert.equal(reviewed.body.insights.noCut, false, JSON.stringify(reviewed.body));
+  assert.equal(existing.draft.holdPending, undefined);
+  assert.equal(reviewed.body.plan.draft.holdPending, undefined);
 });
