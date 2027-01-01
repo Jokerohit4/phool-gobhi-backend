@@ -819,6 +819,7 @@ export async function buildFullExportService(userId) {
           familyDiabetes: healthProfile.familyDiabetes,
           coinKeys: healthProfile.coinKeys,
           basicsAnsweredAt: healthProfile.basicsAnsweredAt,
+          nextActionReminderAt: healthProfile.nextActionReminderAt,
           createdAt: healthProfile.createdAt,
           updatedAt: healthProfile.updatedAt,
         }

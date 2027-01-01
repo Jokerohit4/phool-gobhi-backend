@@ -156,6 +156,7 @@ export const FIELD_CONSUMERS = {
   medicationsStatus: 'coach (acknowledges reminders exist, never advises); app reminders',
   familyDiabetes: 'coach; diabetes risk baseline',
   coinKeys: 'coin idempotency display',
+  nextActionReminderAt: 'first-action return reminder scheduling and personal data export',
   basicsAnsweredAt: 'signup gate (resume prompt)',
 };
 
