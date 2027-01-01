@@ -1355,6 +1355,12 @@
     "app": "phool_gobhi",
     "notes": "The first credited goal-plan action became visible in the current phase."
   },
+  "first_action_journey": {
+    "source": "client",
+    "service": "health-service",
+    "since": "2027-01-01",
+    "notes": "First-week Home pilot. Props stage (assigned, offered, opened, dismissed, confirmed, returned), variant (control, treatment), journey_day, and when applicable action (food, water, workout), credit (bool). Confirmed is a Home observation of a successful server record, never a replacement for the underlying success event. No food, health, account or target fields."
+  },
   "plan_edited": {
     "source": "server",
     "service": "health-service",

@@ -77,9 +77,13 @@ export const LIFECYCLE_TYPES = ['onboarding_resume', 'first_step', 'first_step_f
 // types that can actually be SENT under their own name.
 export const LIFECYCLE_OPT_OUT = 'lifecycle';
 export const OPT_OUT_TYPES = [...NUDGE_TYPES, LIFECYCLE_OPT_OUT];
+export const FIRST_ACTION_RETURN = 'first_action_return';
+const firstActionReminderEnabled = () => process.env.FIRST_ACTION_RETURN_NUDGES === 'true';
+export const nudgeSettingTypes = () => firstActionReminderEnabled()
+  ? [...OPT_OUT_TYPES, FIRST_ACTION_RETURN] : OPT_OUT_TYPES;
 
 export function optOutKey(type) {
-  return LIFECYCLE_TYPES.includes(type) ? LIFECYCLE_OPT_OUT : type;
+  return LIFECYCLE_TYPES.includes(type) || type === FIRST_ACTION_RETURN ? LIFECYCLE_OPT_OUT : type;
 }
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -167,6 +171,12 @@ export function isWithinFreeTime(freeTimeWindow, now = new Date()) {
 /// first because it is the user's own instruction and outranks everything
 /// else here.
 export async function canSendService(userId, type, now = new Date(), opts = {}, db = prisma) {
+  if (type === FIRST_ACTION_RETURN) {
+    const profile = firstActionReminderEnabled()
+      ? await db.healthProfile.findUnique({ where: { userId }, select: { nextActionReminderAt: true } })
+      : null;
+    if (!profile?.nextActionReminderAt) return { allowed: false, reason: 'not_opted_in' };
+  }
   const optedOut = await db.nudgeOptOut.findUnique({
     where: { userId_type: { userId, type: optOutKey(type) } },
   });
@@ -175,7 +185,7 @@ export async function canSendService(userId, type, now = new Date(), opts = {}, 
   // Lifecycle nudges are once-per-user-ever. Checked against the log (not
   // the 7-day window below), so a user who got it 3 weeks ago never gets it
   // again, and a double-run of the sweep cannot double-send.
-  if (LIFECYCLE_TYPES.includes(type)) {
+  if (LIFECYCLE_TYPES.includes(type) || type === FIRST_ACTION_RETURN) {
     const already = await db.nudgeLog.findFirst({ where: { userId, type } });
     if (already) return { allowed: false, reason: 'already_sent' };
   }
@@ -265,6 +275,9 @@ const COPY = {
 // needs consent + a target first). Routes reuse the app's existing keys ('quick_log' =
 // health dashboard / Today); an unknown key just opens the app.
 const LIFECYCLE_COPY = {
+  [FIRST_ACTION_RETURN]: [
+    { title: 'One small step today?', body: 'Open Home to see your next action.', route: '/main' },
+  ],
   onboarding_resume: [
     { title: 'Your plan is almost ready', body: 'Pick up where you left off - it takes about a minute.', route: 'open' },
     { title: 'Nearly there', body: 'A couple more answers and your plan is set up for you.', route: 'open' },
@@ -457,6 +470,12 @@ export async function runNudgeSweepService(now = new Date(), { personaNudges = f
     onboarding_resume: lifecycle.onboarding_resume,
     first_step: lifecycle.first_step,
     first_step_followup: lifecycle.first_step_followup,
+    ...(firstActionReminderEnabled() ? {
+      first_action_return: lifecycle.first_action_return,
+      first_action_return_eligible: lifecycle.first_action_return_eligible,
+      first_action_return_no_token: lifecycle.first_action_return_no_token,
+      first_action_return_suppressed: lifecycle.first_action_return_suppressed,
+    } : {}),
     comeback_soft: lifecycle.comeback_soft,
     lifecycle_no_token: lifecycle.no_token,
     lifecycle_coverage: lifecycle.coverage,
@@ -468,7 +487,7 @@ export async function runNudgeSweepService(now = new Date(), { personaNudges = f
     results.log + results.comeback + results.target + results.hba1c_followup +
     results.report_ask + morning +
     lifecycle.onboarding_resume + lifecycle.first_step +
-    lifecycle.first_step_followup + lifecycle.comeback_soft;
+    lifecycle.first_step_followup + lifecycle.comeback_soft + (lifecycle.first_action_return ?? 0);
   return results;
 }
 
@@ -635,6 +654,16 @@ export function lifecycleStageFor(candidate, activity, now = new Date()) {
   return null;
 }
 
+/** An opted-in first-week account has acted before and has been quiet today. */
+export function firstActionReturnDue(candidate, activity, optedInAt, now = new Date()) {
+  if (!candidate.onboardingComplete || !activity?.last || !optedInAt ||
+      localHour(now) < 12 || isQuietHours(now)) return false;
+  const ageHours = (now.getTime() - new Date(candidate.createdAt).getTime()) / HOUR_MS;
+  const yesterday = isoDayIST(new Date(now.getTime() - DAY_MS));
+  return ageHours >= 0 && ageHours < FOLLOWUP_UNTIL_HOURS &&
+    isoDayIST(new Date(activity.last)) === yesterday && isoDayIST(new Date(optedInAt)) === yesterday;
+}
+
 /// Most recent activity of any kind, and whether a workout was ever
 /// completed, for a batch of users. Grouped in SQL, one query per source.
 export async function findLifecycleActivityService(userIds) {
@@ -704,17 +733,35 @@ export async function runLifecycleSweep(now = new Date()) {
   const activity = await findLifecycleActivityService(
     candidates.filter((c) => c.onboardingComplete).map((c) => c.id),
   );
+  const reminderOn = firstActionReminderEnabled();
+  const optIns = new Map();
+  if (reminderOn) {
+    out.first_action_return = 0;
+    out.first_action_return_eligible = 0;
+    out.first_action_return_no_token = 0;
+    out.first_action_return_suppressed = 0;
+    const eligibleIds = candidates.filter((c) => c.onboardingComplete).map((c) => c.id);
+    if (eligibleIds.length) {
+      const profiles = await prisma.healthProfile.findMany({
+        where: { userId: { in: eligibleIds }, nextActionReminderAt: { not: null } },
+        select: { userId: true, nextActionReminderAt: true },
+      });
+      for (const p of profiles) optIns.set(p.userId, p.nextActionReminderAt);
+    }
+  }
 
   for (const c of candidates) {
-    const stage = lifecycleStageFor(
-      c,
-      activity.get(c.id) ?? { last: null, completedWorkout: false },
-      now,
-    );
+    const recent = activity.get(c.id) ?? { last: null, completedWorkout: false };
+    const stage = firstActionReturnDue(c, recent, optIns.get(c.id), now)
+      ? { type: FIRST_ACTION_RETURN }
+      : lifecycleStageFor(c, recent, now);
     if (!stage) continue;
+    const returnReminder = stage.type === FIRST_ACTION_RETURN;
+    if (returnReminder) out.first_action_return_eligible += 1;
 
     if (!c.hasToken) {
       out.no_token += 1;
+      if (returnReminder) out.first_action_return_no_token += 1;
       continue;
     }
     // The resume nudge goes to someone who has not told us when they are
@@ -732,8 +779,10 @@ export async function runLifecycleSweep(now = new Date()) {
       out[stage.variant === 'soft' ? 'comeback_soft' : stage.type] += 1;
     } else if (result.reason === 'no_token') {
       out.no_token += 1;
+      if (returnReminder) out.first_action_return_no_token += 1;
     } else {
       out.suppressed += 1;
+      if (returnReminder) out.first_action_return_suppressed += 1;
     }
   }
 
@@ -835,14 +884,33 @@ export async function findTargetCandidatesService(now = new Date()) {
 
 export async function getOptOutsService(userId) {
   const rows = await prisma.nudgeOptOut.findMany({ where: { userId } });
-  return rows.map((r) => r.type);
+  const optedOut = rows.map((r) => r.type);
+  if (firstActionReminderEnabled()) {
+    const profile = await prisma.healthProfile.findUnique({
+      where: { userId }, select: { nextActionReminderAt: true },
+    });
+    if (!profile?.nextActionReminderAt) optedOut.push(FIRST_ACTION_RETURN);
+  }
+  return optedOut;
 }
 
 export async function setOptOutService(userId, type, optedOut) {
-  if (!OPT_OUT_TYPES.includes(type)) {
-    const err = new Error(`type must be one of: ${OPT_OUT_TYPES.join(', ')}`);
+  const types = nudgeSettingTypes();
+  if (!types.includes(type)) {
+    const err = new Error(`type must be one of: ${types.join(', ')}`);
     err.status = 400;
     throw err;
+  }
+  if (type === FIRST_ACTION_RETURN) {
+    if (optedOut) {
+      await prisma.healthProfile.updateMany({ where: { userId }, data: { nextActionReminderAt: null } });
+    } else {
+      const nextActionReminderAt = new Date();
+      await prisma.healthProfile.upsert({
+        where: { userId }, create: { userId, nextActionReminderAt }, update: { nextActionReminderAt },
+      });
+    }
+    return getOptOutsService(userId);
   }
   if (optedOut) {
     await prisma.nudgeOptOut.upsert({

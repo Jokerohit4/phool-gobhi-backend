@@ -246,6 +246,50 @@ function targetGoal(userId, overrides = {}) {
 const middayIST = FIXED_NOW;
 const nightIST = new Date('2026-09-10T21:30:00Z');
 
+test('an opted-in next-action reminder is due only the following afternoon if still quiet', () => {
+  const now = new Date('2027-01-02T09:30:00Z');
+  const yesterday = new Date('2027-01-01T05:00:00Z');
+  const candidate = { createdAt: '2027-01-01T03:00:00Z', onboardingComplete: true };
+  const activity = { last: yesterday, completedWorkout: true };
+  assert.equal(nudge.firstActionReturnDue(candidate, activity, yesterday, now), true);
+  assert.equal(nudge.firstActionReturnDue(candidate, activity, null, now), false);
+  assert.equal(nudge.firstActionReturnDue(candidate, { last: now }, yesterday, now), false);
+  assert.equal(nudge.firstActionReturnDue(candidate, activity, yesterday, new Date('2027-01-02T04:00:00Z')), false);
+  assert.equal(nudge.firstActionReturnDue(candidate, activity, yesterday, new Date('2027-01-02T18:00:00Z')), false);
+});
+
+test('next-action reminders require an enabled rollout and opt-in at reservation time', async (t) => {
+  const previous = process.env.FIRST_ACTION_RETURN_NUDGES;
+  t.after(() => {
+    if (previous === undefined) delete process.env.FIRST_ACTION_RETURN_NUDGES;
+    else process.env.FIRST_ACTION_RETURN_NUDGES = previous;
+  });
+  let subscribed = false;
+  let lifecycleOff = false;
+  let alreadySent = false;
+  const now = new Date('2027-01-02T09:30:00Z');
+  const db = {
+    healthProfile: { findUnique: async () => ({ nextActionReminderAt: subscribed ? now : null }) },
+    nudgeOptOut: { findUnique: async () => lifecycleOff ? {} : null },
+    nudgeLog: {
+      findFirst: async () => alreadySent ? {} : null,
+      findMany: async () => [],
+    },
+  };
+  const check = () => nudge.canSendService(1, nudge.FIRST_ACTION_RETURN, now, {}, db);
+  delete process.env.FIRST_ACTION_RETURN_NUDGES;
+  assert.equal((await check()).reason, 'not_opted_in');
+  process.env.FIRST_ACTION_RETURN_NUDGES = 'true';
+  assert.equal((await check()).reason, 'not_opted_in');
+  subscribed = true;
+  assert.equal((await check()).allowed, true);
+  lifecycleOff = true;
+  assert.equal((await check()).reason, 'opted_out');
+  lifecycleOff = false;
+  alreadySent = true;
+  assert.equal((await check()).reason, 'already_sent');
+});
+
 test('quiet hours are decided by the service, not by the schedule', () => {
   assert.equal(nudge.isQuietHours(middayIST), false);
   assert.equal(nudge.isQuietHours(nightIST), true);
@@ -645,7 +689,9 @@ test('the wire enum and the service type list cannot drift apart', () => {
   // Postgres will accept. A type in one and not the other is a 400 in the
   // settings screen or an "invalid input value for enum" at write time, and
   // both only show up once a real user taps the switch.
-  assert.deepEqual(values.sort(), [...nudge.OPT_OUT_TYPES, ...nudge.LIFECYCLE_TYPES].sort());
+  assert.deepEqual(values.sort(), [
+    ...nudge.OPT_OUT_TYPES, ...nudge.LIFECYCLE_TYPES, nudge.FIRST_ACTION_RETURN,
+  ].sort());
 });
 
 test('localDateIST turns over exactly at 4 AM IST', () => {

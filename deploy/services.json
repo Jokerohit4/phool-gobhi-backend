@@ -412,6 +412,7 @@
             "COACH_BASIC_DEFAULT_ON": "true",
             "ANALYTICS_PROVIDER": "bigquery",
             "ANALYTICS_SERVICE_NAME": "health-service",
+            "FIRST_ACTION_RETURN_NUDGES": "true",
             "AUTH_SERVICE_URL": "https://auth-service-dev-pwixdiy6va-el.a.run.app",
             "MEDICAL_BUCKET_NAME": "phool-gobhi-medical-dev",
             "BOOKING_SERVICE_URL": "https://booking-service-dev-pwixdiy6va-el.a.run.app",

@@ -218,6 +218,7 @@ test('the cubit pre-fetch defaults match the registry too', (t) => {
     'foodPhotoLoggingEnabled',
     'reportSubscriptionEnabled',
     'homeIntroductionEnabled',
+    'firstActionHomeEnabled',
     'selfLinkGymEnabled',
     'personaSwitchEnabled',
     'referralHomeTriggerEnabled',

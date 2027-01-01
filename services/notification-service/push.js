@@ -37,10 +37,16 @@ export async function sendPush(run, userId, token) {
 }
 
 export function healthNudgeMessage({ title, body, nudge, route }, userId, token) {
+  const firstAction = nudge === 'first_action_return';
+  const ttlSeconds = 3 * 60 * 60;
   return {
     token,
     notification: { title, body },
     data: { type: 'health_nudge', nudge, route, recipientId: String(userId) },
+    ...(firstAction && {
+      android: { ttl: ttlSeconds * 1000 },
+      apns: { headers: { 'apns-expiration': String(Math.floor(Date.now() / 1000) + ttlSeconds) } },
+    }),
   };
 }
 
@@ -48,6 +54,8 @@ export function sendHealthNudge(nudge, userId, token) {
   return sendWithTelemetry(
     (message) => messagingClient().send(message),
     healthNudgeMessage(nudge, userId, token),
-    { recipientId: userId, recipientRole: 'customer', pushType: 'health_nudge', service: 'notification-service' },
+    { recipientId: userId, recipientRole: 'customer',
+      pushType: nudge.nudge === 'first_action_return' ? 'nudge:first_action_return' : 'health_nudge',
+      service: 'notification-service' },
   );
 }

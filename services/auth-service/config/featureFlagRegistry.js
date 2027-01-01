@@ -47,7 +47,7 @@
 /** Bumped whenever the flag SET changes shape, so a client can tell a flag that
  * is off from a server that predates the flag existing. Emitted as
  * `schemaVersion` on GET /api/auth/app-config. */
-export const FLAG_SCHEMA_VERSION = 8;
+export const FLAG_SCHEMA_VERSION = 9;
 
 /**
  * Ordering within a group is only for the admin portal's render order. `deps`
@@ -105,6 +105,16 @@ const featureDefinitions = [
     dataClass: 'none',
     blastRadius: 'First-log prompt',
     rationale: 'Allows an independent rollout of the first-log prompt.',
+  },
+  {
+    name: 'firstActionHome',
+    defaultEnabled: false,
+    deps: [],
+    clientKey: 'firstActionHomeEnabled',
+    group: 'onboarding',
+    dataClass: 'none',
+    blastRadius: 'First-week Home action and progress receipt',
+    rationale: 'Lets the first-action experience be piloted independently.',
   },
   {
     name: 'planCoveredBooking',

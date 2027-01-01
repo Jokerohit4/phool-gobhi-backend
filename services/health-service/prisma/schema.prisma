@@ -1004,6 +1004,7 @@ enum NudgeType {
   // "Got a recent blood test?" for people with a stated condition and no report
   // (migration 20261212000000).
   report_ask
+  first_action_return
 
   @@schema("health")
 }
@@ -2264,6 +2265,7 @@ model HealthProfile {
   // When the five signup questions were last fully answered (any answer,
   // including "prefer not to say").
   basicsAnsweredAt DateTime?
+  nextActionReminderAt DateTime?
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
 
