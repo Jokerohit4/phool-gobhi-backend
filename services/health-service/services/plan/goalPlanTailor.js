@@ -78,12 +78,20 @@ export function boundTargets(answer, { model, maintenanceKcal, weightKg, goal })
   return { nutrition: { kcal, protein, fat }, reason, noCut: Boolean(answer.noCut) };
 }
 
+// Left to itself a model thinks at length, which pushes a week of sessions past
+// the time limit. 2.5 takes a budget; later models take a level.
+const thinking = (model) => /^gemini-2\.5-/.test(model)
+  ? (model.includes('flash') ? { thinkingConfig: { thinkingBudget: 0 } } : {})
+  : { thinkingConfig: { thinkingLevel: 'low' } };
+
 export async function askGemini(facts, lang, timeoutMs) {
   const config = candidates().find((entry) => entry.provider === 'gemini')?.config ?? {};
   const env = process.env;
   const baseUrl = String(config.baseUrl || env.FOOD_PHOTO_PROVIDER_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta')
     .trim().replace(/\/+$/, '');
   const model = String(env.GOAL_PLAN_MODEL || config.model || env.FOOD_PHOTO_PROVIDER_MODEL || 'gemini-2.5-flash').trim();
+  // The name only, so a slow or refused call can be traced to a model.
+  console.log('goal plan asking', model);
   const res = await fetch(`${baseUrl}/models/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': String(config.apiKey || env.FOOD_PHOTO_PROVIDER_API_KEY || '').trim() },
@@ -92,8 +100,7 @@ export async function askGemini(facts, lang, timeoutMs) {
       contents: [{ role: 'user', parts: [{ text: userPrompt(facts, lang) }] }],
       generationConfig: {
         temperature: 0.2, responseMimeType: 'application/json', responseSchema: RESPONSE_SCHEMA,
-        // Flash thinks by default, which pushed a full plan past the time limit.
-        ...(model.includes('flash') ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
+        ...thinking(model),
       },
     }),
     signal: AbortSignal.timeout(timeoutMs),
@@ -183,6 +190,7 @@ export async function generatePlan(input, { ask, providers, timeoutMs = 40000, o
   for (const provider of chain) {
     const left = Math.min(provider.limitMs, deadline - Date.now());
     if (left < 3000 && !ask) break;
+    const asked = Date.now();
     try {
       const answer = await provider.ask(facts, lang, left);
       const activity = boundActivity(answer, draft, { workoutDays, careful });
@@ -190,7 +198,7 @@ export async function generatePlan(input, { ask, providers, timeoutMs = 40000, o
         model, maintenanceKcal: burnKcal(model, { ...draft, ...activity }), weightKg, goal: draft.type,
       });
       if (bounded) {
-        console.log('goal plan written by', provider.name);
+        console.log('goal plan written by', provider.name, 'in', Date.now() - asked, 'ms');
         return { activity, ...bounded };
       }
       failure = 'invalid';

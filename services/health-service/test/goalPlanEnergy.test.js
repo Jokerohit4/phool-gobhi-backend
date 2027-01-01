@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { blocksCalorieCut, burnKcal, energyModel, holdingKcal, jobFor } from '../services/plan/goalPlanEnergy.js';
 import { missingDetails } from '../services/plan/goalPlanContext.js';
-import { boundActivity, boundTargets, generatePlan } from '../services/plan/goalPlanTailor.js';
+import { askGemini, boundActivity, boundTargets, generatePlan } from '../services/plan/goalPlanTailor.js';
 import { normalizeGoalDraft, buildGoalSchedule, goalPlanView } from '../services/plan/goalPlanService.js';
 import { mealsByCount, micros, sampleDays, todaySoFar } from '../services/plan/goalPlanInsights.js';
 
@@ -143,6 +143,25 @@ test('calories never pass what the app can save', () => {
   const body = { model, maintenanceKcal: 4700, weightKg: 130, goal: 'routine' };
   assert.equal(boundTargets(answer, body).nutrition.kcal, 4500);
   assert.equal(boundTargets({ ...answer, noCut: true }, body), null);
+});
+
+test('thinking is held down in the way each Gemini generation takes', async () => {
+  const real = globalThis.fetch;
+  const sent = [];
+  globalThis.fetch = async (url, options) => {
+    sent.push(JSON.parse(options.body).generationConfig.thinkingConfig);
+    return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: '{}' }] } }] }) };
+  };
+  try {
+    for (const model of ['gemini-2.5-flash', 'gemini-3.5-flash']) {
+      process.env.GOAL_PLAN_MODEL = model;
+      await askGemini({}, 'en', 1000);
+    }
+  } finally {
+    globalThis.fetch = real;
+    delete process.env.GOAL_PLAN_MODEL;
+  }
+  assert.deepEqual(sent, [{ thinkingBudget: 0 }, { thinkingLevel: 'low' }]);
 });
 
 test('meals are laid out for two to five a day', () => {
