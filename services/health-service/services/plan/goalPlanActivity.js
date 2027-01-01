@@ -5,12 +5,16 @@ import { getConsentStatusService } from '../consentService.js';
 import { hasBiometricConsentService } from '../biometricConsentService.js';
 import { hasCoachScopeService } from '../coachConsentService.js';
 import { getNutritionConsentService } from '../ledger/ledgerConsentService.js';
+import { partialPoints } from './dayEffort.js';
 import { activeDoctorPlans, applyDoctorTargets } from '../ledger/doctorPlan.js';
+
+const FOOD_KEYS = ['calories', 'protein', 'meals'];
+const MAIN_MEALS = ['breakfast', 'lunch', 'dinner'];
 
 export async function goalActivitySources(userId, days) {
   const keys = new Set(days.flatMap(day => day.tasks.map(task => task.key)));
   const [food, body, device, water] = await Promise.all([
-    (keys.has('calories') || keys.has('protein')) && getNutritionConsentService(userId),
+    FOOD_KEYS.some(key => keys.has(key)) && getNutritionConsentService(userId),
     (keys.has('steps') || keys.has('sleep')) && hasBiometricConsentService(userId),
     (keys.has('steps') || keys.has('sleep') || keys.has('walk')) && getConsentStatusService(userId),
     keys.has('water') && hasCoachScopeService(userId, 'basic'),
@@ -18,12 +22,24 @@ export async function goalActivitySources(userId, days) {
   return { food: food?.granted === true, body: Boolean(body), device: device?.granted === true, water: Boolean(water) };
 }
 
-export async function readGoalActivity(prisma, userId, days, permissions) {
-  if (!days.length) return {};
+/**
+ * What the person's own logs say about each day of a goal plan.
+ *
+ * `completed` holds the tasks the logs finish, and is what completions and the
+ * milestone use. `progress` is only for showing: how far each logged task has
+ * got, and the share of its points that is worth so far. It never completes a
+ * task, so nothing that is counted or saved depends on it.
+ *
+ * With `byLogging`, food earns for recording meals and not for the amount, for
+ * plans that must never reward eating less.
+ */
+export async function readGoalActivity(prisma, userId, days, permissions, { byLogging = false } = {}) {
+  if (!days.length) return { completed: {}, progress: {} };
   const range = { gte: days[0].date, lte: days.at(-1).date };
   const keys = new Set(days.flatMap(day => day.tasks.map(task => task.key)));
-  const hasFood = permissions.food && (keys.has('calories') || keys.has('protein'));
-  const [activity, body, water, food, workouts, walks, doctorPlans] = await Promise.all([
+  const hasFood = permissions.food && FOOD_KEYS.some(key => keys.has(key));
+  const hasWorkout = [...keys].some(key => key.startsWith('workout-'));
+  const [activity, body, water, food, workouts, openWorkouts, walks, doctorPlans] = await Promise.all([
     permissions.device && keys.has('steps')
       ? prisma.dailyActivityMetric.findMany({ where: { userId, date: range }, select: { date: true, steps: true } }) : [],
     (permissions.body || permissions.device) && (keys.has('steps') || keys.has('sleep'))
@@ -39,10 +55,13 @@ export async function readGoalActivity(prisma, userId, days, permissions) {
     hasFood ? prisma.foodLog.findMany({
       where: { userId, localDate: range }, select: { localDate: true, slot: true, nutrients: true },
     }) : [],
-    [...keys].some(key => key.startsWith('workout-'))
-      ? prisma.workoutSession.findMany({
-        where: { userId, localDate: range, ...COUNTED_WORKOUT_WHERE }, select: { localDate: true },
-      }) : [],
+    hasWorkout ? prisma.workoutSession.findMany({
+      where: { userId, localDate: range, ...COUNTED_WORKOUT_WHERE }, select: { localDate: true },
+    }) : [],
+    hasWorkout ? prisma.workoutSession.findMany({
+      where: { userId, localDate: range, endedAt: null, exercises: { some: { sets: { some: { completed: true } } } } },
+      select: { localDate: true, exercises: { select: { sets: { select: { completed: true } } } } },
+    }) : [],
     keys.has('walk') ? prisma.exerciseRecord.findMany({
       where: {
         userId, type: { in: ['walk', 'walking'] },
@@ -56,7 +75,7 @@ export async function readGoalActivity(prisma, userId, days, permissions) {
     hasFood ? activeDoctorPlans(prisma, userId, days.map(day => day.date)) : new Map(),
   ]);
   const byDate = new Map(days.map(day => [day.date, {
-    steps: 0, sleep: 0, water: 0, workout: 0, walkSeconds: 0, food: [],
+    steps: 0, sleep: 0, water: 0, workout: 0, openWorkout: null, walkSeconds: 0, food: [],
   }]));
   for (const row of activity) {
     const day = byDate.get(row.date);
@@ -76,29 +95,68 @@ export async function readGoalActivity(prisma, userId, days, permissions) {
     const day = byDate.get(row.localDate);
     if (day) day.workout++;
   }
+  for (const row of openWorkouts) {
+    const day = byDate.get(row.localDate);
+    const sets = row.exercises.flatMap(exercise => exercise.sets);
+    const done = sets.filter(set => set.completed).length;
+    if (day && done > (day.openWorkout?.done ?? 0)) day.openWorkout = { done, total: sets.length };
+  }
   for (const row of walks) {
     const day = byDate.get(isoDayIST(row.startedAt));
     if (day) day.walkSeconds = Math.max(day.walkSeconds, row.durationSeconds);
   }
-  return Object.fromEntries(days.map(({ date, tasks, nutrition }) => {
+  const completed = {};
+  const progress = {};
+  for (const { date, tasks, nutrition, mealCount } of days) {
     const day = byDate.get(date);
-    const food = day.food.length ? sumFoodLogs(day.food) : null;
-    const earned = food && nutrition ? foodTargetProgress(
-      food.totals, applyDoctorTargets(
-        { kcal: nutrition.kcal, proteinG: nutrition.protein }, doctorPlans.get(date),
-      ),
+    const totals = day.food.length ? sumFoodLogs(day.food).totals : null;
+    const targets = nutrition ? applyDoctorTargets(
+      { kcal: nutrition.kcal, proteinG: nutrition.protein }, doctorPlans.get(date),
     ) : {};
-    const completed = [];
-    for (const { key, amount } of tasks) {
+    const earned = totals && nutrition ? foodTargetProgress(totals, targets) : {};
+    const meals = MAIN_MEALS.filter(slot => day.food.some(log => log.slot === slot)).length;
+    const mealTarget = Math.min(MAIN_MEALS.length, mealCount ?? MAIN_MEALS.length);
+    const done = [];
+    const shown = {};
+    const show = (key, points, value, target, ratio = value / target) => {
+      shown[key] = { points: partialPoints(points, ratio), value: Math.round(value), target: Math.round(target) };
+    };
+    for (const { key, amount, points } of tasks) {
       if (key.startsWith('workout-')) {
-        if (day.workout > 0) { day.workout--; completed.push(key); }
-      } else if (
+        if (day.workout > 0) {
+          day.workout--;
+          done.push(key);
+        } else if (day.openWorkout) {
+          // Finishing the workout is what completes it, so a full set of sets
+          // in a session still open stays just short of the whole.
+          const { done: sets, total } = day.openWorkout;
+          show(key, points, sets, total, Math.min(sets / total, 0.99));
+          day.openWorkout = null;
+        }
+        continue;
+      }
+      if (
         (key === 'walk' && day.walkSeconds >= amount * 60) ||
         (key === 'calories' && earned.caloriesMet) ||
         (key === 'protein' && earned.proteinMet) ||
         (['steps', 'sleep', 'water'].includes(key) && day[key] >= amount)
-      ) completed.push(key);
+      ) done.push(key);
+      if (key === 'walk') {
+        if (day.walkSeconds > 0) show(key, points, day.walkSeconds / 60, amount);
+      } else if (FOOD_KEYS.includes(key)) {
+        if (!totals) continue;
+        // A snack alone is still a log, so it is never worth nothing.
+        const logged = Math.max(meals, 0.1) / mealTarget;
+        if (key === 'meals') show(key, points, meals, mealTarget, logged);
+        // The plan counts 90% as reached. Past the target nothing is added.
+        else if (key === 'protein' && targets.proteinG > 0) show(key, points, totals.proteinG || 0, targets.proteinG, earned.proteinRatio / 0.9);
+        else if (key === 'calories' && targets.kcal > 0) show(key, points, totals.kcal || 0, targets.kcal, byLogging ? logged : earned.kcalRatio / 0.9);
+      } else if (['steps', 'sleep', 'water'].includes(key) && day[key] > 0) {
+        show(key, points, day[key], amount);
+      }
     }
-    return [date, completed];
-  }).filter(([, keys]) => keys.length));
+    if (done.length) completed[date] = done;
+    if (Object.keys(shown).length) progress[date] = shown;
+  }
+  return { completed, progress };
 }

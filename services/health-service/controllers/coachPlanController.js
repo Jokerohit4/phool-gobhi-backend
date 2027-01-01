@@ -411,9 +411,12 @@ async function withGoalActivity(userId, response) {
   if (!plan) return response;
   const days = [...plan.history, ...plan.schedule].filter(day => day.date <= today);
   const sources = await goalActivitySources(userId, days);
-  const activity = await readGoalActivity(prisma, userId, days, sources);
-  const view = goalPlanView({ ...plan, schedule: [...plan.history, ...plan.schedule] }, today, activity);
-  return { ...view, sources };
+  const { type, noCut, holdPending } = plan.draft;
+  const { completed, progress } = await readGoalActivity(prisma, userId, days, sources, {
+    byLogging: type === 'glucose' || noCut === true || holdPending === true,
+  });
+  const view = goalPlanView({ ...plan, schedule: [...plan.history, ...plan.schedule] }, today, completed);
+  return { ...view, plan: { ...view.plan, progress }, sources };
 }
 
 // The parts of a plan that change what it burns.
