@@ -79,8 +79,17 @@ export const LIFECYCLE_OPT_OUT = 'lifecycle';
 export const OPT_OUT_TYPES = [...NUDGE_TYPES, LIFECYCLE_OPT_OUT];
 export const FIRST_ACTION_RETURN = 'first_action_return';
 const firstActionReminderEnabled = () => process.env.FIRST_ACTION_RETURN_NUDGES === 'true';
-export const nudgeSettingTypes = () => firstActionReminderEnabled()
+const nudgeSettingTypes = () => firstActionReminderEnabled()
   ? [...OPT_OUT_TYPES, FIRST_ACTION_RETURN] : OPT_OUT_TYPES;
+
+/// The switches to show this user. The next-action reminder is sent once ever,
+/// so it is no longer offered afterwards: the switch would do nothing.
+export async function getNudgeSettingTypesService(userId) {
+  const types = nudgeSettingTypes();
+  if (!types.includes(FIRST_ACTION_RETURN)) return types;
+  const sent = await prisma.nudgeLog.findFirst({ where: { userId, type: FIRST_ACTION_RETURN } });
+  return sent ? OPT_OUT_TYPES : types;
+}
 
 export function optOutKey(type) {
   return LIFECYCLE_TYPES.includes(type) || type === FIRST_ACTION_RETURN ? LIFECYCLE_OPT_OUT : type;
@@ -654,14 +663,20 @@ export function lifecycleStageFor(candidate, activity, now = new Date()) {
   return null;
 }
 
-/** An opted-in first-week account has acted before and has been quiet today. */
+/** An opted-in account has acted before and has been quiet today.
+ *
+ * The opt-in stays armed until the reminder is sent, so logging the next day
+ * moves it to the first quiet day instead of silently using it up. After
+ * COMEBACK_AFTER_DAYS without activity the comeback nudge takes over.
+ * It waits for the afternoon, except for people who are only free in the
+ * morning: a noon floor would mean "never" for them. */
 export function firstActionReturnDue(candidate, activity, optedInAt, now = new Date()) {
-  if (!candidate.onboardingComplete || !activity?.last || !optedInAt ||
-      localHour(now) < 12 || isQuietHours(now)) return false;
-  const ageHours = (now.getTime() - new Date(candidate.createdAt).getTime()) / HOUR_MS;
-  const yesterday = isoDayIST(new Date(now.getTime() - DAY_MS));
-  return ageHours >= 0 && ageHours < FOLLOWUP_UNTIL_HOURS &&
-    isoDayIST(new Date(activity.last)) === yesterday && isoDayIST(new Date(optedInAt)) === yesterday;
+  if (!candidate.onboardingComplete || !activity?.last || !optedInAt || isQuietHours(now)) return false;
+  if (localHour(now) < 12 && candidate.freeTimeWindow !== 'morning') return false;
+  const today = isoDayIST(now);
+  const last = new Date(activity.last);
+  return isoDayIST(last) < today && isoDayIST(new Date(optedInAt)) < today &&
+    now.getTime() - last.getTime() < COMEBACK_AFTER_DAYS * DAY_MS;
 }
 
 /// Most recent activity of any kind, and whether a workout was ever
@@ -747,6 +762,13 @@ export async function runLifecycleSweep(now = new Date()) {
         select: { userId: true, nextActionReminderAt: true },
       });
       for (const p of profiles) optIns.set(p.userId, p.nextActionReminderAt);
+      if (optIns.size) {
+        const sent = await prisma.nudgeLog.findMany({
+          where: { userId: { in: [...optIns.keys()] }, type: FIRST_ACTION_RETURN },
+          select: { userId: true },
+        });
+        for (const row of sent) optIns.delete(row.userId);
+      }
     }
   }
 

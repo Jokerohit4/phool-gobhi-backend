@@ -50,6 +50,9 @@ let lifecycleActivity = [];
 let lifecycleSessions = [];
 let tracked = [];
 
+// userId -> when they switched the next-action reminder on.
+let reminderOptIns = {};
+
 let nudge;
 
 // Offsets are measured from the SAME fixed clock the assertions inject,
@@ -105,7 +108,9 @@ test('setup: mock prisma, FCM and the unlogged feed once', async (t) => {
               ) ?? null,
             findMany: async ({ where }) =>
               nudgeLogs
-                .filter((l) => l.userId === where.userId && l.sentAt >= where.sentAt.gte)
+                .filter((l) => (where.userId.in?.includes(l.userId) ?? l.userId === where.userId) &&
+                  (!where.type || l.type === where.type) &&
+                  (!where.sentAt || l.sentAt >= where.sentAt.gte))
                 .sort((a, b) => b.sentAt - a.sentAt),
             create: async ({ data }) => {
               const row = { ...data, sentAt: data.sentAt ?? new Date() };
@@ -113,6 +118,12 @@ test('setup: mock prisma, FCM and the unlogged feed once', async (t) => {
               nudgeLogs.push(row);
               return row;
             },
+          };
+          this.healthProfile = {
+            findUnique: async ({ where }) => ({ nextActionReminderAt: reminderOptIns[where.userId] ?? null }),
+            findMany: async ({ where }) => where.userId.in
+              .filter((id) => reminderOptIns[id])
+              .map((userId) => ({ userId, nextActionReminderAt: reminderOptIns[userId] })),
           };
           this.biometricEntry = {
             groupBy: async () => hba1cGroups,
@@ -219,6 +230,7 @@ function reset() {
   lifecycleActivity = [];
   lifecycleSessions = [];
   tracked = [];
+  reminderOptIns = {};
 }
 
 // An IST day `offset` days from the fixed clock, 'YYYY-MM-DD'. Positive is the
@@ -246,7 +258,7 @@ function targetGoal(userId, overrides = {}) {
 const middayIST = FIXED_NOW;
 const nightIST = new Date('2026-09-10T21:30:00Z');
 
-test('an opted-in next-action reminder is due only the following afternoon if still quiet', () => {
+test('an opted-in next-action reminder is due the following afternoon if still quiet', () => {
   const now = new Date('2027-01-02T09:30:00Z');
   const yesterday = new Date('2027-01-01T05:00:00Z');
   const candidate = { createdAt: '2027-01-01T03:00:00Z', onboardingComplete: true };
@@ -256,6 +268,52 @@ test('an opted-in next-action reminder is due only the following afternoon if st
   assert.equal(nudge.firstActionReturnDue(candidate, { last: now }, yesterday, now), false);
   assert.equal(nudge.firstActionReturnDue(candidate, activity, yesterday, new Date('2027-01-02T04:00:00Z')), false);
   assert.equal(nudge.firstActionReturnDue(candidate, activity, yesterday, new Date('2027-01-02T18:00:00Z')), false);
+});
+
+test('every free-time answer has a sweep that can send the next-action reminder', () => {
+  const yesterday = new Date('2027-01-01T05:00:00Z');
+  for (const freeTimeWindow of [...Object.keys(nudge.FREE_TIME_HOURS), null]) {
+    const candidate = { createdAt: '2027-01-01T03:00:00Z', onboardingComplete: true, freeTimeWindow };
+    // The sweep hours in send-health-nudges.yml, in IST.
+    const sends = [9, 11, 13, 15, 17, 19, 21].filter((hour) => {
+      const now = new Date(Date.parse('2027-01-02T00:00:00+05:30') + hour * 60 * 60 * 1000);
+      return nudge.firstActionReturnDue(candidate, { last: yesterday }, yesterday, now) &&
+        nudge.isWithinFreeTime(freeTimeWindow, now);
+    });
+    assert.ok(sends.length > 0, `${freeTimeWindow} never gets the reminder`);
+  }
+});
+
+test('the next-action reminder stays armed until a quiet day, is sent once, then leaves the settings', async (t) => {
+  const previous = process.env.FIRST_ACTION_RETURN_NUDGES;
+  t.after(() => {
+    if (previous === undefined) delete process.env.FIRST_ACTION_RETURN_NUDGES;
+    else process.env.FIRST_ACTION_RETURN_NUDGES = previous;
+  });
+  process.env.FIRST_ACTION_RETURN_NUDGES = 'true';
+  reset();
+  lifecycleCandidates = [signup(1, 52)];
+  reminderOptIns = { 1: daysAgo(2) };
+  lifecycleActivity = [{ userId: 1, kind: 'water', at: hoursAgo(1) }];
+  assert.ok((await nudge.getNudgeSettingTypesService(1)).includes(nudge.FIRST_ACTION_RETURN));
+  assert.equal((await nudge.runNudgeSweepService(middayIST)).first_action_return, 0);
+
+  // Opted in on day 0, logged on day 1, quiet on day 2.
+  lifecycleActivity = [{ userId: 1, kind: 'water', at: daysAgo(1) }];
+  assert.equal((await nudge.runNudgeSweepService(middayIST)).first_action_return, 1);
+  assert.equal(sent.length, 1);
+
+  const again = await nudge.runNudgeSweepService(middayIST);
+  assert.equal(again.first_action_return_eligible, 0);
+  assert.equal(sent.length, 1);
+  assert.ok(!(await nudge.getNudgeSettingTypesService(1)).includes(nudge.FIRST_ACTION_RETURN));
+});
+
+test('an armed next-action reminder gives way to the comeback after a week of quiet', () => {
+  const candidate = { createdAt: daysAgo(20), onboardingComplete: true };
+  const last = daysAgo(8);
+  assert.equal(nudge.firstActionReturnDue(candidate, { last }, last, middayIST), false);
+  assert.equal(nudge.lifecycleStageFor(candidate, { last }, middayIST).type, 'comeback');
 });
 
 test('next-action reminders require an enabled rollout and opt-in at reservation time', async (t) => {
