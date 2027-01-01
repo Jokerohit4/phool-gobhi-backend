@@ -267,6 +267,8 @@ async function planInsights(userId, facts, draft, lang, extra = {}) {
   if (missing.length) console.log('goal plan energy unavailable, missing:', missing.join(','));
   return {
     energy: model,
+    // The latest weight they entered themselves, when they share it.
+    weightKg: facts.weightKg ?? null,
     missing,
     training: facts.training,
     noCut,
