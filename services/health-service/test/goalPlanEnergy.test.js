@@ -164,6 +164,13 @@ test('thinking is held down in the way each Gemini generation takes', async () =
   assert.deepEqual(sent, [{ thinkingBudget: 0 }, { thinkingLevel: 'low' }]);
 });
 
+test('someone training is given more than the everyday minimum of protein', () => {
+  const facts = { model: { floorKcal: 1500, maxDeficitKcal: 500 }, maintenanceKcal: 2400, weightKg: 95, goal: 'weight' };
+  const answer = { kcal: 2000, proteinG: 60, fatG: 60, noCut: false };
+  assert.equal(boundTargets(answer, facts).nutrition.protein, 76);
+  assert.equal(boundTargets(answer, { ...facts, training: true }).nutrition.protein, 114);
+});
+
 test('meals are laid out for two to five a day', () => {
   const byCount = mealsByCount({ today: '2026-12-31', diet: 'vegetarian', kcal: 2000, allergies: [], lang: 'en' });
   for (const count of [2, 3, 4, 5]) assert.equal(byCount[count][0].length, count, String(count));
