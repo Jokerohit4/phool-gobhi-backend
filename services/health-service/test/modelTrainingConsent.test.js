@@ -49,15 +49,24 @@ test('optional model-training consent through the public and internal controller
   const readInternal = (targetId = String(userId)) =>
     call(controller.getConsentInternal, undefined, { userId: targetId });
 
-  await t.test('defaults to denied and keeps an existing device consent usable', async () => {
-    const expected = { scope: 'model_training', granted: false, policyVersion: version };
+  await t.test('is on by default and keeps an existing device consent usable', async () => {
+    const expected = { scope: 'model_training', granted: true, byDefault: true, policyVersion: version };
     assert.deepEqual((await call(controller.getConsent)).payload.data, expected);
-    assert.deepEqual((await call(controller.revokeConsent)).payload.data, expected);
     assert.deepEqual((await readInternal()).payload.data, expected);
     assert.equal((await readInternal('42abc')).statusCode, 400);
     assert.deepEqual(await getConsentStatusService(userId), { granted: true, ...deviceConsent });
     assert.equal(row, null);
     assert.deepEqual(events, []);
+  });
+
+  await t.test('can be turned off with no choice recorded before', async () => {
+    const off = await call(controller.revokeConsent);
+    assert.equal(off.payload.data.granted, false);
+    assert.equal((await call(controller.getConsent)).payload.data.granted, false);
+    assert.equal((await readInternal()).payload.data.granted, false);
+    assert.deepEqual(events, [['model_training_consent_revoked', userId, { version }]]);
+    row = null;
+    events.length = 0;
   });
 
   await t.test('requires the current policy version and grants with version-only telemetry', async () => {
@@ -93,7 +102,7 @@ test('optional model-training consent through the public and internal controller
     const { payload: { data } } = await readInternal();
     assert.equal(data.granted, true);
     assert.equal(data.revokedAt, null);
-    assert.equal((await readInternal('43')).payload.data.granted, false);
+    assert.equal((await readInternal('43')).payload.data.granted, true);
     assert.deepEqual(await getConsentStatusService(userId), { granted: true, ...deviceConsent });
   });
 });

@@ -4,8 +4,10 @@ const SCOPE = 'model_training';
 // Version for the future consent prompt. The prompt wording is pending owner review.
 const POLICY_VERSION = 'model-training-2026-11-26';
 
+// On unless the person turned it off: the opening screens ask for this before
+// Home. `byDefault` marks an account that has no recorded choice of its own.
 function statusOf(consent) {
-  if (!consent) return { scope: SCOPE, granted: false, policyVersion: POLICY_VERSION };
+  if (!consent) return { scope: SCOPE, granted: true, byDefault: true, policyVersion: POLICY_VERSION };
   return {
     scope: SCOPE,
     granted: !consent.revokedAt && consent.policyVersion === POLICY_VERSION,
@@ -43,6 +45,16 @@ export async function revokeConsent(userId) {
     where: { userId, revokedAt: null },
     data: { revokedAt: new Date() },
   });
-  if (!consent) return { status: await getConsent(userId), revoked: false };
-  return { status: statusOf(consent), revoked: true };
+  if (consent) return { status: statusOf(consent), revoked: true };
+  const existing = await prisma.modelTrainingConsent.findUnique({ where: { userId } });
+  if (existing) return { status: statusOf(existing), revoked: false };
+  // Nothing recorded means on, so turning it off has to be written down. The
+  // equal times say it was never granted explicitly.
+  const now = new Date();
+  const off = await prisma.modelTrainingConsent.upsert({
+    where: { userId },
+    update: { revokedAt: now },
+    create: { userId, grantedAt: now, revokedAt: now, policyVersion: POLICY_VERSION },
+  });
+  return { status: statusOf(off), revoked: true };
 }

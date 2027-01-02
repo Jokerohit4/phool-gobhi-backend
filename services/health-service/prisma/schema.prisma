@@ -61,7 +61,8 @@ model LedgerConsent {
   @@schema("health")
 }
 
-// Optional permission to use health data for model training.
+// Permission to use health data for model training. No row means on by default;
+// turning it off always writes one.
 model ModelTrainingConsent {
   userId        Int       @id
   grantedAt     DateTime
