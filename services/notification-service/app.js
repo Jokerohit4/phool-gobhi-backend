@@ -7,7 +7,7 @@ import { customers } from './audience.js';
 import { cohorts, destinations, events, invalid, isUserId, isUuid, validateConfig } from './config.js';
 import { addRun, pool, queueEvent, transaction } from './store.js';
 import { tick } from './worker.js';
-import { sendHealthNudge } from './push.js';
+import { isDeadToken, sendHealthNudge } from './push.js';
 
 if (process.env.NODE_ENV !== 'test') installProcessErrorLogging();
 const app = express();
@@ -189,7 +189,12 @@ app.post('/internal/health-nudges/send', async (req, res) => {
   }
   const [user] = await customers({ ids: [userId], includeTokens: true });
   if (!user?.fcmToken) return res.json({ sent: false });
-  await sendHealthNudge({ title, body, nudge, route }, userId, user.fcmToken);
+  try {
+    await sendHealthNudge({ title, body, nudge, route }, userId, user.fcmToken);
+  } catch (error) {
+    if (!isDeadToken(error)) throw error;
+    return res.json({ sent: false });
+  }
   res.json({ sent: true });
 });
 

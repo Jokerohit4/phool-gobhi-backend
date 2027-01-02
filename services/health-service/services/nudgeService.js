@@ -318,11 +318,14 @@ function pickCopy(type, variant, userId) {
 async function sendService(userId, type, now = new Date(), opts = {}) {
   // Reserve before calling FCM. A process crash or ambiguous FCM failure
   // consumes this opportunity, so retrying the sweep cannot send a duplicate.
+  // When it is certain nothing was delivered the reservation is given back:
+  // otherwise a missing token would use up a once-ever reminder.
   const reservation = await prisma.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(64371, ${userId}::int)`;
     const result = await canSendService(userId, type, now, opts, tx);
-    if (result.allowed) await tx.nudgeLog.create({ data: { userId, type, sentAt: now } });
-    return result;
+    if (!result.allowed) return result;
+    const { id } = await tx.nudgeLog.create({ data: { userId, type, sentAt: now } });
+    return { ...result, id };
   }, { isolationLevel: 'ReadCommitted' });
   if (!reservation.allowed) return { sent: false, reason: reservation.reason };
 
@@ -330,13 +333,22 @@ async function sendService(userId, type, now = new Date(), opts = {}) {
   const copy = opts.personalPlan && original.route === 'quick_log'
     ? { title: 'Your plan is ready when you are', body: 'See what to do next on Today.', route: '/main' }
     : original;
-  const sent = await notifyUser(userId, {
+  const outcome = await notifyUser(userId, {
     title: copy.title,
     body: copy.body,
     data: { type: 'health_nudge', nudge: type, route: copy.route,
     },
   });
-  if (!sent) return { sent: false, reason: 'no_token' };
+  if (outcome === 'not_sent') {
+    try {
+      await prisma.nudgeLog.deleteMany({ where: { id: reservation.id } });
+    } catch (err) {
+      // Left reserved: one missed reminder is better than stopping the sweep.
+      console.error('[nudge] could not release a reservation:', err.message);
+    }
+    return { sent: false, reason: 'no_token' };
+  }
+  if (outcome !== 'sent') return { sent: false, reason: 'delivery_unknown' };
 
   // Server analytics. Props are the nudge kind and age only - never copy,
   // never anything the user logged.

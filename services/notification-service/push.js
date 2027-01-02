@@ -50,6 +50,14 @@ export function healthNudgeMessage({ title, body, nudge, route }, userId, token)
   };
 }
 
+const DEAD_TOKEN_CODES = [
+  'messaging/registration-token-not-registered',
+  'messaging/invalid-registration-token',
+];
+
+/** FCM refused the token itself, so the push reached nobody. */
+export const isDeadToken = (error) => DEAD_TOKEN_CODES.includes(error?.code);
+
 export function sendHealthNudge(nudge, userId, token) {
   return sendWithTelemetry(
     (message) => messagingClient().send(message),

@@ -113,10 +113,13 @@ test('setup: mock prisma, FCM and the unlogged feed once', async (t) => {
                   (!where.sentAt || l.sentAt >= where.sentAt.gte))
                 .sort((a, b) => b.sentAt - a.sentAt),
             create: async ({ data }) => {
-              const row = { ...data, sentAt: data.sentAt ?? new Date() };
+              const row = { id: created.length + 1, ...data, sentAt: data.sentAt ?? new Date() };
               created.push(row);
               nudgeLogs.push(row);
               return row;
+            },
+            deleteMany: async ({ where }) => {
+              nudgeLogs = nudgeLogs.filter((l) => l.id !== where.id);
             },
           };
           this.healthProfile = {
@@ -217,7 +220,7 @@ function reset() {
   created = [];
   groupedSessions = [];
   sent = [];
-  sendResult = true;
+  sendResult = 'sent';
   unloggedUsers = [];
   profiles = {};
   healthTargets = [];
@@ -434,14 +437,38 @@ test('the payload carries routing keys only, never session detail', async () => 
 
 test('an uncertain delivery keeps its reservation to prevent retries', async () => {
   reset();
-  sendResult = false; // e.g. the user has no FCM token
+  sendResult = 'unknown'; // e.g. the notification service timed out
   unloggedUsers = [{ userId: 7, localDate: '2026-09-10' }];
 
   const result = await nudge.runNudgeSweepService(middayIST);
 
   assert.equal(result.sent, 0);
   assert.equal(result.suppressed, 1);
-  assert.equal(created.length, 1, 'an uncertain delivery keeps its slot');
+  assert.equal(nudgeLogs.length, 1, 'an uncertain delivery keeps its slot');
+});
+
+test('a reminder that certainly reached nobody can still be sent later', async (t) => {
+  const previous = process.env.FIRST_ACTION_RETURN_NUDGES;
+  t.after(() => {
+    if (previous === undefined) delete process.env.FIRST_ACTION_RETURN_NUDGES;
+    else process.env.FIRST_ACTION_RETURN_NUDGES = previous;
+  });
+  process.env.FIRST_ACTION_RETURN_NUDGES = 'true';
+  reset();
+  lifecycleCandidates = [signup(1, 52)];
+  reminderOptIns = { 1: daysAgo(2) };
+  lifecycleActivity = [{ userId: 1, kind: 'water', at: daysAgo(1) }];
+  sendResult = 'not_sent';
+
+  const missed = await nudge.runNudgeSweepService(middayIST);
+  assert.equal(missed.first_action_return, 0);
+  assert.equal(missed.first_action_return_no_token, 1);
+  assert.equal(nudgeLogs.length, 0);
+  assert.ok((await nudge.getNudgeSettingTypesService(1)).includes(nudge.FIRST_ACTION_RETURN));
+
+  sendResult = 'sent';
+  assert.equal((await nudge.runNudgeSweepService(middayIST)).first_action_return, 1);
+  assert.equal(nudgeLogs.length, 1);
 });
 
 test('the comeback nudge targets people who logged before and went quiet', async () => {

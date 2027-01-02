@@ -1018,7 +1018,8 @@ model NudgeOptOut {
   @@schema("health")
 }
 
-// Every reserved nudge attempt, including unknown delivery outcomes. This is not analytics — it is what the
+// Every reserved nudge attempt, including unknown delivery outcomes; one that
+// certainly reached nobody is removed again. This is not analytics — it is what the
 // frequency guards read: max 3 a week, never two within 24 hours. Without a
 // record of what went out there is no way to enforce either, and the
 // failure mode of getting it wrong is push-spamming someone.

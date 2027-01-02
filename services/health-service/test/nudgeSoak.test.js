@@ -131,7 +131,7 @@ test('setup: mock prisma and FCM once', async (t) => {
         if (sendResult && payload.data.nudge === 'log') {
           unloggedUsers = unloggedUsers.filter((u) => u.userId !== userId);
         }
-        return sendResult;
+        return sendResult ? 'sent' : 'unknown';
       },
     },
   });
