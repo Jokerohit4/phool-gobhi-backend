@@ -91,7 +91,9 @@ export async function askGemini(facts, lang, timeoutMs) {
   const env = process.env;
   const baseUrl = String(config.baseUrl || env.FOOD_PHOTO_PROVIDER_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta')
     .trim().replace(/\/+$/, '');
-  const model = String(env.GOAL_PLAN_MODEL || config.model || env.FOOD_PHOTO_PROVIDER_MODEL || 'gemini-2.5-flash').trim();
+  // Its own model: a whole week is long output, and the one used to read food
+  // photos did not finish it inside the time limit.
+  const model = String(env.GOAL_PLAN_MODEL || 'gemini-3.5-flash-lite').trim();
   // The name only, so a slow or refused call can be traced to a model.
   console.log('goal plan asking', model);
   const res = await fetch(`${baseUrl}/models/${encodeURIComponent(model)}:generateContent`, {
