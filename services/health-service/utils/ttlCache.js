@@ -23,6 +23,8 @@ export function createTtlCache({ ttlMs, maxEntries = 1000, forceEnabled = false 
   const inflight = new Map(); // key -> { promise }
 
   function store(key, value) {
+    if (!(effectiveTtl > 0)) return;
+    inflight.delete(key);
     if (entries.size >= maxEntries && !entries.has(key)) {
       // FIFO eviction: Map iterates in insertion order. Drop expired first.
       const now = Date.now();
@@ -64,11 +66,11 @@ export function createTtlCache({ ttlMs, maxEntries = 1000, forceEnabled = false 
   // when a journey-level change (workout finish, consent erase) may have
   // altered the today payload on any date.
   function invalidateKeysStartingWith(prefix) {
-    for (const [k, e] of entries) {
-      if (k.startsWith(prefix)) {
-        entries.delete(k);
-        inflight.delete(k);
-      }
+    for (const key of entries.keys()) {
+      if (typeof key === 'string' && key.startsWith(prefix)) entries.delete(key);
+    }
+    for (const key of inflight.keys()) {
+      if (typeof key === 'string' && key.startsWith(prefix)) inflight.delete(key);
     }
   }
 
@@ -77,5 +79,5 @@ export function createTtlCache({ ttlMs, maxEntries = 1000, forceEnabled = false 
     inflight.clear();
   }
 
-  return { get, invalidate, clear, get size() { return entries.size; } };
+  return { get, store, invalidate, invalidateKeysStartingWith, clear, get size() { return entries.size; } };
 }

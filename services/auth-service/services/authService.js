@@ -106,27 +106,27 @@ export async function fetchGymInternal(gymId) {
   return gym;
 }
 
-// Bulk "which of these customerIds have activity" lookup against another
-// service's batch endpoint — a failed/unreachable service degrades to "no
-// one there has activity" (empty array) rather than blocking the whole
-// sweep, same fail-open posture as fetchPartnerGymSummary above.
+// Both activity lookups must succeed before the sweep claims any reminders.
 async function fetchCustomerIdsWithActivity(serviceUrl, path, customerIds) {
-  try {
-    const res = await fetch(`${serviceUrl}${path}`, {
-      method: 'POST',
-      headers: {
-        'x-internal-key': (process.env.INTERNAL_API_KEY || '').trim(),
-        'Content-Type': 'application/json',
-        ...(await googleIdTokenHeader(serviceUrl)),
-      },
-      body: JSON.stringify({ customerIds }),
-    });
-    if (!res.ok) return [];
-    const body = await res.json();
-    return Array.isArray(body.data) ? body.data : [];
-  } catch (err) {
-    console.error(`fetchCustomerIdsWithActivity(${path}) error:`, err.message);
-    return [];
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const res = await fetch(`${serviceUrl}${path}`, {
+        method: 'POST',
+        headers: {
+          'x-internal-key': (process.env.INTERNAL_API_KEY || '').trim(),
+          'Content-Type': 'application/json',
+          ...(await googleIdTokenHeader(serviceUrl)),
+        },
+        body: JSON.stringify({ customerIds }),
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const body = await res.json();
+      if (!Array.isArray(body.data) || !body.data.every(Number.isInteger)) throw new Error('Invalid activity response');
+      return body.data;
+    } catch (err) {
+      if (attempt === 1) throw new Error(`Activity lookup failed for ${path}`, { cause: err });
+    }
   }
 }
 
@@ -136,21 +136,36 @@ const REENGAGEMENT_AFTER_DAYS = Number(process.env.REENGAGEMENT_AFTER_DAYS) || 3
 // createdAt) get resolved first, and the rest wait for tomorrow's run
 // rather than the sweep growing unbounded in a single invocation.
 const REENGAGEMENT_BATCH_SIZE = 500;
+const REENGAGEMENT_CLAIM_MS = 15 * 60 * 1000;
 
 // Attendance-SaaS wedge: nudges a gym-linked signup who has shown no
 // activity (no completed booking, no subscription purchase) N days after
-// registering — at most once ever per user (see reengagementNudgedAt).
+// registering. A short-lived claim prevents concurrent sends and lets a
+// later sweep recover if an instance stops before settling the claim.
 // Runs on a schedule (see .github/workflows), not on-demand.
 export async function runAttendanceSaasReengagementSweepService() {
-  const cutoff = new Date(Date.now() - REENGAGEMENT_AFTER_DAYS * 24 * 60 * 60 * 1000);
+  const now = Date.now();
+  const cutoff = new Date(now - REENGAGEMENT_AFTER_DAYS * 24 * 60 * 60 * 1000);
+  const pending = {
+    linkedGymId: { not: null },
+    createdAt: { lt: cutoff },
+    reengagementNudgedAt: null,
+    fcmToken: { not: '' },
+    isActive: true,
+    archivedAt: null,
+    OR: [
+      { reengagementClaimedAt: null },
+      { reengagementClaimedAt: { lt: new Date(now - REENGAGEMENT_CLAIM_MS) } },
+    ],
+  };
   const candidates = await prisma.user.findMany({
-    where: { linkedGymId: { not: null }, createdAt: { lt: cutoff }, reengagementNudgedAt: null },
-    orderBy: { createdAt: 'asc' },
+    where: pending,
+    orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
     take: REENGAGEMENT_BATCH_SIZE,
     select: { id: true, fcmToken: true, linkedGymId: true },
   });
 
-  if (!candidates.length) return { candidates: 0, nudged: 0, alreadyActive: 0 };
+  if (!candidates.length) return { candidates: 0, nudged: 0, alreadyActive: 0, failed: 0 };
 
   const customerIds = candidates.map((c) => c.id);
   const [withBooking, withSubscription] = await Promise.all([
@@ -160,32 +175,59 @@ export async function runAttendanceSaasReengagementSweepService() {
   const activeIds = new Set([...withBooking, ...withSubscription]);
 
   let nudged = 0;
-  let alreadyActive = 0;
+  let failed = 0;
+  const { count: alreadyActive } = activeIds.size
+    ? await prisma.user.updateMany({
+        where: { ...pending, id: { in: customerIds.filter((id) => activeIds.has(id)) } },
+        data: { reengagementNudgedAt: new Date(), reengagementClaimedAt: null },
+      })
+    : { count: 0 };
   for (const user of candidates) {
-    // Per-candidate try/catch — one bad row (e.g. a DB hiccup on the
-    // resolving update) must never abort the rest of the batch.
+    if (activeIds.has(user.id)) continue;
     try {
-      if (activeIds.has(user.id)) {
-        alreadyActive++;
-      } else {
-        await notifyUser(user.fcmToken, {
-          title: "Don't lose your streak!",
-          body: 'Check in at your gym on Phool Gobhi to keep your attendance on record.',
-          data: { type: 'attendance_saas_reengagement' },
-        }, { recipientId: user.id, recipientRole: 'customer' });
-        track('attendance_saas_reengagement_sent', user.id, {
-          linked_gym_id: user.linkedGymId,
-          had_fcm_token: Boolean(user.fcmToken),
-        });
-        nudged++;
+      // Claim before calling FCM so simultaneous sweeps can't both send.
+      const claimedAt = new Date();
+      const claim = await prisma.user.updateMany({
+        where: { ...pending, id: user.id, fcmToken: user.fcmToken, linkedGymId: user.linkedGymId },
+        data: { reengagementClaimedAt: claimedAt },
+      });
+      if (!claim.count) continue;
+
+      const claimWhere = { id: user.id, reengagementClaimedAt: claimedAt };
+      const outcome = await notifyUser(user.fcmToken, {
+        title: "Don't lose your streak!",
+        body: 'Check in at your gym on Phool Gobhi to keep your attendance on record.',
+        data: { type: 'attendance_saas_reengagement' },
+      }, { recipientId: user.id, recipientRole: 'customer' });
+      if (outcome !== 'sent') {
+        const cleared = outcome === 'invalid-token'
+          ? await prisma.user.updateMany({
+            where: { ...claimWhere, fcmToken: user.fcmToken },
+            data: { reengagementClaimedAt: null, fcmToken: '' },
+          })
+          : null;
+        if (!cleared?.count) {
+          await prisma.user.updateMany({ where: claimWhere, data: { reengagementClaimedAt: null } });
+        }
+        failed++;
+        continue;
       }
-      await prisma.user.update({ where: { id: user.id }, data: { reengagementNudgedAt: new Date() } });
+      await prisma.user.updateMany({
+        where: claimWhere,
+        data: { reengagementNudgedAt: new Date(), reengagementClaimedAt: null },
+      });
+      nudged++;
+      track('attendance_saas_reengagement_sent', user.id, {
+        linked_gym_id: user.linkedGymId,
+        had_fcm_token: true,
+      });
     } catch (err) {
+      failed++;
       console.error(`Reengagement sweep failed for user ${user.id}:`, err.message);
     }
   }
 
-  return { candidates: candidates.length, nudged, alreadyActive };
+  return { candidates: candidates.length, nudged, alreadyActive, failed };
 }
 
 // Attendance-SaaS monthly bill: count of people (not GymLink rows) for each of the given
@@ -206,43 +248,66 @@ const REJOIN_GRACE_MS = 30 * 24 * 60 * 60 * 1000;
 
 export async function countGymJoinedUsersByMonthService(gymIds, month) {
   const { start, end } = istMonthRange(month);
+  const earliestLinkQualifyingByAge = new Date(start.getTime() - SELF_LINK_QUALIFY_MS);
+  const latestLinkQualifyingByAge = new Date(end.getTime() - SELF_LINK_QUALIFY_MS);
   const links = await prisma.gymLink.findMany({
     where: {
       gymId: { in: gymIds },
       OR: [
         { source: 'gym_qr', linkedAt: { gte: start, lt: end } },
-        { source: 'self', linkedAt: { lt: end }, firstVerifiedCheckinAt: { not: null }, approvedAt: { not: null } },
+        {
+          source: 'self',
+          linkedAt: { lt: latestLinkQualifyingByAge },
+          firstVerifiedCheckinAt: { lt: end },
+          approvedAt: { lt: end },
+          OR: [
+            { linkedAt: { gte: earliestLinkQualifyingByAge } },
+            { firstVerifiedCheckinAt: { gte: start } },
+            { approvedAt: { gte: start } },
+          ],
+        },
       ],
     },
     select: { userId: true, gymId: true, source: true, linkedAt: true, firstVerifiedCheckinAt: true, approvedAt: true, removedAt: true },
   });
-  // Earlier links of the same people to the same gyms, to spot a rejoin.
-  const userIds = [...new Set(links.map((l) => l.userId))];
-  const earlier = userIds.length
-    ? await prisma.gymLink.findMany({
-      where: { gymId: { in: gymIds }, userId: { in: userIds }, linkedAt: { gte: new Date(start.getTime() - REJOIN_GRACE_MS), lt: end } },
-      select: { userId: true, gymId: true, linkedAt: true, removedAt: true },
-    })
-    : [];
-  const isRejoin = (link) => earlier.some((e) => e.userId === link.userId && e.gymId === link.gymId
-    && e.linkedAt < link.linkedAt
-    && link.linkedAt.getTime() - (e.removedAt ?? e.linkedAt).getTime() <= REJOIN_GRACE_MS);
+  const eligible = links.filter((link) => {
+    if (!link.removedAt) return true;
+    if (link.source === 'gym_qr') return link.removedAt >= link.linkedAt;
+    return link.removedAt.getTime() >= Math.max(
+      link.firstVerifiedCheckinAt.getTime(),
+      link.approvedAt.getTime(),
+      link.linkedAt.getTime() + SELF_LINK_QUALIFY_MS,
+    );
+  });
+  if (!eligible.length) return {};
+
+  const firstJoin = eligible.reduce((first, link) => Math.min(first, link.linkedAt.getTime()), Infinity);
+  const earlier = await prisma.gymLink.findMany({
+    where: {
+      gymId: { in: [...new Set(eligible.map((link) => link.gymId))] },
+      userId: { in: [...new Set(eligible.map((link) => link.userId))] },
+      removedAt: { gte: new Date(firstJoin - REJOIN_GRACE_MS), lt: end },
+    },
+    select: { userId: true, gymId: true, linkedAt: true, removedAt: true },
+  });
+  const membershipsByPerson = new Map();
+  for (const link of earlier) {
+    const person = `${link.gymId}:${link.userId}`;
+    if (!membershipsByPerson.has(person)) membershipsByPerson.set(person, []);
+    membershipsByPerson.get(person).push(link);
+  }
 
   const counted = new Set();
   const counts = {};
-  for (const link of links) {
-    const qualifiesAt =
-      link.source === 'self'
-        ? new Date(Math.max(
-            link.firstVerifiedCheckinAt.getTime(),
-            link.approvedAt.getTime(),
-            link.linkedAt.getTime() + SELF_LINK_QUALIFY_MS,
-          ))
-        : link.linkedAt;
-    if (qualifiesAt < start || qualifiesAt >= end) continue;
-    if (link.removedAt && link.removedAt < qualifiesAt) continue;
+  for (const link of eligible) {
     const person = `${link.gymId}:${link.userId}`;
-    if (counted.has(person) || isRejoin(link)) continue;
+    if (counted.has(person)) continue;
+    const graceStartsAt = link.linkedAt.getTime() - REJOIN_GRACE_MS;
+    const isRejoin = membershipsByPerson.get(person)?.some((prior) => (
+      prior.linkedAt < link.linkedAt && prior.removedAt <= link.linkedAt
+      && prior.removedAt.getTime() >= graceStartsAt
+    ));
+    if (isRejoin) continue;
     counted.add(person);
     counts[link.gymId] = (counts[link.gymId] || 0) + 1;
   }

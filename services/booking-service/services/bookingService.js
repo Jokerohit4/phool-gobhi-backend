@@ -2743,24 +2743,31 @@ export async function getGymLivePresence(gymId, partnerId) {
 // in isn't "attendance."
 const HEATMAP_MAX_DAYS = 90;
 
-async function computeAttendanceHeatmap(baseWhere, days) {
-  const n = Number.isFinite(Number(days)) && Number(days) > 0 && Number(days) <= HEATMAP_MAX_DAYS
-    ? Number(days) : 30;
+function attendanceHeatmapDateRange(days) {
   // Booking.date is an IST calendar day ("YYYY-MM-DD"), so the window bounds
   // must be IST calendar days too. Deriving them from Date#toISOString gave
   // UTC days, which are 5h30m behind IST: after 18:30 IST the UTC "today" is
   // still yesterday, dropping every check-in booked for today from the grid.
   const todayString = todayDateStringIST();
   const todayMs = new Date(`${todayString}T00:00:00+05:30`).getTime();
-  const fromMs = todayMs - n * 24 * 60 * 60 * 1000;
+  const fromMs = todayMs - days * 24 * 60 * 60 * 1000;
   const fromDateString = new Date(fromMs + IST_OFFSET_MS).toISOString().slice(0, 10);
+  return { gte: fromDateString, lte: todayString };
+}
 
+async function computeAttendanceHeatmap(baseWhere, days) {
+  const n = Number.isFinite(Number(days)) && Number(days) > 0 && Number(days) <= HEATMAP_MAX_DAYS
+    ? Number(days) : 30;
   const rows = await prisma.booking.groupBy({
     by: ['date', 'startTime'],
-    where: { ...baseWhere, date: { gte: fromDateString, lte: todayString }, attendedAt: { not: null } },
+    where: { ...baseWhere, date: attendanceHeatmapDateRange(n), attendedAt: { not: null } },
     _count: true,
   });
 
+  return { days: n, ...formatAttendanceHeatmap(rows) };
+}
+
+function formatAttendanceHeatmap(rows) {
   const cells = rows.map((r) => ({
     date: r.date,
     hour: parseInt(String(r.startTime).split(':')[0], 10) || 0,
@@ -2779,7 +2786,7 @@ async function computeAttendanceHeatmap(baseWhere, days) {
     return { weekday, hour, count };
   });
 
-  return { days: n, cells, weekdayHourPattern };
+  return { cells, weekdayHourPattern };
 }
 
 export async function getGymAttendanceHeatmap(gymId, partnerId, days) {
@@ -4299,8 +4306,32 @@ export function composeDailyBriefing({ revenue, checkins, peak }) {
 /// last 30 days (a truly dead gym doesn't want a daily reminder of that).
 /// Called by POST /internal/daily-briefing (Cloud Scheduler, 9am IST).
 /// Best-effort per gym: one gym's failure never blocks the rest.
+const BRIEFING_GYM_BATCH_SIZE = 200;
+const BRIEFING_PUSH_CONCURRENCY = 8;
+
+async function loadDailyBriefingStats(gymIds, yesterdayIST, heatmapDates) {
+  const gyms = { gymId: { in: gymIds } };
+  const yesterday = { ...gyms, date: yesterdayIST };
+  const [revenue, bookings, members, heatmap] = await Promise.all([
+    prisma.booking.groupBy({ by: ['gymId'], where: { ...yesterday, status: 'completed' }, _sum: { amount: true } }),
+    prisma.booking.groupBy({ by: ['gymId'], where: { ...yesterday, attendedAt: { not: null } }, _count: true }),
+    prisma.memberAttendance.groupBy({ by: ['gymId'], where: yesterday, _count: true }),
+    prisma.booking.groupBy({
+      by: ['gymId', 'date', 'startTime'],
+      where: { ...gyms, date: heatmapDates, attendedAt: { not: null } },
+      orderBy: [{ date: 'asc' }, { startTime: 'asc' }],
+      _count: true,
+    }),
+  ]);
+  const stats = new Map(gymIds.map((id) => [id, { revenue: 0, checkins: 0, heatmap: [] }]));
+  for (const row of revenue) stats.get(row.gymId).revenue = row._sum.amount ?? 0;
+  for (const row of bookings) stats.get(row.gymId).checkins += row._count;
+  for (const row of members) stats.get(row.gymId).checkins += row._count;
+  for (const row of heatmap) stats.get(row.gymId).heatmap.push(row);
+  return stats;
+}
+
 export async function sendDailyBriefings() {
-  const IST_OFFSET_MS = (5 * 60 + 30) * 60000;
   const yesterdayIST = new Date(Date.now() + IST_OFFSET_MS - 24 * 60 * 60 * 1000)
     .toISOString().split('T')[0];
   const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
@@ -4312,38 +4343,34 @@ export async function sendDailyBriefings() {
 
   let sent = 0;
   const failures = [];
-  for (const { gymId } of activeGyms) {
+  const heatmapDates = attendanceHeatmapDateRange(30);
+  for (let start = 0; start < activeGyms.length; start += BRIEFING_GYM_BATCH_SIZE) {
+    const gymIds = activeGyms.slice(start, start + BRIEFING_GYM_BATCH_SIZE).map(({ gymId }) => gymId);
+    let stats;
     try {
-      const [revAgg, attendedBookings, memberCheckins, heatmap] = await Promise.all([
-        prisma.booking.aggregate({
-          _sum: { amount: true },
-          where: { gymId, date: yesterdayIST, status: 'completed' },
-        }),
-        prisma.booking.count({
-          where: { gymId, date: yesterdayIST, attendedAt: { not: null } },
-        }),
-        prisma.memberAttendance.count({ where: { gymId, date: yesterdayIST } }),
-        computeAttendanceHeatmap({ gymId }, 30),
-      ]);
-
-      let peak = null;
-      for (const cell of heatmap.weekdayHourPattern) {
-        if (!peak || cell.count > peak.count) peak = cell;
-      }
-
-      const body = composeDailyBriefing({
-        revenue: revAgg._sum.amount ?? 0,
-        checkins: attendedBookings + memberCheckins,
-        peak,
-      });
-
-      const ok = await sendPartnerPush(gymId, 'Your gym yesterday', body, {
-        type: 'daily_briefing',
-      });
-      if (ok) sent += 1;
+      stats = await loadDailyBriefingStats(gymIds, yesterdayIST, heatmapDates);
     } catch (err) {
-      failures.push({ gymId, error: err.message });
+      for (const gymId of gymIds) failures.push({ gymId, error: err.message });
+      continue;
     }
+
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(gymIds.length, BRIEFING_PUSH_CONCURRENCY) }, async () => {
+      while (next < gymIds.length) {
+        const gymId = gymIds[next++];
+        try {
+          const { revenue, checkins, heatmap } = stats.get(gymId);
+          let peak = null;
+          for (const cell of formatAttendanceHeatmap(heatmap).weekdayHourPattern) {
+            if (!peak || cell.count > peak.count) peak = cell;
+          }
+          const body = composeDailyBriefing({ revenue, checkins, peak });
+          if (await sendPartnerPush(gymId, 'Your gym yesterday', body, { type: 'daily_briefing' })) sent++;
+        } catch (err) {
+          failures.push({ gymId, error: err.message });
+        }
+      }
+    }));
   }
   return { sent, gyms: activeGyms.length, failures };
 }

@@ -9,21 +9,18 @@ let links = [];
 
 function inRange(value, cond) {
   if (!cond) return true;
-  if (cond.gte && !(value >= cond.gte)) return false;
-  if (cond.lt && !(value < cond.lt)) return false;
-  if (cond.not === null && value == null) return false;
+  if (value == null) return false;
+  if (cond.gte && value < cond.gte) return false;
+  if (cond.lt && value >= cond.lt) return false;
   return true;
 }
 function matches(where, row) {
   if (where.gymId?.in && !where.gymId.in.includes(row.gymId)) return false;
   if (where.userId?.in && !where.userId.in.includes(row.userId)) return false;
-  if (where.linkedAt && !inRange(row.linkedAt, where.linkedAt)) return false;
-  if (where.OR) {
-    return where.OR.some((c) => c.source === row.source && inRange(row.linkedAt, c.linkedAt)
-      && (c.firstVerifiedCheckinAt === undefined || row.firstVerifiedCheckinAt != null)
-      && (c.approvedAt === undefined || row.approvedAt != null));
-  }
-  return true;
+  if (where.source && where.source !== row.source) return false;
+  const dates = ['linkedAt', 'removedAt', 'firstVerifiedCheckinAt', 'approvedAt'];
+  return dates.every((field) => inRange(row[field], where[field]))
+    && (!where.OR || where.OR.some((clause) => matches(clause, row)));
 }
 
 let countGymJoinedUsersByMonthService;
@@ -70,6 +67,24 @@ test('coming back months later is a new join', async () => {
     qr(1, '2026-06-01T06:00:00Z', { removedAt: new Date('2026-07-01T06:00:00Z') }),
     qr(1, '2026-11-03T06:00:00Z'),
   ];
+  assert.deepEqual(await countGymJoinedUsersByMonthService([7], '2026-11'), { 7: 1 });
+});
+
+test('a long membership that ended six days before rejoining is within grace', async () => {
+  links = [
+    qr(1, '2026-06-01T06:00:00Z', { removedAt: new Date('2026-10-28T06:00:00Z') }),
+    qr(1, '2026-11-03T06:00:00Z'),
+  ];
+  assert.deepEqual(await countGymJoinedUsersByMonthService([7], '2026-11'), {});
+});
+
+test('self-link qualification by age falls on the IST month boundary', async () => {
+  links = [qr(1, '2026-10-24T18:30:00Z', {
+    source: 'self',
+    firstVerifiedCheckinAt: new Date('2026-10-25T06:00:00Z'),
+    approvedAt: new Date('2026-10-26T06:00:00Z'),
+  })];
+  assert.deepEqual(await countGymJoinedUsersByMonthService([7], '2026-10'), {});
   assert.deepEqual(await countGymJoinedUsersByMonthService([7], '2026-11'), { 7: 1 });
 });
 

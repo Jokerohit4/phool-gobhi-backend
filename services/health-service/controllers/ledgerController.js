@@ -713,17 +713,6 @@ export const clearScoreTarget = handle(async (req) =>
 );
 
 
-// Previewing today writes nothing, so this is safe to call on every screen
-// render. Closing a day is the only thing that freezes one, and it is
-// idempotent.
-export const previewScore = handle(async (req) =>
-  scoreService.previewDay(prisma, {
-    userId: req.userId,
-    localDate: req.params.localDate,
-    today: req.query.today || req.params.localDate,
-  }),
-);
-
 // The server decides what "today" is. `?today=` from older app builds is
 // accepted and ignored rather than rejected, so those builds keep working - but
 // it no longer reaches the engine, and a future day is refused outright. See

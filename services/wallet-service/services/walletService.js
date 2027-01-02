@@ -715,18 +715,6 @@ function attendanceSaasBillIdempotencyKey(gymId, month) {
   return `attendance-saas-bill-${gymId}-${month}`;
 }
 
-// Looks up whether / when a (gym, month) bill was already applied, via the
-// transaction row its debit created. Mirrors alreadyAppliedWallet but only
-// needs the transaction, not the wallet — so the read path can answer
-// "already billed?" without creating a wallet.
-export async function getAttendanceSaasBillAppliedAtService(gymId, month) {
-  const tx = await prisma.walletTransaction.findUnique({
-    where: { idempotencyKey: attendanceSaasBillIdempotencyKey(gymId, month) },
-    select: { createdAt: true },
-  });
-  return tx?.createdAt ?? null;
-}
-
 // Fetches the fee + billing posture for one gym from gym-service. Shared with
 // the apply path so compute and charge can never disagree about the rate.
 // Throws a friendly 404 if the gym doesn't exist (the caller validates that

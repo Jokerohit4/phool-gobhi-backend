@@ -89,3 +89,34 @@ test('maxEntries bounds memory (oldest evicted first)', async () => {
   await cache.get(1, async () => { reloaded = true; return 1; });
   assert.equal(reloaded, true, 'key 1 (oldest) was evicted');
 });
+
+test('plan write-through supersedes an in-flight read and journey invalidation evicts all dates', async (t) => {
+  const original = process.env.HEALTH_CACHE_FORCE;
+  process.env.HEALTH_CACHE_FORCE = '1';
+  t.after(() => {
+    if (original === undefined) delete process.env.HEALTH_CACHE_FORCE;
+    else process.env.HEALTH_CACHE_FORCE = original;
+  });
+  const { getPlanToday, setPlanToday } = await import('../utils/planResponseCache.js');
+  const { emitJourneyInvalidate } = await import('../utils/journeyCacheBus.js');
+  const date = '2027-01-01';
+  const nextDate = '2027-01-02';
+  let finishStale;
+  const stale = new Promise((resolve) => { finishStale = resolve; });
+  const inflight = getPlanToday(7, date, () => stale);
+  setPlanToday(7, date, 'saved');
+  finishStale('stale');
+  await inflight;
+  assert.equal(await getPlanToday(7, date, () => 'miss'), 'saved');
+
+  let finishPending;
+  const pending = new Promise((resolve) => { finishPending = resolve; });
+  const nextRead = getPlanToday(7, nextDate, () => pending);
+  setPlanToday(70, date, 'other user');
+  emitJourneyInvalidate(7);
+  finishPending('stale second date');
+  await nextRead;
+  assert.equal(await getPlanToday(7, date, () => 'fresh'), 'fresh');
+  assert.equal(await getPlanToday(7, nextDate, () => 'fresh second date'), 'fresh second date');
+  assert.equal(await getPlanToday(70, date, () => 'miss'), 'other user');
+});

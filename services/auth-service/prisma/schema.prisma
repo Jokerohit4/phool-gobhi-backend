@@ -165,6 +165,7 @@ model User {
   // needed. Never reset either way, so a resolved user is never re-checked
   // on a later sweep run — this is "processed," not strictly "was nudged."
   reengagementNudgedAt DateTime?
+  reengagementClaimedAt DateTime?
   // Per-gym attendance leaderboards (booking-service, MemberAttendance-backed)
   // are on by default — a check-in is public on the boards it would rank on.
   // True by default; opt-out by the user, from the customer app's profile

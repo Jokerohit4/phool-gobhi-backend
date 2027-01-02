@@ -90,8 +90,9 @@ function validateGymFields({ sessionPrice, quotedPrice, capacity, slotDuration, 
   }
 }
 
+const EARTH_RADIUS_KM = 6371;
+
 function haversineKm(lat1, lng1, lat2, lng2) {
-  const R = 6371;
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
   const dLng = ((lng2 - lng1) * Math.PI) / 180;
   const a =
@@ -99,12 +100,35 @@ function haversineKm(lat1, lng1, lat2, lng2) {
     Math.cos((lat1 * Math.PI) / 180) *
       Math.cos((lat2 * Math.PI) / 180) *
       Math.sin(dLng / 2) ** 2;
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return EARTH_RADIUS_KM * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
 // Gyms further than this from the user are not shown in the list at all —
 // a business rule, not just a sort/display concern.
 const MAX_DISTANCE_KM = 40;
+
+function discoveryBounds(lat, lng) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return {};
+  // Include gyms that round down to the displayed limit. Haversine still
+  // decides which gyms within the bounding box are actually in range.
+  const angle = (MAX_DISTANCE_KM + 0.051) / EARTH_RADIUS_KM;
+  const latDelta = angle * 180 / Math.PI;
+  const south = lat - latDelta;
+  const north = lat + latDelta;
+  const bounds = { lat: { gte: south, lte: north } };
+  if (south <= -90 || north >= 90) return bounds;
+
+  const lngDelta = Math.asin(Math.sin(angle) / Math.cos(lat * Math.PI / 180)) * 180 / Math.PI;
+  const west = lng - lngDelta;
+  const east = lng + lngDelta;
+  if (west < -180) {
+    return { ...bounds, OR: [{ lng: { gte: west + 360 } }, { lng: { lte: east } }] };
+  }
+  if (east > 180) {
+    return { ...bounds, OR: [{ lng: { gte: west } }, { lng: { lte: east - 360 } }] };
+  }
+  return { ...bounds, lng: { gte: west, lte: east } };
+}
 
 // Orderings for GET /api/gyms ?sort=. The sort param lets the customer app's
 // home feed render genuinely different lists per tab instead of re-sorting one
@@ -178,19 +202,29 @@ export async function listGyms({ city, minPrice, maxPrice, search, amenities, so
     ];
   }
 
-  let gyms = (await prisma.gym.findMany({
-    where,
-    include: { images: { orderBy: { id: 'asc' } } },
-  })).map(normalizeGymMoney);
-
   if (amenities) {
-    const amenitiesArray = amenities.split(',').map(a => a.trim());
-    gyms = gyms.filter(gym =>
-      amenitiesArray.every(amenity => gym.amenities.includes(amenity))
-    );
+    where.amenities = { hasEvery: amenities.split(',').map((amenity) => amenity.trim()) };
+  }
+  const hasLocation = userLat != null && userLng != null;
+  if (hasLocation) where.AND = [discoveryBounds(userLat, userLng)];
+  const start = Number.isInteger(offset) && offset > 0 ? offset : 0;
+  const cap = Number.isInteger(limit) && limit > 0
+    ? Math.min(limit, MAX_GYM_LIST_LIMIT)
+    : MAX_GYM_LIST_LIMIT;
+  if (start > 2_147_483_647) return [];
+  const include = { images: { orderBy: { id: 'asc' } } };
+  const orderBy = { id: 'asc' };
+  if (!hasLocation && !['rating', 'popular', 'recommended'].includes(sort)) {
+    return (await prisma.gym.findMany({ where, orderBy, skip: start, take: cap, include })).map(normalizeGymMoney);
   }
 
-  if (userLat != null && userLng != null) {
+  let gyms = await prisma.gym.findMany({
+    where,
+    orderBy,
+    select: { id: true, lat: true, lng: true, rating: true, ratingCount: true, googleRating: true, googleRatingCount: true },
+  });
+
+  if (hasLocation) {
     gyms = gyms
       .map(gym => ({
         ...gym,
@@ -221,7 +255,7 @@ export async function listGyms({ city, minPrice, maxPrice, search, amenities, so
       ((sortRating(b) * sortRatingCount(b)) - (sortRating(a) * sortRatingCount(a))) ||
       byDistanceKm(a, b)
     );
-  } else if (userLat != null && userLng != null) {
+  } else {
     // Default and 'distance' both end here: nearest first.
     gyms.sort(byDistanceKm);
   }
@@ -232,23 +266,19 @@ export async function listGyms({ city, minPrice, maxPrice, search, amenities, so
   // the order already established above — a river or highway loop can make
   // road distance rank differently than straight-line, but re-sorting on it
   // isn't worth an external call becoming load-bearing for page order.
-  // Pagination applies after filtering/sorting (those are in-memory), and
-  // before the road-distance lookup so only the returned page is enriched.
-  const start = Number.isInteger(offset) && offset > 0 ? offset : 0;
-  const cap = Number.isInteger(limit) && limit > 0
-    ? Math.min(limit, MAX_GYM_LIST_LIMIT)
-    : MAX_GYM_LIST_LIMIT;
-  if (start > 0 || gyms.length > cap) gyms = gyms.slice(start, start + cap);
+  const page = gyms.slice(start, start + cap);
+  if (!page.length) return [];
 
-  if (userLat != null && userLng != null) {
-    const roadDistances = await getRoadDistancesKm(userLat, userLng, gyms);
-    gyms = gyms.map(gym => ({
-      ...gym,
-      distanceKm: roadDistances.get(gym.id) ?? gym.distanceKm,
-    }));
-  }
-
-  return gyms;
+  const [details, roadDistances] = await Promise.all([
+    prisma.gym.findMany({ where: { ...where, id: { in: page.map((gym) => gym.id) } }, include }),
+    hasLocation ? getRoadDistancesKm(userLat, userLng, page) : null,
+  ]);
+  const byId = new Map(details.map((gym) => [gym.id, normalizeGymMoney(gym)]));
+  return page.flatMap(({ id, distanceKm }) => {
+    const gym = byId.get(id);
+    if (!gym) return [];
+    return [hasLocation ? { ...gym, distanceKm: roadDistances.get(id) ?? distanceKm } : gym];
+  });
 }
 
 // Admin (gobhi) listing — unlike listGyms above, this has no isActive/
@@ -371,24 +401,6 @@ export async function getGymByIdRaw(id) {
   });
   if (!gym) throw { status: 404, error: 'Gym not found' };
   return normalizeGymMoney(gym);
-}
-
-export async function getGymCapacity(id) {
-  const gym = await prisma.gym.findUnique({
-    where: { id },
-    select: {
-      capacity: true,
-      slotDuration: true,
-      openTime: true,
-      closeTime: true,
-    },
-  });
-
-  if (!gym) {
-    throw { status: 404, error: 'Gym not found' };
-  }
-
-  return gym;
 }
 
 // Best-effort — a partner creating/editing their gym must never be blocked
@@ -1348,26 +1360,6 @@ export async function withdrawEditRequest(id, partnerId) {
   return prisma.gymEditRequest.findUnique({ where: { id } });
 }
 
-export async function getAvailableSlots(gymId, date) {
-  const gym = await prisma.gym.findUnique({
-    where: { id: gymId },
-    select: { openTime: true, closeTime: true, slotDuration: true, capacity: true, isApproved: true, isActive: true },
-  });
-
-  if (!gym || !gym.isActive || !gym.isApproved) {
-    throw { status: 404, error: 'Gym not found' };
-  }
-
-  const blocks = await prisma.slotBlock.findMany({
-    where: { gymId, date },
-    select: { startTime: true, endTime: true },
-  });
-
-  const blockedTimes = new Set(blocks.map(b => b.startTime));
-
-  return { gym, blockedTimes: [...blockedTimes] };
-}
-
 export async function getSlotBlocks(gymId, date) {
   return prisma.slotBlock.findMany({
     where: { gymId, ...(date ? { date } : {}) },
@@ -1431,13 +1423,6 @@ export async function deleteSlotBlock(blockId, partnerId) {
   }
 
   return applySlotBlockDelete({ blockId });
-}
-
-export async function isSlotBlocked(gymId, date, startTime) {
-  const block = await prisma.slotBlock.findFirst({
-    where: { gymId, date, startTime },
-  });
-  return !!block;
 }
 
 // Per-day-of-week operating hours ------------------------------------------
@@ -1981,8 +1966,4 @@ export async function updateLead(id, partnerId, { name, phone, notes, source, st
 export async function deleteLead(id, partnerId) {
   await getLeadOwnedByPartner(id, partnerId);
   await prisma.gymLead.delete({ where: { id } });
-}
-
-export async function getLeadInternal(id) {
-  return prisma.gymLead.findUnique({ where: { id } });
 }

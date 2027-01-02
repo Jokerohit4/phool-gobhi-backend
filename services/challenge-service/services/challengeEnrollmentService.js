@@ -93,12 +93,6 @@ export async function enrollService(userId, challengeId, { userLat, userLng, aud
   return created;
 }
 
-export async function getMyEnrollmentService(userId, challengeId) {
-  return prisma.challengeEnrollment.findUnique({
-    where: { userId_challengeId: { userId, challengeId: Number(challengeId) } },
-  });
-}
-
 // Customer-facing "leave challenge". Only an 'active' enrollment can be left:
 // a 'completed' (or already 'abandoned') enrollment is a legal no-op that
 // returns the row unchanged — the same non-action convention

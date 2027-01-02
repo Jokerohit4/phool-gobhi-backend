@@ -77,22 +77,6 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/BlendedScore' }
 
-  /ledger/score/preview/{localDate}:
-    get:
-      summary: Preview today's running score
-      tags: [Ledger]
-      parameters:
-        - name: localDate
-          in: path
-          required: true
-          schema: { type: string, pattern: '^\d{4}-\d{2}-\d{2}$' }
-      responses:
-        '200':
-          description: Preview returned
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/DailyScore' }
-
   /ledger/score/{localDate}/close:
     post:
       summary: Freeze a day's score into a snapshot

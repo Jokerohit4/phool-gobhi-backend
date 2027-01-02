@@ -34,9 +34,9 @@ function initAdmin() {
 // telemetry = { recipientId, recipientRole } for the push_sent/push_failed events
 // (auth-service has the user row at every call site; omit and no event is emitted).
 export async function notifyUser(fcmToken, { title, body, data = {} }, telemetry = {}) {
-  if (!fcmToken) return;
+  if (!fcmToken) return 'skipped';
   try {
-    if (!initAdmin()) return;
+    if (!initAdmin()) return 'failed';
     await sendWithTelemetry((message) => admin.messaging().send(message), {
       token: fcmToken,
       notification: { title, body },
@@ -47,8 +47,13 @@ export async function notifyUser(fcmToken, { title, body, data = {} }, telemetry
         payload: { aps: { 'mutable-content': 1, sound: 'default' } },
       },
     }, { ...telemetry, service: 'auth-service' });
+    return 'sent';
   } catch (err) {
     console.error('[FCM] Notify user failed:', err.message);
+    if (err.code === 'messaging/registration-token-not-registered' || err.code === 'messaging/invalid-registration-token') {
+      return 'invalid-token';
+    }
+    return 'failed';
   }
 }
 
